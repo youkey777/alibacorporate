@@ -136,16 +136,21 @@ Sauna Crown（サウナクラウン）は日本発のサウナハット専門ブ
 - Web制作: 企画・設計・デザイン・公開まで一気通貫。 https://www.aliba.online/services/web/
 - SNS運用代行: Instagram・X等の企画・運用・改善、クリエイティブ制作、レポートまで一貫支援。 https://www.aliba.online/services/sns/
 - ゲーム制作（アプリ制作）: スマートフォン向けゲームアプリの企画・制作・運営。自社アプリの開発を通じて遊びやすさの改善に取り組む。 https://www.aliba.online/services/apps/
+  - Poker Rain 〜落ち物パズル×ポーカー 麻雀〜（Android）: https://play.google.com/store/apps/details?id=online.aliba.yakudrop
   - UNDERDIG!!! 〜果てなき底へ〜（iOS）: https://apps.apple.com/jp/app/id6831712759 （Android）: https://play.google.com/store/apps/details?id=online.aliba.underdig
   - MINE TRAIL 〜島めぐりマインスイーパー〜（iOS）: https://apps.apple.com/jp/app/id6822429511 （Android）: https://play.google.com/store/apps/details?id=online.aliba.minetrail
   - からくり試験場（iOS）: https://apps.apple.com/jp/app/id6816586004 （Android）: https://play.google.com/store/apps/details?id=online.aliba.karakuri
   - 漢字くみたて合戦（iOS）: https://apps.apple.com/jp/app/id6811368161 （Android）: https://play.google.com/store/apps/details?id=online.aliba.kanjikumitate
   - おかずの居場所（iOS）: https://apps.apple.com/jp/app/id6809498156 （Android）: https://play.google.com/store/apps/details?id=online.aliba.okazunoibasho
-- aliba games（アリバゲームズ）: 合同会社alibaのゲームブランド。スマホでさっと遊べるゲームをジャンルを問わずつくり、企画から制作、公開後の運営まで自社で行う。公開中の5本はすべて iPhone・iPad・Android で無料（広告あり）。日本の App Store・Google Play で配信。 https://www.aliba.online/games/
+- aliba games（アリバゲームズ）: 合同会社alibaのゲームブランド。スマホでさっと遊べるゲームをジャンルを問わずつくり、企画から制作、公開後の運営まで自社で行う。公開中の6本はすべて無料（Poker Rain は Android、ほかの5本は iPhone・iPad・Android。広告あり）。日本の App Store・Google Play で配信。 https://www.aliba.online/games/
   - SNS: Instagram https://www.instagram.com/alibagames/ ・ X https://x.com/gamesaliba ・ YouTube https://www.youtube.com/@gamesaliba ・ TikTok https://www.tiktok.com/@gamesaliba.online
 
-### aliba games のタイトル（2026-11-12 時点・ストアの公開ページで確認）
+### aliba games のタイトル（2026-11-29 時点・ストアの公開ページで確認）
 
+- Poker Rain 〜落ち物パズル×ポーカー 麻雀〜（2026年11月公開）: https://www.aliba.online/games/yakudrop/
+  - 内容: 降ってくるトランプのブロックを縦か横に5こ並べ、ポーカーの役を作って消す落ち物パズル。強い役ほど高得点で、消えた後に次の役ができると連鎖。エンドレス、3分のスコアアタック、お題つきの全50ステージ、麻雀の牌で遊ぶモード。お金や物を賭ける要素はない。
+  - 料金: 無料（広告あり）。アプリ内課金（広告なし・背景とブロックのセット・全部入り）あり。
+  - 年齢区分: Google Play 3歳以上。 ストア: Google Play https://play.google.com/store/apps/details?id=online.aliba.yakudrop
 - UNDERDIG!!! 〜果てなき底へ〜（2026年11月公開）: https://www.aliba.online/games/underdig/
   - 内容: スコップやドリルで地面を掘り進み、鉱石やお宝を持ち帰るドット絵の地下探検アクション。掘るほど体力が減るので、帰り道の分を残して「帰還」するのが大事。体力が尽きるとその回に拾った物は持ち帰れない。持ち帰った鉱石は店で売り、ゴールドで道具やリュックを強くする。落石・砂の崩れ・有毒ガス・物を盗むモグラなどの危険。100mごとの中継基地。5人の掘り屋の物語と、毎日ひとつ全員同じ穴に挑むスコアのモード「一夜坑（いちやこう）」
   - 料金: 無料（広告あり）。アプリ内課金（幸運の石・UNDERDIG セット・「広告を外す」など）あり。
@@ -169,9 +174,9 @@ Sauna Crown（サウナクラウン）は日本発のサウナハット専門ブ
 
 ### aliba games によくある質問
 
-- 探しているものから選ぶ: 漢字のゲーム→漢字くみたて合戦／お弁当・料理のパズル→おかずの居場所／脳トレ・ひらめき→からくり試験場／マインスイーパー→MINE TRAIL／掘って集める探検アクション→UNDERDIG!!!
-- 無料で遊べますか？ 5本とも無料で遊べます。アプリ内に広告が表示されます。アプリ内課金のあるタイトルもあります（MINE TRAIL・UNDERDIG!!! など。くわしくは各タイトルのページに書いています）。
-- iPhone と Android のどちらで遊べますか？ どちらでも遊べます。iPhone・iPad は App Store、Android は Google Play。日本のストアで配信しています。
+- 探しているものから選ぶ: 漢字のゲーム→漢字くみたて合戦／お弁当・料理のパズル→おかずの居場所／脳トレ・ひらめき→からくり試験場／マインスイーパー→MINE TRAIL／掘って集める探検アクション→UNDERDIG!!!／ポーカーや麻雀の役のパズル→Poker Rain
+- 無料で遊べますか？ 6本とも無料で遊べます。アプリ内に広告が表示されます。アプリ内課金のあるタイトルもあります（MINE TRAIL・UNDERDIG!!! など。くわしくは各タイトルのページに書いています）。
+- iPhone と Android のどちらで遊べますか？ Poker Rain は Android、ほかの5本はどちらでも遊べます。iPhone・iPad は App Store、Android は Google Play。日本のストアで配信しています。
 - 運営会社は？ 京都の合同会社aliba（アリバ）です。
 - 取材・協業・広告の相談先: https://www.aliba.online/contact/
 - アプリ・広告のプライバシー説明: 広告を表示するアプリで使う広告配信の仕組み（Unity LevelPlay）と広告配信事業者、取り扱う情報、広告IDの扱いの案内。会社のプライバシーポリシーを補足するもの。 https://www.aliba.online/policies/apps/
