@@ -187,7 +187,7 @@ body.pg-work{ margin:0; background:#fff; --w:#1f6b5c; --w-dark:#174f44; --w-mint
 @media (max-width:767px){
   .wh{ background:#fff; }
   .wh-bg{ position:relative; inset:auto; height:210px; overflow:hidden; margin-top:48px; }
-  .pg-work .wh-bg img{ height:340px; width:auto; max-width:none; top:-62px; right:-24px; -webkit-mask-image:none; mask-image:none; }
+  .pg-work .wh-bg img{ height:300px; width:auto; max-width:none; top:-30px; right:-24px; -webkit-mask-image:none; mask-image:none; }
   .wh-bg::after{ background:linear-gradient(180deg,rgba(255,255,255,0) 62%,#fff 100%), linear-gradient(90deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 45%); }
   .wh-in{ min-height:0; padding-top:4px; padding-bottom:40px; margin-top:-258px; }
   .wp-crumb{ margin-bottom:198px; }
@@ -225,7 +225,7 @@ body.pg-work{ margin:0; background:#fff; --w:#1f6b5c; --w-dark:#174f44; --w-mint
   .ws--tint + .wcta{ padding-top:64px; }
   .wcta-in{ flex-direction:column; align-items:stretch; min-height:0; padding:0 0 36px; border-radius:22px; background:#f1f7f4; }
   .wcta-bg{ position:relative; inset:auto; height:170px; overflow:hidden; }
-  .pg-work .wcta-bg img{ height:280px; width:auto; max-width:none; top:-50px; right:-20px; -webkit-mask-image:none; mask-image:none; }
+  .pg-work .wcta-bg img{ height:240px; width:auto; max-width:none; top:-20px; right:-20px; -webkit-mask-image:none; mask-image:none; }
   .wcta-bg::after{ background:linear-gradient(180deg,rgba(241,247,244,0) 50%,#f1f7f4 100%); }
   .wcta-txt{ padding:8px 24px 0; }
   .wcta h2{ font-size:23px; }
