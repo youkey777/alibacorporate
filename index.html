@@ -439,26 +439,26 @@ h2,h3{ text-wrap:balance; }
 /* ---------- しごと（2026-11-29 作り直し）: 暗い面に、サービスごとに色の違う縦長の写真 ---------- */
 .zone--shigoto{ --z:#a9d7c6; --z-line:#a9d7c6; --z-bg:#141412; color:rgba(255,255,255,.74); }
 .zone--shigoto .zone-tag b,.zone--shigoto .zone-tag span{ color:#fff; }
-.zone--shigoto h2{ font-family:'Shippori Mincho B1',serif; font-weight:600; color:#fff; letter-spacing:.06em; }
+.zone--shigoto h2{ font-family:'Shippori Mincho B1',serif; font-weight:600; color:#fff; letter-spacing:.03em; word-break:auto-phrase; }
 .zone--shigoto .sec-head p.lead{ color:rgba(255,255,255,.72); }
 .wk-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(20px,2.2vw,36px); }
 .wk{ display:flex; flex-direction:column; text-decoration:none; color:inherit; }
 .wk-pic{ margin:0; overflow:hidden; aspect-ratio:3/4; background:#222; }
 .wk-pic img{ width:100%; height:100%; object-fit:cover; transition:transform 1.4s cubic-bezier(.2,.7,.2,1); }
 .wk:hover .wk-pic img{ transform:scale(1.05); }
-.wk-en{ margin:24px 0 10px; display:flex; align-items:center; gap:12px; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:14px; letter-spacing:.24em; text-transform:uppercase; line-height:1.4; }
+.wk-en{ margin:22px 0 10px; display:flex; align-items:center; gap:12px; font-family:'Cormorant Garamond',serif; font-weight:500; font-size:14px; letter-spacing:.24em; text-transform:uppercase; line-height:1.4; }
 .wk-en::before{ content:""; width:24px; height:1px; background:currentColor; }
 .wk[data-c="ai"] .wk-en{ color:#aebbff; } .wk[data-c="apps"] .wk-en{ color:#ffb47e; }
 .wk[data-c="web"] .wk-en{ color:#d6d4a2; } .wk[data-c="sns"] .wk-en{ color:#f2b9ae; }
-.wk h3{ font-family:'Shippori Mincho B1',serif; font-weight:600; font-size:24px; line-height:1.45; color:#fff; letter-spacing:.06em; margin:0 0 12px; }
+.wk h3{ font-family:'Shippori Mincho B1',serif; font-weight:600; font-size:24px; line-height:1.45; color:#fff; letter-spacing:.03em; margin:0 0 12px; }
 .wk h3 small{ display:block; font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif; font-weight:400; font-size:13px; letter-spacing:.08em; color:rgba(255,255,255,.6); margin-top:2px; }
-.wk-p{ font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif; font-size:15px; line-height:1.9; letter-spacing:.04em; color:rgba(255,255,255,.72); margin:0 0 20px; }
+.wk-p{ font-family:'Zen Kaku Gothic New','Noto Sans JP',sans-serif; font-size:15px; line-height:1.9; letter-spacing:.03em; color:rgba(255,255,255,.8); word-break:auto-phrase; margin:0 0 20px; }
 .wk-go{ margin-top:auto; display:inline-flex; align-items:center; gap:10px; min-height:44px; align-self:flex-start; font-size:14px; letter-spacing:.12em; color:#fff; border-bottom:1px solid rgba(255,255,255,.5); }
 .wk-go svg{ width:18px; height:18px; transition:transform .35s cubic-bezier(.2,.7,.2,1); }
 .wk:hover .wk-go svg{ transform:translateX(6px); }
 @media (max-width:1199px){ .wk-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:56px; } .wk-pic{ aspect-ratio:4/4.4; } }
 @media (max-width:599px){
-  .wk-grid{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:80%; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(var(--gutter) * -1); padding:0 var(--gutter) 6px; scroll-padding-inline:var(--gutter); scrollbar-width:none; gap:16px; }
+  .wk-grid{ grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:70%; overflow-x:auto; scroll-snap-type:x mandatory; margin:0 calc(var(--gutter) * -1); padding:0 var(--gutter) 6px; scroll-padding-inline:var(--gutter); scrollbar-width:none; gap:16px; }
   .wk-grid::-webkit-scrollbar{ display:none; }
   .wk{ scroll-snap-align:start; } .wk-pic{ aspect-ratio:3/4; }
   .wk h3{ font-size:22px; }
