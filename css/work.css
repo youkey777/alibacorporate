@@ -16,7 +16,7 @@ body.pg-work{ margin:0; background:#fff; --w:#1f6b5c; --w-dark:#174f44; --w-tint
 .pg-work main :focus-visible{ outline-color:var(--w); }
 
 .wp-wrap{ width:100%; max-width:calc(1200px + var(--gutter) * 2); margin:0 auto; padding:0 var(--gutter); }
-.wp-grid{ display:grid; grid-template-columns:260px minmax(0,1fr); column-gap:72px; }
+.wp-grid{ display:grid; grid-template-columns:300px minmax(0,1fr); column-gap:64px; }
 .wp-arw{ width:16px; height:16px; flex:none; }
 
 /* ---------- ページの頭（小さく。写真は置かない） ---------- */
@@ -184,3 +184,101 @@ body.pg-work{ margin:0; background:#fff; --w:#1f6b5c; --w-dark:#174f44; --w-tint
   .x-apps{ grid-template-columns:1fr; gap:44px; }
   .x-app-shot{ height:300px; }
 }
+
+
+/* =========================================================
+   2026-11-29 5回目: 本人『極端すぎる。もうちょっとデザインを入れて。クリエイティブを扱う会社に見えるように。
+   大きなキービジュアルが無いのはこのままでいい』
+   足したもの: 頭の淡い緑の面と円弧の飾り・英字（Outfit）・写真と実物の画面の絵・活用例の緑の面・相談の箱・静かな動き
+   色は深い緑の1色のまま。暗い面と明朝は使わない
+   ========================================================= */
+.pg-work{ --f-en:'Outfit','Noto Sans JP',sans-serif; }
+.wp-en{ display:block; font-family:var(--f-en); font-weight:500; font-size:14px; letter-spacing:.2em; text-transform:uppercase; color:var(--w); line-height:1.4; }
+
+/* 頭: 淡い緑の面＋右上に円弧＋うっすら大きな英字 */
+.wp-head{ position:relative; overflow:hidden; padding-top:28px; background:linear-gradient(120deg,#f5f9f7 0%,#eaf3ee 55%,#dfece5 100%); }
+.wp-head > .wp-wrap{ position:relative; z-index:2; padding-bottom:72px; }
+.wp-deco{ position:absolute; z-index:1; right:-140px; top:-220px; width:680px; height:680px; pointer-events:none; }
+.wp-deco svg{ display:block; width:100%; height:100%; }
+.wp-ghost{ position:absolute; z-index:1; right:var(--gutter); bottom:-.17em; margin:0; font-family:var(--f-en); font-weight:500; font-size:clamp(88px,11vw,168px); line-height:1; letter-spacing:-.01em; white-space:nowrap; color:#1f6b5c; opacity:.07; pointer-events:none; user-select:none; }
+.wp-head h1{ font-size:40px; line-height:1.35; white-space:nowrap; }
+.wp-tag{ margin-bottom:18px !important; }
+.wp-catch{ font-size:28px; line-height:1.55; }
+.wp-lead{ margin-top:16px !important; }
+.wp-tabs{ position:relative; z-index:2; margin-top:0; background:#fff; border-top:0; }
+
+/* 段の見出しに英字の小さな名札 */
+.wp-side .wp-en{ margin-bottom:12px; }
+.wp-side h2{ font-size:26px; line-height:1.45; }
+.wp-sec{ padding:88px 0; }
+.wp-sec + .wp-sec > .wp-wrap::before{ margin-bottom:88px; }
+
+/* 段の中の写真（左上だけ大きく丸める） */
+.wp-pic{ margin:0 0 44px !important; border-radius:72px 6px 6px 6px; overflow:hidden; aspect-ratio:21 / 9; background:var(--w-tint); }
+.wp-pic img{ display:block; width:100%; height:100%; object-fit:cover; }
+.wp-pic--tall{ aspect-ratio:16 / 9; }
+
+/* 項目: 左に緑の細い印 */
+.wp-items h3{ position:relative; padding-left:18px; }
+.wp-items h3::before{ content:""; position:absolute; left:0; top:.52em; width:8px; height:8px; border-radius:50%; border:2px solid var(--w); }
+
+/* 活用例: 「AIを入れると」を緑の面に */
+.wp-cases{ border-collapse:separate; border-spacing:0; }
+.wp-cases th, .wp-cases td{ vertical-align:middle; }
+.wp-cases td.a{ position:relative; background:var(--w-tint); padding:20px 24px 20px 30px; font-weight:500; border-top-color:#fff; }
+.wp-cases td.a::before{ content:""; position:absolute; left:-9px; top:50%; width:18px; height:18px; margin-top:-9px; border-radius:50%; background:var(--w) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12h12M13 7l5 5-5 5'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.wp-cases thead th.a{ background:var(--w); color:#fff; padding:10px 24px 10px 30px; border-radius:6px 6px 0 0; letter-spacing:.1em; }
+.wp-cases tbody tr:last-child td.a{ border-radius:0 0 6px 6px; }
+
+/* 進め方: 数字を大きく細く */
+.wp-flow h3::before{ font-family:var(--f-en); font-size:44px; font-weight:300; line-height:1; margin-bottom:14px; }
+.wp-flow > li{ padding-top:26px; }
+.wp-flow > li::before{ width:100%; transform-origin:left; }
+.wp-flow > li::after{ content:""; position:absolute; left:0; top:-5px; width:9px; height:9px; border-radius:50%; background:var(--w); }
+
+/* 制作事例・ゲーム */
+.wp-works a.shot{ border-radius:10px; box-shadow:0 24px 44px -28px rgba(23,60,50,.45); }
+.x-app-shot{ border-radius:40px 6px 6px 6px; background:linear-gradient(140deg,#f3f8f5,#e3eee8); }
+
+/* 最後の相談: 緑の箱に円弧 */
+.wp-cta{ background:none; padding:24px 0 104px; margin-top:0; }
+.wp-cta .wp-wrap > .wp-cta-in{ position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:32px 56px; padding:64px 72px; border-radius:96px 8px 8px 8px; background:linear-gradient(120deg,#eef5f1,#dcebe3); }
+.wp-cta .wp-wrap{ display:block; }
+.wp-cta-in > *{ position:relative; z-index:2; }
+.wp-cta-in > .wp-deco{ position:absolute; z-index:1; right:-180px; top:-300px; width:620px; height:620px; }
+.wp-cta h2{ font-size:28px; }
+.wp-btn{ border-radius:999px; padding:0 30px; }
+.wp-btn .wp-arw{ transition:transform .25s; }
+.wp-btn:hover .wp-arw{ transform:translateX(4px); }
+
+/* 静かな動き（動きを減らす設定の端末ではそのまま見せる） */
+.rv-on .rv{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.rv-on .rv.is-in{ opacity:1; transform:none; }
+.rv-on .wp-flow > li::before{ transform:scaleX(0); transition:transform 1s cubic-bezier(.2,.7,.2,1) .15s; }
+.rv-on .wp-flow.is-in > li::before{ transform:scaleX(1); }
+.rv-on .wp-flow.is-in > li:nth-child(2)::before{ transition-delay:.3s; } .rv-on .wp-flow.is-in > li:nth-child(3)::before{ transition-delay:.45s; } .rv-on .wp-flow.is-in > li:nth-child(4)::before{ transition-delay:.6s; }
+
+@media (max-width:1023px){
+  .wp-cta .wp-wrap > .wp-cta-in{ padding:52px 44px; }
+}
+@media (max-width:767px){
+  .wp-head{ padding-top:12px; }
+  .wp-head > .wp-wrap{ padding-bottom:44px; }
+  .wp-head h1{ font-size:32px; }
+  .wp-catch{ font-size:22px; }
+  .wp-deco{ right:-200px; top:-260px; width:520px; height:520px; }
+  .wp-ghost{ font-size:64px; right:16px; }
+  .wp-tabs{ margin-top:0; }
+  .wp-sec{ padding:60px 0; }
+  .wp-sec + .wp-sec > .wp-wrap::before{ margin-bottom:60px; }
+  .wp-side h2{ font-size:23px; }
+  .wp-pic{ border-radius:44px 6px 6px 6px; aspect-ratio:16 / 10; margin-bottom:32px !important; }
+  .wp-cases td.a{ display:block; margin-top:12px; padding:16px 18px 16px 18px; border-radius:6px; }
+  .wp-cases td.a::before{ position:static; display:block; width:auto; height:auto; margin:0 0 4px; border-radius:0; background:none; content:attr(data-l); font-size:14px; font-weight:700; color:var(--w); line-height:1.8; }
+  .wp-flow h3::before{ font-family:var(--f-en); font-size:26px; font-weight:300; }
+  .wp-flow > li::before{ width:32px; }
+  .wp-cta{ padding:8px 0 72px; }
+  .wp-cta .wp-wrap > .wp-cta-in{ flex-direction:column; align-items:stretch; padding:44px 28px; border-radius:56px 8px 8px 8px; }
+  .wp-cta h2{ font-size:23px; }
+}
+.wp-pic:has(img[src*="sns-grid"]){ aspect-ratio:16 / 9; }
