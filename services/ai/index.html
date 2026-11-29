@@ -76,9 +76,16 @@
 </script>
   <!-- /GA4 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, follow">
-  <title>AI画像作成 | 合同会社aliba</title>
-  <meta name="description" content="ブランドの世界観に合わせたAIビジュアルを制作します。広告・SNS・LPまで一貫対応。">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <title>AI活用支援（相談・仕組みづくり・サービスづくり）｜合同会社aliba</title>
+  <meta name="description" content="AIを何にどう使うかのご相談から、毎日の仕事をAIで回す仕組みづくり、AIを使ったサービスづくりまで。自社の物販・ゲーム・制作をAIで回してきた合同会社aliba（アリバ）がお手伝いします。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="合同会社aliba">
+  <meta property="og:title" content="AI活用支援（相談・仕組みづくり・サービスづくり）｜合同会社aliba">
+  <meta property="og:description" content="AIを何にどう使うかのご相談から、毎日の仕事をAIで回す仕組みづくり、AIを使ったサービスづくりまで。自社の物販・ゲーム・制作をAIで回してきた合同会社aliba（アリバ）がお手伝いします。">
+  <meta property="og:url" content="https://www.aliba.online/services/ai/">
+  <meta property="og:image" content="https://www.aliba.online/images/og-corporate.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://www.aliba.online/services/ai/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -476,7 +483,16 @@
       .logo-image {
         height: 44px;
       }
-    }</style>
+    }
+    .feature-card p + p { margin-top: 10px; }
+    .feature-card .card-link { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 700; }
+    .feature-card .card-link:hover { text-decoration: underline; }
+    .note-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; }
+    .note-list li { background: var(--bg); border: 1px solid #dfe5ee; border-top: 3px solid var(--accent); border-radius: 14px; padding: 20px 22px; }
+    .note-list b { display: block; color: var(--accent-dark); font-size: 18px; margin-bottom: 6px; }
+    @media (max-width: 1023px) { .note-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 560px) { .note-list { grid-template-columns: 1fr; } }
+  </style>
   <link rel="stylesheet" href="/css/site.css?v=20261006">
   <script type="application/ld+json">
 {
@@ -492,7 +508,7 @@
     {
       "@type": "ListItem",
       "position": 2,
-      "name": "AI画像作成",
+      "name": "AI活用支援",
       "item": "https://www.aliba.online/services/ai/"
     }
   ]
@@ -502,9 +518,9 @@
 {
   "@context": "https://schema.org",
   "@type": "Service",
-  "name": "AI画像作成",
-  "serviceType": "AI画像・ビジュアル制作",
-  "description": "ブランドの世界観に合わせたAIビジュアルを制作。SNS用素材、広告バナー、LP用キービジュアルなど幅広く対応する合同会社alibaのAI画像作成サービス。",
+  "name": "AI活用支援",
+  "serviceType": "AI活用のコンサルティング・業務の仕組みづくり・AIサービスの企画と制作",
+  "description": "AIを何にどう使うかのご相談から、毎日の仕事をAIで回す仕組みづくり、AIを使ったサービスづくりまで。自社の物販・ゲーム・制作をAIで回してきた合同会社aliba（アリバ）がお手伝いします。",
   "provider": {
     "@type": "Organization",
     "name": "合同会社aliba",
@@ -529,7 +545,7 @@
       <ul>
         <li><a href="/#brands">ブランド</a></li>
         <li><a class="is-games" href="/games/">aliba games</a></li>
-        <li><a href="/#works">制作事業</a></li>
+        <li><a href="/#works">AI・制作</a></li>
         <li><a href="/news/">NEWS</a></li>
         <li><a href="/#recruit">採用</a></li>
         <li><a href="/#company">会社概要</a></li>
@@ -541,22 +557,22 @@
 
   <header class="hero">
     <div class="hero-media" aria-hidden="true">
-      <img src="/images/service-ai-hero.jpg" alt="">
+      <img src="/images/service-ai-consult-hero.jpg" alt="">
     </div>
     <div class="hero-overlay"></div>
     <div class="container hero-inner">
       <a class="back-link" href="/">← トップへ戻る</a>
-      <div class="hero-tag">AI CREATION</div>
-      <h1 class="hero-title">AI画像作成</h1>
-      <p class="hero-lead">ブランドの世界観に合わせたAIビジュアルを制作します。撮影が難しい表現も、短期間で高品質に仕上げ、SNSや広告に活用できます。</p>
+      <div class="hero-tag">AI CONSULTING</div>
+      <h1 class="hero-title">AI活用支援</h1>
+      <p class="hero-lead">「AIを、何に、どう使えばいいか」から一緒に考えます。ご相談、仕組みづくり、サービスづくりまで。自社の仕事をAIで回してきた経験をもとにお手伝いします。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="/contact/">相談をする</a>
+        <a class="btn btn-primary" href="/contact/">相談する</a>
         <a class="btn btn-ghost" href="#overview">内容を見る</a>
       </div>
       <div class="hero-stats">
-        <div class="stat">ブランドトーンに合わせた表現設計</div>
-        <div class="stat">SNS / 広告 / LPに最適化</div>
-        <div class="stat">短期間での複数案提案</div>
+        <div class="stat">AI活用のご相談</div>
+        <div class="stat">仕事の仕組みづくり</div>
+        <div class="stat">サービス・道具づくり</div>
       </div>
     </div>
   </header>
@@ -564,22 +580,65 @@
   <section class="section" id="overview">
     <div class="container">
       <div class="section-header">
-        <div class="section-label">VALUE</div>
-        <h2 class="section-title">想像力を拡張するビジュアル</h2>
-        <p class="section-desc">イメージの方向性を明確にし、ブランドに必要な世界観を可視化します。デザインやプロダクトを引き立てる表現を提案します。</p>
+        <div class="section-label">SERVICE</div>
+        <h2 class="section-title">できること</h2>
+        <p class="section-desc">相談だけでも、作るところまででも。必要なところからお手伝いします。</p>
       </div>
       <div class="feature-grid">
         <div class="feature-card">
-          <h3>トーン設計</h3>
-          <p>色味や質感の方向性を整理し、ブランドの価値と一致する世界観を作ります。</p>
+          <h3>AI活用のご相談</h3>
+          <p>「何から始めればいいか分からない」段階から。今の仕事の流れをうかがい、AIに任せられるところと人が持つところを一緒に整理します。</p>
         </div>
         <div class="feature-card">
-          <h3>スピード制作</h3>
-          <p>撮影なしでもキービジュアルを短期間で準備。複数案の比較検討が可能です。</p>
+          <h3>仕組みづくり</h3>
+          <p>数字の集計、報告、書類の整理、返信の下書きなど、くり返しの作業をAIが進める形に組み立てます。使い方もあわせてお伝えします。</p>
         </div>
         <div class="feature-card">
-          <h3>活用まで見据えた納品</h3>
-          <p>SNS・広告・LP用など用途に応じたサイズで納品し、すぐに運用できます。</p>
+          <h3>サービスづくり</h3>
+          <p>AIを使った新しいサービスや社内の道具を、企画から制作までお手伝いします。小さく作って試し、使いながら直していきます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">OUR PRACTICE</div>
+        <h2 class="section-title">自社で使っているから、分かること</h2>
+        <p class="section-desc">alibaは、物販・ゲーム・制作の仕事を毎日AIと一緒に進めています。自社で試してうまくいったやり方を、ご相談に生かします。</p>
+      </div>
+      <ul class="note-list">
+        <li><b>物販</b>在庫や広告の数字の集計、商品ページの文章づくり</li>
+        <li><b>事務</b>明細や領収書の整理、毎月の書類づくり</li>
+        <li><b>SNS</b>投稿の企画、コメントへの返信の下書き</li>
+        <li><b>ゲーム</b>企画・開発から、宣伝動画づくりまで</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">CREATIVE</div>
+        <h2 class="section-title">制作もまとめてお任せいただけます</h2>
+        <p class="section-desc">相談で決まったことを、そのまま形にします。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>Web・LP制作</h3>
+          <p>会社のサイトや、商品・募集のためのページを、企画から公開まで。</p>
+          <a class="card-link" href="/services/web/">詳しく見る →</a>
+        </div>
+        <div class="feature-card">
+          <h3>SNS運用代行</h3>
+          <p>Instagram・X などの企画・投稿・改善を一貫して。</p>
+          <a class="card-link" href="/services/sns/">詳しく見る →</a>
+        </div>
+        <div class="feature-card">
+          <h3>ゲーム制作</h3>
+          <p>スマホ・PC・ブラウザで遊べるゲームの企画・開発・運営。</p>
+          <a class="card-link" href="/services/apps/">詳しく見る →</a>
         </div>
       </div>
     </div>
@@ -589,64 +648,23 @@
     <div class="container">
       <div class="section-header">
         <div class="section-label">PROCESS</div>
-        <h2 class="section-title">制作の流れ</h2>
-        <p class="section-desc">AIだからこそ、事前の方向性共有を丁寧に行います。</p>
+        <h2 class="section-title">進め方</h2>
+        <p class="section-desc">まだ何も決まっていない段階でも大丈夫です。</p>
       </div>
       <div class="process">
-        <div class="process-item"><span>STEP 01</span><h3>イメージ共有 / 方向性整理</h3><p>ブランドの世界観や参考イメージを共有し、ゴールを合わせます。</p></div>
-        <div class="process-item"><span>STEP 02</span><h3>ラフ案制作 / 調整</h3><p>複数案を作成し、色味や雰囲気を調整しながら理想へ近づけます。</p></div>
-        <div class="process-item"><span>STEP 03</span><h3>本制作 / 納品</h3><p>最終案を整え、用途に合わせた形式で納品します。</p></div>
+        <div class="process-item"><span>STEP 01</span><h3>ご相談</h3><p>今の仕事の流れと、困っていることをうかがいます。</p></div>
+        <div class="process-item"><span>STEP 02</span><h3>ご提案</h3><p>AIに任せるところ、進める順番、費用をまとめてお伝えします。</p></div>
+        <div class="process-item"><span>STEP 03</span><h3>仕組みづくり・制作</h3><p>小さく作って試し、実際の仕事で使える形に整えます。</p></div>
+        <div class="process-item"><span>STEP 04</span><h3>使いながら改善</h3><p>使ってみて出てきた困りごとを、一緒に直していきます。</p></div>
       </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">GALLERY</div>
-        <h2 class="section-title">表現の幅</h2>
-        <p class="section-desc">抽象表現から近未来的なビジュアルまで、ブランドに合わせて幅広く制作します。</p>
-      </div>
-      <div class="media-grid">
-        <div class="media-card">
-          <img src="/images/service-ai-detail-1.jpg" alt="抽象的なビジュアル" loading="lazy" decoding="async">
-          <div class="media-body">
-            <h3>抽象表現の提案</h3>
-            <p>製品やコンセプトの空気感を、抽象的な表現で上質にまとめます。</p>
-          </div>
-        </div>
-        <div class="media-card">
-          <img src="/images/service-ai-detail-2.jpg" alt="光と色の表現" loading="lazy" decoding="async">
-          <div class="media-body">
-            <h3>光と色で作る世界観</h3>
-            <p>ブランドのカラーやトーンに合わせて、幻想的なビジュアルを制作します。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">DELIVERABLE</div>
-        <h2 class="section-title">提供内容</h2>
-        <p class="section-desc">プロジェクト規模に合わせて柔軟に対応します。</p>
-      </div>
-      <ul class="deliverables">
-        <li>ブランドトーンに合わせたビジュアル設計</li>
-        <li>用途別のサイズ展開（SNS / 広告 / LP）</li>
-        <li>複数案の提案と方向性の調整</li>
-        <li>運用に合わせた追加制作・リサイズ</li>
-      </ul>
     </div>
   </section>
 
   <section class="cta">
     <div class="container">
-      <h2>撮影では出せない表現を、ブランドの資産に</h2>
-      <p>イメージを具体化したい方へ。世界観を拡張するビジュアル制作を提供します。</p>
-      <a class="btn btn-primary" href="/contact/">AI制作について相談する</a>
+      <h2>AIをどう使うか、まずは話してみませんか</h2>
+      <p>今の仕事の困りごとから、お気軽にお聞かせください。</p>
+      <a class="btn btn-primary" href="/contact/">AI活用について相談する</a>
     </div>
   </section>
 
@@ -668,7 +686,7 @@
           <li><a href="/#company">会社について</a></li>
           <li><a href="/#brands">ブランド</a></li>
           <li><a href="/games/">aliba games</a></li>
-          <li><a href="/#works">制作事業</a></li>
+          <li><a href="/#works">AI・制作</a></li>
           <li><a href="/news/">NEWS</a></li>
           <li><a href="/#recruit">採用</a></li>
           <li><a href="/contact/">お問い合わせ</a></li>

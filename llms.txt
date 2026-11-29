@@ -1,9 +1,10 @@
 # aliba Inc. (合同会社aliba)
 
-> Web・SNS・アプリ制作事業と、ジュエリー・ウェルネス・サウナ用品のD2Cブランド、スマホゲームブランド aliba games（アリバゲームズ）を運営する日本（京都）の企業。aliba（アリバ）ジュエリー、relax heal（リラックスヒール）、Sauna Crown（サウナクラウン）の3ブランドに加え、ゲームブランドの aliba games を展開。
+> AI活用支援（相談・仕組みづくり・サービスづくり）、Web・SNS・アプリ制作事業と、ジュエリー・ウェルネス・サウナ用品のD2Cブランド、スマホゲームブランド aliba games（アリバゲームズ）を運営する日本（京都）の企業。aliba（アリバ）ジュエリー、relax heal（リラックスヒール）、Sauna Crown（サウナクラウン）の3ブランドに加え、ゲームブランドの aliba games を展開。
 
 ## Corporate
 - [会社概要](https://www.aliba.online/): 合同会社alibaコーポレートサイト
+- [AI活用支援](https://www.aliba.online/services/ai/): AIを何にどう使うかの相談、毎日の仕事をAIで回す仕組みづくり、AIを使ったサービス・社内の道具づくり
 - [Web制作サービス](https://www.aliba.online/services/web/): Webサイト制作サービス
 - [SNS運用サービス](https://www.aliba.online/services/sns/): SNS運用代行サービス
 - [aliba games（アリバゲームズ）](https://www.aliba.online/games/): 合同会社alibaのゲームブランド。スマホでさっと遊べるゲームをジャンルを問わずつくり、企画から制作、公開後の運営まで自社で行う。公開中の6本はすべて無料（Poker Rain は Android、ほかの5本は iPhone・iPad・Android。広告あり。MINE TRAIL・UNDERDIG!!! など、アプリ内課金のあるタイトルもある）。日本の App Store・Google Play で配信。SNS: Instagram @alibagames・X @gamesaliba・YouTube @gamesaliba・TikTok @gamesaliba.online
