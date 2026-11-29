@@ -186,11 +186,11 @@ body.pg-work{ margin:0; background:#fff; --w:#1f6b5c; --w-dark:#174f44; --w-mint
 /* ---------- スマホ ---------- */
 @media (max-width:767px){
   .wh{ background:#fff; }
-  .wh-bg{ position:relative; inset:auto; height:210px; overflow:hidden; }
+  .wh-bg{ position:relative; inset:auto; height:210px; overflow:hidden; margin-top:48px; }
   .pg-work .wh-bg img{ height:340px; width:auto; max-width:none; top:-62px; right:-24px; -webkit-mask-image:none; mask-image:none; }
   .wh-bg::after{ background:linear-gradient(180deg,rgba(255,255,255,0) 62%,#fff 100%), linear-gradient(90deg,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 45%); }
-  .wh-in{ min-height:0; padding-top:4px; padding-bottom:40px; margin-top:-210px; }
-  .wp-crumb{ margin-bottom:150px; }
+  .wh-in{ min-height:0; padding-top:4px; padding-bottom:40px; margin-top:-258px; }
+  .wp-crumb{ margin-bottom:198px; }
   .wh h1{ font-size:32px; }
   .wh-catch{ margin-top:12px !important; font-size:18px; }
   .wh-lead{ font-size:15px; }
