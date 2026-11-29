@@ -1,0 +1,186 @@
+/* =========================================================
+   しごとの下の階層（/services/ai・web・sns・apps）2026-11-29 4回目
+   本人の指示: 下の階層に大きなキービジュアルは要らない／色は1色で統一／暗い面・明朝はやめる／
+               目立たせない（主役は くらし と あそび）
+   作り: 白い地・書体はサイト共通の Noto Sans JP・色は深い緑の1色だけ
+         左の細い列＝見出し、右の広い列＝中身。ページの上から下まで同じ1本の縦の線にそろえる
+   色の役割: --w 名札の線・今いる場所・リンク・ボタン／--w-tint 最後の相談の帯だけ／--w-line 区切りの細い線
+   ========================================================= */
+body.pg-work{ margin:0; background:#fff; --w:#1f6b5c; --w-dark:#174f44; --w-tint:#f1f6f4; --w-line:#e0e6e3; }
+.pg-work main{ display:block; word-break:auto-phrase; }
+.pg-work main *{ box-sizing:border-box; }
+.pg-work main h1, .pg-work main h2, .pg-work main h3, .pg-work main p,
+.pg-work main ul, .pg-work main ol, .pg-work main figure{ margin:0; padding:0; }
+.pg-work main ul, .pg-work main ol{ list-style:none; }
+.pg-work main a{ color:inherit; }
+.pg-work main :focus-visible{ outline-color:var(--w); }
+
+.wp-wrap{ width:100%; max-width:calc(1200px + var(--gutter) * 2); margin:0 auto; padding:0 var(--gutter); }
+.wp-grid{ display:grid; grid-template-columns:260px minmax(0,1fr); column-gap:72px; }
+.wp-arw{ width:16px; height:16px; flex:none; }
+
+/* ---------- ページの頭（小さく。写真は置かない） ---------- */
+.wp-head{ padding-top:28px; }
+.wp-crumb{ display:flex; flex-wrap:wrap; align-items:center; gap:0 10px; font-size:14px; color:var(--sub); margin-bottom:40px; }
+.wp-crumb a{ display:inline-flex; align-items:center; min-height:44px; min-width:44px; text-decoration:none; }
+.wp-crumb a:hover{ text-decoration:underline; }
+.wp-crumb span{ color:#7d8985; }
+.wp-crumb b{ font-weight:500; color:var(--ink); }
+.wp-tag{ display:flex; align-items:center; gap:10px; font-size:14px; font-weight:700; letter-spacing:.16em; color:var(--w); line-height:1; margin-bottom:16px !important; }
+.wp-tag i{ display:block; width:28px; height:4px; border-radius:2px; background:var(--w); }
+.wp-head h1{ font-size:34px; font-weight:700; line-height:1.45; letter-spacing:.04em; color:var(--ink); }
+.wp-catch{ font-size:24px; font-weight:700; line-height:1.6; letter-spacing:.04em; color:var(--ink); }
+.wp-lead{ margin-top:14px !important; max-width:41em; font-size:16px; line-height:2; color:var(--ink); }
+.wp-act{ margin-top:28px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 32px; }
+.wp-btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:50px; padding:0 26px;
+  background:var(--w); color:#fff !important; border-radius:var(--radius); font-size:15px; font-weight:700;
+  letter-spacing:.04em; text-decoration:none; transition:background-color .2s;
+}
+.wp-btn:hover{ background:var(--w-dark); }
+.wp-link{
+  display:inline-flex; align-items:center; gap:8px; min-height:44px; font-size:15px; font-weight:700;
+  color:var(--w) !important; text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 calc(100% - 9px) / 100% 1px no-repeat;
+}
+.wp-link .wp-arw{ transition:transform .25s; }
+.wp-link:hover .wp-arw{ transform:translateX(4px); }
+
+/* ---------- しごとの4つを行き来する帯 ---------- */
+.wp-tabs{ margin-top:56px; border-top:1px solid var(--w-line); border-bottom:1px solid var(--w-line); }
+.wp-tabs ul{ position:relative; display:flex; gap:40px; overflow-x:auto; scrollbar-width:none; }
+.wp-tabs ul::-webkit-scrollbar{ display:none; }
+.wp-tabs a{
+  position:relative; display:flex; align-items:center; min-height:58px; white-space:nowrap;
+  font-size:15px; font-weight:500; letter-spacing:.04em; color:var(--sub); text-decoration:none; transition:color .2s;
+}
+.wp-tabs a::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--w); transform:scaleX(0); transform-origin:left; transition:transform .25s; }
+.wp-tabs a:hover{ color:var(--ink); }
+.wp-tabs a:hover::after{ transform:scaleX(.4); }
+.wp-tabs a[aria-current="page"]{ color:var(--ink); font-weight:700; }
+.wp-tabs a[aria-current="page"]::after{ transform:scaleX(1); }
+
+/* ---------- 本文の段（左＝見出しと一言、右＝中身） ---------- */
+.wp-sec{ padding:72px 0; }
+.wp-sec + .wp-sec > .wp-wrap::before{ content:""; grid-column:1 / -1; height:1px; background:var(--w-line); margin-bottom:72px; }
+.wp-sec + .wp-sec{ padding-top:0; }
+.wp-side h2{ font-size:22px; font-weight:700; line-height:1.5; letter-spacing:.06em; color:var(--ink); }
+.wp-side p{ margin-top:12px !important; font-size:15px; line-height:1.95; color:var(--sub); }
+
+/* 項目（名前＋説明＋含まれるもの） */
+.wp-items > *{ display:grid; grid-template-columns:200px minmax(0,1fr); column-gap:40px; padding:30px 0; border-top:1px solid var(--w-line); }
+.wp-items > *:first-child{ padding-top:0; border-top:0; }
+.wp-items > *:last-child{ padding-bottom:0; }
+.wp-items h3{ font-size:18px; font-weight:700; line-height:1.65; letter-spacing:.03em; color:var(--ink); }
+.wp-items p{ font-size:16px; line-height:2; color:var(--ink); }
+.wp-incl{ margin-top:12px !important; display:flex; flex-wrap:wrap; gap:4px 22px; }
+.wp-incl li{ display:inline-flex; align-items:center; gap:9px; font-size:14px; line-height:1.8; color:var(--sub); }
+.wp-incl li::before{ content:""; width:5px; height:5px; border-radius:50%; background:var(--w); flex:none; }
+/* 進め方（番号つき） */
+.wp-steps{ counter-reset:st; }
+.wp-steps > li{ counter-increment:st; }
+.wp-steps h3{ display:flex; gap:14px; }
+.wp-steps h3::before{ content:counter(st); color:var(--w); font-weight:700; font-feature-settings:"tnum"; }
+
+/* 進め方（横に流れる4つ。項目の一覧とは形を変える） */
+.wp-flow{ counter-reset:st; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:40px 28px; }
+.wp-flow > li{ counter-increment:st; position:relative; border-top:1px solid var(--w-line); padding-top:22px; }
+.wp-flow > li::before{ content:""; position:absolute; left:0; top:-1px; width:32px; height:2px; background:var(--w); }
+.wp-flow h3{ font-size:17px; font-weight:700; line-height:1.6; letter-spacing:.02em; }
+.wp-flow h3::before{ content:counter(st); display:block; margin-bottom:10px; font-size:26px; font-weight:500; line-height:1.2; color:var(--w); font-feature-settings:"tnum"; }
+.wp-flow p{ margin-top:8px !important; font-size:16px; line-height:1.9; }
+
+/* AI活用例（これまで → AIを入れると） */
+.wp-cases{ width:100%; border-collapse:collapse; table-layout:fixed; }
+.wp-cases th, .wp-cases td{ text-align:left; vertical-align:top; padding:20px 28px 20px 0; border-top:1px solid var(--w-line); font-size:16px; line-height:1.85; font-weight:400; color:var(--ink); }
+.wp-cases thead th{ border-top:0; padding-top:0; padding-bottom:12px; font-size:14px; font-weight:500; letter-spacing:.08em; color:var(--sub); }
+.wp-cases thead th:last-child{ color:var(--w); font-weight:700; }
+.wp-cases col.c1{ width:30%; } .wp-cases col.c2{ width:33%; }
+.wp-cases tbody th{ font-weight:700; }
+.wp-cases tbody th small{ display:block; font-size:14px; font-weight:500; color:var(--w); letter-spacing:.06em; }
+.wp-cases td.b{ color:var(--sub); }
+.wp-cases td:last-child{ padding-right:0; font-weight:500; }
+.wp-note{ margin-top:20px !important; font-size:14px; line-height:1.9; color:var(--sub); }
+
+/* お渡しするもの */
+.wp-list li{ position:relative; padding:16px 0 16px 26px; border-top:1px solid var(--w-line); font-size:16px; line-height:1.85; }
+.wp-list li:first-child{ border-top:0; padding-top:0; }
+.wp-list li:last-child{ padding-bottom:0; }
+.wp-list li::before{ content:""; position:absolute; left:0; top:calc(16px + .92em - 1px); width:12px; height:2px; background:var(--w); }
+.wp-list li:first-child::before{ top:calc(.92em - 1px); }
+
+/* 制作事例（実際の画面） */
+.wp-works{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px; }
+.wp-works a.shot{ display:block; border:1px solid var(--w-line); border-radius:4px; overflow:hidden; }
+.wp-works a.shot img{ display:block; width:100%; height:auto; transition:transform .6s cubic-bezier(.2,.7,.2,1); }
+.wp-works a.shot:hover img{ transform:scale(1.025); }
+.wp-works figcaption{ margin-top:16px; }
+.wp-works figcaption b{ display:block; font-size:17px; font-weight:700; line-height:1.6; }
+.wp-works figcaption span{ display:block; margin-top:4px; font-size:16px; line-height:1.9; color:var(--sub); }
+.wp-works figcaption .wp-link{ margin-top:6px; }
+
+/* 公開中のゲーム（実際のプレイ画面）。article.x-app の形は自動追加の道具が使うので変えない */
+.x-apps{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:56px 32px; }
+.x-app{ display:flex; flex-direction:column; }
+.x-app-shot{ display:flex; justify-content:center; align-items:center; height:320px; padding:24px 0; background:var(--w-tint); border-radius:4px; }
+.x-app-phone{ height:100%; }
+.x-app-phone img{ display:block; height:100%; width:auto; border-radius:10px; box-shadow:0 10px 24px -10px rgba(23,50,44,.35); }
+.x-app-head{ display:flex; align-items:center; gap:12px; margin:20px 0 8px; }
+.x-app-head img{ width:44px; height:44px; border-radius:10px; flex:none; box-shadow:0 0 0 1px rgba(0,0,0,.06); }
+.x-app-head h3{ font-size:17px; font-weight:700; line-height:1.5; }
+.x-app > p{ font-size:16px; line-height:1.9; color:var(--ink); word-break:normal; }
+.x-app .nw{ white-space:nowrap; }
+.x-stores{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:auto; padding-top:16px; }
+.x-stores a{ display:inline-flex; min-height:44px; align-items:center; }
+.x-stores img{ display:block; height:36px; width:auto !important; }
+
+/* ---------- 最後の相談（淡い緑の帯） ---------- */
+.wp-cta{ background:var(--w-tint); padding:64px 0; margin-top:8px; }
+.wp-cta .wp-wrap{ display:flex; align-items:center; justify-content:space-between; gap:32px 56px; }
+.wp-cta h2{ font-size:24px; font-weight:700; line-height:1.6; letter-spacing:.05em; }
+.wp-cta p{ margin-top:10px !important; font-size:16px; line-height:2; }
+.wp-cta .wp-btn{ flex:none; min-height:56px; padding:0 32px; }
+
+@media (max-width:1023px){
+  .wp-grid{ grid-template-columns:200px minmax(0,1fr); column-gap:40px; }
+  .wp-items > *{ grid-template-columns:1fr; row-gap:8px; }
+  .wp-flow{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .x-apps{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:767px){
+  .wp-head{ padding-top:12px; }
+  .wp-crumb{ margin-bottom:20px; }
+  .wp-grid{ grid-template-columns:1fr; row-gap:24px; }
+  .wp-head h1{ font-size:27px; }
+  .wp-catch{ font-size:20px; }
+  .wp-act .wp-btn{ width:100%; }
+  .wp-tabs{ margin-top:40px; }
+  .wp-tabs .wp-wrap{ padding:0; }
+  .pg-work main .wp-tabs ul{ display:grid; grid-template-columns:1fr 1fr; gap:0 20px; padding:0 var(--gutter); overflow:visible; }
+  .wp-tabs li:nth-child(-n+2){ border-bottom:1px solid var(--w-line); }
+  .wp-tabs a{ min-height:52px; }
+  .wp-flow{ grid-template-columns:1fr; gap:0; }
+  .wp-flow > li{ padding:20px 0; }
+  .wp-flow > li:last-child{ padding-bottom:0; }
+  .wp-flow h3::before{ display:inline; margin:0 12px 0 0; font-size:17px; font-weight:700; }
+  .wp-sec{ padding:52px 0; }
+  .wp-sec + .wp-sec > .wp-wrap::before{ margin-bottom:28px; }
+  .wp-side h2, .wp-cta h2{ font-size:20px; }
+  .wp-works{ grid-template-columns:1fr; gap:32px; }
+  .wp-cta{ padding:52px 0; }
+  .wp-cta .wp-wrap{ flex-direction:column; align-items:stretch; }
+  .wp-cta .wp-btn{ width:100%; }
+  /* 活用例はスマホでは1件ずつの束にする */
+  .wp-cases, .wp-cases tbody, .wp-cases tr, .wp-cases th, .wp-cases td{ display:block; width:auto; }
+  .wp-cases thead, .wp-cases colgroup{ display:none; }
+  .wp-cases tr{ padding:22px 0; border-top:1px solid var(--w-line); }
+  .wp-cases tr:first-child{ padding-top:0; border-top:0; }
+  .wp-cases th, .wp-cases td{ border-top:0; padding:0; }
+  .wp-cases tbody th{ font-size:16px; margin-bottom:10px; }
+  .wp-cases td{ display:grid; grid-template-columns:7.5em minmax(0,1fr); column-gap:8px; padding:3px 0; }
+  .wp-cases td::before{ content:attr(data-l); font-size:14px; line-height:2.1; color:var(--sub); }
+  .wp-cases td:last-child::before{ color:var(--w); font-weight:700; }
+}
+@media (max-width:599px){
+  .x-apps{ grid-template-columns:1fr; gap:44px; }
+  .x-app-shot{ height:300px; }
+}
