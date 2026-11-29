@@ -90,87 +90,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root { --accent: #1a5490; --accent-dark: #0f3d6f; --accent-soft: #e9f1fb; --ink: #1c2b3a; --muted: #5f6c7b; --bg: #f4f7fb; --card: #fff; --shadow: 0 20px 40px rgba(15,43,70,.12); }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.8; }
-    a { color: inherit; text-decoration: none; }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
-    .site-header { position: sticky; top: 0; z-index: 1000; background: #fff; border-bottom: 1px solid #e5e8ed; }
-    .header-inner { max-width: 1200px; margin: 0 auto; padding: 13px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .logo-image { height: 54px; width: auto; display: block; }
-    .nav-list { display: flex; gap: 28px; align-items: center; list-style: none; }
-    .nav-list a { font-size: 14px; color: #333; }
-    .nav-close, .nav-overlay, .hamburger { border: 0; background: transparent; display: none; }
-    .hero { position: relative; min-height: 440px; display: flex; align-items: center; padding: 78px 0; color: #fff; overflow: hidden; background: linear-gradient(90deg, rgba(9,30,48,.92), rgba(9,30,48,.68) 55%, rgba(9,30,48,.18)), url("/images/business-apps-20260924-v3.png") center 58% / cover; }
-    .hero-inner { position: relative; z-index: 1; display: grid; gap: 20px; max-width: 760px; }
-    .back-link { font-size: 14px; opacity: .86; }
-    .hero-tag, .section-label { font-size: 12px; letter-spacing: .28em; text-transform: uppercase; }
-    .hero-title { font-size: clamp(34px, 5vw, 56px); line-height: 1.3; }
-    .hero-lead { max-width: 700px; color: rgba(255,255,255,.9); font-size: 16px; }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: 11px 24px; border-radius: 999px; font-size: 15px; font-weight: 500; }
-    .btn-primary { background: #fff; color: var(--accent-dark); }
-    .btn-ghost { border: 1px solid rgba(255,255,255,.55); color: #fff; }
-    .section { padding: 76px 0; }
-    .section.bg { background: #fff; }
-    .section-header { text-align: center; max-width: 780px; margin: 0 auto 34px; }
-    .section-label { color: var(--accent); }
-    .section-title { margin-top: 10px; font-size: clamp(25px, 3vw, 36px); line-height: 1.4; }
-    .section-desc { margin-top: 12px; color: var(--muted); font-size: 16px; }
-    .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .feature-card, .app-card { background: var(--card); border-radius: 16px; box-shadow: var(--shadow); }
-    .feature-card { padding: 25px; }
-    .feature-card h3 { margin-bottom: 8px; font-size: 19px; }
-    .feature-card p, .app-card p { color: var(--muted); font-size: 15px; }
-    .app-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: 22px; max-width: 820px; margin: 0 auto; }
-    .app-store-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
-    @media (max-width: 960px) { .app-grid { grid-template-columns: 1fr; max-width: 520px; } }
-    .app-card { min-width: 0; height: 100%; padding: 24px; display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
-    .app-card-head { display: flex; align-items: center; gap: 14px; min-height: 72px; }
-    .app-icon { width: 68px; height: 68px; flex: 0 0 68px; border-radius: 16px; object-fit: cover; box-shadow: 0 3px 10px rgba(15,43,70,.16); }
-    .app-title-group { min-width: 0; }
-    .app-card h3 { margin: 0; font-size: 21px; line-height: 1.4; }
-    .app-label { display: inline-flex; align-items: center; min-height: 27px; padding: 2px 10px; border-radius: 999px; margin-bottom: 7px; background: var(--accent-soft); color: var(--accent-dark); font-size: 13px; font-weight: 500; }
-    .app-card p { margin: 0; min-height: 3.6em; }
-    .app-gameplay { display: flex; margin: 0; flex: 1; min-height: 0; align-items: center; justify-content: center; padding: 12px; border-radius: 12px; background: #f2f5f8; }
-    .app-gameplay img { display: block; width: auto; height: auto; max-width: 100%; max-height: 480px; object-fit: contain; border-radius: 7px; }
-    .app-store-link { display: flex; min-height: 54px; align-items: center; justify-content: center; align-self: center; padding: 7px 12px; border-radius: 8px; transition: transform .2s ease, background .2s ease; }
-    .app-store-link img { display: block; width: 160px; height: auto; }
-    .app-store-link:hover { transform: translateY(-2px); background: #f2f5f8; }
-    .app-store-link:focus-visible { outline: 3px solid #1a5490; outline-offset: 3px; }
-    .cta { padding: 54px 0; text-align: center; color: #fff; background: linear-gradient(120deg, var(--accent-dark), var(--accent)); }
-    .cta h2 { font-size: clamp(23px, 3vw, 32px); }
-    .cta p { margin: 10px 0 22px; color: rgba(255,255,255,.88); }
-    .site-footer { padding: 38px 0 22px; color: #fff; background: #0f2a44; }
-    .footer-content { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; margin-bottom: 24px; }
-    .footer-content h3, .footer-content h4 { margin-bottom: 10px; font-size: 14px; letter-spacing: .08em; }
-    .footer-content p, .footer-content a { color: #d6dde7; font-size: 13px; }
-    .footer-nav ul { display: grid; gap: 6px; list-style: none; }
-    .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 16px; color: #c5cfdb; font-size: 12px; }
-    @media (max-width: 900px) { .feature-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 760px) {
-      .header-inner { padding: 10px 4%; }
-      .logo-image { height: 44px; }
-      .hamburger { border: 0; background: transparent; display: flex; flex-direction: column; gap: 5px; cursor: pointer; }
-      .hamburger span { width: 28px; height: 3px; border-radius: 2px; background: var(--accent); }
-      .nav-list { position: fixed; top: 0; right: -100%; width: min(300px, 82vw); height: 100dvh; z-index: 2; padding: 76px 24px 24px; background: #fff; flex-direction: column; align-items: flex-start; gap: 20px; box-shadow: -4px 0 20px rgba(0,0,0,.1); transition: right .25s; }
-      .nav-list.active { right: 0; }
-      .nav-list a { font-size: 16px; }
-      .nav-close { display: flex; position: absolute; top: 16px; right: 20px; }
-      .nav-close-button { border: 0; background: none; font-size: 30px; color: var(--accent); cursor: pointer; }
-      .nav-overlay { display: block; position: fixed; inset: 0; background: rgba(0,0,0,.4); opacity: 0; visibility: hidden; z-index: -1; }
-      .nav-overlay.active { opacity: 1; visibility: visible; z-index: 1; }
-      .hero { min-height: 420px; padding: 62px 0; }
-      .hero-lead { font-size: 15px; }
-      .section { padding: 58px 0; }
-      .app-grid { grid-template-columns: 1fr; }
-      .app-card { padding: 23px; }
-      .footer-content { grid-template-columns: 1fr; }
-    }
-    @media (min-width: 600px) and (max-width: 1023px) { .container { width: min(900px, 90%); } .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-content { grid-template-columns: 1fr 1fr; } }
-  </style>
+
   <link rel="stylesheet" href="/css/site.css?v=20261006">
+  <link rel="stylesheet" href="/css/service.css?v=20261129">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","name":"アプリ制作","serviceType":"スマートフォン向けゲームアプリの企画・制作・運営","description":"合同会社alibaによるスマートフォン向けゲームアプリの企画・制作・運営。自社アプリの開発を通じて遊びやすさの改善に取り組んでいます。","provider":{"@type":"Organization","name":"合同会社aliba","url":"https://www.aliba.online/"},"areaServed":"JP","url":"https://www.aliba.online/services/apps/"}
   </script>
@@ -198,95 +120,154 @@
     </nav>
   </div>
 </header>
-  <main>
-    <div class="games-notice">
-      <div class="gn-in">
-        <p>ゲームの最新情報は aliba games のページへ</p>
-        <a href="/games/">aliba games のページへ<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<main class="svc svc--games">
+  <div class="svc-notice">
+    <div class="svc-wrap">
+      <p>ゲームの最新情報は aliba games のページへ</p>
+      <a href="/games/">aliba games のページへ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <section class="svc-hero">
+    <div class="svc-wrap">
+      <nav class="svc-crumb" aria-label="現在の場所"><a href="/">トップ</a><span>/</span><a href="/#works">AI・制作</a><span>/</span><b>ゲーム制作</b></nav>
+      <div class="svc-hero-in">
+        <div class="svc-hero-txt">
+          <h1><span class="nm">ゲーム制作（aliba games）</span><span class="cp">遊ぶ人の手ざわりから<br>考える、ゲームづくり。</span></h1>
+          <p class="svc-lead">合同会社alibaは、スマホ・PC・ブラウザで遊べるゲームを企画・制作・運営しています。公開したあとも遊びやすさを見直しながら、より楽しめる体験を目指します。</p>
+          <div class="svc-actions">
+            <a class="svc-btn" href="#apps">公開中のゲームを見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="svc-more" href="/contact/">制作の相談をする<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <figure class="svc-hero-fig">
+          <img src="/images/business-apps-20260924-v3.png" alt="スマートフォンに映るシューティングゲームの画面" width="1536" height="1024" fetchpriority="high">
+          <div class="svc-hero-badge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg></i><p>公開中のゲーム 6本<small>App Store・Google Play で配信中</small></p></div>
+        </figure>
+      </div>
+      <ul class="svc-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>企画<small>遊びの流れと手ざわりを考える</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>制作<small>アプリとして作り、ストアで届ける</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>運営・改善<small>公開後も遊びやすさを見直す</small></span></li></ul>
+    </div>
+  </section>
+
+  <section class="svc-sec" aria-labelledby="approach-title">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">WHAT WE DO</p><h2 id="approach-title">企画から運営まで、すべて自社で</h2></div>
+        <p>企画から制作、公開後の運営までを自社で行っています。実際に遊ぶ方の目線を大切にし、操作や進み方の分かりやすさを磨き続けます。</p>
+      </div>
+      <div class="svc-cards">
+        <article class="svc-card">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div>
+          <h3>企画</h3>
+          <p>スマホで楽しめるゲームを考え、遊びの流れや手ざわりの方向を形にします。</p>
+          <ul class="svc-tags"><li>遊びの設計</li><li>ステージづくり</li><li>キャラクター</li></ul>
+        </article>
+        <article class="svc-card">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="4"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M18 13.5h.01"/></svg></div>
+          <h3>制作</h3>
+          <p>企画したゲームをアプリとして作り、App Store と Google Play でお届けしています。</p>
+          <ul class="svc-tags"><li>スマホ</li><li>PC</li><li>ブラウザ</li></ul>
+        </article>
+        <article class="svc-card">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div>
+          <h3>運営・改善</h3>
+          <p>公開後もゲームを運営し、遊びやすさを見直しながら改善を続けます。</p>
+          <ul class="svc-tags"><li>遊びやすさの見直し</li><li>更新</li><li>宣伝動画</li></ul>
+        </article>
       </div>
     </div>
-    <section class="hero">
-      <div class="container hero-inner">
-        <a class="back-link" href="/">← トップへ戻る</a>
-        <div class="hero-tag">APP DEVELOPMENT</div>
-        <h1 class="hero-title">スマホゲームの<br>企画・制作・運営</h1>
-        <p class="hero-lead">合同会社alibaは、自社でスマートフォン向けゲームアプリを企画・制作・運営しています。アプリを届け、遊びやすさを見直しながら、より楽しめる体験を目指します。</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#apps">公開中のアプリを見る</a><a class="btn btn-ghost" href="/#contact">お問い合わせ</a></div>
+  </section>
+
+  <section class="svc-sec svc-sec--soft" id="apps">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">OUR GAMES</p><h2>公開中のゲーム</h2></div>
+        <p>実際のプレイ画面を載せています。App Store・Google Play でゲームの詳しい内容をご覧いただけます。</p>
       </div>
-    </section>
-    <section class="section" aria-labelledby="approach-title">
-      <div class="container">
-        <div class="section-header"><div class="section-label">WHAT WE DO</div><h2 class="section-title" id="approach-title">自社アプリを企画し、運営する</h2><p class="section-desc">企画から制作、公開後の運営までを自社で行っています。実際に遊ぶ方の視点を大切にし、操作や進行の分かりやすさを改善していきます。</p></div>
-        <div class="feature-grid">
-          <article class="feature-card"><h3>企画</h3><p>スマートフォンで楽しめるゲームを考え、遊びの流れや体験の方向性を形にします。</p></article>
-          <article class="feature-card"><h3>制作</h3><p>企画したゲームをアプリとして制作し、App Store と Google Play を通じてお届けしています。</p></article>
-          <article class="feature-card"><h3>運営・改善</h3><p>公開後もアプリを運営し、遊びやすさを見直しながら改善に取り組みます。</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="section bg" id="apps">
-      <div class="container">
-        <div class="section-header"><div class="section-label">OUR APPS</div><h2 class="section-title">公開中のアプリ</h2><p class="section-desc">実際のプレイ画面を掲載しています。App Store・Google Play でアプリの詳細をご確認いただけます。</p></div>
-        <div class="app-grid">
-          <article class="app-card">
-            <div class="app-card-head">
-              <img class="app-icon" src="/images/app-yakudrop-icon.jpg" alt="Poker Rain 落ち物パズル×ポーカー 麻雀のアプリアイコン" loading="lazy" decoding="async">
-              <div class="app-title-group"><span class="app-label">スマホゲーム</span><h3>Poker Rain</h3></div>
-            </div>
+      <div class="svc-apps">
+        <article class="svc-app">
+          <div class="svc-app-shot"><img src="/images/app-yakudrop-play.jpg" alt="Poker Rainのプレイ画面" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="svc-app-head"><img src="/images/app-yakudrop-icon.jpg" alt="Poker Rain 落ち物パズル×ポーカー 麻雀のアプリアイコン" loading="lazy" decoding="async"><h3><small>スマホゲーム</small>Poker Rain</h3></div>
             <p>あと1枚で大きな役。降ってくるトランプでポーカーの役を作って消す落ち物パズルです。麻雀の牌で遊ぶモードもあります（全50ステージ）。</p>
-            <figure class="app-gameplay"><img src="/images/app-yakudrop-play.jpg" alt="Poker Rainのプレイ画面" loading="lazy" decoding="async"></figure>
-            <div class="app-store-links"><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.yakudrop" target="_blank" rel="noopener noreferrer" aria-label="Poker RainをGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
-          </article>
-          <article class="app-card">
-            <div class="app-card-head">
-              <img class="app-icon" src="/images/app-underdig-icon.jpg" alt="UNDERDIG!!! - 果てなき底へのアプリアイコン" loading="lazy" decoding="async">
-              <div class="app-title-group"><span class="app-label">スマホゲーム</span><h3>UNDERDIG!!!</h3></div>
-            </div>
+            <div class="svc-stores"><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.yakudrop" target="_blank" rel="noopener noreferrer" aria-label="Poker RainをGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
+          </div>
+        </article>
+        <article class="svc-app">
+          <div class="svc-app-shot"><img src="/images/app-underdig-play.jpg" alt="UNDERDIG!!!のプレイ画面" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="svc-app-head"><img src="/images/app-underdig-icon.jpg" alt="UNDERDIG!!! - 果てなき底へのアプリアイコン" loading="lazy" decoding="async"><h3><small>スマホゲーム</small>UNDERDIG!!!</h3></div>
             <p>掘るほど体力が減る地下で、どこまで欲張ってお宝を持ち帰れるか。お宝を持ち帰るドット絵の地下探検アクションです。5人の掘り屋と、毎日みんなで同じ穴に挑む「一夜坑」があります。</p>
-            <figure class="app-gameplay"><img src="/images/app-underdig-play.jpg" alt="UNDERDIG!!!のプレイ画面" loading="lazy" decoding="async"></figure>
-            <div class="app-store-links"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6831712759" target="_blank" rel="noopener noreferrer" aria-label="UNDERDIG!!!をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.underdig" target="_blank" rel="noopener noreferrer" aria-label="UNDERDIG!!!をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
-          </article>
-          <article class="app-card">
-            <div class="app-card-head">
-              <img class="app-icon" src="/images/app-minetrail-icon.jpg" alt="MINE TRAIL - 島めぐりマインスイーパーのアプリアイコン" loading="lazy" decoding="async">
-              <div class="app-title-group"><span class="app-label">スマホゲーム</span><h3>MINE TRAIL</h3></div>
-            </div>
+            <div class="svc-stores"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6831712759" target="_blank" rel="noopener noreferrer" aria-label="UNDERDIG!!!をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.underdig" target="_blank" rel="noopener noreferrer" aria-label="UNDERDIG!!!をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
+          </div>
+        </article>
+        <article class="svc-app">
+          <div class="svc-app-shot"><img src="/images/app-minetrail-play.jpg" alt="MINE TRAILのプレイ画面" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="svc-app-head"><img src="/images/app-minetrail-icon.jpg" alt="MINE TRAIL - 島めぐりマインスイーパーのアプリアイコン" loading="lazy" decoding="async"><h3><small>スマホゲーム</small>MINE TRAIL</h3></div>
             <p>足元の数字を頼りに、爆弾をよけて島を歩いてわたる「歩くマインスイーパー」です。全110ステージに加えて、毎日新しい島が出るモードもあります。</p>
-            <figure class="app-gameplay"><img src="/images/app-minetrail-play.jpg" alt="MINE TRAILのプレイ画面" loading="lazy" decoding="async"></figure>
-            <div class="app-store-links"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6822429511" target="_blank" rel="noopener noreferrer" aria-label="MINE TRAILをApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.minetrail" target="_blank" rel="noopener noreferrer" aria-label="MINE TRAILをGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
-          </article>
-          <article class="app-card">
-            <div class="app-card-head">
-              <img class="app-icon" src="/images/app-karakuri-icon.jpg" alt="からくり試験場のアプリアイコン" loading="lazy" decoding="async">
-              <div class="app-title-group"><span class="app-label">スマホゲーム</span><h3>からくり試験場</h3></div>
-            </div>
+            <div class="svc-stores"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6822429511" target="_blank" rel="noopener noreferrer" aria-label="MINE TRAILをApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.minetrail" target="_blank" rel="noopener noreferrer" aria-label="MINE TRAILをGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
+          </div>
+        </article>
+        <article class="svc-app">
+          <div class="svc-app-shot"><img src="/images/app-karakuri-play.jpg" alt="からくり試験場のプレイ画面" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="svc-app-head"><img src="/images/app-karakuri-icon.jpg" alt="からくり試験場のアプリアイコン" loading="lazy" decoding="async"><h3><small>スマホゲーム</small>からくり試験場</h3></div>
             <p>押す、なぞる、ただ待つ。指示はひとことなのに、なぜか手が止まる。ひらめいた瞬間が気持ちいい、さわって解く脳トレパズルです（全131問）。</p>
-            <figure class="app-gameplay"><img src="/images/app-karakuri-play.jpg" alt="からくり試験場のプレイ画面" loading="lazy" decoding="async"></figure>
-            <div class="app-store-links"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6816586004" target="_blank" rel="noopener noreferrer" aria-label="からくり試験場をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.karakuri" target="_blank" rel="noopener noreferrer" aria-label="からくり試験場をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
-          </article>
-          <article class="app-card">
-            <div class="app-card-head">
-              <img class="app-icon" src="/images/app-okazu-icon.jpg" alt="おかずの居場所のアプリアイコン" loading="lazy" decoding="async">
-              <div class="app-title-group"><span class="app-label">スマホゲーム</span><h3>おかずの居場所</h3></div>
-            </div>
+            <div class="svc-stores"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6816586004" target="_blank" rel="noopener noreferrer" aria-label="からくり試験場をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.karakuri" target="_blank" rel="noopener noreferrer" aria-label="からくり試験場をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
+          </div>
+        </article>
+        <article class="svc-app">
+          <div class="svc-app-shot"><img src="/images/app-okazu-play.jpg" alt="おかずの居場所のプレイ画面" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="svc-app-head"><img src="/images/app-okazu-icon.jpg" alt="おかずの居場所のアプリアイコン" loading="lazy" decoding="async"><h3><small>スマホゲーム</small>おかずの居場所</h3></div>
             <p>おかずを回して、お弁当箱にすきまなく詰めこむパズルです。最後の1マスが埋まる瞬間がクセになります（全135面）。</p>
-            <figure class="app-gameplay"><img src="/images/app-okazu-play.jpg" alt="おかずの居場所のプレイ画面" loading="lazy" decoding="async"></figure>
-            <div class="app-store-links"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6809498156" target="_blank" rel="noopener noreferrer" aria-label="おかずの居場所をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.okazunoibasho" target="_blank" rel="noopener noreferrer" aria-label="おかずの居場所をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
-          </article>
-          <article class="app-card">
-            <div class="app-card-head">
-              <img class="app-icon" src="/images/app-kanji-icon.jpg" alt="漢字くみたて合戦のアプリアイコン" loading="lazy" decoding="async">
-              <div class="app-title-group"><span class="app-label">スマホゲーム</span><h3>漢字くみたて合戦</h3></div>
-            </div>
+            <div class="svc-stores"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6809498156" target="_blank" rel="noopener noreferrer" aria-label="おかずの居場所をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.okazunoibasho" target="_blank" rel="noopener noreferrer" aria-label="おかずの居場所をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
+          </div>
+        </article>
+        <article class="svc-app">
+          <div class="svc-app-shot"><img src="/images/app-kanji-play.jpg" alt="漢字くみたて合戦のプレイ画面" loading="lazy" decoding="async"></div>
+          <div>
+            <div class="svc-app-head"><img src="/images/app-kanji-icon.jpg" alt="漢字くみたて合戦のアプリアイコン" loading="lazy" decoding="async"><h3><small>スマホゲーム</small>漢字くみたて合戦</h3></div>
             <p>「日」と「月」を重ねて「明」。漢字の札を組み立てて、熟語を完成させるパズルです（全200問）。</p>
-            <figure class="app-gameplay"><img src="/images/app-kanji-play.jpg" alt="漢字くみたて合戦のプレイ画面" loading="lazy" decoding="async"></figure>
-            <div class="app-store-links"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6811368161" target="_blank" rel="noopener noreferrer" aria-label="漢字くみたて合戦をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.kanjikumitate" target="_blank" rel="noopener noreferrer" aria-label="漢字くみたて合戦をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
-          </article>
-        </div>
+            <div class="svc-stores"><a class="app-store-link" href="https://apps.apple.com/jp/app/id6811368161" target="_blank" rel="noopener noreferrer" aria-label="漢字くみたて合戦をApp Storeで見る"><img src="/images/app-store-badge.svg" alt="App Storeからダウンロード"></a><a class="app-store-link" href="https://play.google.com/store/apps/details?id=online.aliba.kanjikumitate" target="_blank" rel="noopener noreferrer" aria-label="漢字くみたて合戦をGoogle Playで見る"><img src="/images/google-play-badge.png" alt="Google Playで手に入れよう" style="width:180px"></a></div>
+          </div>
+        </article>
       </div>
-    </section>
-    <section class="cta"><div class="container"><h2>アプリ制作についてのお問い合わせ</h2><p>合同会社alibaのアプリ事業に関するお問い合わせはこちらからお寄せください。</p><a class="btn btn-primary" href="/contact/">お問い合わせフォームへ</a></div></section>
-  </main>
+    </div>
+  </section>
+
+  <section class="svc-sec">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">OTHER SERVICES</p><h2>ほかのサービス</h2></div>
+        <p>相談で決まったことは、制作までまとめてお任せいただけます。</p>
+      </div>
+      <div class="svc-related">
+        <a class="svc-rel" href="/services/ai/">
+          <img src="/images/home/business-ai.jpg" alt="ノートパソコンの流れ図を見ながら相談している手元" width="800" height="450" loading="lazy" decoding="async">
+          <div><h3>AI活用支援<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>AIの使い方のご相談から、仕組み・サービスづくりまで。</p></div>
+        </a>
+        <a class="svc-rel" href="/services/web/">
+          <img src="/images/home/business-web.jpg" alt="コードが映るパソコンの画面" width="800" height="450" loading="lazy" decoding="async">
+          <div><h3>Web・LP制作<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>会社のサイトも、商品や募集のLPも、企画から公開まで。</p></div>
+        </a>
+        <a class="svc-rel" href="/services/sns/">
+          <img src="/images/home/business-sns.jpg" alt="机の上のスマートフォン" width="800" height="450" loading="lazy" decoding="async">
+          <div><h3>SNS運用代行<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Instagram・X などの企画・投稿・改善を一貫して。</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="svc-cta">
+    <div class="svc-wrap">
+      <div class="svc-cta-box">
+        <div><h2>ゲームづくりの<br>ご相談をお待ちしています。</h2><p>合同会社alibaのゲーム事業に関するお問い合わせは、こちらからお寄せください。</p></div>
+        <a class="svc-btn svc-btn--light" href="/contact/">お問い合わせフォームへ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
   <footer class="sf">
   <div class="sf-wrap">
     <div class="sf-top">

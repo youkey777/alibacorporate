@@ -90,410 +90,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --accent: #3a5ad9;
-      --accent-dark: #223e8f;
-      --accent-soft: #e9eeff;
-      --ink: #1c2b3a;
-      --muted: #5f6c7b;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --shadow: 0 20px 40px rgba(34, 62, 143, 0.14);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: "Noto Sans JP", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.8;
-    }
-    img { max-width: 100%; display: block; }
-    a { color: inherit; text-decoration: none; }
-    .container {
-      width: min(1160px, 92%);
-      margin: 0 auto;
-    }
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background: #fff;
-      border-bottom: 1px solid #e5e8ed;
-    }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 13px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .logo {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      text-decoration: none;
-    }
-    .logo-en {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent);
-    }
-    .logo-jp {
-      font-size: 10px;
-      color: #666;
-      letter-spacing: 1.5px;
-    }
-    .header-nav {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: #333;
-    }
-    .header-nav a {
-      text-decoration: none;
-      color: inherit;
-    }
-    .hero {
-      position: relative;
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      padding: 90px 0 80px;
-      color: #fff;
-      overflow: hidden;
-    }
-    .hero-media { position: absolute; inset: 0; z-index: 0; }
-    .hero-media img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75) saturate(1.15); }
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(140deg, rgba(15, 22, 50, 0.92), rgba(58, 90, 217, 0.55));
-      z-index: 1;
-    }
-    .hero-inner {
-      position: relative;
-      z-index: 2;
-      display: grid;
-      gap: 26px;
-      max-width: 680px;
-    }
-    .back-link {
-      font-size: 13px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      opacity: 0.8;
-    }
-    .hero-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-    }
-    .hero-title {
-      font-size: clamp(32px, 4vw, 52px);
-      font-weight: 700;
-      line-height: 1.3;
-    }
-    .hero-lead {
-      font-size: 15px;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .hero-actions {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 26px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      border: 1px solid transparent;
-      transition: 0.3s;
-    }
-    .btn-primary {
-      background: #fff;
-      color: var(--accent-dark);
-      box-shadow: var(--shadow);
-    }
-    .btn-primary:hover { transform: translateY(-2px); }
-    .btn-ghost {
-      border-color: rgba(255, 255, 255, 0.4);
-      color: #fff;
-    }
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .stat {
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 16px 18px;
-      border-radius: 12px;
-      font-size: 13px;
-    }
-    .section { padding: 80px 0; }
-    .section.bg { background: #fff; }
-    .section-header { text-align: center; margin-bottom: 40px; }
-    .section-label { font-size: 12px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--accent); }
-    .section-title { font-size: clamp(24px, 3vw, 34px); margin-top: 12px; }
-    .section-desc { color: var(--muted); margin-top: 12px; }
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--card);
-      padding: 26px;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
-    }
-    .feature-card h3 { font-size: 18px; margin-bottom: 12px; }
-    .media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-    }
-    .media-card {
-      background: var(--card);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-    .media-card img { height: 220px; object-fit: cover; }
-    .media-body { padding: 18px 22px 24px; }
-    .process {
-      display: grid;
-      gap: 18px;
-    }
-    .process-item {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 20px 24px;
-      border-left: 3px solid var(--accent);
-      box-shadow: var(--shadow);
-    }
-    .process-item span { font-size: 12px; color: var(--accent); letter-spacing: 0.2em; }
-    .deliverables {
-      display: grid;
-      gap: 12px;
-      background: var(--accent-soft);
-      padding: 24px;
-      border-radius: 16px;
-    }
-    .deliverables li {
-      list-style: none;
-      padding-left: 20px;
-      position: relative;
-    }
-    .deliverables li::before { content: '•'; position: absolute; left: 0; color: var(--accent); }
-    .cta {
-      background: linear-gradient(120deg, var(--accent-dark), var(--accent));
-      color: #fff;
-      padding: 54px 0;
-      text-align: center;
-    }
-    .cta p { margin: 12px 0 24px; color: rgba(255, 255, 255, 0.85); }
-    .cta .btn-primary { background: #fff; color: var(--accent-dark); }
-    .site-footer {
-      background: #0f2a44;
-      color: #fff;
-      padding: 40px 0 24px;
-    }
-    .footer-content {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      gap: 24px;
-      margin-bottom: 24px;
-    }
-    .footer-content h3,
-    .footer-content h4 {
-      margin-bottom: 10px;
-      font-size: 14px;
-      letter-spacing: 0.08em;
-    }
-    .footer-content p,
-    .footer-content a {
-      font-size: 12px;
-      color: #d6dde7;
-      text-decoration: none;
-    }
-    .footer-nav ul {
-      list-style: none;
-      display: grid;
-      gap: 6px;
-    }
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
-      padding-top: 16px;
-      font-size: 11px;
-      color: #c5cfdb;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    @media (max-width: 860px) {
-      .hero { padding: 110px 0 60px; }
-      .hero-actions { flex-direction: column; align-items: flex-start; }
-    }
-    @media (max-width: 760px) {
-      .footer-content { grid-template-columns: 1fr; }
-    }
-      .logo {
-      display: block;
-    }
-    .logo-image {
-      height: 54px;
-      width: auto;
-    }
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-    .nav-list {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-      list-style: none;
-    }
-    .nav-list a {
-      font-size: 14px;
-      font-weight: 400;
-      color: #333;
-      position: relative;
-    }
-    .nav-list a::after {
-      content: '';
-      position: absolute;
-      bottom: -4px;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: #1a5490;
-      transition: width 0.2s;
-    }
-    .nav-list a:hover::after {
-      width: 100%;
-    }
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      gap: 5px;
-      cursor: pointer;
-      z-index: 1003;
-    }
-    .hamburger span {
-      display: block;
-      width: 28px;
-      height: 3px;
-      background: #1a5490;
-      border-radius: 2px;
-      transition: all 0.3s;
-    }
-    .hamburger.active span:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
-    }
-    .hamburger.active span:nth-child(2) {
-      opacity: 0;
-    }
-    .hamburger.active span:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
-    }
-    .nav-overlay {
-      display: none;
-    }
-    .nav-close {
-      display: none;
-    }
-    .nav-close-button {
-      border: none;
-      background: transparent;
-      font-size: 28px;
-      line-height: 1;
-      color: #1a5490;
-      cursor: pointer;
-      padding: 0;
-    }
 
-    @media (max-width: 768px) {
-      .header-inner {
-        padding: 11px 20px;
-      }
-      .nav-list {
-        position: fixed;
-        top: 0;
-        right: -100%;
-        width: 220px;
-        height: 100vh;
-        background: #fff;
-        flex-direction: column;
-        justify-content: flex-start;
-        padding-top: 80px;
-        gap: 20px;
-        box-shadow: -4px 0 20px rgba(0, 0, 0, 0.1);
-        transition: right 0.3s;
-        z-index: 1002;
-      }
-      .nav-list.active {
-        right: 0;
-      }
-      .nav-close {
-        display: flex;
-        justify-content: flex-end;
-        width: 100%;
-        padding: 12px 20px 0 20px;
-      }
-      .nav-close-button {
-        font-size: 30px;
-      }
-      .nav-overlay {
-        display: block;
-        position: fixed;
-        inset: 0;
-        background: rgba(0, 0, 0, 0.4);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.2s ease;
-        z-index: 1001;
-      }
-      .nav-overlay.active {
-        opacity: 1;
-        visibility: visible;
-      }
-      .hamburger {
-        display: flex;
-      }
-      .logo-image {
-        height: 44px;
-      }
-    }
-    .feature-card p + p { margin-top: 10px; }
-    .feature-card .card-link { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 700; }
-    .feature-card .card-link:hover { text-decoration: underline; }
-    .note-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; }
-    .note-list li { background: var(--bg); border: 1px solid #dfe5ee; border-top: 3px solid var(--accent); border-radius: 14px; padding: 20px 22px; }
-    .note-list b { display: block; color: var(--accent-dark); font-size: 18px; margin-bottom: 6px; }
-    @media (max-width: 1023px) { .note-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .note-list { grid-template-columns: 1fr; } }
-  </style>
   <link rel="stylesheet" href="/css/site.css?v=20261006">
+  <link rel="stylesheet" href="/css/service.css?v=20261129">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -554,119 +153,165 @@
     </nav>
   </div>
 </header>
-
-  <header class="hero">
-    <div class="hero-media" aria-hidden="true">
-      <img src="/images/service-ai-consult-hero.jpg" alt="">
+<main class="svc">
+  <section class="svc-hero">
+    <div class="svc-wrap">
+      <nav class="svc-crumb" aria-label="現在の場所"><a href="/">トップ</a><span>/</span><a href="/#works">AI・制作</a><span>/</span><b>AI活用支援</b></nav>
+      <div class="svc-hero-in">
+        <div class="svc-hero-txt">
+          <h1><span class="nm">AI活用支援</span><span class="cp">AIを、毎日の仕事の<br>頼れる相棒に。</span></h1>
+          <p class="svc-lead">「AIを、何に、どう使えばいいか」から一緒に考えます。ご相談だけでも、仕組みやサービスを作るところまででも、必要なところからお手伝いします。</p>
+          <div class="svc-actions">
+            <a class="svc-btn" href="/contact/">AI活用について相談する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="svc-more" href="#support">支援できることを見る<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <figure class="svc-hero-fig">
+          <img src="/images/service-ai-consult-hero.jpg" alt="ノートパソコンの流れ図を見ながら、ノートに仕事の流れを書いて相談している手元" width="1600" height="900" fetchpriority="high">
+          <div class="svc-hero-badge"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></i><p>相談だけでも大丈夫です<small>まだ何も決まっていない段階から</small></p></div>
+        </figure>
+      </div>
+      <ul class="svc-points"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>AI活用のご相談<small>何から始めるかを一緒に整理</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>仕事の仕組みづくり<small>くり返しの作業をAIで回す形に</small></span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></svg><span>サービス・道具づくり<small>小さく作って試し、直していく</small></span></li></ul>
     </div>
-    <div class="hero-overlay"></div>
-    <div class="container hero-inner">
-      <a class="back-link" href="/">← トップへ戻る</a>
-      <div class="hero-tag">AI CONSULTING</div>
-      <h1 class="hero-title">AI活用支援</h1>
-      <p class="hero-lead">「AIを、何に、どう使えばいいか」から一緒に考えます。ご相談、仕組みづくり、サービスづくりまで。自社の仕事をAIで回してきた経験をもとにお手伝いします。</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/contact/">相談する</a>
-        <a class="btn btn-ghost" href="#overview">内容を見る</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat">AI活用のご相談</div>
-        <div class="stat">仕事の仕組みづくり</div>
-        <div class="stat">サービス・道具づくり</div>
-      </div>
-    </div>
-  </header>
+  </section>
 
-  <section class="section" id="overview">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">SERVICE</div>
-        <h2 class="section-title">できること</h2>
-        <p class="section-desc">相談だけでも、作るところまででも。必要なところからお手伝いします。</p>
+  <section class="svc-sec" id="support">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">SUPPORT</p><h2>支援できること</h2></div>
+        <p>相談だけでも、作るところまででも。今の仕事の流れをうかがって、合う形をご提案します。</p>
       </div>
-      <div class="feature-grid">
-        <div class="feature-card">
+      <div class="svc-cards">
+        <article class="svc-card">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></div>
           <h3>AI活用のご相談</h3>
           <p>「何から始めればいいか分からない」段階から。今の仕事の流れをうかがい、AIに任せられるところと人が持つところを一緒に整理します。</p>
-        </div>
-        <div class="feature-card">
+          <ul class="svc-tags"><li>今の仕事の棚おろし</li><li>AIに任せる所の見きわめ</li><li>道具えらび</li></ul>
+        </article>
+        <article class="svc-card">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1.2"/><rect x="15" y="4" width="6" height="5" rx="1.2"/><rect x="9" y="15" width="6" height="5" rx="1.2"/><path d="M9 6.5h6M6 9v3.5h12V9M12 12.5V15"/></svg></div>
           <h3>仕組みづくり</h3>
           <p>数字の集計、報告、書類の整理、返信の下書きなど、くり返しの作業をAIが進める形に組み立てます。使い方もあわせてお伝えします。</p>
-        </div>
-        <div class="feature-card">
+          <ul class="svc-tags"><li>集計・報告</li><li>書類の整理</li><li>メール・返信の下書き</li></ul>
+        </article>
+        <article class="svc-card">
+          <div class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
           <h3>サービスづくり</h3>
           <p>AIを使った新しいサービスや社内の道具を、企画から制作までお手伝いします。小さく作って試し、使いながら直していきます。</p>
-        </div>
+          <ul class="svc-tags"><li>AIを使った新サービス</li><li>社内の道具</li><li>試作と改善</li></ul>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section bg">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">OUR PRACTICE</div>
-        <h2 class="section-title">自社で使っているから、分かること</h2>
-        <p class="section-desc">alibaは、物販・ゲーム・制作の仕事を毎日AIと一緒に進めています。自社で試してうまくいったやり方を、ご相談に生かします。</p>
+  <section class="svc-sec svc-sec--ink">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">USE CASES</p><h2>AI活用例</h2></div>
+        <p>くり返しの仕事ほど、AIに任せると楽になります。たとえば、こんな形に変わります。</p>
       </div>
-      <ul class="note-list">
-        <li><b>物販</b>在庫や広告の数字の集計、商品ページの文章づくり</li>
-        <li><b>事務</b>明細や領収書の整理、毎月の書類づくり</li>
-        <li><b>SNS</b>投稿の企画、コメントへの返信の下書き</li>
-        <li><b>ゲーム</b>企画・開発から、宣伝動画づくりまで</li>
-      </ul>
+      <div class="svc-cases">
+        <article class="svc-case">
+          <div class="svc-case-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i><span>物販</span></div>
+          <h3>売上と広告の数字の集計</h3>
+          <div class="svc-ba">
+            <div class="b"><b>これまで</b>毎週、管理画面から数字を写して表にまとめる</div>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <div class="a"><b>AIを入れると</b>決まった曜日に、売上と広告の報告が自動でまとまって届く</div>
+          </div>
+        </article>
+        <article class="svc-case">
+          <div class="svc-case-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></i><span>経理</span></div>
+          <h3>領収書・明細の整理</h3>
+          <div class="svc-ba">
+            <div class="b"><b>これまで</b>メールで届いた領収書を開いて、会社ごとに保存する</div>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <div class="a"><b>AIを入れると</b>届いた領収書をAIが読み取り、会社ごとのフォルダへ入れておく</div>
+          </div>
+        </article>
+        <article class="svc-case">
+          <div class="svc-case-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span>事務</span></div>
+          <h3>メール・連絡の確認</h3>
+          <div class="svc-ba">
+            <div class="b"><b>これまで</b>たくさんの新着を1通ずつ開いて、急ぐものを探す</div>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <div class="a"><b>AIを入れると</b>新着の要点と返信の下書きが、スマホにまとめて届く</div>
+          </div>
+        </article>
+        <article class="svc-case">
+          <div class="svc-case-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 6 6v4"/></svg></i><span>SNS</span></div>
+          <h3>コメントへの返信</h3>
+          <div class="svc-ba">
+            <div class="b"><b>これまで</b>コメントを見て、1件ずつ返事の文を考える</div>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <div class="a"><b>AIを入れると</b>返信の下書きが用意され、確かめて送るだけになる</div>
+          </div>
+        </article>
+        <article class="svc-case">
+          <div class="svc-case-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg></i><span>ネットショップ</span></div>
+          <h3>商品ページの文章づくり</h3>
+          <div class="svc-ba">
+            <div class="b"><b>これまで</b>商品ごとに、商品名と説明文を一から書く</div>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <div class="a"><b>AIを入れると</b>決めた書き方に沿って下書きができ、手直しから始められる</div>
+          </div>
+        </article>
+        <article class="svc-case">
+          <div class="svc-case-top"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M17 9h4M3 15h4M17 15h4"/></svg></i><span>宣伝</span></div>
+          <h3>宣伝の動画・画像づくり</h3>
+          <div class="svc-ba">
+            <div class="b"><b>これまで</b>素材集めから編集まで、毎回まとまった時間がかかる</div>
+            <svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+            <div class="a"><b>AIを入れると</b>台本と素材づくりをAIが手伝い、案をいくつも比べられる</div>
+          </div>
+        </article>
+      </div>
+      <p class="svc-note">内容は一例です。お仕事に合わせて、任せるところと人が確かめるところを決めて組み立てます。</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">CREATIVE</div>
-        <h2 class="section-title">制作もまとめてお任せいただけます</h2>
-        <p class="section-desc">相談で決まったことを、そのまま形にします。</p>
+  <section class="svc-sec">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">CREATIVE</p><h2>制作もまとめてお任せいただけます</h2></div>
+        <p>相談で決まったことを、そのまま形にします。サイト・SNS・ゲームの制作もお受けしています。</p>
       </div>
-      <div class="feature-grid">
-        <div class="feature-card">
-          <h3>Web・LP制作</h3>
-          <p>会社のサイトや、商品・募集のためのページを、企画から公開まで。</p>
-          <a class="card-link" href="/services/web/">詳しく見る →</a>
-        </div>
-        <div class="feature-card">
-          <h3>SNS運用代行</h3>
-          <p>Instagram・X などの企画・投稿・改善を一貫して。</p>
-          <a class="card-link" href="/services/sns/">詳しく見る →</a>
-        </div>
-        <div class="feature-card">
-          <h3>ゲーム制作</h3>
-          <p>スマホ・PC・ブラウザで遊べるゲームの企画・開発・運営。</p>
-          <a class="card-link" href="/services/apps/">詳しく見る →</a>
-        </div>
+      <div class="svc-related">
+        <a class="svc-rel" href="/services/web/">
+          <img src="/images/home/business-web.jpg" alt="コードが映るパソコンの画面" width="800" height="450" loading="lazy" decoding="async">
+          <div><h3>Web・LP制作<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>会社のサイトも、商品や募集のLPも、企画から公開まで。</p></div>
+        </a>
+        <a class="svc-rel" href="/services/sns/">
+          <img src="/images/home/business-sns.jpg" alt="机の上のスマートフォン" width="800" height="450" loading="lazy" decoding="async">
+          <div><h3>SNS運用代行<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>Instagram・X などの企画・投稿・改善を一貫して。</p></div>
+        </a>
+        <a class="svc-rel" href="/services/apps/">
+          <img src="/images/home/business-games.jpg" alt="スマートフォンに映るシューティングゲーム" width="800" height="450" loading="lazy" decoding="async">
+          <div><h3>ゲーム制作<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></h3><p>スマホ・PC・ブラウザのゲームの企画・制作・運営。</p></div>
+        </a>
       </div>
     </div>
   </section>
 
-  <section class="section bg">
-    <div class="container">
-      <div class="section-header">
-        <div class="section-label">PROCESS</div>
-        <h2 class="section-title">進め方</h2>
-        <p class="section-desc">まだ何も決まっていない段階でも大丈夫です。</p>
+  <section class="svc-sec svc-sec--soft">
+    <div class="svc-wrap">
+      <div class="svc-head">
+        <div><p class="svc-eyebrow">PROCESS</p><h2>進め方</h2></div>
+        <p>まだ何も決まっていない段階でも大丈夫です。小さく始めて、使いながら育てていきます。</p>
       </div>
-      <div class="process">
-        <div class="process-item"><span>STEP 01</span><h3>ご相談</h3><p>今の仕事の流れと、困っていることをうかがいます。</p></div>
-        <div class="process-item"><span>STEP 02</span><h3>ご提案</h3><p>AIに任せるところ、進める順番、費用をまとめてお伝えします。</p></div>
-        <div class="process-item"><span>STEP 03</span><h3>仕組みづくり・制作</h3><p>小さく作って試し、実際の仕事で使える形に整えます。</p></div>
-        <div class="process-item"><span>STEP 04</span><h3>使いながら改善</h3><p>使ってみて出てきた困りごとを、一緒に直していきます。</p></div>
-      </div>
+      <ol class="svc-flow"><li><h3>ご相談</h3><p>今の仕事の流れと、困っていることをうかがいます。</p></li><li><h3>ご提案</h3><p>AIに任せるところ、進める順番、費用をまとめてお伝えします。</p></li><li><h3>仕組みづくり・制作</h3><p>小さく作って試し、実際の仕事で使える形に整えます。</p></li><li><h3>使いながら改善</h3><p>使ってみて出てきた困りごとを、一緒に直していきます。</p></li></ol>
     </div>
   </section>
 
-  <section class="cta">
-    <div class="container">
-      <h2>AIをどう使うか、まずは話してみませんか</h2>
-      <p>今の仕事の困りごとから、お気軽にお聞かせください。</p>
-      <a class="btn btn-primary" href="/contact/">AI活用について相談する</a>
+  <section class="svc-cta">
+    <div class="svc-wrap">
+      <div class="svc-cta-box">
+        <div><h2>AIをどう使うか、<br>まずは話してみませんか。</h2><p>今の仕事の困りごとから、お気軽にお聞かせください。</p></div>
+        <a class="svc-btn svc-btn--light" href="/contact/">AI活用について相談する<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
+</main>
 
   <footer class="sf">
   <div class="sf-wrap">
