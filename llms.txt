@@ -7,8 +7,8 @@
 - [AI活用支援](https://www.aliba.online/services/ai/): AIを何にどう使うかの相談、毎日の仕事をAIで回す仕組みづくり、AIを使ったサービス・社内の道具づくり
 - [Web制作サービス](https://www.aliba.online/services/web/): Webサイト制作サービス
 - [SNS運用サービス](https://www.aliba.online/services/sns/): SNS運用代行サービス
-- [aliba games（アリバゲームズ）](https://www.aliba.online/games/): 合同会社alibaのゲームブランド。スマホでさっと遊べるゲームをジャンルを問わずつくり、企画から制作、公開後の運営まで自社で行う。公開中の6本はすべて無料（Poker Rain は Android、ほかの5本は iPhone・iPad・Android。広告あり。MINE TRAIL・UNDERDIG!!! など、アプリ内課金のあるタイトルもある）。日本の App Store・Google Play で配信。SNS: Instagram @alibagames・X @gamesaliba・YouTube @gamesaliba・TikTok @gamesaliba.online
-  - [Poker Rain 〜落ち物パズル×ポーカー 麻雀〜](https://www.aliba.online/games/yakudrop/): 降ってくるトランプを縦か横に5こ並べ、ポーカーの役を作って消す落ち物パズル。エンドレス・3分のスコアアタック・お題つきの全50ステージ・麻雀の牌のモード。お金や物を賭ける要素はない。2026年11月公開（Android）。Google Play 3歳以上。アプリ内課金あり
+- [aliba games（アリバゲームズ）](https://www.aliba.online/games/): 合同会社alibaのゲームブランド。スマホでさっと遊べるゲームをジャンルを問わずつくり、企画から制作、公開後の運営まで自社で行う。公開中の6本はすべて無料（iPhone・iPad・Android。広告あり。MINE TRAIL・UNDERDIG!!! など、アプリ内課金のあるタイトルもある）。日本の App Store・Google Play で配信。SNS: Instagram @alibagames・X @gamesaliba・YouTube @gamesaliba・TikTok @gamesaliba.online
+  - [Poker Rain 〜落ち物パズル×ポーカー 麻雀〜](https://www.aliba.online/games/yakudrop/): 降ってくるトランプを縦か横に5こ並べ、ポーカーの役を作って消す落ち物パズル。エンドレス・3分のスコアアタック・お題つきの全50ステージ・麻雀の牌のモード。お金や物を賭ける要素はない。2026年11月公開（iPhone・iPad・Android）。App Store 4+／Google Play 3歳以上。アプリ内課金あり
   - [UNDERDIG!!! 〜果てなき底へ〜](https://www.aliba.online/games/underdig/): スコップやドリルで地面を掘り進み、鉱石やお宝を持ち帰るドット絵の地下探検アクション。掘るほど体力が減るので、帰り道の分を残して「帰還」する。5人の掘り屋の物語と、毎日ひとつ全員同じ穴に挑む「一夜坑」。2026年11月公開。App Store 9+／Google Play 3歳以上。アプリ内課金あり
   - [MINE TRAIL 〜島めぐりマインスイーパー〜](https://www.aliba.online/games/minetrail/): 数字を手がかりに爆弾をよけて島の道を歩き、ゴールの旗をめざす「歩くマインスイーパー」。全110ステージ、毎日ひとつ新しい島が出る「今日の島」、どこまで渡れるかに挑む「果てなき旅」。2026年10月公開。App Store 4+／Google Play 3歳以上
   - [からくり試験場 〜さわって解く脳トレ〜](https://www.aliba.online/games/karakuri/): 画面の中のしかけを指で操作して解くパズル（脳トレ）。押す・なぞる・動かす・待つの中から正しい操作を見つける。全131問。2026年10月公開。App Store 4+／Google Play 3歳以上
