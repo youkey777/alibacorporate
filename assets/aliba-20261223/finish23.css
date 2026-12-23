@@ -7,14 +7,13 @@
  /* 冒頭の絵と、下の4つのしごとの行が、1画面に一緒に入る高さ。絵は枠の高さに合わせ、主役を切らない */
  .oh .oh-field {height:clamp(400px,min(100svh - var(--hdr) - 104px,58vw),640px);container-type:size}
  .oh-apps .oh-art {width:min(66%,132cqh);top:-8cqh;translate:none}
- .oh-ai .oh-art {width:min(54%,100cqh);right:5%}
+ .oh-ai .oh-art {width:min(46%,80cqh);right:8%}
  /* 封筒は見出しの上を横切る。上に余白がない時は飛ばさない */
  .oh-ai .letters i {animation-name:post-above}
  @keyframes post-above {from {transform:translateX(-220px);opacity:0}}
  @container (max-height:579px) {
   .oh-ai .letters {display:none}
  }
- .oh-sns .oh-art {width:min(56%,102cqh);left:5%}
  .oh-web .oh-arch {left:53%;width:min(44%,104cqh);height:calc(100% - 30px)}
 }
 @media(min-width:768px) and (max-width:1023px){
@@ -113,11 +112,11 @@
 }
 @media(max-width:767px){
  /* 冒頭のボタンを外した分、絵が説明の文字にかからないようにする */
- .oh-ai .oh-art {margin-top:4px}
- .oh-sns .oh-art {margin-top:2px}
+ .oh-ai .oh-art {width:86%;margin:10px auto 6px}
 }
 @media(min-width:768px) and (max-width:1023px){
- .oh-ai .oh-art {width:520px;right:4px;bottom:4px}
+ .oh-ai .oh-art {width:450px;right:32px;bottom:34px}
  .oh-ai .oh-lead {max-width:25em}
- .oh-sns .oh-art {width:480px;left:-22px}
 }
+/* つばめの小さな絵は、切らずに全身を見せる */
+.opus .shape-ai img {transform:none;object-position:50% 50%}

@@ -33,22 +33,25 @@
 /* ---------- あそび ---------- */
 .home .zone--asobi .acct-big { border-radius:24px; font-family:var(--f-base); letter-spacing:0; }
 
-/* ---------- しごと: 詳細ページの入口を、同じ絵と地色のまま4つの窓に ---------- */
-.home .studio-works { --z-bg:#fff; padding:clamp(28px, 5.2svh, 72px) 0; }
-.home .studio-works .zone-tag { margin-bottom:12px; }
-.home .studio-works #works-h { margin-bottom:clamp(18px, 3svh, 34px); }
-.work-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+/* ---------- しごと: 詳細ページの入口を、同じ絵と地色のまま4つの窓に ----------
+   区分の上下・名札の下・見出しの下は、くらし・あそびと同じ物差し（--sec-y / 40px / --head-gap） */
+.home .studio-works { --z-bg:#fff; padding:var(--sec-y) 0; }
+.home .studio-works .zone-tag { margin-bottom:40px; gap:14px; }
+.home .studio-works .zone-tag b { font-size:30px; }
+.home .studio-works .zone-tag i { width:44px; }
+.home .studio-works #works-h { margin-bottom:var(--head-gap); }
+.work-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(16px, 1.7vw, 24px); }
 .work-card {
   position:relative; isolation:isolate; overflow:hidden; container-type:size;
-  height:clamp(290px, calc(100svh - 370px), 440px); border-radius:var(--round);
+  aspect-ratio:282/470; border-radius:var(--round);
   background:var(--field); color:var(--ink-g); text-decoration:none;
 }
 .home :is(.work-card, .samples):focus-visible { outline:3px solid var(--leaf); outline-offset:4px; }
 .work-web { --field:#dfebf5; }
-.work-sns { --field:#fcb4c2 url("./opus-paper-sns.webp") 0 0 / 420px auto; }
+.work-sns { --field:#fcb4c2; }
 .work-apps { --field:linear-gradient(#075f78, #0a7488 60%); color:#fff; }
 .work-ai { --field:#c7dcc8 url("./opus-paper-ai.webp") 0 0 / 460px auto; }
-.work-copy { position:absolute; z-index:2; top:clamp(18px, 6cqh, 28px); left:clamp(18px, 7.5cqw, 28px); right:18px; }
+.work-copy { position:absolute; z-index:2; top:clamp(24px, 7cqh, 34px); left:clamp(18px, 9cqw, 28px); right:14px; }
 .home .studio-works .work-copy h3 { color:inherit; font-size:clamp(20px, 1.9vw, 26px); line-height:1.4; white-space:nowrap; }
 .work-copy p { margin-top:2px; font-size:clamp(13px, 1.05vw, 15px); line-height:1.6; letter-spacing:.01em; }
 .work-arrow {
@@ -64,15 +67,16 @@
 .motion-ready .work-card .work-art { transition:transform 1.3s calc(var(--order) * 120ms) var(--ease); }
 
 /* 扉: 弧の入口が地面に立つ */
-.work-web .work-art { left:10cqw; right:10cqw; bottom:0; top:clamp(100px, 31cqh, 136px); aspect-ratio:auto; overflow:hidden; border-radius:50cqw 50cqw 0 0; }
+.work-web .work-art { left:11cqw; right:11cqw; bottom:0; top:33cqh; aspect-ratio:auto; overflow:hidden; border-radius:50cqw 50cqw 0 0; }
 .work-web img { object-position:54% 60%; transform-origin:52% 66%; }
 .motion-ready .work-web:not(.is-seen) .work-art { transform:translateY(30%); }
 .work-web:hover img { transform:scale(1.12); }
-/* 花: 茎は下の縁から伸びる */
-.work-sns .work-art { left:50%; bottom:-4px; width:min(100cqw, 74cqh); margin-left:calc(min(100cqw, 74cqh) * -.5); mask:linear-gradient(90deg, transparent, #000 1.5%, #000 95%, transparent), linear-gradient(transparent, #000 4%); mask-composite:intersect; }
-.work-sns .work-art, .work-sns img { transform-origin:36% 100%; }
-.motion-ready .work-sns:not(.is-seen) .work-art { transform:rotate(-9deg) scale(.86); }
-.work-sns:hover img { transform:rotate(3deg); }
+/* 投稿: 写真が1枚の投稿になって届く */
+.work-sns .work-art { --pw:58cqw; left:50%; top:29cqh; width:var(--pw); aspect-ratio:auto; margin-left:calc(var(--pw) * -.5); rotate:-4deg; transition:rotate .6s var(--ease); }
+.motion-ready .work-sns:not(.is-seen) .work-art { transform:translateY(26%) rotate(9deg); }
+.work-sns .post-act > :first-child { transition:fill .25s, color .25s, scale .5s cubic-bezier(.3, 2.2, .5, 1); }
+.work-sns:is(:hover, :focus-visible) .work-art { rotate:0deg; }
+.work-sns:is(:hover, :focus-visible) .post-act > :first-child { fill:#f2486a; color:#f2486a; scale:1.24; }
 /* 鯨: 空が文字の後ろまで続く */
 .work-apps .work-art { left:0; bottom:0; width:100cqw; mask:linear-gradient(transparent, #000 20%); }
 @media (min-width:1024px) {
@@ -80,15 +84,15 @@
 }
 .motion-ready .work-apps:not(.is-seen) .work-art { transform:translateX(12%); }
 .work-apps:hover img { transform:translateY(-6px) scale(1.03); }
-/* 鳥 */
-.work-ai .work-art { left:50%; bottom:1cqh; width:min(102cqw, 74cqh); margin-left:calc(min(102cqw, 74cqh) * -.5); mask:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); mask-composite:intersect; }
+/* 鳥: まわりに空を広く残す */
+.work-ai .work-art { left:50%; top:39cqh; width:70cqw; margin-left:-35cqw; mask:linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(transparent, #000 5%, #000 95%, transparent); mask-composite:intersect; }
 .motion-ready .work-ai:not(.is-seen) .work-art { transform:translate(-22%, 12%) rotate(-6deg); }
 .work-ai:hover img { transform:translate(6px, -8px) rotate(-2deg); }
 
 /* ---------- 制作見本の入口: 4つのしごととは別の1本 ---------- */
 .samples {
   position:relative; display:flex; align-items:center; gap:clamp(20px, 3vw, 48px);
-  height:78px; margin-top:clamp(20px, 3.6svh, 34px); padding:0 17px 0 clamp(26px, 2.6vw, 40px);
+  height:78px; margin-top:var(--head-gap); padding:0 17px 0 clamp(26px, 2.6vw, 40px);
   border-radius:60px; background:#fbe7b4; color:var(--ink-g); text-decoration:none; transition:background .3s;
 }
 .samples:hover { background:#f8dd97; }
@@ -119,31 +123,35 @@
   .home .band { padding-inline:12px; }
 }
 @media (min-width:1024px) and (max-width:1279px) {
+  .work-sns .work-art { --pw:52cqw; }
   .samples-wall svg:nth-child(n+7) { display:none; }
 }
 /* 狭い画面: 詳細ページと同じく絵と文字を左右に置いた横長の窓 */
 @media (max-width:1023px) {
   .home { --round:28px; }
   .work-row { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
-  .work-card { height:190px; }
+  .work-card { height:220px; aspect-ratio:auto; }
   .work-copy { top:50%; left:22px; right:auto; width:44cqw; translate:0 -50%; }
   .home .studio-works .work-copy h3 { font-size:clamp(20px, 6.6cqw, 26px); letter-spacing:.02em; }
   .work-copy p { margin-top:4px; font-size:14px; line-height:1.6; }
   .work-card .work-arrow { display:none; }
   .work-web .work-art { left:auto; right:18px; top:18px; width:44cqw; }
-  .work-sns .work-art { left:-6px; bottom:-4px; width:min(100cqh, 54cqw); margin:0; }
+  .work-sns .work-art { --pw:min(56cqh, 35cqw); left:24cqw; top:50%; margin-left:calc(var(--pw) * -.5); translate:0 -50%; }
   .work-sns .work-copy { left:auto; right:0; width:45cqw; }
   .work-apps .work-art { left:auto; right:0; top:0; width:62cqw; aspect-ratio:auto; mask:linear-gradient(90deg, transparent, #000 34%); }
   .work-apps img { object-position:50% 24%; }
-  .work-ai .work-art { left:-4px; bottom:auto; top:50%; width:min(98cqh, 54cqw); margin:0; translate:0 -50%; }
+  .work-ai .work-art { left:25cqw; top:50%; width:min(74cqh, 41cqw); margin-left:calc(min(74cqh, 41cqw) * -.5); translate:0 -50%; }
   .work-ai .work-copy { left:auto; right:0; width:44cqw; }
   .samples-wall svg:nth-child(n+5) { display:none; }
 }
 @media (max-width:767px) {
-  .work-row { grid-template-columns:1fr; }
-  .work-card { height:176px; }
+  .home .studio-works .zone-tag { margin-bottom:28px; gap:12px; }
+  .home .studio-works .zone-tag b { font-size:26px; }
+  .home .studio-works .zone-tag i { width:36px; }
+  .work-row { grid-template-columns:1fr; gap:16px; }
+  .work-card { height:204px; }
   .home .band-photo { border-radius:0; clip-path:inset(0) !important; }
-  .samples { height:76px; margin-top:26px; gap:12px; padding:0 15px 0 24px; }
+  .samples { height:76px; margin-top:44px; gap:12px; padding:0 15px 0 24px; }
   .samples-wall { container-type:inline-size; justify-content:center; gap:12px; }
   .samples-wall svg:nth-child(n+3) { display:none; }
   .mini-site { width:min(78px, 86cqw); height:auto; aspect-ratio:10/7; margin-top:26px; }

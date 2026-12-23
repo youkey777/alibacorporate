@@ -17,7 +17,7 @@ const tween = (ms, step, done) => {
   id = requestAnimationFrame(f);
   return () => cancelAnimationFrame(id);
 };
-$$('.fold, .plant, .isle, .flow-body').forEach(el => once(el, e => e.classList.add('is-on')));
+$$('.fold, .fig, .isle, .flow-body').forEach(el => once(el, e => e.classList.add('is-on')));
 
 /* 選ぶボタンの共通部分（クリックと矢印キー） */
 const tabset = (list, onPick) => {
@@ -197,51 +197,134 @@ if (demo) {
   }, '0px 0px -40% 0px');
 }
 
-/* ---------- SNS: 一週間の投稿を花の楽譜で ---------- */
-const score = $('.score');
-if (score) {
-  const notes = $$('.note', score), play = $('.score-play'), say = $('.score-say'), sheet = $('.score-sheet');
-  const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 1174.66];
-  let ac, raf, last = -1;
-  const ring = (r, c) => {
-    if (!ac) return;
-    const t = ac.currentTime, f = SCALE[c] / [1, 2, 1.5][r];
-    [[1, .16], [2, .05], [3.01, .025]].forEach(([m, v]) => {
-      const o = ac.createOscillator(), g = ac.createGain();
-      o.frequency.value = f * m; o.type = 'sine';
-      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + 1.1 / m);
-      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 1.2);
+/* ---------- SNS: 投稿の束。写真を押すとハート、横に払うと次の投稿 ---------- */
+const hearts = (host, n = 7) => {
+  if (calm) return;
+  const w = host.offsetWidth;
+  for (let i = 0; i < n + 1; i++) {
+    const h = document.createElement('span');
+    h.className = i ? 'sn-pop is-small' : 'sn-pop';
+    h.innerHTML = '<svg aria-hidden="true"><use href="#sn-heart"></use></svg>';
+    host.append(h);
+    const dx = (i / n - .55) * w * .78, dy = -w * (.2 + (i * 47 % 80) / 320), r = (i % 2 ? 1 : -1) * (10 + i * 4);
+    const move = i
+      ? [{ transform: 'translate(-50%,-50%) scale(.2)', opacity: 1 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1) rotate(${r}deg)`, opacity: 1, offset: .6 }, { transform: `translate(calc(-50% + ${dx * 1.15}px), calc(-50% + ${dy - w * .1}px)) scale(.7) rotate(${r}deg)`, opacity: 0 }]
+      : [{ transform: 'translate(-50%,-50%) scale(0) rotate(-16deg)', opacity: 1 }, { transform: 'translate(-50%,-50%) scale(1.22) rotate(4deg)', opacity: 1, offset: .24 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .38 }, { transform: 'translate(-50%,-50%) scale(1)', opacity: 1, offset: .72 }, { transform: 'translate(-50%,-74%) scale(.8)', opacity: 0 }];
+    h.animate(move, { duration: i ? 1050 + i * 45 : 950, delay: i ? 90 : 0, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' }).finished.then(() => h.remove());
+  }
+};
+const deck = $('.deck');
+if (deck) {
+  const cards = $$('.post', deck), n = cards.length;
+  let top = 0, busy = false, own = false;
+  const lay = () => cards.forEach((c, i) => { const d = (i - top + n) % n; c.dataset.d = d; c.inert = d > 0; });
+  const like = (c, on = true) => {
+    $('.post-like', c).setAttribute('aria-pressed', on);
+    if (on) hearts($('.post-photo', c));
+  };
+  /* 前の投稿は払った方へ抜け、束のいちばん後ろへ戻る */
+  const next = (x = -30, y = -620, from = 'none') => {
+    if (busy) return;
+    const c = cards[top];
+    top = (top + 1) % n;
+    c.style.transform = '';
+    if (calm) return lay();
+    busy = true; c.classList.add('is-leaving'); lay();
+    c.animate([{ transform: from === 'none' ? 'rotate(-3deg)' : from }, { transform: `translate(${x}px, ${y}px) rotate(${x > 0 ? 16 : -14}deg)` }], { duration: 480, easing: 'cubic-bezier(.5,0,.8,.5)' }).finished.then(() => {
+      c.classList.remove('is-leaving');
+      c.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420 });
+      $('.post-like', c).setAttribute('aria-pressed', false);
+      busy = false;
     });
   };
-  const on = b => b.getAttribute('aria-pressed') === 'true';
-  const hit = b => { b.classList.remove('is-hit'); void b.offsetWidth; b.classList.add('is-hit'); };
-  const count = () => {
-    const n = notes.filter(on).length;
-    say.firstChild.textContent = n ? `週${n}回` : 'お休みの週';
-    say.lastChild.textContent = n === 0 ? '花を押して、投稿を植えてみてください。' : n < 3 ? '少なめから、ゆっくり始める形です。' : n < 6 ? '続けやすいペースです。' : 'にぎやかです。続けられる量か、一緒に見直しましょう。';
-  };
-  notes.forEach(b => b.addEventListener('click', () => {
-    b.setAttribute('aria-pressed', !on(b)); count();
-    if (on(b)) { hit(b); ring(+b.dataset.r, +b.dataset.c); }
-  }));
-  const end = () => { cancelAnimationFrame(raf); score.classList.remove('is-playing'); play.setAttribute('aria-pressed', false); play.lastElementChild.textContent = '一週間を鳴らす'; };
-  play.addEventListener('click', () => {
-    if (play.getAttribute('aria-pressed') === 'true') return end();
-    ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
-    play.setAttribute('aria-pressed', true); play.lastElementChild.textContent = '止める';
-    score.classList.add('is-playing'); last = -1;
-    const t0 = performance.now(), LEN = 3600;
-    const f = t => {
-      const k = (t - t0) / LEN;
-      if (k >= 2) return end();
-      const u = k % 1, beat = Math.floor(k * 7 - .5);
-      sheet.style.setProperty('--t', u.toFixed(4));
-      if (beat !== last && beat >= 0) { last = beat; notes.filter(b => +b.dataset.c === beat % 7 && on(b)).forEach(b => { hit(b); ring(+b.dataset.r, beat % 7); }); }
-      raf = requestAnimationFrame(f);
-    };
-    raf = requestAnimationFrame(f);
+  let p0 = null, dx = 0, dy = 0;
+  deck.addEventListener('pointerenter', () => { own = true; });
+  deck.addEventListener('focusin', () => { own = true; });
+  $$('.post-like', deck).forEach(b => b.addEventListener('click', () => like(b.closest('.post'), b.getAttribute('aria-pressed') !== 'true')));
+  deck.addEventListener('pointerdown', e => {
+    own = true;
+    if (busy || e.target.closest('button')) return;
+    p0 = [e.clientX, e.clientY]; dx = dy = 0;
+    deck.setPointerCapture(e.pointerId);
   });
+  deck.addEventListener('pointermove', e => {
+    if (!p0) return;
+    dx = e.clientX - p0[0]; dy = e.clientY - p0[1];
+    if (Math.hypot(dx, dy) > 6) { cards[top].classList.add('is-held'); cards[top].style.transform = `translate(${dx}px, ${dy * .5}px) rotate(${-3 + dx * .05}deg)`; }
+  });
+  const drop = e => {
+    if (!p0) return;
+    p0 = null;
+    const c = cards[top], at = c.style.transform;
+    c.classList.remove('is-held');
+    if (e.type === 'pointerup' && Math.hypot(dx, dy) <= 6) {
+      const r = c.getBoundingClientRect();
+      if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) like(c);
+    } else if (e.type === 'pointerup' && Math.abs(dx) > 56) next(Math.sign(dx) * 720, dy, at);
+    else c.style.transform = '';
+  };
+  deck.addEventListener('pointerup', drop); deck.addEventListener('pointercancel', drop);
+  lay();
+  /* 触られるまでの見本: ハートがついて、次の投稿へ。2周したら止まる */
+  if (!calm) {
+    let step = 0, seen = true;
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(deck);
+    const id = setInterval(() => {
+      if (own || step >= n * 4) return clearInterval(id);
+      if (!seen || document.hidden) return;
+      step++ % 2 ? next() : like(cards[top]);
+    }, 1900);
+  }
+}
+
+/* ---------- SNS: 曜日を押すと、投稿がスマホの画面へ飛んで並ぶ ---------- */
+const week = $('.week');
+if (week) {
+  const days = $$('.day', week), cells = $$('.cell', week), say = $('.week-say');
+  const on = b => b.getAttribute('aria-pressed') === 'true';
+  const cellOf = b => cells.find(c => c.dataset.i === b.dataset.i);
+  const count = () => {
+    const n = days.filter(on).length;
+    say.firstChild.textContent = n ? `週${n}回` : 'お休みの週';
+    say.lastChild.textContent = n === 0 ? '曜日を押して、投稿を入れてみてください。' : n < 3 ? '少なめから、ゆっくり始める形です。' : n < 6 ? '続けやすいペースです。' : 'にぎやかです。続けられる量か、一緒に見直しましょう。';
+  };
+  const place = b => {
+    const cell = cellOf(b), old = new Map(cells.filter(c => !c.hidden).map(c => [c, c.getBoundingClientRect()]));
+    cell.hidden = !on(b);
+    if (calm) return;
+    old.forEach((r, c) => {
+      if (c.hidden) return;
+      const q = c.getBoundingClientRect(), x = r.left - q.left, y = r.top - q.top;
+      if (x || y) c.animate([{ transform: `translate(${x}px, ${y}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.22,.8,.24,1)' });
+    });
+    if (!on(b)) return;
+    const a = $('.pic', b).getBoundingClientRect(), z = cell.getBoundingClientRect(), fly = $('.pic', cell).cloneNode(true);
+    fly.classList.add('is-flying');
+    Object.assign(fly.style, { left: z.left + scrollX + 'px', top: z.top + scrollY + 'px', width: z.width + 'px', height: z.height + 'px' });
+    document.querySelector('main').append(fly);
+    const box = fly.offsetParent.getBoundingClientRect();
+    fly.style.left = z.left - box.left + 'px'; fly.style.top = z.top - box.top + 'px';
+    cell.classList.add('is-waiting');
+    const x = a.left - z.left, y = a.top - z.top, s = a.width / z.width;
+    fly.animate([
+      { transform: `translate(${x}px, ${y}px) scale(${s})` },
+      { transform: `translate(${x * .45}px, ${y * .45 - 70}px) scale(${Math.max(s, 1) * 1.12}) rotate(5deg)`, offset: .5 },
+      { transform: 'none' }
+    ], { duration: 720, easing: 'cubic-bezier(.4,.1,.2,1)' }).finished.then(() => {
+      fly.remove(); cell.classList.remove('is-waiting');
+      cell.animate([{ transform: 'scale(.9)' }, { transform: 'scale(1.06)', offset: .5 }, { transform: 'none' }], { duration: 340 });
+    });
+  };
+  days.forEach(b => b.addEventListener('click', () => { b.setAttribute('aria-pressed', !on(b)); count(); place(b); }));
   count();
+  /* 画面に入ったら、決めておいた4つが順に並ぶところを見せる */
+  if (!calm) {
+    const first = days.filter(on);
+    let touched = false;
+    first.forEach(b => { cellOf(b).hidden = true; });
+    week.addEventListener('pointerdown', () => { touched = true; }, { once: true });
+    once($('.profile', week), () => first.forEach((b, i) => setTimeout(() => { if (on(b)) place(b); }, touched ? 0 : 200 + i * 420)), '0px 0px -25% 0px');
+  }
 }
 
 /* ---------- ゲーム: 端末をめくって選ぶ ---------- */

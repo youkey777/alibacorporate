@@ -1,0 +1,173 @@
+/* SNS運用代行の絵と動き。実際の写真を「投稿」の形で見せる。
+   ホームの1枚・全ページの小さな絵・SNSの詳細ページで共通に使う */
+.sn-ic { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
+
+/* ---------- 投稿の1枚 ---------- */
+.post { container-type:inline-size; position:relative; width:var(--pw, 280px); border-radius:calc(var(--pw, 280px) * .07); background:#fff; color:#173a31; box-shadow:0 1px 2px #4d14241a, 0 22px 44px -18px #6b1c3566; }
+.post-top { display:flex; align-items:center; gap:3cqw; height:16cqw; padding:0 4.5cqw; font-size:max(9px, 4.7cqw); font-weight:500; line-height:1; letter-spacing:.02em; white-space:nowrap; }
+.post-top em { width:1.2cqw; height:1.2cqw; margin-left:auto; margin-right:3.4cqw; border-radius:50%; background:currentColor; box-shadow:-2.6cqw 0, 2.6cqw 0; }
+.face { flex:none; width:9.5cqw; aspect-ratio:1; border-radius:50%; background:#fff center / cover; box-shadow:0 0 0 .8cqw #fff, 0 0 0 1.5cqw #f0657f; }
+.face-lemon { background-image:url("./art23/social-still.webp"); background-size:460%; background-position:92% 76%; }
+.face-navy { background:#1d3767 url("./v3_base/images/brand/aliba_logo.png") center / 86% no-repeat; background-color:#fff; }
+.face-black { background-image:url("./v3_base/images/brand/saunacrown_logo.jpg"); }
+.post-photo { position:relative; aspect-ratio:4/5; }
+.post-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+.post-act { display:flex; align-items:center; gap:4.6cqw; height:16cqw; padding:0 4.5cqw; }
+.post-act > .sn-ic, .post-act button .sn-ic { display:block; width:7.6cqw; height:7.6cqw; }
+.post-act > :last-child { margin-left:auto; }
+
+/* ハート */
+.sn-pop { position:absolute; z-index:6; left:50%; top:50%; width:38%; aspect-ratio:1; pointer-events:none; }
+.sn-pop.is-small { left:50%; top:52%; width:12%; }
+.sn-pop svg { display:block; width:100%; height:100%; fill:#fff; filter:drop-shadow(0 5px 12px #4d142459); }
+.sn-pop.is-small svg { fill:#f2486a; stroke:#fff; stroke-width:1.4; filter:none; }
+
+/* ---------- 小さな絵（分類の行・ほかのしごと）: 角丸の写真とハート ---------- */
+.opus .shape-sns { position:relative; overflow:visible; mask:none; border-radius:0; }
+.opus .shape-sns img { position:absolute; inset:0; border-radius:27%; object-position:50% 34%; transform:none; }
+.opus .shape-sns::after {
+  content:""; position:absolute; right:-7%; bottom:-7%; width:42%; aspect-ratio:1; border-radius:50%; border:clamp(1.5px, .12em, 3px) solid #fff;
+  background:#f2486a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M12 20.600C5.300 15.900 2.400 12.200 2.400 8.500 2.400 5.500 4.700 3.300 7.500 3.300c1.900 0 3.500 1 4.500 2.600 1-1.600 2.600-2.600 4.500-2.600 2.800 0 5.100 2.200 5.100 5.200 0 3.700-2.900 7.400-9.600 12.100z'/%3E%3C/svg%3E") 50% 56% / 58% no-repeat;
+}
+
+/* ---------- 詳細の冒頭: 投稿の束 ---------- */
+.oh-sns .oh-field { background:var(--field); container-type:size; }
+.oh-posts { position:absolute; left:0; top:0; bottom:0; width:56%; }
+.deck { --pw:min(56cqh, 27cqw); position:absolute; left:52%; top:50%; width:var(--pw); height:calc(var(--pw) * 1.57); translate:-50% -50%; touch-action:pan-y; cursor:grab; user-select:none; -webkit-user-select:none; }
+.deck:active { cursor:grabbing; }
+.deck .post { position:absolute; inset:0 auto auto 0; transition:transform .7s cubic-bezier(.3, 1.35, .45, 1); will-change:transform; }
+.deck .post[data-d="0"] { z-index:3; transform:rotate(-3deg); }
+.deck .post[data-d="1"] { z-index:2; transform:translate(33%, 1%) rotate(7deg) scale(.88); }
+.deck .post[data-d="2"] { z-index:1; transform:translate(-32%, 2%) rotate(-11deg) scale(.84); }
+.deck .post.is-leaving { z-index:5; }
+.deck .post.is-held { transition:none; }
+.deck .post:nth-child(2) img { object-position:36% 50%; }
+.deck .post:nth-child(3) img { object-position:32% 50%; }
+.js .oh-posts { animation:posts-in 1s var(--ease) both; }
+@keyframes posts-in { from { transform:translateY(9%); opacity:0; } }
+.opus main .post-like { display:grid; place-items:center; width:44px; height:44px; margin:-10px calc(3.8cqw - 22px); color:inherit; }
+.post-like .sn-ic { transition:fill .2s, stroke .2s, scale .45s cubic-bezier(.3, 2.2, .5, 1); }
+.post-like:hover .sn-ic { scale:1.14; }
+.post-like[aria-pressed=true] .sn-ic { fill:#f2486a; stroke:#f2486a; scale:1.1; }
+
+/* ---------- 写真の寄り方（--x --y は写真の中の中心、--z は倍率） ---------- */
+.pic { position:relative; display:block; aspect-ratio:4/5; overflow:hidden; container-type:inline-size; background:#a9cfdf; }
+.pic img { position:absolute; max-width:none; width:calc(var(--z) * 100%); height:calc(var(--z) * 100%); left:clamp((1 - var(--z)) * 100%, (.5 - var(--x) * var(--z)) * 100%, 0%); top:clamp((1 - var(--z)) * 100%, (.5 - var(--y) * var(--z)) * 100%, 0%); }
+.pic-say1 { background:#ffd84d; }
+.pic-say2 { background:#1f5f86; }
+.opus main .pic b { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font-size:14cqw; font-weight:500; line-height:1.55; letter-spacing:.02em; color:#173a31; white-space:nowrap; }
+.opus main .pic-say2 b { color:#fff; font-size:18cqw; }
+.pic-play { position:absolute; left:50%; top:50%; width:38%; translate:-50% -50%; padding:7%; box-sizing:border-box; border-radius:50%; background:#fff; fill:#173a31; }
+
+/* ---------- 支えの3つ: 予定・撮る・見直す ---------- */
+.trio { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(24px, 3.4vw, 48px); }
+.fig { position:relative; aspect-ratio:1/.92; margin-bottom:28px; overflow:hidden; border-radius:28px; background:var(--tint); container-type:inline-size; }
+.trio h3 { font-size:clamp(21px, 1.9vw, 27px); line-height:1.5; margin-bottom:8px; }
+.cal { position:absolute; inset:9cqw 9cqw auto; padding:4cqw 4cqw 5cqw; border-radius:4cqw; background:#fff; box-shadow:0 20px 36px -22px #6b1c3580; }
+.cal p, .cal > div { display:grid; grid-template-columns:repeat(7, 1fr); gap:1.4cqw; }
+.cal p { margin-bottom:2cqw; line-height:1.4; }
+.cal b { font-size:max(10px, 3.4cqw); font-weight:500; text-align:center; letter-spacing:0; }
+.cal i { display:block; aspect-ratio:4/5; border-radius:1.6cqw; background:#f8edef; font-style:normal; }
+.cal .pic { border-radius:1.6cqw; }
+.js .cal .pic { transition:scale .6s cubic-bezier(.3, 1.7, .5, 1), opacity .25s; }
+.js .fig-plan:not(.is-on) .pic { scale:.2; opacity:0; }
+.cal i:nth-child(5) .pic { transition-delay:.12s; } .cal i:nth-child(9) .pic { transition-delay:.24s; } .cal i:nth-child(11) .pic { transition-delay:.36s; }
+.cal i:nth-child(14) .pic { transition-delay:.48s; } .cal i:nth-child(17) .pic { transition-delay:.6s; } .cal i:nth-child(20) .pic { transition-delay:.72s; }
+.cal i:nth-child(23) .pic { transition-delay:.84s; } .cal i:nth-child(26) .pic { transition-delay:.96s; }
+
+/* 1枚の写真から、投稿・正方形・横長の動画へ切り出す */
+.fig-make img { width:100%; height:100%; object-fit:cover; object-position:50% 46%; }
+.crop { position:absolute; left:50%; top:50%; width:56%; height:76%; translate:-50% -50%; border:1.5px solid #fff; box-shadow:0 0 0 100cqw #0f33456b; }
+.fig-make.is-on .crop { animation:crop 9s cubic-bezier(.6, 0, .2, 1) infinite; }
+@keyframes crop {
+  0%, 24% { left:50%; top:50%; width:56%; height:76%; }
+  34%, 57% { left:47%; top:42%; width:58%; height:63%; }
+  67%, 90% { left:52%; top:56%; width:82%; height:50%; }
+  100% { left:50%; top:50%; width:56%; height:76%; }
+}
+.crop i { position:absolute; width:22px; height:22px; border:solid #fff; border-width:4px 0 0 4px; }
+.crop i:nth-child(1) { left:-4px; top:-4px; }
+.crop i:nth-child(2) { right:-4px; top:-4px; rotate:90deg; }
+.crop i:nth-child(3) { right:-4px; bottom:-4px; rotate:180deg; }
+.crop i:nth-child(4) { left:-4px; bottom:-4px; rotate:270deg; }
+
+/* 反応のよかった順に並べて見比べる */
+.fig-look ol { position:absolute; inset:0; display:grid; align-content:center; gap:4.4cqw; margin:0; padding:0 9cqw; list-style:none; }
+.fig-look li { display:grid; grid-template-columns:16.5cqw 1fr; align-items:center; gap:4.5cqw; }
+.fig-look .pic { border-radius:3cqw; box-shadow:0 10px 18px -10px #6b1c3580; }
+.fig-look li span:last-child { display:flex; align-items:center; gap:2.6cqw; }
+.fig-look li i { height:6.4cqw; width:calc(var(--v) * 74%); border-radius:4cqw; background:#f4a9b8; }
+.fig-look li:first-child i { background:#f2486a; }
+.fig-look .sn-ic { flex:none; width:8cqw; height:8cqw; color:#f2486a; fill:#f2486a; }
+.fig-look li:not(:first-child) .sn-ic { color:#f4a9b8; fill:#f4a9b8; }
+.js .fig-look li i { transition:width 1.3s calc(var(--i) * .16s + .2s) var(--ease); }
+.js .fig-look:not(.is-on) li i { width:0; }
+
+/* ---------- 一週間の投稿 ---------- */
+.o-week { background:var(--tint); }
+.week { display:grid; grid-template-columns:minmax(0, 1fr) 286px; gap:clamp(40px, 7vw, 104px); align-items:center; }
+.week h2 { font-size:clamp(30px, 3.7vw, 50px); line-height:1.45; }
+.week-lead { margin-top:14px; max-width:34em; }
+.days { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:clamp(8px, 1vw, 14px); margin-top:clamp(32px, 4vw, 52px); }
+.opus main .day { display:grid; gap:8px; justify-items:stretch; text-align:center; line-height:1.4; }
+.day b { color:var(--ink-g); font-size:17px; font-weight:500; }
+.day small { font-size:14px; letter-spacing:0; transition:opacity .3s; }
+.slot { position:relative; display:block; border-radius:14px; border:1.5px dashed #dc9aa8; transition:border-color .3s, background .3s; }
+.slot::before { content:""; position:absolute; left:50%; top:50%; width:20px; height:20px; translate:-50% -50%; background:linear-gradient(#c8667b 0 0) 50% / 100% 2px no-repeat, linear-gradient(#c8667b 0 0) 50% / 2px 100% no-repeat; transition:rotate .4s var(--ease); }
+.day:hover .slot::before { rotate:90deg; }
+.day:hover .slot { background:#fff; }
+.day .pic { margin:-1.5px; border-radius:14px; transition:scale .5s cubic-bezier(.3, 1.6, .5, 1), opacity .22s, box-shadow .3s; box-shadow:0 14px 22px -14px #6b1c3599; }
+.day[aria-pressed=true] .slot { border-color:transparent; }
+.day[aria-pressed=true]:hover .pic { scale:1.05; }
+.day[aria-pressed=false] .pic { scale:.5; opacity:0; }
+.day[aria-pressed=false] small { opacity:.72; }
+.week-say { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; margin-top:30px; }
+.week-say b { color:var(--ink-g); font-size:26px; font-weight:500; line-height:1.5; }
+.profile { padding:9px; border-radius:42px; background:#173a31; box-shadow:0 40px 60px -34px #6b1c3599; }
+.profile-in { overflow:hidden; border-radius:34px; background:#fff; }
+.profile-top { container-type:inline-size; display:flex; align-items:center; gap:16px; padding:34px 20px 22px; }
+.profile-top .face { width:58px; box-shadow:0 0 0 3px #fff, 0 0 0 5px #f0657f; }
+.profile-top b { display:block; color:var(--ink-g); font-size:17px; font-weight:500; line-height:1.5; }
+.profile-top span { display:block; width:112px; height:6px; margin-top:7px; border-radius:6px; background:#f3dfe3; }
+.profile-top span:last-child { width:74px; }
+/* まだ投稿の無い所は、うすい升目で見せる */
+.cells { display:grid; grid-template-columns:repeat(3, 1fr); gap:2px; align-content:start; aspect-ratio:12/15.1; background:linear-gradient(#fff 0 0) 33.33% 0 / 2px 100% no-repeat, linear-gradient(#fff 0 0) 66.66% 0 / 2px 100% no-repeat, linear-gradient(#fff 0 0) 0 33.33% / 100% 2px no-repeat, linear-gradient(#fff 0 0) 0 66.66% / 100% 2px no-repeat, #fbeff1; }
+.cell[hidden] { display:none; }
+.cell.is-waiting .pic { visibility:hidden; }
+.opus main { position:relative; }
+.is-flying { position:absolute !important; z-index:30; border-radius:6px; pointer-events:none; transform-origin:0 0; box-shadow:0 22px 34px -14px #6b1c3599; }
+
+.op-sns .o-give { background:var(--tint); }
+.o-week .o-give { background:#fff; }
+.op-sns .o-give li::before { top:.34em; width:20px; height:20px; border-radius:0; background:#f2486a; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 20.600C5.300 15.900 2.400 12.200 2.400 8.500 2.400 5.500 4.700 3.300 7.500 3.300c1.900 0 3.500 1 4.500 2.600 1-1.600 2.600-2.600 4.500-2.600 2.800 0 5.100 2.200 5.100 5.200 0 3.700-2.900 7.400-9.600 12.100z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.op-sns .o-flow--sns { padding-top:clamp(88px, 10vw, 156px); }
+.op-sns .cta-post { width:auto; justify-self:center; rotate:4deg; }
+.cta-post .post { --pw:min(258px, 60vw); }
+
+@media (min-width:768px) and (max-width:1023px) {
+  .oh-posts { width:50%; }
+  .deck { --pw:min(40cqh, 27cqw); left:49%; }
+  .week { grid-template-columns:1fr; justify-items:center; }
+  .week-plan { width:100%; }
+}
+@media (max-width:767px) {
+  .oh-sns .oh-field { container-type:inline-size; }
+  .oh-posts { position:relative; order:2; width:auto; height:auto; padding:30px 0 34px; }
+  .deck { --pw:min(56cqw, 300px); position:relative; left:auto; top:auto; margin-inline:auto; translate:none; }
+  .deck .post[data-d="1"] { transform:translate(26%, 1%) rotate(7deg) scale(.88); }
+  .deck .post[data-d="2"] { transform:translate(-26%, 2%) rotate(-10deg) scale(.84); }
+  .trio { grid-template-columns:1fr; gap:56px; }
+  .fig { margin-bottom:22px; aspect-ratio:1/.86; border-radius:24px; }
+  .week { grid-template-columns:minmax(0, 1fr); gap:34px; }
+  .days { gap:5px; margin-inline:-6px; }
+  .day b { font-size:15px; }
+  .day small { font-size:12px; }
+  .slot, .day .pic { border-radius:8px; }
+  .slot::before { width:14px; height:14px; }
+  .week-say { margin-top:20px; }
+  .profile { width:262px; margin-inline:auto; }
+  .profile-top { padding:24px 16px 18px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .fig-make .crop { animation:none !important; }
+}
