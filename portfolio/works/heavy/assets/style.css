@@ -1,0 +1,2328 @@
+/* 広い画面の倍率。字と部品を一緒に大きくする（1800px未満は1のまま＝見え方は変わらない） */
+:root { --wk: 1; }
+@media (min-width: 1800px) and (min-height: 700px) { :root { --wk: 1.12; } }
+@media (min-width: 2300px) and (min-height: 1000px) { :root { --wk: 1.3; } }
+@media (min-width: 3000px) and (min-height: 1080px) { :root { --wk: 1.42; } }
+/* 千貫揚重
+   朱＝現場（鉄骨のさび止めの色）と、進むボタン
+   紺＝重い物と、文字
+   白＝床と、線（ここに置く、という場所） */
+@font-face {
+  font-family: Futo;
+  src: url(futo.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Hon;
+  src: url(hon.woff2) format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Hon;
+  src: url(honb.woff2) format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --shu: #dc2e12;
+  --kon: #0b1736;
+  --shiro: #fff;
+  /* 余白: 左右／章の上下／見出しの下 */
+  --side: clamp(calc(16px * var(--wk)), 3vw, calc(56px * var(--wk)));
+  --sec: clamp(calc(88px * var(--wk)), 11vw, calc(176px * var(--wk)));
+  --under: clamp(calc(32px * var(--wk)), 4.4vw, calc(72px * var(--wk)));
+  /* 字の大きさは5つだけ */
+  --t-big: clamp(calc(37px * var(--wk)), 7vw, calc(116px * var(--wk)));
+  --t-mid: clamp(calc(24px * var(--wk)), 2.5vw, calc(38px * var(--wk)));
+  --t-body: calc(17px * var(--wk));
+  --t-small: calc(15px * var(--wk));
+  --rail: calc(30px * var(--wk));
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  background: var(--shu);
+  scroll-padding-top: calc(88px * var(--wk));
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 400 var(--t-body)/1.9 Hon, "BIZ UDPGothic", "Yu Gothic", sans-serif;
+  font-feature-settings: "palt";
+  color: var(--kon);
+  background: var(--shiro);
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Futo, sans-serif;
+  font-weight: 400;
+}
+
+h2 {
+  font-size: var(--t-big);
+  line-height: 1.22;
+  margin-bottom: var(--under);
+}
+
+h3 {
+  font-size: var(--t-mid);
+  line-height: 1.35;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol,
+dl,
+dd {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+small {
+  font-size: var(--t-small);
+  font-weight: 400;
+}
+
+section {
+  position: relative;
+  overflow-x: clip;
+}
+
+:focus-visible {
+  outline: 4px solid var(--kon);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--shiro);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  top: calc(-80px * var(--wk));
+  left: 0;
+  z-index: 60;
+  padding: calc(12px * var(--wk)) calc(20px * var(--wk));
+  background: var(--shiro);
+}
+
+.skip:focus {
+  top: 0;
+}
+
+@media (min-width: 761px) {
+  .sp {
+    display: none;
+  }
+}
+
+/* いちばん上の細い帯（走行レール） */
+.rail {
+  height: var(--rail);
+  padding: 0 var(--side);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--kon);
+  color: var(--shiro);
+  font-size: calc(14px * var(--wk));
+  line-height: 1;
+}
+
+.rail a {
+  padding: calc(8px * var(--wk)) 0;
+  text-underline-offset: calc(4px * var(--wk));
+}
+
+/* ボタンは四角い鉄の板。押すと2ミリ沈む */
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 0;
+  padding: calc(19px * var(--wk)) calc(40px * var(--wk)) calc(18px * var(--wk));
+  background: var(--shu);
+  color: var(--shiro);
+  font: 700 calc(18px * var(--wk))/1.4 Hon, sans-serif;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--kon);
+  transition: translate 0.18s, box-shadow 0.18s;
+}
+
+.btn:hover {
+  translate: 0 2px;
+  box-shadow: 0 3px 0 var(--kon);
+}
+
+.btn:active {
+  translate: 0 calc(5px * var(--wk));
+  box-shadow: 0 0 0 var(--kon);
+}
+
+.more {
+  display: inline-block;
+  padding: calc(10px * var(--wk)) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 calc(18px * var(--wk))/1.5 Hon, sans-serif;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: calc(8px * var(--wk));
+  cursor: pointer;
+}
+
+.more:hover {
+  text-underline-offset: calc(4px * var(--wk));
+}
+
+.fine {
+  font-size: var(--t-small);
+}
+
+.logo {
+  font: 400 calc(25px * var(--wk))/1 Futo, sans-serif;
+  text-decoration: none;
+}
+
+/* ───── 表紙 ───── */
+.hero {
+  height: calc(100svh - var(--rail));
+  min-height: calc(560px * var(--wk));
+  background: var(--shu);
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.floor,
+.girder {
+  fill: var(--shiro);
+}
+
+.loads {
+  fill: var(--kon);
+}
+
+.wires path {
+  fill: none;
+  stroke: var(--shiro);
+  stroke-width: 3;
+}
+
+.lugs path {
+  fill: none;
+  stroke: var(--shiro);
+  stroke-width: 4;
+}
+
+.marks path {
+  stroke: var(--shu);
+  stroke-width: 3;
+}
+
+.beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(66px * var(--wk));
+  z-index: 2;
+  padding: 0 var(--side);
+  display: flex;
+  align-items: center;
+}
+
+.beam .logo,
+.bar .logo {
+  margin-right: auto;
+}
+
+.beam nav,
+.bar nav {
+  display: flex;
+  gap: clamp(calc(20px * var(--wk)), 2.6vw, calc(44px * var(--wk)));
+}
+
+.beam nav a,
+.bar nav a {
+  padding: calc(8px * var(--wk)) 0;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.beam nav a:hover,
+.bar nav a:hover,
+nav [aria-current] {
+  text-decoration: underline !important;
+  text-decoration-thickness: 3px !important;
+  text-underline-offset: calc(7px * var(--wk));
+}
+
+.beam nav .ent,
+.bar nav .ent {
+  color: var(--shu);
+}
+
+.mb {
+  display: none;
+  padding: calc(10px * var(--wk)) 0 calc(10px * var(--wk)) calc(16px * var(--wk));
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 calc(17px * var(--wk))/1.4 Hon, sans-serif;
+  cursor: pointer;
+}
+
+.ground {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: max(calc(214px * var(--wk)), calc(max(calc(17px * var(--wk)), min(1.5vw, calc(26px * var(--wk)))) * 1.6 + min(4.7vw, 9.4vh, calc(92px * var(--wk))) * 1.4 + calc(78px * var(--wk))));
+  padding: calc(32px * var(--wk)) var(--side) 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  align-items: center;
+}
+
+.floor-line {
+  grid-column: 1 / -1;
+  margin-bottom: calc(14px * var(--wk));
+  font-size: max(calc(17px * var(--wk)), min(1.5vw, calc(26px * var(--wk))));
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.floor-line .ln {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.say {
+  font: 400 min(4.7vw, 9.4vh, calc(92px * var(--wk)))/1.25 Futo, sans-serif;
+  white-space: nowrap;
+}
+
+.ji {
+  display: inline-block;
+}
+
+.reading {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  color: var(--shiro);
+  font: 1em/1 Futo, sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.reading b {
+  display: block;
+  font-weight: 400;
+}
+
+.reading span {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.55em;
+}
+
+/* 押しボタン。梁から下がっている */
+.pend {
+  position: absolute;
+  top: calc(66px * var(--wk));
+  right: var(--side);
+  z-index: 3;
+  padding-top: calc(40px * var(--wk));
+}
+
+.pend::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 3px);
+  width: calc(6px * var(--wk));
+  height: calc(40px * var(--wk));
+  background: var(--shiro);
+}
+
+.pend button {
+  display: block;
+  width: calc(54px * var(--wk));
+  height: calc(54px * var(--wk));
+  border: 5px solid var(--shiro);
+  border-radius: 0;
+  padding: 0;
+  background: var(--kon);
+  color: var(--shiro);
+  font: 400 calc(22px * var(--wk))/1 Futo, sans-serif;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pend button + button {
+  border-top: 0;
+  height: calc(49px * var(--wk));
+}
+
+.pend i {
+  display: block;
+  font-style: normal;
+}
+
+.pend .on {
+  background: var(--shu);
+}
+
+.tall .pend {
+  top: auto;
+  right: calc(var(--side) + calc(190px * var(--wk)));
+  bottom: calc(54px * var(--wk));
+  padding: 0;
+  display: flex;
+}
+
+.tall .pend::before {
+  display: none;
+}
+
+.tall .pend button,
+.tall .pend button + button {
+  width: calc(58px * var(--wk));
+  height: calc(58px * var(--wk));
+  border: 3px solid var(--kon);
+  background: var(--shiro);
+  color: var(--kon);
+}
+
+.tall .pend button + button {
+  margin-left: -3px;
+}
+
+.tall .pend button.on {
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+.hero-sub {
+  height: min(78svh, calc(760px * var(--wk)));
+  min-height: calc(520px * var(--wk));
+}
+
+.hero-sub .ground {
+  height: calc(max(calc(17px * var(--wk)), min(1.5vw, calc(26px * var(--wk)))) * 1.6 + min(4.7vw, 9.4vh, calc(92px * var(--wk))) * 1.4 + calc(70px * var(--wk)));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-sub .floor-line {
+  margin: calc(8px * var(--wk)) 0 0;
+}
+
+.hero-end {
+  height: min(100svh, calc(900px * var(--wk)));
+}
+
+.hero-end .beam {
+  height: calc(22px * var(--wk));
+}
+
+.p-terms .hero-sub .reading {
+  display: none;
+}
+
+.nojs .stage,
+.nojs .reading,
+.nojs .pend {
+  display: none;
+}
+
+.nojs .hero .sr {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  white-space: normal;
+  padding: calc(100px * var(--wk)) var(--side) 0;
+  font: 400 12vw/1.2 Futo, sans-serif;
+}
+
+.nojs .beam,
+.nojs .ground {
+  background: var(--shiro);
+}
+
+/* 送ったあとに出る帯 */
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  height: calc(62px * var(--wk));
+  padding: 0 var(--side);
+  display: flex;
+  align-items: center;
+  background: var(--shiro);
+  border-bottom: 3px solid var(--kon);
+  transform: translateY(-70px);
+  visibility: hidden;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1), visibility 0s 0.45s;
+}
+
+.bar.show {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+/* ───── すき間を見る4人 ───── */
+.look {
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+.look img {
+  width: 100%;
+  height: min(62.5vw, 96vh);
+  object-fit: cover;
+  object-position: 0 70%;
+}
+
+.look h2 {
+  position: absolute;
+  top: clamp(calc(90px * var(--wk)), 9vw, calc(170px * var(--wk)));
+  left: 60%;
+  margin: 0;
+}
+
+.look-text {
+  padding: clamp(calc(48px * var(--wk)), 5.5vw, calc(96px * var(--wk))) var(--side) clamp(calc(64px * var(--wk)), 7vw, calc(120px * var(--wk)));
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(calc(32px * var(--wk)), 5vw, calc(96px * var(--wk)));
+  font-size: clamp(calc(17px * var(--wk)), 1.5vw, calc(22px * var(--wk)));
+}
+
+.look-text p {
+  max-width: 30em;
+}
+
+/* ───── 運ぶ物 ───── */
+.cargo {
+  padding: var(--sec) var(--side) calc(var(--sec) * 0.8);
+}
+
+.cargo-rig {
+  position: relative;
+  margin: 0 calc(var(--side) * -1);
+}
+
+.cargo-stage {
+  width: 100%;
+  height: clamp(calc(560px * var(--wk)), 47vw, calc(800px * var(--wk)));
+  overflow: hidden;
+}
+
+/* 名札は、床に書いてある。字の大きさは重さの立方根に合わせてある */
+.cargo-tabs button {
+  position: absolute;
+  bottom: 0;
+  height: calc(124px * var(--wk));
+  border: 0;
+  padding: 0 calc(10px * var(--wk)) calc(20px * var(--wk));
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  background: none;
+  color: var(--shiro);
+  font: 400 calc(var(--k) * min(0.94vw, calc(17px * var(--wk))))/1.1 Futo, sans-serif;
+  white-space: nowrap;
+  text-align: center;
+  cursor: pointer;
+}
+
+.cargo-tabs button:nth-child(1) {
+  --k: 1.44;
+}
+
+.cargo-tabs button:nth-child(2) {
+  --k: 1.91;
+}
+
+.cargo-tabs button:nth-child(3) {
+  --k: 2.22;
+}
+
+.cargo-tabs button:nth-child(4) {
+  --k: 3.17;
+}
+
+.cargo-tabs button:nth-child(5) {
+  --k: 3.87;
+}
+
+.cargo-tabs small {
+  display: block;
+  margin-top: calc(8px * var(--wk));
+  font: 700 calc(17px * var(--wk))/1 Hon, sans-serif;
+}
+
+.cargo-tabs button:hover,
+.cargo-tabs [aria-selected="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+  text-underline-offset: 0.18em;
+}
+
+.cargo-tabs [aria-selected="true"] {
+  color: var(--kon);
+  text-decoration: none;
+}
+
+.cargo-tabs [aria-selected="true"] small {
+  color: var(--shiro);
+}
+
+.c-beam {
+  fill: var(--shu);
+}
+
+.c-floor {
+  fill: var(--shu);
+}
+
+.c-wire path {
+  fill: none;
+  stroke: var(--kon);
+  stroke-width: 2.5;
+}
+
+.c-load,
+.c-person {
+  fill: var(--kon);
+}
+
+.ln {
+  fill: none;
+  stroke: var(--shiro);
+}
+
+.hole {
+  fill: var(--shiro);
+}
+
+.cargo-info {
+  margin-top: calc(44px * var(--wk));
+  display: grid;
+  grid-template-columns: 21vw 1.25fr 1.1fr 1.35fr;
+  gap: calc(36px * var(--wk)) 3.4vw;
+}
+
+.ton {
+  white-space: nowrap;
+  font: 400 calc(32px * var(--wk))/1 Futo, sans-serif;
+}
+
+.ton b {
+  margin-right: 0.06em;
+  font-size: clamp(calc(110px * var(--wk)), 10.4vw, calc(176px * var(--wk)));
+  font-weight: 400;
+  line-height: 0.92;
+}
+
+.kei p {
+  margin-bottom: calc(12px * var(--wk));
+}
+
+.kei p {
+  font-weight: 700;
+}
+
+
+
+.cars svg {
+  width: 100%;
+  height: auto;
+}
+
+.cars path {
+  fill: var(--kon);
+}
+
+.cargo-info dl {
+  border-top: 3px solid var(--kon);
+}
+
+.cargo-info dl div {
+  display: grid;
+  grid-template-columns: 6em 1fr;
+  padding: calc(7px * var(--wk)) 0;
+  border-bottom: 1px solid var(--kon);
+  line-height: 1.6;
+}
+
+.cargo-info dt {
+  font-weight: 700;
+}
+
+.note {
+  min-height: 5.7em;
+  margin: -0.45em 0 calc(20px * var(--wk));
+}
+
+.cargo .fine {
+  margin-top: calc(40px * var(--wk));
+}
+
+/* ───── 一日 ───── */
+.day {
+  padding: var(--sec) var(--side);
+  display: grid;
+  grid-template-columns: 38% calc(80px * var(--wk)) 1fr;
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+.day-head {
+  align-self: start;
+  position: sticky;
+  top: calc(110px * var(--wk));
+}
+
+.day-head h2 {
+  font-size: clamp(calc(40px * var(--wk)), 5.6vw, calc(92px * var(--wk)));
+}
+
+.day-head p {
+  max-width: 24em;
+  margin-bottom: calc(20px * var(--wk));
+}
+
+.plumb {
+  position: absolute;
+  top: 0;
+  left: calc(var(--side) + (100% - var(--side) * 2) * 0.38);
+  width: calc(80px * var(--wk));
+  height: 100%;
+  overflow: visible;
+}
+
+.plumb > path {
+  fill: none;
+  stroke: var(--shiro);
+  stroke-width: 2;
+}
+
+.plumb g {
+  fill: var(--shu);
+}
+
+.hours {
+  grid-column: 3;
+  padding-left: 2vw;
+}
+
+.hour {
+  display: grid;
+  grid-template-columns: 19vw 1fr;
+  font-size: clamp(calc(17px * var(--wk)), 1.3vw, calc(19px * var(--wk)));
+  padding: calc(34px * var(--wk)) 0 calc(40px * var(--wk));
+}
+
+.hour > b {
+  font: 400 clamp(calc(44px * var(--wk)), 5vw, calc(84px * var(--wk)))/1 Futo, sans-serif;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.hour.now > b {
+  color: #ff5a3c;
+}
+
+.hour h3 {
+  margin: 0.2em 0 0.4em;
+}
+
+.hour p {
+  max-width: 24em;
+}
+
+/* ───── 道具 ───── */
+.tools {
+  padding: var(--sec) var(--side) calc(var(--sec) * 0.8);
+  background: var(--shu);
+  color: var(--shiro);
+}
+
+.tools h2 {
+  margin-bottom: calc(var(--under) * 0.8);
+}
+
+.tools ul {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  border-top: 12px solid var(--shiro);
+}
+
+.tool {
+  padding: 0 calc(10px * var(--wk));
+  touch-action: pan-y;
+}
+
+.swing {
+  padding-top: var(--len);
+  position: relative;
+  transform-origin: 50% 0;
+}
+
+.swing::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  height: calc(var(--len) + calc(8px * var(--wk)));
+  background: var(--shiro);
+}
+
+.swing svg {
+  position: relative;
+  width: 100%;
+  overflow: visible;
+  fill: var(--kon);
+}
+
+.swing .w {
+  fill: var(--shiro);
+}
+
+.swing .st {
+  fill: none;
+  stroke: var(--kon);
+}
+
+.swing .w-st {
+  stroke: var(--shiro);
+}
+
+.swing .cut {
+  fill: var(--shu);
+}
+
+.swing .cutln {
+  fill: none;
+  stroke: var(--shu);
+  stroke-width: 6;
+}
+
+.tool h3 {
+  margin: calc(6px * var(--wk)) 0 calc(8px * var(--wk));
+  font-size: clamp(calc(20px * var(--wk)), 1.6vw, calc(25px * var(--wk)));
+}
+
+.tool p {
+  font-size: calc(17px * var(--wk));
+  line-height: 1.75;
+}
+
+.tools .fine {
+  margin-top: calc(48px * var(--wk));
+}
+
+/* ───── 表 ───── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: calc(20px * var(--wk)) calc(20px * var(--wk)) calc(19px * var(--wk)) 0;
+  border-bottom: 1px solid var(--kon);
+  vertical-align: top;
+}
+
+tbody tr:first-child > * {
+  border-top: 3px solid var(--kon);
+}
+
+th {
+  width: 9em;
+  font-weight: 700;
+}
+
+.pact {
+  padding: var(--sec) var(--side) calc(var(--sec) * 0.7);
+}
+
+.pact table {
+  margin-bottom: calc(28px * var(--wk));
+}
+
+.pact td,
+.pact th {
+  font-size: clamp(calc(17px * var(--wk)), 1.45vw, calc(21px * var(--wk)));
+  padding: calc(26px * var(--wk)) calc(20px * var(--wk)) calc(24px * var(--wk)) 0;
+  vertical-align: baseline;
+}
+
+.pact th {
+  width: 22%;
+}
+
+.pact td b {
+  margin-right: 0.12em;
+  font: 400 clamp(calc(34px * var(--wk)), 3.6vw, calc(56px * var(--wk)))/1 Futo, sans-serif;
+}
+
+/* ───── 募集 ───── */
+.jobs {
+  padding: calc(var(--sec) * 0.7) 0 0;
+}
+
+.jobs h2 {
+  padding: 0 var(--side);
+}
+
+.jobs li {
+  border-top: 3px solid var(--kon);
+}
+
+.jobs li a {
+  position: relative;
+  padding: clamp(calc(28px * var(--wk)), 3.4vw, calc(52px * var(--wk))) var(--side);
+  display: grid;
+  grid-template-columns: 58% 1fr;
+  align-items: center;
+  text-decoration: none;
+  isolation: isolate;
+}
+
+.jobs li a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--kon);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.jobs li a > * {
+  transition: color 0.2s, translate 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+.jobs li b {
+  font: 400 clamp(calc(38px * var(--wk)), 7vw, calc(116px * var(--wk)))/1.1 Futo, sans-serif;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .jobs li a:hover::before {
+    transform: none;
+  }
+
+  .jobs li a:hover > * {
+    color: var(--shiro);
+    translate: 0 calc(6px * var(--wk));
+  }
+}
+
+/* ───── 仕事のページ ───── */
+.steps {
+  padding: var(--sec) var(--side);
+}
+
+.steps ol {
+  display: grid;
+  grid-template-columns: 1.5fr 1.3fr 1.1fr 0.95fr 0.95fr;
+  gap: 0 2vw;
+}
+
+/* 床に近づくように、日がたつほど低い所から始まる */
+.steps li {
+  border-top: 12px solid var(--kon);
+}
+
+.steps li:nth-child(2) {
+  margin-top: calc(54px * var(--wk));
+}
+
+.steps li:nth-child(3) {
+  margin-top: calc(108px * var(--wk));
+}
+
+.steps li:nth-child(4) {
+  margin-top: calc(162px * var(--wk));
+}
+
+.steps li:nth-child(5) {
+  margin-top: calc(216px * var(--wk));
+  border-color: var(--shu);
+}
+
+.steps b {
+  display: block;
+  margin: calc(18px * var(--wk)) 0 calc(22px * var(--wk));
+  font: 400 clamp(calc(40px * var(--wk)), 4.4vw, calc(76px * var(--wk)))/1 Futo, sans-serif;
+  white-space: nowrap;
+}
+
+.steps b small {
+  font: 700 calc(18px * var(--wk))/1 Hon, sans-serif;
+  margin-left: 0.3em;
+}
+
+.steps li:nth-child(1) b {
+  font-size: clamp(calc(70px * var(--wk)), 8.4vw, calc(140px * var(--wk)));
+}
+
+.steps li:nth-child(2) b {
+  font-size: clamp(calc(58px * var(--wk)), 6.6vw, calc(112px * var(--wk)));
+}
+
+.steps h3 {
+  margin-bottom: calc(10px * var(--wk));
+}
+
+.corner {
+  padding: var(--sec) var(--side);
+  display: grid;
+  grid-template-columns: 38% 1fr;
+  gap: 5vw;
+  align-items: center;
+  background: var(--shu);
+  color: var(--shiro);
+}
+
+.corner h2 {
+  font-size: clamp(calc(37px * var(--wk)), 5vw, calc(84px * var(--wk)));
+}
+
+.corner svg {
+  width: 100%;
+}
+
+.corner .wall {
+  fill: var(--kon);
+}
+
+.corner .ghost path {
+  fill: none;
+  stroke: var(--shiro);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+}
+
+.corner .mac {
+  fill: var(--shiro);
+}
+
+.corner .gap {
+  fill: none;
+  stroke: var(--kon);
+  stroke-width: 7;
+}
+
+.gapnum {
+  margin: calc(28px * var(--wk)) 0 calc(20px * var(--wk));
+  font-weight: 700;
+}
+
+.gapnum span {
+  display: block;
+  font: 400 calc(32px * var(--wk))/1 Futo, sans-serif;
+}
+
+.gapnum b {
+  display: inline-block;
+  min-width: 1.35em;
+  margin-top: calc(8px * var(--wk));
+  font-size: clamp(calc(90px * var(--wk)), 10vw, calc(160px * var(--wk)));
+  font-weight: 400;
+}
+
+input[type="range"] {
+  display: block;
+  width: 100%;
+  height: calc(52px * var(--wk));
+  appearance: none;
+  -webkit-appearance: none;
+  background: linear-gradient(var(--shiro), var(--shiro)) 50% / 100% 4px no-repeat;
+  cursor: grab;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: calc(58px * var(--wk));
+  height: calc(44px * var(--wk));
+  background: var(--shiro);
+  border: 0;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: calc(58px * var(--wk));
+  height: calc(44px * var(--wk));
+  background: var(--shiro);
+  border: 0;
+  border-radius: 0;
+}
+
+.gapshot img {
+  width: 100%;
+  height: min(52vw, 100vh);
+  object-fit: cover;
+}
+
+.crew {
+  padding: var(--sec) var(--side);
+}
+
+.crew dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(calc(36px * var(--wk)), 4.4vw, calc(72px * var(--wk))) 4vw;
+}
+
+.crew dl div:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(calc(36px * var(--wk)), 4.4vw, calc(72px * var(--wk)));
+  border-bottom: 3px solid var(--kon);
+}
+
+.crew dt {
+  font: 400 clamp(calc(32px * var(--wk)), 3.6vw, calc(58px * var(--wk)))/1.2 Futo, sans-serif;
+  margin-bottom: calc(12px * var(--wk));
+}
+
+.crew dl div:first-child dt {
+  font-size: clamp(calc(90px * var(--wk)), 15vw, calc(240px * var(--wk)));
+  line-height: 1.05;
+}
+
+.crew dd {
+  max-width: 30em;
+}
+
+.rules {
+  padding: var(--sec) var(--side);
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+.rules ul {
+  margin-bottom: calc(56px * var(--wk));
+}
+
+.rules li {
+  padding: calc(26px * var(--wk)) 0 calc(24px * var(--wk));
+  border-top: 1px solid var(--shiro);
+  font-size: clamp(calc(20px * var(--wk)), 2.3vw, calc(34px * var(--wk)));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.rules .btn,
+.corner .btn {
+  box-shadow: 0 5px 0 var(--shiro);
+}
+
+/* ───── 給料と休みのページ ───── */
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+
+legend {
+  margin-bottom: calc(14px * var(--wk));
+  padding: 0;
+  font-weight: 700;
+}
+
+legend small,
+.field small {
+  margin-left: 0.8em;
+}
+
+fieldset label {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+fieldset label input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+fieldset label > span {
+  display: flex;
+  justify-content: space-between;
+  gap: calc(16px * var(--wk));
+  padding: calc(14px * var(--wk)) calc(18px * var(--wk)) calc(13px * var(--wk)) calc(50px * var(--wk));
+  border: 2px solid var(--kon);
+  line-height: 1.6;
+  background: var(--shiro);
+}
+
+fieldset label + label > span {
+  margin-top: -2px;
+}
+
+fieldset label > span::before {
+  content: "";
+  position: absolute;
+  left: calc(17px * var(--wk));
+  top: calc(18px * var(--wk));
+  width: calc(20px * var(--wk));
+  height: calc(20px * var(--wk));
+  border: 2px solid var(--kon);
+}
+
+fieldset label input[type="radio"] + span::before {
+  border-radius: 50%;
+}
+
+fieldset label input:checked + span {
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+fieldset label input:checked + span::before {
+  background: var(--shu);
+  border-color: var(--shiro);
+}
+
+fieldset label input:focus-visible + span {
+  outline: 4px solid var(--shu);
+  outline-offset: 2px;
+  z-index: 1;
+  position: relative;
+}
+
+fieldset label input:focus-visible + span::before {
+  left: calc(15px * var(--wk));
+  top: calc(16px * var(--wk));
+}
+
+fieldset em {
+  font-style: normal;
+  white-space: nowrap;
+}
+
+.pay {
+  padding: var(--sec) var(--side);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 6vw;
+}
+
+.pay h2 {
+  grid-column: 1 / -1;
+}
+
+.pay-in {
+  display: grid;
+  gap: calc(36px * var(--wk));
+}
+
+.pay-out {
+  align-self: end;
+}
+
+.sum {
+  font: 400 calc(34px * var(--wk))/1 Futo, sans-serif;
+  white-space: nowrap;
+}
+
+.sum b {
+  display: inline-block;
+  font-size: clamp(calc(60px * var(--wk)), 7.5vw, calc(128px * var(--wk)));
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pay-out p + p {
+  margin: calc(22px * var(--wk)) 0 calc(28px * var(--wk));
+  padding-top: calc(20px * var(--wk));
+  border-top: 12px solid var(--kon);
+}
+
+.grow {
+  padding: 0 var(--side) var(--sec);
+}
+
+.grow .scroll {
+  overflow-x: auto;
+}
+
+.grow table {
+  min-width: calc(720px * var(--wk));
+}
+
+.grow thead th {
+  padding-top: 0;
+  border: 0;
+}
+
+.grow tbody b {
+  font-size: 1.15em;
+}
+
+.grow .fine {
+  margin-top: calc(20px * var(--wk));
+}
+
+.rest {
+  padding: var(--sec) var(--side);
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+.rest th,
+.rest td {
+  border-color: var(--shiro) !important;
+}
+
+.rest td small {
+  margin-left: 1.4em;
+}
+
+.cal {
+  margin-bottom: calc(64px * var(--wk));
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: calc(40px * var(--wk)) 3vw;
+}
+
+.cal b {
+  display: block;
+  margin-bottom: calc(12px * var(--wk));
+  font: 400 calc(28px * var(--wk))/1 Futo, sans-serif;
+}
+
+.cal b small {
+  margin-left: 0.2em;
+  font-family: Hon;
+}
+
+.cal svg {
+  width: 100%;
+  fill: var(--shiro);
+}
+
+.cal .w {
+  fill: none;
+  stroke: #5b688a;
+  stroke-width: 1;
+}
+
+.req {
+  padding: var(--sec) var(--side);
+}
+
+.req article {
+  padding-bottom: calc(72px * var(--wk));
+  display: grid;
+  grid-template-columns: 34% 1fr;
+  gap: calc(24px * var(--wk)) 0;
+  scroll-margin-top: calc(90px * var(--wk));
+}
+
+.req h3 {
+  font-size: clamp(calc(32px * var(--wk)), 3.9vw, calc(62px * var(--wk)));
+  line-height: 1.15;
+}
+
+.req .btn {
+  grid-column: 2;
+  justify-self: start;
+}
+
+.req .common {
+  padding-bottom: 0;
+}
+
+.faq {
+  padding: 0 var(--side) var(--sec);
+}
+
+.faq details {
+  border-top: 3px solid var(--kon);
+}
+
+.faq details:last-child {
+  border-bottom: 3px solid var(--kon);
+}
+
+.faq summary {
+  position: relative;
+  padding: calc(24px * var(--wk)) calc(60px * var(--wk)) calc(23px * var(--wk)) 0;
+  font-size: clamp(calc(18px * var(--wk)), 1.6vw, calc(23px * var(--wk)));
+  font-weight: 700;
+  line-height: 1.6;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "";
+  position: absolute;
+  right: calc(6px * var(--wk));
+  top: calc(34px * var(--wk));
+  width: calc(26px * var(--wk));
+  height: calc(14px * var(--wk));
+  background: var(--shu);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.faq [open] summary::after {
+  transform: scaleY(-1);
+}
+
+.faq details p {
+  max-width: 44em;
+  padding: 0 calc(60px * var(--wk)) calc(30px * var(--wk)) 0;
+}
+
+/* ───── 会社のページ ───── */
+.yard {
+  background: var(--kon);
+  color: var(--shiro);
+}
+
+.yard img {
+  width: 100%;
+  height: min(57vw, 100vh);
+  object-fit: cover;
+  object-position: 50% 80%;
+}
+
+.yard h2 {
+  position: absolute;
+  top: clamp(calc(56px * var(--wk)), 6vw, calc(110px * var(--wk)));
+  left: 32%;
+  font-size: clamp(calc(34px * var(--wk)), 5.4vw, calc(92px * var(--wk)));
+}
+
+.yard div {
+  padding: clamp(calc(48px * var(--wk)), 5vw, calc(90px * var(--wk))) var(--side) var(--sec) 32%;
+  font-size: clamp(calc(17px * var(--wk)), 1.5vw, calc(21px * var(--wk)));
+}
+
+.yard p {
+  max-width: 32em;
+}
+
+.yard p + p {
+  margin-top: 1.4em;
+}
+
+.about {
+  padding: var(--sec) var(--side);
+  display: grid;
+  grid-template-columns: 38% 1fr;
+}
+
+.about h2 {
+  font-size: clamp(calc(37px * var(--wk)), 5vw, calc(84px * var(--wk)));
+}
+
+.fleet {
+  padding: var(--sec) var(--side);
+  background: var(--shu);
+  color: var(--shiro);
+}
+
+.fleet li {
+  display: grid;
+  grid-template-columns: 34% 34% 1fr;
+  align-items: center;
+  padding: calc(10px * var(--wk)) 0;
+  border-top: 3px solid var(--shiro);
+}
+
+.fleet b {
+  white-space: nowrap;
+  font: 400 clamp(calc(76px * var(--wk)), 11vw, calc(190px * var(--wk)))/1 Futo, sans-serif;
+}
+
+.fleet b small {
+  margin-left: 0.1em;
+  font: inherit;
+  font-size: 0.4em;
+}
+
+.fleet .fine {
+  padding-top: calc(24px * var(--wk));
+  border-top: 3px solid var(--shiro);
+}
+
+.decline {
+  padding: var(--sec) var(--side);
+}
+
+.decline li {
+  padding: calc(24px * var(--wk)) 0;
+  border-top: 3px solid var(--kon);
+  font-size: clamp(calc(20px * var(--wk)), 2.6vw, calc(40px * var(--wk)));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.decline p {
+  padding-top: calc(26px * var(--wk));
+  border-top: 3px solid var(--kon);
+}
+
+/* ───── 申し込み ───── */
+.entry-wrap {
+  padding: calc(var(--sec) * 0.7) var(--side) var(--sec);
+  scroll-margin-top: 0;
+}
+
+.entry-box,
+.check,
+.done {
+  max-width: calc(860px * var(--wk));
+  margin: 0 auto;
+  scroll-margin-top: calc(110px * var(--wk));
+}
+
+.entry-wrap h2 {
+  font-size: clamp(calc(37px * var(--wk)), 5vw, calc(76px * var(--wk)));
+  outline: 0;
+  box-shadow: none;
+}
+
+.told {
+  margin-bottom: calc(36px * var(--wk));
+  padding: calc(18px * var(--wk)) calc(22px * var(--wk));
+  background: var(--kon);
+  color: var(--shiro);
+  font-weight: 700;
+}
+
+.entry {
+  display: grid;
+  gap: calc(48px * var(--wk));
+}
+
+.entry fieldset {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.entry fieldset label {
+  margin: 0 -2px -2px 0;
+}
+
+.entry fieldset label > span {
+  height: 100%;
+  margin: 0;
+}
+
+.entry legend {
+  font-size: calc(20px * var(--wk));
+}
+
+.entry .days {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.entry .days label > span {
+  justify-content: center;
+  padding: calc(15px * var(--wk)) 0 calc(13px * var(--wk));
+}
+
+.entry .days label > span::before {
+  display: none;
+}
+
+.hint {
+  grid-column: 1 / -1;
+  margin-top: calc(12px * var(--wk));
+  font-size: var(--t-small);
+}
+
+.field label {
+  display: block;
+  margin-bottom: calc(12px * var(--wk));
+  font-size: calc(20px * var(--wk));
+  font-weight: 700;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: calc(15px * var(--wk)) calc(16px * var(--wk)) calc(14px * var(--wk));
+  border: 2px solid var(--kon);
+  border-radius: 0;
+  background: var(--shiro);
+  color: inherit;
+  font: inherit;
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--shu);
+  border-width: 4px;
+}
+
+.err {
+  margin-top: calc(8px * var(--wk));
+  color: #b9200a;
+  font-weight: 700;
+}
+
+.entry .btn {
+  justify-self: start;
+}
+
+.check dl {
+  margin-bottom: calc(44px * var(--wk));
+  border-top: 3px solid var(--kon);
+}
+
+.check dl div {
+  display: grid;
+  grid-template-columns: 11em 1fr;
+  padding: calc(17px * var(--wk)) 0;
+  border-bottom: 1px solid var(--kon);
+}
+
+.check dt {
+  font-weight: 700;
+}
+
+.two {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(18px * var(--wk)) calc(44px * var(--wk));
+  align-items: center;
+}
+
+.done p {
+  max-width: 34em;
+  margin-bottom: calc(24px * var(--wk));
+}
+
+/* ───── いちばん下 ───── */
+.foot {
+  padding: calc(56px * var(--wk)) var(--side) calc(64px * var(--wk));
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: calc(32px * var(--wk));
+  background: var(--shiro);
+  border-top: 3px solid var(--kon);
+  font-size: var(--t-small);
+}
+
+.foot .logo {
+  font-size: calc(40px * var(--wk));
+}
+
+.foot nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(8px * var(--wk)) calc(36px * var(--wk));
+  font-size: calc(17px * var(--wk));
+  font-weight: 700;
+}
+
+.foot nav a {
+  padding: calc(8px * var(--wk)) 0;
+  text-decoration: none;
+}
+
+.foot nav a:hover {
+  text-decoration: underline;
+}
+
+.foot .made {
+  max-width: 34em;
+}
+
+.menu {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  padding: calc(90px * var(--wk)) var(--side) calc(40px * var(--wk));
+  background: var(--shu);
+  color: var(--shiro);
+}
+
+.menu nav {
+  display: grid;
+}
+
+.menu nav a {
+  padding: calc(16px * var(--wk)) 0;
+  border-top: 3px solid var(--shiro);
+  font: 400 min(11vw, calc(60px * var(--wk)))/1.2 Futo, sans-serif;
+  text-decoration: none;
+}
+
+.menu .close {
+  position: absolute;
+  top: calc(20px * var(--wk));
+  right: var(--side);
+  padding: calc(12px * var(--wk)) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 700 calc(18px * var(--wk))/1.4 Hon, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: calc(6px * var(--wk));
+  cursor: pointer;
+}
+
+/* ページのつなぎ */
+.plate {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--shu);
+  transform: translateY(-101%);
+  visibility: hidden;
+}
+
+.plate i {
+  position: absolute;
+  bottom: 100%;
+  left: 20%;
+  width: 3px;
+  height: 100vh;
+  background: var(--kon);
+}
+
+.plate i + i {
+  left: 80%;
+}
+
+.plate.down {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.52s cubic-bezier(0.3, 0.5, 0.1, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 着いた先では、鉄板がもう一度吊り上がる */
+  .arrive .plate {
+    animation: lift 0.62s 0.06s cubic-bezier(0.6, 0, 0.3, 1) both;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: none;
+    visibility: visible;
+  }
+
+  to {
+    transform: translateY(-101%);
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ───── 中くらいの幅 ───── */
+@media (max-width: 1080px) {
+  .cargo-info {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tools ul {
+    grid-template-columns: repeat(3, 1fr);
+    row-gap: 0;
+  }
+
+  .tool {
+    padding-bottom: calc(48px * var(--wk));
+  }
+
+  .steps ol {
+    grid-template-columns: 1fr;
+    gap: calc(40px * var(--wk));
+  }
+
+  .steps li:nth-child(n) {
+    margin-top: 0;
+  }
+
+  .fleet li {
+    grid-template-columns: 38% 1fr;
+  }
+
+  .fleet li p {
+    grid-column: 2;
+    margin-top: calc(-30px * var(--wk));
+    padding-bottom: calc(20px * var(--wk));
+  }
+}
+
+/* 5台を並べられない幅では、札を上に出して1台ずつ吊る */
+@media (max-width: 1000px) {
+  .cargo-rig {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .cargo-stage {
+    height: min(108vw, calc(560px * var(--wk)));
+  }
+
+  .cargo-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px calc(20px * var(--wk));
+    padding: 0 var(--side) calc(22px * var(--wk));
+  }
+
+  .cargo-tabs [aria-selected="true"] small {
+    color: inherit;
+  }
+
+  .cargo-tabs button {
+    display: block;
+    position: static;
+    height: auto;
+    padding: calc(8px * var(--wk)) 0;
+    color: var(--kon);
+    font-size: calc(var(--k) * 3px + calc(21px * var(--wk)));
+  }
+
+  .cargo-tabs [aria-selected="true"] {
+    color: var(--shu);
+  }
+
+  .cargo-tabs small {
+    display: inline;
+    margin: 0 0 0 0.5em;
+  }
+}
+
+/* ───── スマホ ───── */
+@media (max-width: 760px) {
+  :root {
+    --t-body: calc(16px * var(--wk));
+    --t-big: clamp(calc(34px * var(--wk)), 10.2vw, calc(62px * var(--wk)));
+  }
+
+  body {
+    line-height: 1.85;
+  }
+
+  .rail span {
+    display: none;
+  }
+
+  .beam {
+    height: calc(56px * var(--wk));
+  }
+
+  .beam nav,
+  .bar nav {
+    display: none;
+  }
+
+  .mb {
+    display: block;
+  }
+
+  .hero-top {
+    min-height: calc(600px * var(--wk));
+  }
+
+  .ground {
+    height: calc(246px * var(--wk));
+    padding-top: calc(27px * var(--wk));
+    grid-template-columns: 1fr auto;
+    gap: 0 calc(12px * var(--wk));
+  }
+
+  .floor-line {
+    margin-bottom: calc(6px * var(--wk));
+    font-size: min(calc(16.5px * var(--wk)), 4.35vw);
+  }
+
+  .floor-line .ln {
+    display: block;
+  }
+
+  .say {
+    grid-column: 1 / -1;
+    margin-bottom: calc(14px * var(--wk));
+    font-size: min(8vw, calc(44px * var(--wk)));
+  }
+
+  .hero-top .ground .btn {
+    margin-right: calc(124px * var(--wk));
+    grid-column: 1 / -1;
+    padding-inline: calc(10px * var(--wk));
+  }
+
+  .pend {
+    top: auto;
+    right: var(--side);
+    bottom: calc(29px * var(--wk));
+    padding: 0;
+    display: flex;
+  }
+
+  .pend::before {
+    display: none;
+  }
+
+  .pend button,
+  .pend button + button {
+    width: calc(54px * var(--wk));
+    height: calc(57px * var(--wk));
+    border: 3px solid var(--kon);
+    background: var(--shiro);
+    color: var(--kon);
+  }
+
+  .pend button + button {
+    margin-left: -3px;
+  }
+
+  .pend .on,
+  .pend button + button.on {
+    background: var(--kon);
+    color: var(--shiro);
+  }
+
+  .hero-sub {
+    height: min(62svh, calc(520px * var(--wk)));
+    min-height: calc(440px * var(--wk));
+  }
+
+  .hero-sub .ground {
+    height: calc(150px * var(--wk));
+    gap: 0;
+  }
+
+  .hero-sub .reading {
+    display: none;
+  }
+
+  .hero-sub .say {
+    font-size: min(6.2vw, calc(40px * var(--wk)));
+    margin: 0;
+  }
+
+  .hero-end {
+    height: calc(620px * var(--wk));
+  }
+
+  .hero-end .ground .btn {
+    grid-column: 1 / -1;
+  }
+
+  .hero-end .ground {
+    height: calc(236px * var(--wk));
+  }
+
+  .look h2 {
+    position: static;
+    padding: calc(40px * var(--wk)) var(--side) 0;
+  }
+
+  .look img {
+    height: auto;
+  }
+
+  .look-text {
+    padding-top: calc(28px * var(--wk));
+    grid-template-columns: 1fr;
+    gap: 1.4em;
+  }
+
+  .cargo-info {
+    margin-top: calc(28px * var(--wk));
+    grid-template-columns: 1fr;
+    gap: calc(22px * var(--wk));
+  }
+
+  .ton b {
+    min-width: 0;
+    font-size: calc(120px * var(--wk));
+  }
+
+  .cars {
+    height: calc(62px * var(--wk));
+  }
+
+  .note {
+    min-height: 5.6em;
+    margin-top: 0;
+  }
+
+  .cargo .btn {
+    display: block;
+  }
+
+  .day {
+    display: block;
+    padding-right: var(--side);
+  }
+
+  .day-head {
+    position: static;
+    margin-bottom: calc(40px * var(--wk));
+  }
+
+  .day-head p {
+    padding-right: calc(60px * var(--wk));
+  }
+
+  .plumb {
+    left: calc(100% - calc(80px * var(--wk)));
+  }
+
+  .hours {
+    padding: 0 calc(56px * var(--wk)) 0 0;
+  }
+
+  .hour {
+    display: block;
+    padding: calc(24px * var(--wk)) 0 calc(30px * var(--wk));
+  }
+
+  .hour > b {
+    font-size: calc(58px * var(--wk));
+  }
+
+  .hour h3 {
+    margin-top: 0.4em;
+  }
+
+  .tools ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tool {
+    padding: 0 calc(8px * var(--wk)) calc(40px * var(--wk));
+  }
+
+  .tool:nth-child(n) {
+    --len: calc(40px * var(--wk)) !important;
+  }
+
+  .tool:nth-child(even) {
+    --len: calc(96px * var(--wk)) !important;
+  }
+
+  .tool p {
+    font-size: calc(16px * var(--wk));
+  }
+
+  .pact th,
+  .pact td {
+    display: block;
+    width: auto;
+  }
+
+  .pact th {
+    padding: calc(22px * var(--wk)) 0 0;
+    border-bottom: 0;
+  }
+
+  .pact td {
+    padding: calc(4px * var(--wk)) 0 calc(20px * var(--wk));
+  }
+
+  .pact tbody tr:first-child td {
+    border-top: 0;
+  }
+
+  .jobs li a {
+    grid-template-columns: 1fr;
+    gap: calc(10px * var(--wk));
+  }
+
+  .jobs li b {
+    font-size: 10.6vw;
+  }
+
+  /* 図とつまみを、同じ画面に入れる */
+  .corner,
+  .corner > div {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .corner > div {
+    display: contents;
+  }
+
+  .corner h2 {
+    margin-bottom: calc(24px * var(--wk));
+  }
+
+  .corner svg {
+    order: 1;
+    width: 100vw;
+    margin: calc(28px * var(--wk)) calc(var(--side) * -1) 0;
+  }
+
+  .corner .gapnum,
+  .corner label,
+  .corner input {
+    order: 2;
+  }
+
+  .gapnum {
+    margin: calc(20px * var(--wk)) 0 calc(8px * var(--wk));
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+  }
+
+  .gapnum b {
+    font-size: calc(66px * var(--wk));
+    text-align: right;
+  }
+
+  fieldset label > span {
+    flex-wrap: wrap;
+    gap: 0 calc(16px * var(--wk));
+  }
+
+  /* 年ごとの月給: 1年を1つのまとまりに */
+  .grow .scroll {
+    overflow: visible;
+  }
+
+  .grow table {
+    min-width: 0;
+  }
+
+  .grow thead {
+    display: none;
+  }
+
+  .grow tr {
+    padding: calc(18px * var(--wk)) 0 calc(16px * var(--wk));
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 2px calc(14px * var(--wk));
+    border-top: 3px solid var(--kon);
+  }
+
+  .grow tbody tr:first-child > *,
+  .grow tr > * {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .grow tr th {
+    grid-row: 1;
+    font: 400 calc(26px * var(--wk))/1.3 Futo, sans-serif;
+  }
+
+  .grow td:last-child {
+    grid-area: 1 / 2;
+    justify-self: end;
+    align-self: center;
+    font-size: calc(21px * var(--wk));
+  }
+
+  .grow td:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+
+  .grow td:nth-child(3)::before,
+  .grow td:nth-child(4)::before {
+    content: attr(data-k) " ";
+  }
+
+  .crew dl {
+    grid-template-columns: 1fr;
+  }
+
+  .crew dl div:first-child dt {
+    font-size: 38vw;
+  }
+
+  .pay {
+    display: block;
+  }
+
+  .pay-out {
+    margin-top: calc(48px * var(--wk));
+  }
+
+  .sum b {
+    font-size: 14.4vw;
+  }
+
+  .pay .btn,
+  .req .btn,
+  .entry .btn,
+  .check .btn {
+    display: block;
+    width: 100%;
+  }
+
+  .cal {
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(28px * var(--wk)) calc(22px * var(--wk));
+  }
+
+  .rest td small {
+    display: block;
+    margin: 0;
+  }
+
+  .req article,
+  .about {
+    display: block;
+  }
+
+  .req h3 {
+    margin-bottom: calc(24px * var(--wk));
+  }
+
+  .req .btn {
+    margin-top: calc(28px * var(--wk));
+  }
+
+  .req th,
+  .about th {
+    width: 6.4em;
+  }
+
+  .faq details p,
+  .faq summary {
+    padding-right: calc(44px * var(--wk));
+  }
+
+  .yard h2 {
+    position: static;
+  }
+
+  .yard div {
+    padding: calc(44px * var(--wk)) var(--side) var(--sec);
+  }
+
+  .yard img {
+    height: 74vw;
+  }
+
+  .fleet li {
+    padding: calc(20px * var(--wk)) 0 calc(18px * var(--wk));
+    grid-template-columns: 43% 1fr;
+  }
+
+  .fleet h3 {
+    align-self: end;
+    font-size: min(4.5vw, calc(24px * var(--wk)));
+    white-space: nowrap;
+  }
+
+  .fleet b {
+    grid-row: 1 / 3;
+    font-size: 18vw;
+  }
+
+  .fleet li p {
+    align-self: start;
+    margin: 0;
+    padding: 0;
+  }
+
+  .entry fieldset {
+    grid-template-columns: 1fr;
+  }
+
+  .entry .days {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .check dl div {
+    grid-template-columns: 1fr;
+    padding: calc(13px * var(--wk)) 0;
+  }
+
+  .foot {
+    grid-template-columns: 1fr;
+    gap: calc(22px * var(--wk));
+  }
+}
+
+/* 小さい見出しは、つぶれないように本文の書体の太字で組む */
+.cargo-tabs button,
+.hour h3,
+.tool h3,
+.steps h3,
+.crew dt,
+.mb {
+  font-family: Hon, "BIZ UDPGothic", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}

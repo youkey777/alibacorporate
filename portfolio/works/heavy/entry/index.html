@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>応募・見学｜千貫揚重</title>
+<meta name="description" content="応募と現場見学の申し込み。入力は2分ほど。見学だけでもかまいません。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b1736">
+<meta property="og:type" content="website">
+<meta property="og:title" content="応募・見学｜千貫揚重">
+<meta property="og:description" content="応募と現場見学の申し込み。入力は2分ほど。見学だけでもかまいません。">
+<meta property="og:image" content="../thumb.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>
+(function (h) {
+  h.className = 'js';
+  try {
+    if (sessionStorage.getItem('sengan')) {
+      sessionStorage.removeItem('sengan');
+      h.className += ' arrive';
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
+</head>
+<body class="p-entry">
+<a class="skip" href="#main">本文へ</a>
+<div class="rail"><a href="../../../">作品一覧</a><p>架空の会社の制作見本です</p></div>
+<div class="bar" inert>
+  <a class="logo" data-go href="../index.html">千貫揚重</a>
+  <nav aria-label="ページ（上の帯）"><a data-go href="../work/index.html">仕事</a><a data-go href="../terms/index.html">給料と休み</a><a data-go href="../company/index.html">会社</a><a data-go href="../entry/index.html" aria-current=page class=ent>応募・見学</a></nav>
+  <button type="button" class="mb" data-menu>メニュー</button>
+</div>
+<main id="main">
+<section class="hero hero-sub" data-cover="entry" aria-label="応募・見学">
+  <h1 class="sr">会う。応募と見学の申し込み</h1>
+  <svg class="stage" aria-hidden="true"></svg>
+  <header class="beam">
+    <a class="logo" data-ride data-go href="../index.html">千貫揚重</a>
+    <nav aria-label="ページ"><a data-go data-ride href="../work/index.html">仕事</a><a data-go data-ride href="../terms/index.html">給料と休み</a><a data-go data-ride href="../company/index.html">会社</a><a data-go data-ride href="../entry/index.html" aria-current=page class=ent>応募・見学</a></nav>
+    <button type="button" class="mb" data-menu data-ride>メニュー</button>
+  </header>
+  <div class="reading" aria-hidden="true"><b>0</b><span>mm</span></div>
+  <div class="ground">
+    <p class="say" data-sink="ji">見学だけで、かまいません。</p>
+    <p class="floor-line"><span class="ln" data-sink="ji">履歴書はいりません。</span><span class="ln" data-sink="ji">2分ほどで書けます。</span></p>
+  </div>
+</section>
+
+<section class="entry-wrap">
+  <div class="entry-box">
+    <h2>申し込み</h2>
+    <p class="told" hidden></p>
+    <form class="entry" novalidate>
+      <fieldset class="pair">
+        <legend>どちらにしますか</legend>
+        <label><input type="radio" name="do" value="see" checked><span>まず見学する</span></label>
+        <label><input type="radio" name="do" value="join"><span>応募する</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>気になる職種</legend>
+        <label><input type="radio" name="job" value="lifter"><span>重量工</span></label>
+        <label><input type="radio" name="job" value="crane"><span>クレーン運転士</span></label>
+        <label><input type="radio" name="job" value="planner"><span>段取り</span></label>
+        <label><input type="radio" name="job" value="any" checked><span>まだ決めていない</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>見てみたい現場</legend>
+        <label><input type="radio" name="site" value="cubicle"><span>受電の箱 3t</span></label>
+        <label><input type="radio" name="site" value="mri"><span>MRI 7t</span></label>
+        <label><input type="radio" name="site" value="press1"><span>印刷機の胴 11t</span></label>
+        <label><input type="radio" name="site" value="trans"><span>変圧器 32t</span></label>
+        <label><input type="radio" name="site" value="press"><span>プレス機 58t</span></label>
+        <label><input type="radio" name="site" value="any" checked><span>どこでもいい</span></label>
+        <p class="hint">近い時期に見られる現場をご案内します。</p>
+      </fieldset>
+      <fieldset>
+        <legend>持っている資格<small>なければ、そのままで</small></legend>
+        <label><input type="checkbox" name="q" value="sling"><span>玉掛け</span></label>
+        <label><input type="checkbox" name="q" value="small"><span>小型移動式クレーン</span></label>
+        <label><input type="checkbox" name="q" value="mobile"><span>移動式クレーン免許</span></label>
+        <label><input type="checkbox" name="q" value="fork"><span>フォークリフト</span></label>
+      </fieldset>
+      <fieldset class="days">
+        <legend>来られる曜日<small>いくつでも</small></legend>
+        <label><input type="checkbox" name="day" value="1"><span>月</span></label>
+        <label><input type="checkbox" name="day" value="2"><span>火</span></label>
+        <label><input type="checkbox" name="day" value="3"><span>水</span></label>
+        <label><input type="checkbox" name="day" value="4"><span>木</span></label>
+        <label><input type="checkbox" name="day" value="5"><span>金</span></label>
+        <label><input type="checkbox" name="day" value="6"><span>土</span></label>
+      </fieldset>
+      <div class="field"><label for="f-name">お名前</label><input id="f-name" name="name" autocomplete="off" aria-describedby="f-name-e" required><p class="err" id="f-name-e" hidden></p></div>
+      <div class="field"><label for="f-tel">電話番号か、メールアドレス</label><input id="f-tel" name="tel" autocomplete="off" aria-describedby="f-tel-e" required><p class="err" id="f-tel-e" hidden></p></div>
+      <div class="field"><label for="f-ask">聞いておきたいこと<small>なくてもかまいません</small></label><textarea id="f-ask" name="ask" rows="3"></textarea></div>
+      <p class="hint">制作見本のため、送信されません。入れた内容は保存もしません。</p>
+      <button class="btn" type="submit">内容を確かめる</button>
+    </form>
+  </div>
+  <div class="check" hidden>
+    <h2>この内容でよいですか</h2>
+    <dl></dl>
+    <div class="two"><button type="button" class="btn send">この内容で申し込む</button><button type="button" class="more back">直す</button></div>
+  </div>
+  <div class="done" hidden>
+    <h2>ここまでです。</h2>
+    <p>見本のため、送信されません。本番のサイトでは、このあと3日以内に、入れた連絡先へ会社から連絡が来ます。</p>
+    <a class="more" data-go href="../index.html">最初のページへ戻る</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <a class="logo" data-go href="../index.html">千貫揚重</a>
+  <nav aria-label="ページ（下）"><a data-go href="../work/index.html">仕事</a><a data-go href="../terms/index.html">給料と休み</a><a data-go href="../company/index.html">会社</a><a data-go href="../entry/index.html" aria-current=page class=ent>応募・見学</a></nav>
+  <p>株式会社千貫揚重　鈴鳴市 錨町（架空の住所）<br>電話 000-0000-0000（平日 8時から17時）</p>
+  <p class="made">このサイトは、合同会社alibaがつくった架空の会社の制作見本です。会社、人、給料、募集は実在しません。写真は画像生成でつくりました。</p>
+</footer>
+<dialog class="menu" aria-label="ページの一覧">
+  <button type="button" class="close">閉じる</button>
+  <nav><a data-go href="../index.html">最初のページ</a><a data-go href="../work/index.html">仕事</a><a data-go href="../terms/index.html">給料と休み</a><a data-go href="../company/index.html">会社</a><a data-go href="../entry/index.html" aria-current=page class=ent>応募・見学</a></nav>
+</dialog>
+<div class="plate" aria-hidden="true"><i></i><i></i></div>
+<script src="../assets/site.js"></script>
+</body>
+</html>

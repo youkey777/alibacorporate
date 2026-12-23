@@ -1,0 +1,37 @@
+このページで使っている物と条件
+
+書体（使う字だけに切り出しています）
+- BIZ UDPGothic Regular / Bold（本文）  SIL Open Font License 1.1  assets/licenses/OFL_bizudpgothic.txt
+- Klee One SemiBold（小見出し）  SIL Open Font License 1.1  assets/licenses/OFL_kleeone.txt
+- 見出しの切り文字は、M PLUS 1（SIL Open Font License 1.1）の輪郭を、このページのために直線で刻み直した図形です。assets/licenses/OFL_mplus1.txt
+
+画像
+- クレヨンの絵8枚と教室の写真6枚は、このページのために画像生成で作った物です。実在の子ども・教室・作品ではありません。
+
+プログラム
+- three.js  MIT License（下に全文）
+- 絵から立体を作る計算、歩き方、絵をかく紙は、このページのために書いた物です。
+
+----
+three.js
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

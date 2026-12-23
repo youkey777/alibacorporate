@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ソソギカ｜混ぜて、割って飲む果実のシロップ</title>
+<meta name="description" content="ざくろ、ゆず、キウイ。果実を煮た200mLのシロップを、好きな2つで混ぜて、水か炭酸水で割って飲みます。2本セット2,760円（税込）。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ソソギカ｜混ぜて、割って飲む果実のシロップ">
+<meta property="og:description" content="ざくろ、ゆず、キウイ。好きな2つで混ぜて、水か炭酸水で割って飲む。">
+<meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#aji">本文へ進む</a>
+<p class="sample"><a href="../../">作品一覧</a><span>架空の会社の制作見本です</span></p>
+
+<header class="head">
+  <a class="head-logo" href="#top" aria-label="ソソギカ　ページの先頭へ"><svg class="mark" aria-hidden="true"><use href="#logo"></use></svg></a>
+  <nav class="head-nav" aria-label="ページの中の案内">
+    <a href="#aji">3つの味</a>
+    <a href="#wari">割り方</a>
+    <a href="#nakami">中身と作り方</a>
+    <a href="#shitsumon">質問</a>
+  </nav>
+  <a class="head-buy" href="#nedan"><span class="dots" data-dots aria-hidden="true"></span><span data-head-buy>2本 2,760円</span></a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="はじめに">
+  <canvas class="hero-film" id="film" role="img" aria-label="白い面に置かれた「ソソギカ」の大きな字のあいだを、ざくろの赤とゆずの黄のシロップが流れ、境目が溶け合っている"></canvas>
+  <div class="hero-copy">
+    <h1><span>果実のシロップを、</span><span>混ぜて割る。</span></h1>
+    <p class="hero-lead">ざくろ、ゆず、キウイ。<br>2つ選んで混ぜて、水で割るだけ。</p>
+    <a class="buy" href="#nedan" data-want="2">2本セット 2,760円を見る</a>
+  </div>
+  <fieldset class="pick" id="pick">
+    <legend>選んで、画面を押すと注げます</legend>
+    <label><input type="radio" name="pour" value="0" checked><span class="pick-r">ざくろ</span></label>
+    <label><input type="radio" name="pour" value="1"><span class="pick-y">ゆず</span></label>
+    <label><input type="radio" name="pour" value="2"><span class="pick-g">キウイ</span></label>
+    <button type="button" class="wipe" id="wipe">ふきとる</button>
+  </fieldset>
+</section>
+
+<section class="taste" id="aji" aria-labelledby="aji-h">
+  <h2 id="aji-h">3つのうち、<br>どれとどれを混ぜますか。</h2>
+  <div class="fruit fruit-r" data-fruit="0">
+    <img src="assets/pome.webp" width="860" height="1290" loading="lazy" alt="割ったざくろ。赤く透けた粒と、こぼれた果汁">
+    <div>
+      <h3>ざくろ</h3>
+      <p>渋みのある甘ずっぱさ。底に沈む赤が、いちばん濃く残ります。</p>
+      <button type="button" class="add" data-add="0" aria-pressed="true"><span data-add-text>選んでいます</span></button>
+    </div>
+  </div>
+  <div class="fruit fruit-y" data-fruit="1">
+    <img src="assets/yuzu.webp" width="860" height="1290" loading="lazy" alt="丸ごとのゆずと、半分に切ったゆず。大きな種が見える">
+    <div>
+      <h3>ゆず</h3>
+      <p>皮まで煮ているので、香りが先に来ます。混ぜた相手の後味を軽くします。</p>
+      <button type="button" class="add" data-add="1" aria-pressed="true"><span data-add-text>選んでいます</span></button>
+    </div>
+  </div>
+  <div class="fruit fruit-g" data-fruit="2">
+    <img src="assets/kiwi.webp" width="860" height="1290" loading="lazy" alt="半分に切ったキウイと、日に透けた薄切り2枚">
+    <div>
+      <h3>キウイ</h3>
+      <p>裏ごしした果肉と種入り。とろみがあり、飲みごたえが出ます。</p>
+      <button type="button" class="add" data-add="2" aria-pressed="false"><span data-add-text>これを混ぜる</span></button>
+    </div>
+  </div>
+  <p class="taste-note">3つ目を選ぶと、先に選んだ1つと入れ替わります。1つだけでも飲めます。</p>
+</section>
+
+<section class="blend" aria-labelledby="blend-h">
+  <canvas id="blend" class="blend-film" role="img" aria-label="選んだシロップが左右から流れ、まん中で混ざっている"></canvas>
+  <div class="blend-text" aria-live="polite">
+    <h2 id="blend-h"><span data-pair>ざくろとゆず</span>を混ぜると、<br><span data-color-name>夕焼けの色</span>。</h2>
+    <p data-pair-text></p>
+  </div>
+</section>
+
+<section class="glass" id="wari" aria-labelledby="wari-h">
+  <div class="glass-head">
+    <h2 id="wari-h">重いから沈む。<br>だから、混ぜて飲む。</h2>
+    <p data-glass-note>シロップは水より重いので、先に注ぐと底にたまります。グラスを横になでるか、下のボタンで混ぜてください。</p>
+  </div>
+  <div class="glass-stage">
+    <div class="tumbler" id="tumbler">
+      <img src="assets/glass_ice.webp" width="960" height="1440" alt="氷の入った背の高いグラス" loading="lazy">
+      <img class="tumbler-full" src="assets/glass_full.webp" width="960" height="1440" alt="" loading="lazy">
+      <canvas id="glass" aria-hidden="true"></canvas>
+      <div class="gauge gauge-w"><b data-ml-water>150</b><span>mL</span><em data-water-name>水</em></div>
+      <div class="gauge gauge-s"><b data-ml-syrup>30</b><span>mL</span><em>シロップ</em></div>
+    </div>
+  </div>
+  <div class="glass-ctrl">
+    <fieldset class="seg">
+      <legend>濃さ（シロップ：割るもの）</legend>
+      <label><input type="radio" name="ratio" value="3"><span><b>濃いめ</b>1：3</span></label>
+      <label><input type="radio" name="ratio" value="5" checked><span><b>ふつう</b>1：5</span></label>
+      <label><input type="radio" name="ratio" value="8"><span><b>うすめ</b>1：8</span></label>
+    </fieldset>
+    <fieldset class="seg seg-2">
+      <legend>割るもの</legend>
+      <label><input type="radio" name="soda" value="0" checked><span><b>水</b></span></label>
+      <label><input type="radio" name="soda" value="1"><span><b>炭酸水</b></span></label>
+    </fieldset>
+    <div class="glass-do">
+      <button type="button" class="stir" id="stir">かき混ぜる</button>
+      <button type="button" class="again" id="again">もう一度注ぐ</button>
+    </div>
+    <div class="recipe" aria-live="polite">
+      <h3>一杯のつくり方</h3>
+      <p data-recipe></p>
+      <p class="fine">氷を除いてできあがり180mL。高さは量の割合で描いています。色は仕上がりのイメージです。</p>
+    </div>
+  </div>
+</section>
+
+<section class="inside" id="nakami" aria-labelledby="nakami-h">
+  <h2 id="nakami-h">果実に合わせて、<br>砂糖と水を加減する。</h2>
+  <p class="inside-lead">香料と着色料は入れていません。瓶の中身を、重さの割合でそのまま見せます。</p>
+  <div class="cols">
+    <figure class="col">
+      <figcaption>ざくろ</figcaption>
+      <dl class="stack stack-r">
+        <div class="thin" style="--h:4"><dt>レモン果汁</dt><dd>4%</dd></div>
+        <div style="--h:48"><dt>てんさい糖</dt><dd>48%</dd></div>
+        <div style="--h:48"><dt>ざくろ果汁</dt><dd>48%</dd></div>
+      </dl>
+      <p>1本に<br>ざくろ約1個半</p>
+    </figure>
+    <figure class="col">
+      <figcaption>ゆず</figcaption>
+      <dl class="stack stack-y">
+        <div style="--h:16"><dt>水</dt><dd>16%</dd></div>
+        <div style="--h:50"><dt>てんさい糖</dt><dd>50%</dd></div>
+        <div style="--h:34"><dt>ゆず果汁と皮</dt><dd>34%</dd></div>
+      </dl>
+      <p>1本に<br>ゆず約4個</p>
+    </figure>
+    <figure class="col">
+      <figcaption>キウイ</figcaption>
+      <dl class="stack stack-g">
+        <div class="thin" style="--h:4"><dt>レモン果汁</dt><dd>4%</dd></div>
+        <div style="--h:46"><dt>てんさい糖</dt><dd>46%</dd></div>
+        <div style="--h:50"><dt>キウイの果肉</dt><dd>50%</dd></div>
+      </dl>
+      <p>1本に<br>キウイ約1個半</p>
+    </figure>
+  </div>
+  <div class="work">
+    <figure class="work-a">
+      <img src="assets/peel.webp" width="1400" height="933" loading="lazy" alt="半分に切って絞ったゆずと、細く切った皮、種をこすざる">
+      <figcaption><b>朝、果実をほぐす</b>ざくろは粒を外し、ゆずは皮をむいてから絞ります。苦みの出る白いわたは、ここで取り除きます。</figcaption>
+    </figure>
+    <figure class="work-b">
+      <img src="assets/pot.webp" width="1400" height="933" loading="lazy" alt="大きな鍋で煮えはじめた、ざくろの果汁と砂糖">
+      <figcaption><b>昼、85℃で15分煮る</b>沸かすと香りが飛ぶので、泡が立つ手前で火を弱めます。1回に煮るのは、鍋ひとつ分だけ。</figcaption>
+    </figure>
+    <figure class="work-c">
+      <img src="assets/fill.webp" width="1400" height="933" loading="lazy" alt="漏斗で瓶に注がれる、緑のキウイシロップ">
+      <figcaption><b>夕方、熱いうちに瓶へ</b>ふたを閉めたら、瓶ごと湯につけて20分。冷めたら翌日にラベルを貼ります。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="more" aria-labelledby="more-h">
+  <h2 id="more-h">割らずに、<br>かけてもいい。</h2>
+  <figure class="more-a">
+    <img src="assets/kakigori.webp" width="860" height="1290" loading="lazy" alt="キウイとゆずのシロップが染みた、ガラスの器のかき氷">
+    <figcaption><b>かき氷に、大さじ3</b>キウイとゆずを左右から。まん中で混ざった所がおいしい。</figcaption>
+  </figure>
+  <figure class="more-b">
+    <img src="assets/yogurt.webp" width="1200" height="800" loading="lazy" alt="ざくろとゆずのシロップをかけたヨーグルト">
+    <figcaption><b>ヨーグルトに、大さじ1</b>ざくろは酸味のある無糖のものと合います。</figcaption>
+  </figure>
+</section>
+
+<section class="price" id="nedan" aria-labelledby="nedan-h">
+  <div class="price-in">
+    <div class="price-head">
+      <h2 id="nedan-h"><span data-price-pair>ざくろとゆず</span>を、<br>家で。</h2>
+      <p data-price-lead></p>
+    </div>
+    <div class="shelf" id="shelf" aria-hidden="true">
+      <div class="bottle" data-bottle="0"><img src="assets/bottle_red.webp" width="620" height="930" loading="lazy" alt=""><span><svg class="mark"><use href="#logo"></use></svg><b>ざくろ</b><small>200mL</small></span></div>
+      <div class="bottle" data-bottle="1"><img src="assets/bottle_yellow.webp" width="620" height="930" loading="lazy" alt=""><span><svg class="mark"><use href="#logo"></use></svg><b>ゆず</b><small>200mL</small></span></div>
+      <div class="bottle" data-bottle="2"><img src="assets/bottle_green.webp" width="620" height="930" loading="lazy" alt=""><span><svg class="mark"><use href="#logo"></use></svg><b>キウイ</b><small>200mL</small></span></div>
+      <div class="bottle off" data-bottle="twin"><img src="assets/bottle_red.webp" width="620" height="930" loading="lazy" alt=""><span><svg class="mark"><use href="#logo"></use></svg><b></b><small>200mL</small></span></div>
+    </div>
+    <form class="order" id="order">
+      <fieldset class="sets">
+        <legend>セットを選ぶ</legend>
+        <label><input type="radio" name="set" value="1"><span><b>1本だけ</b><em data-set-1>ざくろ</em><strong>1,480円</strong></span></label>
+        <label><input type="radio" name="set" value="2" checked><span><b>選んだ2本</b><em data-set-2>ざくろ・ゆず</em><strong>2,760円</strong></span></label>
+        <label><input type="radio" name="set" value="3"><span><b>3本ぜんぶ</b><em>ざくろ・ゆず・キウイ</em><strong>3,960円</strong></span></label>
+      </fieldset>
+      <fieldset class="seg ones" hidden>
+        <legend>1本の味</legend>
+        <label><input type="radio" name="one" value="0" checked><span><b>ざくろ</b></span></label>
+        <label><input type="radio" name="one" value="1"><span><b>ゆず</b></span></label>
+        <label><input type="radio" name="one" value="2"><span><b>キウイ</b></span></label>
+      </fieldset>
+      <div class="qty">
+        <span id="qty-l">数</span>
+        <button type="button" data-q="-1" aria-label="1つ減らす">−</button>
+        <output id="qty" aria-labelledby="qty-l">1</output>
+        <button type="button" data-q="1" aria-label="1つ増やす">＋</button>
+      </div>
+      <dl class="sum" aria-live="polite">
+        <div><dt>商品</dt><dd data-sum-item></dd></div>
+        <div><dt>送料</dt><dd data-sum-ship></dd></div>
+        <div class="sum-all"><dt>合計（税込）</dt><dd data-sum-all></dd></div>
+      </dl>
+      <p class="cups" data-cups></p>
+      <button class="buy buy-ink" type="submit">この内容で注文へ</button>
+      <p class="mind">見本のため送信されません。</p>
+      <p class="fine">送料は全国660円。商品が5,500円以上で無料。ご注文から3営業日以内に発送します。</p>
+    </form>
+  </div>
+  <svg class="price-drip" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path id="drip" d=""></path></svg>
+</section>
+
+<section class="faq" id="shitsumon" aria-labelledby="faq-h">
+  <h2 id="faq-h">買う前に、<br>よく聞かれること</h2>
+  <div class="faq-list">
+    <details open><summary>1本で何杯飲めますか。</summary><p>1杯にシロップ30mL（大さじ2）の「ふつう」なら、200mLの瓶1本で約6杯です。濃いめで約4杯、うすめで10杯になります。</p></details>
+    <details><summary>3つ全部を混ぜてもいいですか。</summary><p>飲めますが、色は茶色に近づき、味の輪郭もぼやけます。はじめは2つを同じ量ずつ。慣れたら3つ目を小さじ1だけ足すのがおすすめです。</p></details>
+    <details><summary>牛乳で割れますか。</summary><p>果汁の酸で牛乳が固まりやすいので、おすすめは水・炭酸水・お湯です。乳製品と合わせるなら、ヨーグルトにそのままかけてください。</p></details>
+    <details><summary>どのくらい日持ちしますか。</summary><p>開ける前は、直射日光を避けて常温で6か月。開けたあとは冷蔵庫に入れ、3週間以内に飲みきってください。果肉が底にたまるので、注ぐ前に瓶を軽く振ります。</p></details>
+    <details><summary>アレルギーの表示を教えてください。</summary><p>キウイの瓶には、キウイフルーツを使っています。3つとも同じ鍋と道具を洗って使い回しているため、ざくろとゆずにもごくわずかに混ざることがあります。</p></details>
+    <details><summary>贈り物にできますか。</summary><p>どのセットも白い箱に入れてお届けします。のしと手さげ袋の用意はありません。お届け先は1件です。相手の住所を入れると直接届き、送り状にはご注文の方のお名前が載ります。</p></details>
+  </div>
+</section>
+
+<section class="end" id="end" aria-labelledby="end-h">
+  <div class="end-pin">
+    <canvas id="last" aria-hidden="true"></canvas>
+    <div class="end-text">
+      <h2 id="end-h">ごちそうさま。<br>次は、どれを混ぜますか。</h2>
+      <div class="end-do">
+        <a class="buy" href="#nedan"><span data-end-buy>ざくろとゆずを買う</span></a>
+        <a class="end-again" href="#aji">ほかの味を選ぶ</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="mark" role="img" aria-label="ソソギカ"><use href="#logo"></use></svg>
+  <dl>
+    <div><dt>会社名</dt><dd>株式会社ソソギカ</dd></div>
+    <div><dt>工房</dt><dd>ほとり市みつば町（架空の住所）</dd></div>
+    <div><dt>電話</dt><dd>000-0000-0000（平日10時〜16時）</dd></div>
+    <div><dt>つくる物</dt><dd>果実シロップ3種（清涼飲料水・希釈用）</dd></div>
+  </dl>
+  <nav aria-label="下の案内">
+    <a href="#aji">3つの味</a>
+    <a href="#wari">割り方</a>
+    <a href="#nakami">中身と作り方</a>
+    <a href="#nedan">セットと値段</a>
+    <a href="#shitsumon">質問</a>
+    <button type="button" data-open="law">販売の決まり</button>
+    <button type="button" data-open="spec">食品の表示</button>
+  </nav>
+  <p class="fine">このページは制作見本です。会社・商品・値段はすべて架空で、購入はできません。</p>
+</footer>
+
+<dialog id="law" aria-labelledby="law-h">
+  <h2 id="law-h">販売の決まり</h2>
+  <dl class="table">
+    <div><dt>販売者</dt><dd>株式会社ソソギカ</dd></div>
+    <div><dt>値段</dt><dd>1本 1,480円／2本 2,760円／3本 3,960円（すべて税込）</dd></div>
+    <div><dt>送料</dt><dd>全国660円。商品の合計が5,500円以上で無料</dd></div>
+    <div><dt>支払い</dt><dd>クレジットカード、コンビニ払い</dd></div>
+    <div><dt>お届け</dt><dd>ご注文から3営業日以内に発送</dd></div>
+    <div><dt>返品</dt><dd>割れ・もれ・間違いは、届いて7日以内のご連絡で交換。食品のため、お客様の都合による返品は受けていません</dd></div>
+  </dl>
+  <button type="button" class="close" data-close>閉じる</button>
+</dialog>
+<dialog id="spec" aria-labelledby="spec-h">
+  <h2 id="spec-h">食品の表示</h2>
+  <dl class="table">
+    <div><dt>名称</dt><dd>清涼飲料水（希釈用）</dd></div>
+    <div><dt>ざくろ</dt><dd>ざくろ果汁、てんさい糖、レモン果汁</dd></div>
+    <div><dt>ゆず</dt><dd>てんさい糖、ゆず（果汁、皮）、水</dd></div>
+    <div><dt>キウイ</dt><dd>キウイフルーツ、てんさい糖、レモン果汁</dd></div>
+    <div><dt>内容量</dt><dd>各200mL</dd></div>
+    <div><dt>賞味期限</dt><dd>製造から6か月（開ける前・常温）</dd></div>
+    <div><dt>保存</dt><dd>直射日光を避けて常温。開けたあとは10℃以下で3週間以内</dd></div>
+  </dl>
+  <button type="button" class="close" data-close>閉じる</button>
+</dialog>
+<dialog id="buy" class="buyer" aria-labelledby="buy-h">
+  <div data-step="1">
+    <h2 id="buy-h">お届け先</h2>
+    <p class="buy-now" data-buy-now></p>
+    <p class="mind">見本のため送信されません。架空の内容でお試しください。</p>
+    <form id="send" novalidate>
+      <label>お名前（ご注文の方）<input name="name" autocomplete="name" required></label>
+      <label>メールアドレス<input name="mail" type="email" autocomplete="email" inputmode="email" required></label>
+      <label>郵便番号<input name="zip" autocomplete="postal-code" inputmode="numeric" placeholder="000-0000" required></label>
+      <label>お届け先の住所<input name="addr" autocomplete="street-address" required></label>
+      <p class="err" role="alert" data-err></p>
+      <div class="row">
+        <button type="button" class="close" data-close>戻る</button>
+        <button class="buy" type="submit">確認する</button>
+      </div>
+    </form>
+  </div>
+  <div data-step="2" hidden>
+    <h2 tabindex="-1">この内容でよろしいですか</h2>
+    <dl class="table stackd" data-check></dl>
+    <p class="mind">「注文する」を押しても、見本のため送信されません。</p>
+    <div class="row">
+      <button type="button" class="close" data-back>直す</button>
+      <button type="button" class="buy" data-done>注文する</button>
+    </div>
+  </div>
+  <div data-step="3" hidden>
+    <h2 tabindex="-1">見本のため、送信されません</h2>
+    <p>ここまでが注文の流れです。入力した内容は、どこにも送らず、保存もしていません。画面を閉じると消えます。</p>
+    <button type="button" class="buy" data-close>閉じる</button>
+  </div>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="-2 -8 432 116"><g transform="translate(0 0)"><path stroke-width="29" d="M20 24 Q24 34 30 46"/><path stroke-width="31" d="M80 20 Q79 66 34 85"/></g><g transform="translate(107 0)"><path stroke-width="29" d="M20 24 Q24 34 30 46"/><path stroke-width="31" d="M80 20 Q79 66 34 85"/></g><g transform="translate(214 0)"><path stroke-width="23" d="M13 40 L67 33"/><path stroke-width="25" d="M11 70 L84 61"/><path stroke-width="26" d="M39 15 Q45 54 52 88"/><path stroke-width="15" d="M80 12 L85 22"/><path stroke-width="15" d="M98 6 L103 16"/></g><g transform="translate(321 0)"><path stroke-width="26" d="M15 37 L80 37 Q82 72 73 82 Q69 86 60 83"/><path stroke-width="28" d="M46 15 Q48 64 20 86"/></g></symbol>
+</svg>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

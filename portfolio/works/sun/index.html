@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日脚工務店｜日当たりから考える、京都・霧野の注文住宅</title>
+<meta name="description" content="日脚工務店は、太陽の高さを計算してから間取りを描く注文住宅の工務店です。夏と冬、ひさしの長さで変わる床の日なたを、模型の部屋で確かめられます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#c6d0d9">
+<meta property="og:title" content="日脚工務店｜日当たりから考える、京都・霧野の注文住宅">
+<meta property="og:description" content="日脚工務店は、太陽の高さを計算してから間取りを描く注文住宅の工務店です。夏と冬、ひさしの長さで変わる床の日なたを、模型の部屋で確かめられます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<header class="head">
+  <a class="logo" href="index.html" data-keep><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1.500 1.500h12v12h-12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.500 17.500h12L33 28.500H21z" fill="#f5cf6b"/></svg><span>日脚工務店</span></a>
+  <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav class="nav" id="nav" aria-label="主なメニュー"><a href="works/index.html" data-keep>家の例</a><a href="process/index.html" data-keep>家ができるまで</a><a href="cost/index.html" data-keep>費用の考え方</a><a href="about/index.html" data-keep>会社のこと</a><a class="go" href="contact/index.html" data-keep>相談する</a></nav>
+</header>
+<main id="main">
+<section class="stage" data-stage aria-label="部屋に入る日差しの模型">
+  <div class="stage__view">
+    <picture><source media="(max-aspect-ratio: 95/100)" srcset="assets/poster-p.jpg"><img class="poster" src="assets/poster-l.jpg" alt="断ち切った白い部屋の模型。窓から入った冬の日差しが、床の奥まで伸びている。日なたで木彫りの猫が眠る。" fetchpriority="high"></picture>
+    <canvas aria-hidden="true"></canvas>
+    <div class="marks" aria-hidden="true"><span data-mark="1">1m</span><span data-mark="2">2</span><span data-mark="3">3</span><span data-mark="4">4</span><span data-mark="5">5</span></div>
+  <div class="panels">
+    <div class="panel is-on" data-panel>
+      <h1>冬の日なたが、<br>部屋の奥まで<br class="p">届く家。</h1>
+      <p class="lead">太陽の高さを計算してから間取りを描く、京都・霧野の注文住宅の工務店です。</p>
+      <a class="btn" href="contact/index.html" data-keep>家づくりを相談する</a>
+      <div class="hour ctl"><output data-time aria-live="off">午前10時</output><input type="range" data-hour min="-5.2" max="5.2" step="0.05" value="-1.85" aria-label="時刻を動かす"><small>部屋を横になぞると、日が動きます。</small></div>
+    </div>
+    <div class="panel" data-panel>
+      <h2>夏は窓ぎわで止まり、<br>冬は奥まで入る。</h2>
+      <p>真南の、高さ2.2mの窓。太陽が真南に来た時の、床の日なたです。</p>
+      <div class="seasons ctl ctl--b" role="group" aria-label="季節を選ぶ"><button type="button" data-season="summer" aria-pressed="true">夏至</button><button type="button" data-season="equinox" aria-pressed="false">春分・秋分</button><button type="button" data-season="winter" aria-pressed="false">冬至</button></div>
+      <p class="now" aria-live="polite">床に日が届く長さ <strong data-reach>0.45m</strong></p>
+      <p class="cond">北緯35度・ひさしなし・まわりに何もない場合の計算です。実際は保証しません。</p>
+    </div>
+    <div class="panel" data-panel>
+      <h2 data-eave-head>ひさしを出すと、<br>夏だけ日かげになる。</h2>
+      <p>夏の太陽は高く、冬は低い。その差で、出す長さを決めます。</p>
+      <div class="sliders ctl ctl--b">
+        <label><span class="row">ひさしの長さ <output data-eave-out>60cm</output></span><input type="range" data-eave min="0" max="90" step="5" value="60"></label>
+        <label><span class="row">窓の向き <output data-face-out>真南</output></span><input type="range" data-face min="-45" max="45" step="5" value="0"></label>
+        <div class="row" aria-live="polite"><output data-eave-note>夏至 日かげ　冬至 2.98m</output></div>
+      </div>
+      <p class="cond">夏至の絵です。北緯35度・まわりに何もない場合の計算で、実際は保証しません。</p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section class="chap chap--paper" id="zu"><div class="beam"></div>
+  <div class="zusec">
+    <div>
+      <h2>選んだ窓の、<br>日脚図です。</h2>
+      <p>床のどこに、何時に日が当たるか。日脚工務店が間取りより先にお渡しする図を、「日脚図（ひあしず）」と呼んでいます。</p>
+      <p>土地が決まったら、隣の家や山の影も測って描き足します。</p>
+      <div class="sliders">
+        <label><span class="row">ひさしの長さ <output data-eave-cm>0.60m</output></span><input type="range" data-pick-eave min="0" max="90" step="5" value="60"></label>
+        <label><span class="row">窓の向き（左が西、右が東）</span><input type="range" data-pick-face min="-45" max="45" step="5" value="0"></label>
+      </div>
+      <p class="small" style="margin-top:14px" data-pick-text aria-live="polite">ひさし 60cm・窓の向き 真南</p>
+      <div class="acts"><a class="btn" href="contact/index.html" data-keep>この条件で相談する</a><button type="button" class="btn btn--w" data-print>印刷する</button></div>
+    </div>
+    <div>
+      <div class="zus" data-zu></div>
+      <p class="small" style="margin-top:26px">右下の数字は、太陽が真南に来た時の日なたの奥行き。時刻は、太陽が真南に来る時を12時としています。床4.5m×5.4m、窓の幅3.6m・高さ2.2m、北緯35度、まわりに影を作る物がない場合の計算です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="cmpsec" aria-label="同じ設計の部屋の冬と夏">
+  <h2>模型のとおりに、建つ。</h2>
+  <p>同じ設計の部屋を、冬と夏の昼で絵にしました。境目を動かすと、日差しの入り方だけが変わります。</p>
+  <div class="cmp" data-compare>
+    <img src="assets/a2.jpg" alt="冬の昼の居間。窓から入った日差しが、床の奥まで長く伸びている。" loading="lazy">
+    <img class="win" src="assets/a3.jpg" alt="夏の昼の同じ居間。部屋は涼しい日かげで、窓の外は濃い緑。" loading="lazy">
+    <p class="cmp__l cmp__l--w" aria-hidden="true">夏の昼</p><p class="cmp__l cmp__l--s" aria-hidden="true">冬の昼</p>
+    <input type="range" min="0" max="100" value="0" aria-label="夏と冬の境目を動かす">
+  </div>
+</section>
+
+<section class="chap walk"><div class="beam"></div>
+  <h2>日なたは、<br>家の中を歩く。</h2>
+  <p class="walk__intro">日脚（ひあし）は、さし込む日の光のこと。朝は台所、昼は干し物、午後は猫。私たちは、1日の順番に部屋を並べます。</p>
+  <div class="arc">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M-8 92 C 14 30, 30 6, 48 6 S 84 34, 108 96"/></svg>
+    <figure class="t7"><img src="assets/c1.jpg" alt="東向きの台所。流し台の上の窓から低い朝日が入り、やかんから湯気が立つ。" loading="lazy"><figcaption><span class="num">午前7時</span><span>東の台所に、朝が先に来る。</span></figcaption></figure>
+    <figure class="t12"><img src="assets/k2.jpg" alt="窓ぎわに干した白い布を、冬の日が透けている。" loading="lazy"><figcaption><span class="num">正午</span><span>雨でも花粉の日でも干せる、窓ぎわの2m。</span></figcaption></figure>
+    <figure class="t14"><img src="assets/k1.jpg" alt="杉の床の日なたで、丸くなって眠る猫。" loading="lazy"><figcaption><span class="num">午後2時</span><span>猫が、いちばん暖かい板を教えてくれる。</span></figcaption></figure>
+    <figure class="t17"><img src="assets/b1.jpg" alt="夕方の小さな2階建て。窓に灯りがともる。" loading="lazy"><figcaption><span class="num">午後5時</span><span>灯りをつける。</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="chap chap--paper">
+  <h2>土地が変われば、<br>窓の場所が変わる。</h2>
+  <div class="houses">
+    <a class="house house--a" href="works/index.html#hisashi" data-keep><div class="im"><img src="assets/a1.jpg" alt="長いひさしのある平屋。焼杉の壁と4枚の大きな窓。" loading="lazy"></div><h3>長いひさしの家</h3><p>霧野市の田園・平屋。南がひらけた土地に、床までの窓を4枚。</p></a>
+    <a class="house house--b" href="works/index.html#takamado" data-keep><div class="im"><img src="assets/b2.jpg" alt="吹き抜けの居間。高い窓から日が落ち、白い壁と木の階段に光が当たる。" loading="lazy"></div><h3>高窓の家</h3><p>条里市の住宅地・2階建て。南の隣家の屋根の上から日を入れる。</p></a>
+    <a class="house house--c" href="works/index.html#asa" data-keep><div class="im"><img src="assets/c2.jpg" alt="角地に建つ白い壁の2階建て。朝の日が正面に当たる。" loading="lazy"></div><h3>朝の台所の家</h3><p>朝津市の角地・2階建て。東の角に台所を置く。</p></a>
+    <div class="houses__t"><p>敷地の広さと向き、窓の寸法、日の届く長さ、概算の費用まで載せたプランの例です。</p><p><a class="link" href="works/index.html" data-keep>3つのプランをくわしく見る</a></p></div>
+  </div>
+</section>
+
+<section class="chap"><div class="beam"></div>
+  <div class="two">
+    <div>
+      <h2>相談から引き渡しまで、<br>およそ14か月。</h2>
+      <ol class="months">
+        <li style="--m:1"><b>1か月</b>土地の影を測る</li>
+        <li style="--m:1"><b>1か月</b>日脚図を描く</li>
+        <li style="--m:3"><b>3か月</b>間取りと、白い模型</li>
+        <li style="--m:1"><b>1か月</b>見積りと契約</li>
+        <li style="--m:2"><b>2か月</b>建築の申請と、木の準備</li>
+        <li style="--m:6"><b>6か月</b>工事</li>
+      </ol>
+      <a class="link" href="process/index.html" data-keep>家ができるまでを読む</a>
+    </div>
+    <div>
+      <h2>28坪の平屋で、<br>3,548万6,000円。</h2>
+      <table class="tbl">
+        <tr><th scope="row">建物の工事（28坪×95万円）</th><td>2,660万円</td></tr>
+        <tr><th scope="row">地盤・給排水・足場など</th><td>300万円</td></tr>
+        <tr><th scope="row">設計と申請（建物の工事の10％）</th><td>266万円</td></tr>
+        <tr><th scope="row">消費税（10％）</th><td>322万6,000円</td></tr>
+        <tr class="sum"><th scope="row">合計</th><td>3,548万6,000円</td></tr>
+      </table>
+      <p class="pickline">選んだひさし（幅4.2m×<span data-eave-cm>0.60m</span>）は、税別で<br><b data-eave-yen>146,160円</b></p>
+      <p style="margin-top:28px"><a class="link" href="cost/index.html" data-keep>費用の考え方を読む</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="chap chap--paper">
+  <div class="qa">
+    <h2>よく聞かれること</h2>
+    <details><summary>南に家が建っていても、日は入りますか。</summary><p>隣の家の高さと距離で決まります。1階の窓に届かない時は、2階の高さの窓や、日の当たる壁で受けて部屋へ落とす方法を考えます。測る前に「入ります」とは言いません。</p></details>
+    <details><summary>土地がまだ決まっていません。</summary><p>決める前に見せてください。候補の土地へ一緒に行き、冬の日が当たる場所と時刻をその場でお伝えします。3か所までは無料です。</p></details>
+    <details><summary>大きな窓は、寒くありませんか。</summary><p>日が入らない夜は、窓から熱が逃げます。そのため二重ガラスの木の窓と、床までの厚い布を合わせて考えます。大きさは、日が入る窓だけに絞ります。</p></details>
+    <details><summary>どこまで来てもらえますか。</summary><p>霧野の作業場から車で1時間までです。霧野市と、条里市・朝津市などのとなりの市が入ります。建てた後の点検に、すぐ行ける距離に決めています。</p></details>
+  </div>
+</section>
+</main>
+<footer class="eve"><div class="eve__win" aria-hidden="true"></div><div class="eve__in"><h2>日が暮れる前に、<br>土地を見に<br>行きましょう。</h2><p>最初の相談は無料です。土地が決まっていなくても伺います。</p><div class="acts"><a class="btn" href="contact/index.html" data-keep>家づくりを相談する</a></div></div>
+  <div class="foot"><div><a class="logo" href="index.html" data-keep><svg viewBox="0 0 34 30" aria-hidden="true"><path d="M1.500 1.500h12v12h-12z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.500 17.500h12L33 28.500H21z" fill="#f5cf6b"/></svg><span>日脚工務店</span></a><p style="margin-top:14px">京都府霧野市千早町（架空の住所）<br>電話 000-0000-0000</p></div><nav class="foot__r" aria-label="メニュー"><a href="works/index.html" data-keep>家の例</a><a href="process/index.html" data-keep>家ができるまで</a><a href="cost/index.html" data-keep>費用の考え方</a><a href="about/index.html" data-keep>会社のこと</a><a href="contact/index.html" data-keep>相談する</a></nav></div>
+</footer>
+<aside class="sample" aria-label="この見本について"><span>架空の会社の制作見本です</span><a href="../../" data-out>作品一覧</a></aside>
+<div class="sweep" aria-hidden="true"></div>
+<script src="assets/home.js"></script>
+</body>
+</html>

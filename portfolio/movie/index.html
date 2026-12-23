@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<!-- GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3XDQHJBQQ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    var gaConfig = {};
+    try {
+      if (location.search.indexOf('internal=1') !== -1) localStorage.setItem('aliba_internal', '1');
+      if (location.search.indexOf('internal=0') !== -1) localStorage.removeItem('aliba_internal');
+      if (localStorage.getItem('aliba_internal') === '1') gaConfig.traffic_type = 'internal';
+    } catch (e) {}
+    gtag('config', 'G-P3XDQHJBQQ', gaConfig);
+    if (location.search.indexOf('internal=') !== -1) {
+      window.addEventListener('DOMContentLoaded', function () {
+        var box = document.createElement('div');
+        box.setAttribute('role', 'status');
+        box.style.cssText = 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;padding:10px 16px;border-radius:8px;background:#222;color:#fff;font-size:14px;';
+        box.textContent = gaConfig.traffic_type === 'internal'
+          ? 'この端末は、アクセス数の集計から除外されます'
+          : '除外を解除しました。この端末のアクセスは集計に入ります';
+        document.body.appendChild(box);
+        setTimeout(function () { box.remove(); }, 8000);
+      });
+    }
+  </script>
+<!-- amazon_click: Amazon リンクのクリック計測 -->
+<script>
+(function () {
+  var SITE = 'corporate';
+  var HOST = /(^|\.)amazon\.co\.jp$|^amzn\.(to|asia)$|^a\.co$/i;
+  function clean(s) { return (s || '').replace(/\s+/g, ' ').trim().slice(0, 100); }
+  function asinOf(u) {
+    var m = u.pathname.match(/\/(?:dp|gp\/product|gp\/aw\/d|o\/ASIN|exec\/obidos\/ASIN)\/([A-Z0-9]{10})/i);
+    if (m) return m[1].toUpperCase();
+    var q = u.search.match(/[?&]asin=([A-Z0-9]{10})/i);
+    if (q) return q[1].toUpperCase();
+    return /\/stores\//.test(u.pathname) ? 'store' : '';
+  }
+  function nameOf(a) {
+    var sel = '[class*="name"],[class*="title"],h2,h3,h4';
+    var el = a.querySelector(sel), img = a.querySelector('img[alt]');
+    var t = clean(el && el.textContent) || clean(img && img.alt);
+    if (!t) {
+      var box = a.closest('article,li,[class*="card"],[class*="item"],[class*="product"]');
+      if (box) {
+        var bi = box.querySelector('img[alt]'), be = box.querySelector(sel);
+        t = clean(bi && bi.alt) || clean(be && be.textContent);
+      }
+    }
+    return t || clean(a.getAttribute('aria-label')) || clean(a.textContent);
+  }
+  function onClick(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (x) { return; }
+    if (!HOST.test(u.hostname) || typeof gtag !== 'function') return;
+    gtag('event', 'amazon_click', {
+      asin: asinOf(u),
+      product_name: nameOf(a),
+      site: SITE,
+      page_path: location.pathname,
+      link_url: (u.origin + u.pathname).slice(0, 100),
+      transport_type: 'beacon'
+    });
+  }
+  document.addEventListener('click', onClick, true);
+  document.addEventListener('auxclick', onClick, true);
+})();
+</script>
+  <!-- /GA4 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<title>動画｜合同会社aliba</title>
+<meta name="description" content="alibaの作品事例を紹介するページです。サービス名・会社名は、すべて架空のものです。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="合同会社aliba">
+<meta property="og:title" content="動画｜合同会社aliba">
+<meta property="og:description" content="alibaの作品事例を紹介するページです。サービス名・会社名は、すべて架空のものです。">
+<meta property="og:url" content="https://www.aliba.online/portfolio/movie/">
+<meta property="og:image" content="https://www.aliba.online/portfolio/assets/og/movie.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.aliba.online/portfolio/movie/">
+<link rel="icon" href="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png">
+<link rel="stylesheet" href="/assets/aliba-20261223/v3_base/css/site.css">
+<style>@font-face{font-family:'Noto Sans JP';font-weight:400;font-display:swap;src:url('/assets/aliba-20261223/v3_base/fonts/jp-400.woff2') format('woff2')}@font-face{font-family:'Noto Sans JP';font-weight:700;font-display:swap;src:url('/assets/aliba-20261223/v3_base/fonts/jp-700.woff2') format('woff2')}@font-face{font-family:'Noto Sans JP';font-weight:900;font-display:swap;src:url('/assets/aliba-20261223/v3_base/fonts/jp-900.woff2') format('woff2')}.sh-in{max-width:1840px;margin-inline:auto}.sf{background:#17223b}</style><!-- 会社サイトの finish23.css と v3-shared.css にある、帯と下の部分の書体と2行 -->
+<link rel="stylesheet" href="../assets/tokens.css?v=b5bff7ff">
+<link rel="stylesheet" href="../assets/page.css?v=2a2141b0">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "合同会社aliba", "item": "https://www.aliba.online/"}, {"@type": "ListItem", "position": 2, "name": "作品一覧", "item": "https://www.aliba.online/portfolio/"}, {"@type": "ListItem", "position": 3, "name": "動画", "item": "https://www.aliba.online/portfolio/movie/"}]}</script>
+</head>
+<body class="pf">
+<header class="sh">
+<div class="sh-in">
+<a aria-label="合同会社aliba トップへ" class="sh-logo" href="/#top">
+<img alt="aliba" height="256" src="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" width="372"/>
+<span>合同会社aliba</span>
+</a>
+<button aria-controls="shNav" aria-expanded="false" aria-label="メニューを開く" class="sh-menu" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+</button>
+<nav aria-label="メインメニュー" class="sh-nav" id="shNav">
+<ul>
+<li><a href="/#brands">ブランド</a></li>
+<li><a class="is-games" href="/#games">aliba games</a></li>
+<li><a href="/#works">AI・制作</a></li>
+<li><a href="/#news">NEWS</a></li>
+<li><a href="/#recruit">採用</a></li>
+<li><a href="/#company">会社概要</a></li>
+<li><a class="sh-cta" href="/contact/">お問い合わせ</a></li>
+</ul>
+</nav>
+</div>
+</header>
+<nav class="kinds" aria-label="種類"><ul><li><a href="../site/"><i><img src="../assets/nav-site.webp?v=4b07ebee" alt="" width="160" height="160" fetchpriority=high></i>ホームページ</a></li><li><a href="../lp/"><i><img src="../assets/nav-lp.webp?v=b40fce66" alt="" width="160" height="160" fetchpriority=high></i>LP</a></li><li><a href="../movie/" aria-current=page><i><img src="../assets/nav-movie.webp?v=e9bb4fec" alt="" width="160" height="160" fetchpriority=high></i>動画</a></li><li><a href="../print/"><i><img src="../assets/nav-print.webp?v=5d440570" alt="" width="160" height="160" fetchpriority=high></i>広告・印刷物</a></li></ul></nav>
+<main>
+<header class="kh field"><p><a href="../">作品一覧</a></p><h1>動画</h1><div class="tabs" role="tablist" aria-label="動画"><button type="button" role="tab" id="t-ad" aria-controls="ad" aria-selected="true">商品・イベント</button><button type="button" role="tab" id="t-med" aria-controls="med" aria-selected="false">医療</button></div></header><section class="wrap" id="ad" role="tabpanel" aria-labelledby="t-ad"><ul class="wall"><li id="bike" class="wide" style="--r:1.7778;--n0:3;--f0:0.30153;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/bike.mp4?v=c46b0128" data-v data-t="折りたたみ自転車「KUNOJI」" data-r="1.7778" aria-label="折りたたみ自転車「KUNOJI」を再生する"><span class="fr"><img src="../assets/movie/bike.webp?v=c074ee57" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>折りたたみ自転車<wbr>「KUNOJI」</b></a></li><li id="lotion" class="wide" style="--r:1.7778;--n0:3;--f0:0.30153;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/lotion.mp4?v=24f24f32" data-v data-t="化粧水「露の間」" data-r="1.7778" aria-label="化粧水「露の間」を再生する"><span class="fr"><img src="../assets/movie/lotion.webp?v=3fea6a03" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>化粧水<wbr>「露の<wbr>間」</b></a></li><li id="hanabi" class="tall" style="--r:0.5625;--n0:3;--f0:0.09541;--n1:3;--f1:0.16232;--n2:3;--f2:0.16232;--n3:1;--f3:0.24036"><a href="../assets/movie/hanabi.mp4?v=65d6258c" data-v data-t="灯野川花火大会" data-r="0.5625" aria-label="灯野川花火大会を再生する"><span class="fr"><img src="../assets/movie/hanabi.webp?v=378c8a83" alt="" width="800" height="1422" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>灯野川花火大会</b></a></li><li id="chair" class="wide" style="--r:1.7778;--n0:3;--f0:0.30153;--n1:3;--f1:0.51303;--n2:3;--f2:0.51303;--n3:1;--f3:0.75964"><a href="../assets/movie/chair.mp4?v=2ed7070b" data-v data-t="企画展「椅子」" data-r="1.7778" aria-label="企画展「椅子」を再生する"><span class="fr"><img src="../assets/movie/chair.webp?v=ac8dd7b2" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>企画展<wbr>「椅子」</b></a></li><li id="fes" class="tall" style="--r:0.5625;--n0:3;--f0:0.12018;--n1:3;--f1:0.16232;--n2:3;--f2:0.16232;--n3:1;--f3:0.50000"><a href="../assets/movie/fes.mp4?v=7bd1a8f6" data-v data-t="ミネナリ音楽祭" data-r="0.5625" aria-label="ミネナリ音楽祭を再生する"><span class="fr"><img src="../assets/movie/fes.webp?v=e3e4429b" alt="" width="800" height="1422" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>ミネナリ音楽祭</b></a></li><li id="umbrella-bag" class="tall" style="--r:0.5625;--n0:3;--f0:0.12018;--n1:3;--f1:0.16232;--n2:3;--f2:0.16232;--n3:1;--f3:0.50000"><a href="../assets/movie/umbrella-bag.mp4?v=09b95cf6" data-v data-t="傘袋「そこうけ」の商品紹介" data-r="0.5625" aria-label="傘袋「そこうけ」の商品紹介を再生する"><span class="fr"><img src="../assets/movie/umbrella-bag.webp?v=1db701db" alt="" width="800" height="1422" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>傘袋<wbr>「そこうけ」の<wbr>商品紹介</b></a></li><li id="seminar-open" class="wide" style="--r:1.7778;--n0:3;--f0:0.37982;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/seminar-open.mp4?v=41ba2362" data-v data-t="獣医師向け講演会の案内" data-r="1.7778" aria-label="獣医師向け講演会の案内を再生する"><span class="fr"><img src="../assets/movie/seminar-open.webp?v=5bf0d6d7" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>獣医師向け講演会の<wbr>案内</b></a></li><li id="hiring-flow" class="wide" style="--r:1.7778;--n0:3;--f0:0.37982;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/hiring-flow.mp4?v=28385f66" data-v data-t="採用会議「応募40人、どこで止まった？」" data-r="1.7778" aria-label="採用会議「応募40人、どこで止まった？」を再生する"><span class="fr"><img src="../assets/movie/hiring-flow.webp?v=eed0ed81" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>採用会議<wbr>「応募40人、<wbr>どこで<wbr>止まった？」</b></a></li></ul></section><section class="wrap" id="med" role="tabpanel" aria-labelledby="t-med"><p class=note>獣医師の<wbr>監修を<wbr>受ける<wbr>前の<wbr>制作見本です</p><ul class="wall"><li id="filaria" class="wide" style="--r:1.7778;--n0:2;--f0:0.33333;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/filaria.mp4?v=16685388" data-v data-t="犬のフィラリア予防（3D）" data-r="1.7778" aria-label="犬のフィラリア予防（3D）を再生する"><span class="fr"><img src="../assets/movie/filaria.webp?v=b8cbe331" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>犬の<wbr>フィラリア予防<wbr>（3D）</b></a></li><li id="heart" class="wide" style="--r:1.7778;--n0:2;--f0:0.33333;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/heart.mp4?v=fbd3825b" data-v data-t="犬の心臓病のしくみ（3D）" data-r="1.7778" aria-label="犬の心臓病のしくみ（3D）を再生する"><span class="fr"><img src="../assets/movie/heart.webp?v=9fe675b0" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>犬の<wbr>心臓病の<wbr>しく<wbr>み<wbr>（3D）</b></a></li><li id="dog-joint" class="wide" style="--r:1.7778;--n0:2;--f0:0.33333;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/dog-joint.mp4?v=189d6108" data-v data-t="犬のひざで起きること" data-r="1.7778" aria-label="犬のひざで起きることを再生する"><span class="fr"><img src="../assets/movie/dog-joint.webp?v=bcffd883" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>犬の<wbr>ひざで<wbr>起きる<wbr>こと</b></a></li><li id="dog-teeth" class="wide" style="--r:1.7778;--n0:4;--f0:0.33907;--n1:1;--f1:0.50000;--n2:1;--f2:0.50000;--n3:0;--f3:1.00000"><a href="../assets/movie/dog-teeth.mp4?v=a9eaef83" data-v data-t="犬の歯石ができるまで" data-r="1.7778" aria-label="犬の歯石ができるまでを再生する"><span class="fr"><img src="../assets/movie/dog-teeth.webp?v=dbafb027" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>犬の<wbr>歯石が<wbr>できるまで</b></a></li><li id="exam-room" class="wide" style="--r:1.7778;--n0:4;--f0:0.33907;--n1:3;--f1:0.51303;--n2:3;--f2:0.51303;--n3:1;--f3:0.75964"><a href="../assets/movie/exam-room.mp4?v=e2ea610e" data-v data-t="犬の心臓病と、家での呼吸の数え方" data-r="1.7778" aria-label="犬の心臓病と、家での呼吸の数え方を再生する"><span class="fr"><img src="../assets/movie/exam-room.webp?v=55e05f8c" alt="" width="1400" height="788" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>犬の<wbr>心臓病と、<wbr>家での<wbr>呼吸の<wbr>数え方</b></a></li><li id="cat-visit" class="tall" style="--r:0.5625;--n0:4;--f0:0.10728;--n1:3;--f1:0.16232;--n2:3;--f2:0.16232;--n3:1;--f3:0.24036"><a href="../assets/movie/cat-visit.mp4?v=e4e5abd3" data-v data-t="不調をかくす猫の受診" data-r="0.5625" aria-label="不調をかくす猫の受診を再生する"><span class="fr"><img src="../assets/movie/cat-visit.webp?v=331bb347" alt="" width="800" height="1422" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>不調を<wbr>かくす猫の<wbr>受診</b></a></li><li id="pill-cat" class="tall" style="--r:0.5625;--n0:4;--f0:0.10728;--n1:3;--f1:0.16232;--n2:3;--f2:0.16232;--n3:1;--f3:0.50000"><a href="../assets/movie/pill-cat.mp4?v=88906bbf" data-v data-t="猫に薬を飲ませる手順" data-r="0.5625" aria-label="猫に薬を飲ませる手順を再生する"><span class="fr"><img src="../assets/movie/pill-cat.webp?v=ebaaa2f6" alt="" width="800" height="1422" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>猫に<wbr>薬を<wbr>飲ませる<wbr>手順</b></a></li><li id="tick-check" class="tall" style="--r:0.5625;--n0:4;--f0:0.10728;--n1:3;--f1:0.16232;--n2:3;--f2:0.16232;--n3:1;--f3:0.50000"><a href="../assets/movie/tick-check.mp4?v=c5580254" data-v data-t="散歩のあとのマダニ確認" data-r="0.5625" aria-label="散歩のあとのマダニ確認を再生する"><span class="fr"><img src="../assets/movie/tick-check.webp?v=b7b89484" alt="" width="800" height="1422" loading=lazy decoding=async><span class="ply"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l12 7-12 7z"/></svg></span></span><b>散歩の<wbr>あとの<wbr>マダニ確認</b></a></li></ul></section>
+<section class="ask field"><p>ホームページや<wbr>LP、<wbr>動画、<wbr>広告・印刷物の<wbr>制作を<wbr>お受けしています。<br>まだ<wbr>形が<wbr>決まっていない<wbr>段階でも、<wbr>お気軽に<wbr>ご相談ください。</p><a class="btn" href="/contact/">お問い合わせ<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a></section><p class="small wrap">サービス名・会社名は、<wbr>すべて<wbr>架空の<wbr>ものです。　<a href="../assets/licenses.txt?v=f7e4c924" target="_blank" rel="noopener">書体と素材の利用条件</a></p>
+</main>
+<footer class="sf">
+<div class="sf-wrap">
+<div class="sf-top">
+<div>
+<p class="sf-name">合同会社aliba</p>
+<p class="sf-addr">〒600-8223 京都府京都市下京区七条通油小路東入大黒町227番地<span class="nw">第２キョートビル402</span><br/>TEL 050-3171-3449</p>
+<div class="sf-sns">
+<a aria-label="aliba games の Instagram（新しいタブで開きます）" href="https://www.instagram.com/alibagames/" rel="noopener" target="_blank"><span class="sns-ic sns-ic--ig"><svg aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" viewbox="0 0 24 24"><rect height="19" rx="5.5" width="19" x="2.5" y="2.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.6" cy="6.4" fill="#fff" r="1.2" stroke="none"></circle></svg></span></a>
+<a aria-label="aliba games の X（新しいタブで開きます）" href="https://x.com/gamesaliba" rel="noopener" target="_blank"><span class="sns-ic sns-ic--x"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#fff"></path></svg></span></a>
+<a aria-label="aliba games の YouTube（新しいタブで開きます）" href="https://www.youtube.com/@gamesaliba" rel="noopener" target="_blank"><span class="sns-ic sns-ic--yt"><svg aria-hidden="true" viewbox="0 0 28 20"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"></path><path d="M11.2 14.3 18.5 10l-7.3-4.3z" fill="#fff"></path></svg></span></a>
+<a aria-label="aliba games の TikTok（新しいタブで開きます）" href="https://www.tiktok.com/@gamesaliba.online" rel="noopener" target="_blank"><span class="sns-ic sns-ic--tt"><svg aria-hidden="true" viewbox="-1 -1 26 26"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.9 -0.9)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.9 0.9)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fff"></path></svg></span></a>
+</div>
+</div>
+<div>
+<p class="sf-h">SITEMAP</p>
+<ul class="sf-list">
+<li><a href="/#company">会社について</a></li>
+<li><a href="/#brands">ブランド</a></li>
+<li><a href="/#games">aliba games</a></li>
+<li><a href="/#works">AI・制作</a></li>
+<li><a href="/#news">NEWS</a></li>
+<li><a href="/#recruit">採用</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+</ul>
+</div>
+<div>
+<p class="sf-h">POLICY</p>
+<ul class="sf-list">
+<li><a href="/policies/privacy/">プライバシーポリシー</a></li>
+<li><a href="/policies/personal-info/">個人情報の取り扱いについて</a></li>
+<li><a href="/policies/antisocial/">反社会的勢力に対する基本方針</a></li>
+<li><a href="/policies/apps/">アプリのプライバシーポリシー</a></li>
+</ul>
+</div>
+</div>
+<div class="sf-bottom">
+<p>AppleおよびAppleのロゴは、米国その他の国で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。</p>
+<p>Google Play および Google Play ロゴは Google LLC の商標です。</p>
+<p>© 2026 合同会社aliba</p>
+</div>
+</div>
+</footer>
+<script src="/assets/aliba-20261223/v3_base/js/site.js" defer></script>
+<script src="../assets/page.js?v=24377d66"></script>
+</body>
+</html>

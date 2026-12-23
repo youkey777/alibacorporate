@@ -1,0 +1,27 @@
+/* 見た目の設定はここだけ。会社サイトの「しごと」4ページ（白と深緑）に合わせた値。色・書体・大きさ・余白・角丸・ボタンを替えると、制作見本の5ページ全部が変わる */
+@font-face{ font-family:'Zen Kaku O'; src:url('zen.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+body.pf{
+  /* 色 */
+  --c-bg:#fff; --c-field:#e8f3ee; --c-tint:#f2f8f5;                 /* 白・大きな面・うすい地 */
+  --c-ink:#0c3a2f; --c-text:#35524a; --c-line:#cfe0d8;              /* 見出し・本文・細い線 */
+  --c-key:#0b4a3a; --c-key-on:#1c7f62; --c-key-ink:#fff;            /* 押せる所・いまいる所 */
+  --c-view:#0b1f19; --c-view-ink:#fff;                              /* 動画と絵を大きく見る画面 */
+  /* 書体と字の大きさ */
+  --f:'Zen Kaku O','Noto Sans JP',system-ui,sans-serif; --w:500; --ls:.03em; --lh:1.9;
+  --s-title:clamp(44px,5.3vw,84px);                                 /* 入口の「作品一覧」 */
+  --s-lead:16px; --s-pick:clamp(30px,calc(21px + 1.35vw),46px);      /* 入口の文・いま見えている作品の名前 */
+  --s-name:clamp(30px,calc(21px + 1.35vw),46px);                    /* 会社名・商品名。種類のページでいちばん大きい */
+  --s-page:clamp(28px,calc(20px + 1.25vw),42px);                    /* 種類のページの題 */
+  --s-tile:clamp(17px,1.8vw,28px); --s-menu:clamp(14px,calc(12px + .4vw),18px); --s-item:clamp(16px,calc(14px + .25vw),19px);
+  --s-text:16px; --s-small:clamp(14px,calc(13px + .1vw),15px);
+  /* 余白と幅 */
+  --edge:clamp(8px,.85vw,12px); --max:1840px; --side:clamp(20px,2.8vw,48px); --gap:clamp(24px,2.6vw,48px); --sec:clamp(56px,6vw,104px); --in:clamp(20px,3.4vw,64px);
+  /* 形 */
+  --r-field:clamp(28px,2.6vw,36px); --r-pic:clamp(14px,1.5vw,24px); --r-paper:2px; --r-btn:60px; --btn-h:58px; --nav-pic:clamp(38px,3.2vw,48px);
+  --line:1px solid var(--c-line); --ease:cubic-bezier(.22,.8,.24,1);
+}
+/* 大きい画面では、幅・絵・字を段階で大きくする */
+@media (min-width:2000px){ body.pf{ --max:2460px; --edge:20px; --side:50px; --gap:56px; --in:80px; --sec:112px; --r-field:44px; --r-pic:28px;
+  --s-title:150px; --s-lead:24px; --s-pick:62px; --s-name:54px; --s-page:50px; --s-tile:34px; --s-menu:22px; --s-item:22px; --s-text:20px; --s-small:18px; --btn-h:68px; --nav-pic:56px; } }
+@media (min-width:3000px){ body.pf{ --max:3160px; --edge:28px; --side:80px; --gap:72px; --in:110px; --sec:128px; --r-field:56px; --r-pic:36px;
+  --s-title:276px; --s-lead:34px; --s-pick:96px; --s-name:68px; --s-page:62px; --s-tile:42px; --s-menu:26px; --s-item:27px; --s-text:24px; --s-small:20px; --btn-h:78px; --nav-pic:64px; } }

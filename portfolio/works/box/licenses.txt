@@ -1,0 +1,34 @@
+折帆紙器工業（架空の会社の制作見本）で使っている物と条件
+
+書体（SIL Open Font License 1.1。使う字だけに切り出し。全文は assets/licenses/）
+- WDXL Lubrifont JP N
+- Zen Kaku Gothic Antique（Regular / Bold）
+
+写真5枚（bench / die / flute / room / stack）
+画像生成でつくった架空の工場です。実在の会社や場所ではありません。
+
+魚の図案、箱の展開図、ロゴ、図、文章
+この作品のためにつくりました。合同会社aliba
+
+three.js 0.188
+The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

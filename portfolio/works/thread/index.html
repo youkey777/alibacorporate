@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ほどきめ相談室｜相続の手続きを、することの順に</title>
+<meta name="description" content="相続の手続きを、することの順に並べ直す相談室。五つの質問で、次にすることが急ぐ順に出ます。架空の会社の制作見本です。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9e9f0">
+<meta property="og:title" content="ほどきめ相談室｜相続の手続きを、することの順に">
+<meta property="og:description" content="相続の手続きを、することの順に並べ直す相談室。五つの質問で、次にすることが急ぐ順に出ます。架空の会社の制作見本です。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.jpg">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<canvas id="ito" aria-hidden="true"></canvas>
+<header>
+<div class="kotowari"><a href="../../">作品一覧</a><span><i>架空の会社の制作見本です</i></span></div>
+<div class="atama">
+<a class="na" href="index.html">ほどきめ相談室</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="michi">メニュー</button>
+<nav id="michi" class="michi" aria-label="ページ"><a href="flow/index.html">手続きと期限</a><a href="fee/index.html">料金</a><a href="about/index.html">相談室のこと</a><a class="btn" href="contact/index.html">予約する</a></nav>
+</div>
+</header>
+<main>
+<section class="zen"><i class="via v1" data-ito="via" data-dir="l" aria-hidden="true"></i><i class="via v2" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku hero">
+<div class="ie" data-ito="house" data-hero aria-hidden="true"></div>
+<div class="bun" style="grid-column:1;grid-row:1"><div><h1>からまった<br>ままで、<br>来てください。</h1>
+<p class="lead">相続の手続きを、することの順に並べ直す相談室です。書類がそろっていなくても始められます。</p></div>
+<p class="narabi"><a class="btn" href="contact/index.html">はじめの45分を予約する</a><a href="#kiku">先に、いまの状態を選ぶ</a></p></div>
+<button class="mou" id="mou" type="button">もう一度からめる</button>
+</div><i class="via v3" data-ito="via" data-dir="d" aria-hidden="true"></i></section>
+<section class="sho haba-zen" id="kiku"><i class="via v4" data-ito="via" data-dir="d" aria-hidden="true"></i><i class="via v5" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku">
+<h2>五つだけ、<br>教えてください。</h2>
+<p class="lead">一つ選ぶと、結び目が一つほどけます。次にすることが、相談メモに急ぐ順で並びます。</p>
+<div class="toi-gumi"><form id="toi" autocomplete="off"><fieldset class="toi"><legend>いつのことですか。</legend><i class="musubi" data-ito="knot" aria-hidden="true"></i><div class="eran"><label><input type="radio" name="itsu" value="0"><span>この一週間</span></label><label><input type="radio" name="itsu" value="1"><span>三か月以内</span></label><label><input type="radio" name="itsu" value="2"><span>三か月より前</span></label><label><input type="radio" name="itsu" value="3"><span>まだ先の準備</span></label></div></fieldset><fieldset class="toi"><legend>遺言書は、ありますか。</legend><i class="musubi" data-ito="knot" aria-hidden="true"></i><div class="eran"><label><input type="radio" name="yuigon" value="0"><span>ある</span></label><label><input type="radio" name="yuigon" value="1"><span>ない</span></label><label><input type="radio" name="yuigon" value="2"><span>分からない</span></label></div></fieldset><fieldset class="toi"><legend>財産は、見当がつきますか。</legend><i class="musubi" data-ito="knot" aria-hidden="true"></i><div class="eran"><label><input type="radio" name="zaisan" value="0"><span>だいたい分かる</span></label><label><input type="radio" name="zaisan" value="1"><span>書類が散らばっている</span></label><label><input type="radio" name="zaisan" value="2"><span>借りたお金があるかもしれない</span></label></div></fieldset><fieldset class="toi"><legend>家や土地は、ありますか。</legend><i class="musubi" data-ito="knot" aria-hidden="true"></i><div class="eran"><label><input type="radio" name="ie" value="0"><span>ある</span></label><label><input type="radio" name="ie" value="1"><span>ない</span></label><label><input type="radio" name="ie" value="2"><span>分からない</span></label></div></fieldset><fieldset class="toi"><legend>家族で、話せていますか。</legend><i class="musubi" data-ito="knot" aria-hidden="true"></i><div class="eran"><label><input type="radio" name="hanashi" value="0"><span>話せている</span></label><label><input type="radio" name="hanashi" value="1"><span>まだ話せていない</span></label><label><input type="radio" name="hanashi" value="2"><span>連絡のとれない人がいる</span></label></div></fieldset></form>
+<aside class="memo" aria-live="polite" aria-label="相談メモ"><h3>相談メモ</h3><p id="memo-nokori" class="chu">結び目は、あと五つ。</p>
+<p class="kara" id="memo-kara">まだ白紙です。答えられるものから、どうぞ。</p><ol id="memo-list" hidden></ol>
+<div class="narabi"><a class="btn" id="memo-iku" href="contact/index.html">このメモで予約へ進む</a><button class="moji-btn" id="memo-insatsu" type="button" hidden>印刷する</button><button class="moji-btn" id="memo-modosu" type="button" hidden>選び直す</button></div>
+<p class="chu" style="margin-top:16px">送信はしません。予約のページへは、答えの番号だけをアドレスの後ろに付けて渡します。一般的な手順の案内で、法律の判断ではありません。</p></aside></div>
+</div></section>
+<section class="sho"><i class="via v6" data-ito="via" data-dir="d" aria-hidden="true"></i><i class="via v7" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku">
+<h2>急ぐのは、<br>はじめの三か月。</h2>
+<p class="lead">よくある期限を五つ選び、同じ縮尺で一本の糸に置きました。輪のある所が、期限です。</p>
+<div class="jiku"><div class="sen" data-ito="axis" data-months="0.23,3,4,10,36" aria-hidden="true"></div><div class="kigen ue" style="--ashi:214px;--tsuki:0.23;--zure:-78px;left:0.64%"><b>7日</b><strong>死亡届</strong><br>亡くなったことを知った日から7日以内に、市区町村へ。</div><div class="kigen shita mikka" style="--ashi:14px;--tsuki:3;--zure:-62px;left:8.33%"><b>3か月</b><strong>相続の放棄</strong><br>自分のために相続が始まったと知った時から3か月以内に、家庭裁判所へ。</div><div class="kigen ue" style="--ashi:14px;--tsuki:4;--zure:42px;left:11.11%"><b>4か月</b><strong>亡くなった人の所得税</strong><br>申告が要る場合に。相続の始まりを知った日の翌日から4か月以内、税務署へ。</div><div class="kigen shita" style="--ashi:14px;--tsuki:10;--zure:16px;left:27.78%"><b>10か月</b><strong>相続税</strong><br>申告が要る場合に。亡くなったと知った日の翌日から10か月以内、税務署へ。</div><div class="kigen shita owari-k" style="--ashi:14px;--tsuki:36;--zure:-30px;right:0"><b>3年</b><strong>家と土地の名義</strong><br>相続で取得したと知った日から3年以内に、法務局へ。</div><p class="hima chu">この五つのうち四つは、はじめの10か月に入っています。</p></div><p class="chu" style="margin-top:26px">期限は2026年12月に次の案内で確かめました。
+<a href="https://www.moj.go.jp/ONLINE/FAMILYREGISTER/5-4.html">死亡届（法務省）</a>、
+<a href="https://www.courts.go.jp/saiban/syurui/syurui_kazi/kazi_06_13/index.html">相続の放棄（裁判所）</a>、
+<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm">準確定申告（国税庁）</a>、
+<a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm">相続税（国税庁）</a>、
+<a href="https://www.gov-online.go.jp/article/202512/entry-10431.html">相続登記（政府広報）</a>。
+2024年4月より前に知っていた家と土地の名義は、原則2027年3月31日までです。数え方の細かい決まりは、それぞれの窓口で確かめてください。</p>
+<p class="narabi"><a href="flow/index.html">ほかに早めに聞いておく物を見る</a></p>
+</div></section>
+<section class="sho"><i class="via v8" data-ito="via" data-dir="d" aria-hidden="true"></i><i class="via v9" data-ito="via" data-dir="l" data-dir-sp="d" aria-hidden="true"></i><i class="via v10" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku futatsu">
+<div class="kami-zu" data-ito="paper" aria-hidden="true"></div>
+<div class="moji"><i class="via v11" data-ito="via" data-dir="d" aria-hidden="true"></i><h2>分ける。書き出す。<br>人につなぐ。</h2>
+<dl class="koto"><div><dt>書類の束を、種類で分ける</dt><dd>読むのは後です。銀行、保険、役所、それ以外の四つの山にします。</dd></div>
+<div><dt>することを、一枚に書き出す</dt><dd>どの窓口で、何を聞き、何を持っていくか。その紙を見ながら動けます。</dd></div>
+<div><dt>資格のいる所は、その人につなぐ</dt><dd>最初の電話で話すことを、一緒にまとめてからつなぎます。</dd></div></dl>
+<p class="shinai"><b>しないこと</b><br>法律の判断、登記や申告の書類づくり、相手方との交渉。紹介料の受け取り。</p></div>
+</div></section>
+<section class="sho"><i class="via v12" data-ito="via" data-dir="r" data-dir-sp="d" aria-hidden="true"></i><i class="via v13" data-ito="via" data-dir="d" aria-hidden="true"></i><i class="via v14" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku">
+<h2>はじめの45分は、<br>無料です。</h2>
+<table class="ryo"><tbody><tr><th scope="row">はじめの相談</th><td>いま困っていることを聞き、することを順番に書き出します。その紙はお持ち帰りください。<br><span class="chu">45分</span></td><td class="kin">0<small>円</small></td></tr><tr><th scope="row">書類を一緒に分ける</th><td>箱や袋のまま持ってきてください。種類ごとに分け、足りない物を書き出します。<br><span class="chu">90分</span></td><td class="kin">8,800<small>円</small></td></tr><tr><th scope="row">終わるまで付き添う</th><td>役所、銀行、名義。毎月の相談で一つずつ終わらせます。1回あたり8,800円です。<br><span class="chu">月1回60分を6回</span></td><td class="kin">52,800<small>円</small></td></tr></tbody></table>
+<p class="narabi"><a href="fee/index.html">合計がいくらになるか、例を見る</a></p>
+</div></section>
+<section class="sho"><i class="via v15" data-ito="via" data-dir="l" data-dir-sp="d" aria-hidden="true"></i><i class="via v16" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku futatsu gyaku">
+<div><h2>話は、思い出から<br>でかまいません。</h2>
+<p class="lead">「何から話せばいいか分からない」で始まる方が、いちばん多い場所だと思っています。お茶をいれて、先に聞きます。順番に並べるのは、こちらの仕事です。</p>
+<p class="narabi"><a href="about/index.html">相談室のことを読む</a></p></div>
+<div class="yunomi" data-ito="cups" aria-hidden="true"></div>
+</div></section>
+<section class="sho"><i class="via v17" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku"><h2>よく聞かれること</h2><div class="kiku"><details open><summary>書類がひとつもそろっていません。</summary><p>そのまま来てください。何が要るかを決めるのが、はじめの相談です。通帳や手紙の束があれば、分けずに袋ごとお持ちください。</p></details><details><summary>どこまでやってもらえますか。</summary><p>することの順番を決め、書類を分け、窓口に聞くことを一緒に書き出します。法律の判断、登記や税金の申告、相手方との交渉は行いません。必要になったところで、資格を持つ人へつなぎます。</p></details><details><summary>専門家への紹介料は、かかりますか。</summary><p>いただきません。専門家の側からも受け取りません。専門家の費用は、その人から見積もりを受け取り、納得してから頼んでください。</p></details><details><summary>家族に内緒で相談できますか。</summary><p>できます。連絡のつく時間と方法を、予約のときに書いてください。家族から問い合わせがあっても、相談の有無はお答えしません。</p></details><details><summary>遠くに住んでいます。</summary><p>電話でも相談できます。同じ紙を見ながら話せるように、先にお手元へ郵送します。</p></details></div></div></section>
+<section class="sho"><i class="via v18" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku owari"><div><h2>ほどけたら、<br>巻いておきましょう。</h2><p class="lead">終わった手続きは、一冊にまとめてお渡しします。次に家族のだれかが困ったとき、それがいちばんの近道になります。</p><p class="narabi"><a class="btn" href="contact/index.html">はじめの45分を予約する</a></p></div>
+<div class="maki" data-ito="coil" aria-hidden="true"></div></div></section>
+</main>
+<footer>
+<div class="waku ashi">
+<div><span class="na">ほどきめ相談室</span>結居市 糸町（架空の住所）<br>電話 000-0000-0000<br>火曜から土曜　10時〜17時</div>
+<ul><li><a href="index.html">最初のページ</a></li><li><a href="flow/index.html">手続きと期限</a></li><li><a href="fee/index.html">料金</a></li></ul>
+<ul><li><a href="about/index.html">相談室のこと</a></li><li><a href="contact/index.html">予約する</a></li><li><a href="../../">作品一覧へ戻る</a></li></ul>
+</div>
+</footer>
+<script src="assets/ito.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

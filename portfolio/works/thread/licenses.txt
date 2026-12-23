@@ -1,0 +1,7 @@
+ほどきめ相談室（制作見本・合同会社aliba）で使った物
+
+書体（SIL Open Font License 1.1。条件の全文は assets/licenses/）
+- Zen Antique Soft
+- Zen Maru Gothic（Medium・Bold）
+
+糸の絵、図、文章、プログラムは自作です。写真・画像・外部の部品は使っていません。

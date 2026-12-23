@@ -1,0 +1,12 @@
+このページで使った物
+
+書体
+・Kaisei Tokumin ExtraBold（見出し）  SIL Open Font License 1.1
+・Noto Sans JP（本文と数字）  SIL Open Font License 1.1
+  条文は assets/licenses/ に入れています。使う字だけに切り出しています。
+
+写真
+・すべて画像生成で作りました。実在の人、店、商品は写っていません。
+
+図、ロゴ、野菜の形と切れる動き
+・すべて自作です。外部の部品は使っていません。

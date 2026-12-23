@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" class="page">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>予約｜宿 入れ子</title>
+<meta name="description" content="泊まる日と部屋を選び、お名前と連絡先を書く。確かめてから申し込めます。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13211b">
+<meta property="og:title" content="予約｜宿 入れ子">
+<meta property="og:description" content="泊まる日と部屋を選び、お名前と連絡先を書く。確かめてから申し込めます。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../thumb.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ireko')){document.documentElement.classList.add('from');sessionStorage.removeItem('ireko')}}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ進む</a>
+<p class="mihon-top">制作見本です（架空の宿）</p>
+<header class="head" data-head>
+  <a class="logo" href="../index.html" aria-label="宿 入れ子　表紙へ">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 2h40v40H2zM11 11h22v22H11zM19 19h6v6h-6z"/></svg>
+    <span>宿　入れ子</span>
+  </a>
+  <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav class="nav" id="nav" aria-label="主な案内">
+    <a href="../heya/index.html">四つの部屋</a>
+    <a href="../shokuji/index.html">食事と湯</a>
+    <a href="../ryokin/index.html">空きと料金</a>
+    <a href="../michi/index.html">道順</a>
+    <a class="go" href="../yoyaku/index.html">予約</a>
+  </nav>
+</header>
+<main id="main">
+<section class="light" data-step1>
+  <div class="aki aki--top">
+    <div class="aki__ttl"><h1 class="v">予約</h1><p class="v">暦で日を選び、下にお名前と連絡先を書いてください。次の画面で、もういちど確かめられます。</p></div>
+    <div class="aki__cal" data-cal></div>
+  </div>
+  <form class="form" id="kaku" data-form novalidate>
+    <p class="kotowari">制作見本です。入力した内容は送信されません。保存もしません。</p>
+    <div class="fields">
+      <p class="field field--w"><em id="e-day" role="alert"></em></p>
+      <label class="field"><span>お名前</span><input name="name" maxlength="30" autocomplete="name" aria-describedby="e-name"><em id="e-name" role="alert"></em></label>
+      <label class="field"><span>電話番号</span><input name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" aria-describedby="e-tel"><em id="e-tel" role="alert"></em></label>
+      <label class="field field--w"><span>メールの宛先</span><input name="mail" type="email" maxlength="80" autocomplete="email" aria-describedby="e-mail"><em id="e-mail" role="alert"></em></label>
+      <label class="field"><span>着く時刻</span><select name="time"><option>午後三時十分の迎えで</option><option>午後四時四十分の迎えで</option><option>車で、午後三時ごろ</option><option>車で、午後五時ごろ</option></select></label>
+      <label class="field"><span>夕食の時刻</span><select name="dinner"><option>六時から</option><option>七時から</option></select></label>
+      <label class="field field--w"><span>召し上がれない物、伝えておきたいこと（なければ空けたままで。百六十字まで）</span><textarea name="note" rows="4" maxlength="160"></textarea></label>
+    </div>
+    <div class="form__go"><button class="btn" type="submit">内容を確かめる</button></div>
+  </form>
+</section>
+<section class="sec light yoyaku" data-step2 hidden>
+  <div class="tegami__two" data-card></div>
+  <p class="kotowari">制作見本です。申し込みを押しても、入力した内容は送信されません。</p>
+  <div class="tegami__go"><button type="button" class="btn" data-send>この内容で申し込む</button><button type="button" class="btn btn--line" data-back>書き直す</button></div>
+</section>
+<section class="sec light yoyaku" data-done hidden>
+  <div class="tegami"><h2 tabindex="-1">お待ちしています。</h2><p>これは制作の見本なので、書いた内容はどこにも送信されていません。保存もしていません。</p><p>実際の宿なら、ここで控えのメールが届き、前の日の朝に、その日の庭の様子をお知らせします。</p><a class="more" href="../index.html">表紙へ戻る</a></div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot__in">
+    <p class="foot__name"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 2h40v40H2zM11 11h22v22H11zM19 19h6v6h-6z"/></svg>宿　入れ子</p>
+    <p>京都府　苔野町　奥谷（架空の住所）<br>電話　〇〇〇の〇〇〇〇の〇〇〇〇<br>電話を取るのは、朝九時から夜八時まで</p>
+    <ul>
+      <li><a href="../heya/index.html">四つの部屋</a></li>
+      <li><a href="../shokuji/index.html">食事と湯</a></li>
+      <li><a href="../ryokin/index.html">空きと料金</a></li>
+      <li><a href="../michi/index.html">道順</a></li>
+      <li><a href="../yoyaku/index.html">予約</a></li>
+    </ul>
+  </div>
+</footer>
+<p class="mihon"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です</span></p>
+<div class="doors" aria-hidden="true"><i></i><i></i></div>
+<script src="../assets/site.js" defer></script>
+
+</body>
+</html>

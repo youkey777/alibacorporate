@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>予約する｜ほどきめ相談室</title>
+<meta name="description" content="来る日と会い方を選ぶ予約のページ。見本のため送信されません。">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#d9e9f0">
+<meta property="og:title" content="予約する｜ほどきめ相談室">
+<meta property="og:description" content="来る日と会い方を選ぶ予約のページ。見本のため送信されません。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../thumb.jpg">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<canvas id="ito" aria-hidden="true"></canvas>
+<header>
+<div class="kotowari"><a href="../../../">作品一覧</a><span><i>架空の会社の制作見本です</i></span></div>
+<div class="atama">
+<a class="na" href="../index.html">ほどきめ相談室</a>
+<button id="menu" type="button" aria-expanded="false" aria-controls="michi">メニュー</button>
+<nav id="michi" class="michi" aria-label="ページ"><a href="../flow/index.html">手続きと期限</a><a href="../fee/index.html">料金</a><a href="../about/index.html">相談室のこと</a><a class="btn" href="../contact/index.html" aria-current="page">予約する</a></nav>
+</div>
+</header>
+<main>
+<section class="zen"><i class="via v44" data-ito="via" data-dir="l" aria-hidden="true"></i><i class="via v45" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku tobira">
+<h1>来る日を、<br>決めましょう。</h1><p class="lead">はじめの相談は45分、無料です。持ち物は要りません。</p>
+<div class="yoyaku"><form id="yoyaku" class="shiro-kami" novalidate autocomplete="off"><p class="chu" style="margin-bottom:26px">制作見本のため、このページから予約は送信されません。</p>
+<fieldset class="ran"><legend>2027年1月</legend><table class="koyomi"><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td><button type="button" data-hi="1月6日（水）" aria-label="1月6日 水曜日">6</button></td><td>7</td><td><button type="button" data-hi="1月8日（金）" aria-label="1月8日 金曜日">8</button></td><td><button type="button" data-hi="1月9日（土）" aria-label="1月9日 土曜日">9</button></td><td>10</td></tr><tr><td>11</td><td>12</td><td><button type="button" data-hi="1月13日（水）" aria-label="1月13日 水曜日">13</button></td><td><button type="button" data-hi="1月14日（木）" aria-label="1月14日 木曜日">14</button></td><td>15</td><td><button type="button" data-hi="1月16日（土）" aria-label="1月16日 土曜日">16</button></td><td>17</td></tr><tr><td>18</td><td><button type="button" data-hi="1月19日（火）" aria-label="1月19日 火曜日">19</button></td><td>20</td><td><button type="button" data-hi="1月21日（木）" aria-label="1月21日 木曜日">21</button></td><td><button type="button" data-hi="1月22日（金）" aria-label="1月22日 金曜日">22</button></td><td><button type="button" data-hi="1月23日（土）" aria-label="1月23日 土曜日">23</button></td><td>24</td></tr><tr><td>25</td><td>26</td><td><button type="button" data-hi="1月27日（水）" aria-label="1月27日 水曜日">27</button></td><td><button type="button" data-hi="1月28日（木）" aria-label="1月28日 木曜日">28</button></td><td>29</td><td><button type="button" data-hi="1月30日（土）" aria-label="1月30日 土曜日">30</button></td><td>31</td></tr></tbody></table><p class="chu" style="margin-top:12px">四角で囲んだ日が空いています（見本の空き状況です）。<span id="hi-erabi" aria-live="polite"></span></p><p class="ayamari" id="a-hi" role="alert" hidden>日にちを一つ選んでください。</p></fieldset>
+<fieldset class="ran"><legend>時間</legend><div class="eran"><label><input type="radio" name="jikan" value="10時" checked><span>10時</span></label><label><input type="radio" name="jikan" value="13時"><span>13時</span></label><label><input type="radio" name="jikan" value="15時"><span>15時</span></label></div></fieldset>
+<fieldset class="ran"><legend>会い方</legend><div class="eran"><label><input type="radio" name="basho" value="相談室で" checked><span>相談室で</span></label><label><input type="radio" name="basho" value="電話で"><span>電話で</span></label><label><input type="radio" name="basho" value="自宅で（出張3,300円）"><span>自宅で（出張3,300円）</span></label></div></fieldset>
+<div class="ran"><label for="namae">お名前</label><input type="text" id="namae" name="namae" autocomplete="off"><p class="ayamari" id="a-na" role="alert" hidden>お名前を入れてください。</p></div>
+<div class="ran"><label for="tel">昼間につながる電話</label><input type="tel" id="tel" name="tel" autocomplete="off"><p class="ayamari" id="a-tel" role="alert" hidden>電話番号を、市外局番から入れてください。</p></div>
+<div class="ran"><label for="hitokoto">先に伝えたいこと（なくてもかまいません）</label><textarea id="hitokoto" name="hitokoto" rows="4"></textarea></div>
+<button class="btn" type="submit">内容を確かめる</button></form>
+<aside class="memo"><h3>持っていく相談メモ</h3><p class="kara" id="hiki-kara">まだありません。その場で一緒に作れます。先に作るなら、<a href="../index.html#kiku" data-modoru>五つの質問</a>へ。</p><ol id="hiki-list"></ol></aside></div>
+<section class="kakunin shiro-kami" id="kakunin" hidden><h2 tabindex="-1">この内容で、よろしいですか。</h2><dl id="kaku-dl"></dl><p class="narabi"><button class="btn" id="okuru" type="button">予約を送る</button><button class="btn shiro" id="naosu" type="button">書き直す</button></p><p class="shinai" id="okutta" role="status" hidden>制作見本のため、送信されません。予約は取れていません。</p></section></div></section>
+<section class="sho"><i class="via v46" data-ito="via" data-dir="d" aria-hidden="true"></i><i class="via v47" data-ito="via" data-dir="r" data-dir-sp="d" aria-hidden="true"></i><i class="via v48" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku futatsu gyaku"><div><h2>当日のこと</h2><p class="lead">着いたら、まずお茶を出します。電話の場合は、こちらからおかけします。書類は、束のままで大丈夫です。</p></div><div class="yunomi" data-ito="cups" aria-hidden="true"></div></div></section>
+<section class="sho"><i class="via v49" data-ito="via" data-dir="d" aria-hidden="true"></i><i class="via v50" data-ito="via" data-dir="d" aria-hidden="true"></i><div class="waku owari"><div><h2>では、<br>お待ちしています。</h2><p class="lead">都合が変わったら、前の日までに電話をください。</p><p class="narabi"><a href="../index.html">最初のページへ</a></p></div>
+<div class="maki" data-ito="coil" aria-hidden="true"></div></div></section>
+</main>
+<footer>
+<div class="waku ashi">
+<div><span class="na">ほどきめ相談室</span>結居市 糸町（架空の住所）<br>電話 000-0000-0000<br>火曜から土曜　10時〜17時</div>
+<ul><li><a href="../index.html">最初のページ</a></li><li><a href="../flow/index.html">手続きと期限</a></li><li><a href="../fee/index.html">料金</a></li></ul>
+<ul><li><a href="../about/index.html">相談室のこと</a></li><li><a href="../contact/index.html">予約する</a></li><li><a href="../../../">作品一覧へ戻る</a></li></ul>
+</div>
+</footer>
+<script src="../assets/ito.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アオナの三徳包丁｜トマトが、つぶれない。</title>
+<meta name="description" content="薄い刃が皮にすっと入る、台所の三徳包丁です。刃渡り165mm、約105g。柄の木は4種類。1本14,300円（税込）から。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="アオナの三徳包丁｜トマトが、つぶれない。">
+<meta property="og:description" content="薄い刃が皮にすっと入る、台所の三徳包丁。柄の木を4種類から選べます。">
+<meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#eef1f1">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#naze">本文へ進む</a>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 176 56"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="miter"><path d="M4 9H49L34 27"/><path d="M27 22C27 36 21 45 8 52"/><path d="M64 18H112"/><path d="M93 3V51H82"/><path d="M91 20C85 33 77 41 64 46"/><path d="M122 18H172"/><path d="M148 3V22C148 37 142 46 129 52"/></g></symbol>
+</svg>
+
+<header class="head" id="head">
+  <p class="sample"><a href="../../">作品一覧</a><span>架空の会社の制作見本です</span></p>
+  <div class="bar">
+    <a class="logo" href="#top" aria-label="アオナ刃物製作所　ページの先頭へ"><svg aria-hidden="true"><use href="#logo"/></svg><span>アオナ刃物製作所</span></a>
+    <nav class="nav" id="nav" aria-label="ページの中の案内">
+      <a href="#naze">つぶれない理由</a>
+      <a href="#katachi">形と重さ</a>
+      <a href="#ki">柄の木</a>
+      <a href="#teire">手入れ</a>
+      <a href="#shitsumon">質問</a>
+    </nav>
+    <a class="buy" href="#kau"><span data-price>14,300円</span>買う</a>
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="h1">
+  <div class="stage" id="stage">
+    <picture><source media="(max-aspect-ratio: 17/20), (max-width: 899px)" srcset="assets/plate_m.jpg"><img class="plate" id="plate" src="assets/plate_pc.jpg" alt="" width="2150" height="1434" fetchpriority="high"></picture>
+    <picture class="first"><source media="(max-aspect-ratio: 17/20), (max-width: 899px)" srcset="assets/first_m.webp"><img src="assets/first_pc.webp" alt="まな板の上のトマトと三徳包丁" width="2150" height="1434"></picture>
+    <picture class="poster" id="poster"><source media="(max-aspect-ratio: 17/20), (max-width: 899px)" srcset="assets/poster_m.jpg"><img src="assets/poster_pc.jpg" alt="ひのきのまな板の上で、三徳包丁がトマトを薄い輪切りにしたところ" width="1440" height="900"></picture>
+    <canvas id="cv" role="img" aria-label="まな板の上の野菜と三徳包丁。なぞった所が切れて、断面が見える"></canvas>
+    <p class="hint" id="hint" aria-hidden="true">なぞると切れます</p>
+  </div>
+  <div class="lead">
+    <h1 id="h1"><span class="s">トマトが、</span><span class="s">つぶれない。</span></h1>
+    <p class="what"><b>台所の<wbr>三徳包丁</b><span>薄い刃が、皮にすっと入る。<br>毎日使う、ふつうの一本です。</span></p>
+  </div>
+  <div class="ctl">
+    <fieldset class="veg" id="veg">
+      <legend>切ってみる<small>野菜をなぞると切れます</small></legend>
+      <label><input type="radio" name="veg" value="tomato" checked><img src="assets/cut_ta_s.jpg" alt="" width="80" height="80"><span>トマト</span></label>
+      <label><input type="radio" name="veg" value="negi"><img src="assets/cut_n_s.jpg" alt="" width="80" height="80"><span>長ねぎ</span></label>
+      <label><input type="radio" name="veg" value="kabocha"><img src="assets/cut_ka_s.jpg" alt="" width="80" height="80"><span>かぼちゃ</span></label>
+    </fieldset>
+    <div class="acts">
+      <button type="button" class="ghost" id="once">ひと切れ切る</button>
+      <button type="button" class="ghost" id="again">新しく置く</button>
+    </div>
+    <a class="btn" href="#ki">柄の木を選ぶ<small>1本 14,300円から</small></a>
+  </div>
+  <p class="live" id="live" role="status"></p>
+</section>
+
+<section class="naze" id="naze" aria-labelledby="h-naze">
+  <div class="naze-t">
+    <h2 id="h-naze"><span class="s">押すから、</span><span class="s">つぶれる。</span></h2>
+    <p>トマトの皮は、丈夫でよく伸びます。刃が厚かったり、先が丸まっていたりすると、皮が切れる前に中身が押されます。</p>
+    <p>アオナの三徳は、刃先へ向かって、だんだん薄くしました。皮がへこむ前に、刃が入ります。</p>
+  </div>
+  <div class="press">
+    <div class="pair">
+      <figure><svg id="figA" viewBox="-60 -70 120 130" role="img" aria-label="厚くて丸まった刃。皮が深くへこみ、中身が押されている"></svg><figcaption>先の丸まった厚い刃</figcaption></figure>
+      <figure><svg id="figB" viewBox="-60 -70 120 130" role="img" aria-label="アオナの三徳。皮がほとんどへこまずに刃が入っている"></svg><figcaption>アオナの三徳</figcaption></figure>
+    </div>
+    <label class="push"><span>同じだけ押してみる</span><input type="range" id="push" min="0" max="100" value="0"></label>
+    <p class="note">刃を正面から見た図です。厚みは分かりやすいように広げて描いています。</p>
+  </div>
+  <dl class="thin">
+    <div><dt>背の厚み</dt><dd>1.8<small>mm</small></dd></div>
+    <div><dt>刃先から1cmの厚み</dt><dd>0.7<small>mm</small></dd></div>
+    <div><dt>刃先の角度</dt><dd>片側15<small>度</small></dd></div>
+  </dl>
+</section>
+
+<section class="katachi" id="katachi" aria-labelledby="h-kata">
+  <h2 id="h-kata"><span class="s">A4の紙と、</span><span class="s">ほぼ同じ長さ。</span></h2>
+  <div class="ruler" id="ruler">
+    <div class="a4" aria-hidden="true"><span>A4の紙　297mm</span></div>
+    <img class="kn" data-knife src="assets/knife_ho.webp" alt="三徳包丁を横から見たところ。先が丸く下がり、刃はほぼまっすぐ" width="1493" height="242">
+    <span class="dim d1"><b>刃渡り 165mm</b></span>
+    <span class="dim d2"><b>全長 300mm</b></span>
+    <span class="dim d3"><b>46mm</b></span>
+    <div class="use">
+      <p><strong>先で、こまかく。</strong>トマトのへたや、鶏肉のすじを取るとき。</p>
+      <p><strong>まん中で、どんどん。</strong>ねぎやキャベツを刻むとき。刃がまっすぐで、最後まで切り離しやすい形です。</p>
+      <p><strong>手もとで、ぐっと。</strong>かぼちゃに刃を入れるとき。じゃがいもの芽は、この角で。</p>
+    </div>
+  </div>
+  <dl class="spec">
+    <div><dt>重さ</dt><dd><span data-weight>約105g</span>　たまご2個より少し軽いくらい</dd></div>
+    <div><dt>刃</dt><dd>芯はさびにくい鋼（銀三鋼）。外側は、やわらかいステンレスです</dd></div>
+    <div><dt>かたさ</dt><dd>HRC 60前後。切れ味が続き、家の砥石でも研げるかたさです</dd></div>
+    <div><dt>利き手</dt><dd>右でも左でも。両側から同じ角度で研いだ刃です</dd></div>
+  </dl>
+</section>
+
+<section class="ki" id="ki" aria-labelledby="h-ki">
+  <div class="ki-photo"><img id="woodPhoto" src="assets/wood_ho.jpg" alt="ほおの木の柄" width="1536" height="1024" loading="lazy"></div>
+  <div class="ki-t">
+    <h2 id="h-ki"><span class="s">毎日にぎる、</span><span class="s">木を選ぶ。</span></h2>
+    <fieldset class="woods" id="woods">
+      <legend class="vh">柄の木</legend>
+      <label><input type="radio" name="wood" value="ho" checked><span class="chip c-ho"></span><span class="n">ほお</span><span class="y">14,300円</span></label>
+      <label><input type="radio" name="wood" value="kuri"><span class="chip c-kuri"></span><span class="n">くり</span><span class="y">14,300円</span></label>
+      <label><input type="radio" name="wood" value="sakura"><span class="chip c-sakura"></span><span class="n">さくら</span><span class="y">15,400円</span></label>
+      <label><input type="radio" name="wood" value="kurumi"><span class="chip c-kurumi"></span><span class="n">くるみ</span><span class="y">16,500円</span></label>
+    </fieldset>
+    <p class="wd" id="woodText" aria-live="polite"></p>
+    <a class="btn" href="#kau">この柄で買う<small data-pick></small></a>
+  </div>
+</section>
+
+<section class="teire" id="teire" aria-labelledby="h-tei">
+  <h2 id="h-tei"><span class="s">切れなくなったら、</span><span class="s">また研げばいい。</span></h2>
+  <article class="t1">
+    <img src="assets/dry.jpg" alt="洗ってふいた包丁を、ふきんの上に置いたところ" width="1000" height="1499" loading="lazy">
+    <div><h3>使った日は、洗ってふく</h3><p>台所用の洗剤で洗い、かわいたふきんで水気を取ります。それだけです。食洗機は使えません。木がやせて、柄がゆるむためです。</p></div>
+  </article>
+  <article class="t2">
+    <img src="assets/stone.jpg" alt="ぬらした砥石の上に置いた包丁" width="1536" height="1024" loading="lazy">
+    <div><h3>月に一度、砥石で10分</h3><p>トマトの皮で刃がすべったら、研ぎどきです。1000番の砥石をぬらし、包丁の背を<b>12mm</b>浮かせて、前後に動かします。小指の先が入るくらいのすき間です。</p>
+      <svg class="ang" viewBox="0 0 340 96" role="img" aria-label="砥石に対して刃を15度に寝かせ、背を12mm浮かせる図"><path d="M8 78H312V92H8Z" fill="#b98a78"/><path d="M40 78L271 14.6L274 24Z" fill="#8d979a"/><path d="M274 25V77" stroke="#20292b" stroke-width="1.6" fill="none"/><path d="M268 25H280M268 77H280" stroke="#20292b" stroke-width="1.6"/><path d="M130 78A90 90 0 0 0 126.900 54.700" stroke="#20292b" stroke-width="1.6" fill="none"/><text x="140" y="71">15度</text><text x="284" y="56">12mm</text></svg>
+    </div>
+  </article>
+  <article class="t3">
+    <img src="assets/shop.jpg" alt="工房の古い木の台。削る前の柄が10本、台に立ててあり、横に仕上がった包丁と砥石がある" width="1500" height="1047" loading="lazy">
+    <div><h3>自分で研げなくなったら、工房へ</h3><p>欠けや曲がりも直して、箱に入れてお返しします。1本1,650円。返すときの送料はこちらで持ちます。柄の付けかえは4,400円からです。</p></div>
+  </article>
+</section>
+
+<section class="asa" aria-label="切った野菜でつくった朝ごはん">
+  <img src="assets/meal.jpg" alt="トマト、かぼちゃの煮もの、ねぎを散らしたみそ汁と、白いごはん" width="1536" height="942" loading="lazy">
+  <p>切ったトマトとねぎとかぼちゃで、<span class="nb">今朝のごはん。</span></p>
+</section>
+
+<section class="kau" id="kau" aria-labelledby="h-kau">
+  <div class="mine">
+    <h2 id="h-kau"><span class="s">あなたの一本。</span></h2>
+    <div class="mine-k"><img data-knife src="assets/knife_ho.webp" alt="" width="1493" height="242"><span class="eng" id="eng" aria-hidden="true"></span></div>
+    <p class="mine-n" id="mineText" aria-live="polite"></p>
+  </div>
+  <form class="form" id="form" novalidate autocomplete="off">
+    <p class="mihon">このページは見本です。最後まで進めても、注文は送信されません。</p>
+    <p class="kawatta" id="kawatta" role="status" hidden></p>
+    <div class="step" data-step="1">
+      <fieldset class="pick"><legend>柄の木</legend>
+        <label><input type="radio" name="wood2" value="ho" checked><span>ほお</span></label>
+        <label><input type="radio" name="wood2" value="kuri"><span>くり</span></label>
+        <label><input type="radio" name="wood2" value="sakura"><span>さくら</span></label>
+        <label><input type="radio" name="wood2" value="kurumi"><span>くるみ</span></label>
+      </fieldset>
+      <label class="f">名入れ（1,100円）<small>ひらがな・カタカナ・ローマ字で8字まで。入れないときは空のままで</small><input name="engrave" id="engrave" maxlength="8" placeholder="例　はるか"><em></em></label>
+      <div class="f q"><span id="ql">本数</span><div class="qty" role="group" aria-labelledby="ql"><button type="button" data-q="-1" aria-label="1本減らす">−</button><output id="qty" aria-live="polite">1</output><button type="button" data-q="1" aria-label="1本増やす">＋</button></div></div>
+      <dl class="sum" id="sum"></dl>
+      <button type="button" class="btn" data-next="2">届け先の入力へ</button>
+    </div>
+    <div class="step" data-step="2" hidden>
+      <h3 tabindex="-1">届け先</h3>
+      <label class="f">お名前<input name="name" required><em></em></label>
+      <label class="f">メールアドレス<input name="mail" type="email" inputmode="email" required><em></em></label>
+      <div class="two"><label class="f">郵便番号<input name="zip" inputmode="numeric" required placeholder="0000000"><em></em></label><label class="f">電話番号<input name="tel" type="tel" inputmode="tel" required><em></em></label></div>
+      <label class="f">住所<input name="addr" required><em></em></label>
+      <p class="note">入力した内容は、保存も送信もしません。</p>
+      <button type="button" class="btn" data-next="3">内容を確かめる</button>
+      <button type="button" class="ghost" data-next="1">柄と本数にもどる</button>
+    </div>
+    <div class="step" data-step="3" hidden>
+      <h3 tabindex="-1">この内容でよろしいですか</h3>
+      <dl class="conf" id="conf"></dl>
+      <button type="button" class="btn" data-next="4">注文する（送信されません）</button>
+      <button type="button" class="ghost" data-next="2">届け先を直す</button>
+    </div>
+    <div class="step" data-step="4" hidden>
+      <h3 tabindex="-1">ここまでが見本です。</h3>
+      <p>注文は送信されていません。商品も会社も、実在しません。</p>
+      <button type="button" class="ghost" data-next="1">はじめにもどる</button>
+    </div>
+  </form>
+</section>
+
+<section class="shitsumon" id="shitsumon" aria-labelledby="h-shi">
+  <h2 id="h-shi"><span class="s">買う前の質問</span></h2>
+  <div class="qa">
+    <details open><summary>さびませんか</summary><p>さびにくい鋼ですが、ぬれたまま一晩置くと、点のようなさびが出ることがあります。使ったらふいてください。出たさびは、クレンザーで落ちます。</p></details>
+    <details><summary>丸ごとのかぼちゃも切れますか</summary><p>小さめのものなら切れます。大きくてかたいものは、電子レンジで少しあたためてからが安全です。刃を横にこじると、欠けることがあります。</p></details>
+    <details><summary>切ってはいけない物はありますか</summary><p>凍った物、骨、かにの殻です。刃が薄いので、欠けることがあります。</p></details>
+    <details><summary>切れ味は、どのくらい続きますか</summary><p>使う回数とまな板で変わります。木かやわらかい樹脂のまな板だと長もちします。トマトの皮で刃がすべったら、研ぎどきです。</p></details>
+    <details><summary>いつ届きますか</summary><p>名入れなしは3日以内、名入れありは10日以内に発送します。</p></details>
+    <details><summary>返品できますか</summary><p>使っていないものは、届いてから8日以内なら返品できます。送り返す送料はお客さまの負担です。名入れをしたものは返品できません。</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <svg class="foot-logo" aria-hidden="true"><use href="#logo"/></svg>
+  <dl>
+    <div><dt>会社</dt><dd>アオナ刃物製作所</dd></div>
+    <div><dt>つくる物</dt><dd>家庭用の包丁。研ぎ直しと、柄の付けかえ</dd></div>
+    <div><dt>場所</dt><dd>長野県 青名市 川端町（架空の住所）</dd></div>
+    <div><dt>電話</dt><dd>000-0000-0000（平日 9時から17時）</dd></div>
+  </dl>
+  <p>架空の会社の制作見本です。会社、商品、値段は実在しません。<br>企画・文章・デザイン・写真（画像生成）・実装　合同会社aliba</p>
+  <p><a href="../../">作品一覧へもどる</a></p>
+</footer>
+<script src="assets/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+宿 入れ子　使った物と条件
+
+書体（SIL Open Font License 1.1。商用・再配布できる。使う字だけに切り出した）
+- Shippori Mincho（Regular / SemiBold）　全部の文字
+条件の全文は assets/licenses/ の中。
+
+写真（assets/ の中の .webp、thumb.jpg、michi1.js〜michi3.js に入れた絵）
+- 画像生成でつくった架空の場面。実在の宿、場所ではない。
+
+歩く道（部屋の組み立て、のれん、水面、雨、湯気）、間取り図、道順の図、椀の図、印
+- このサイトのために一から作った。外部の部品は使っていない。
