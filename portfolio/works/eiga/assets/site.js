@@ -1,5 +1,5 @@
 window.EIGA={"hi":{"4":{"hi":[["12:10","odori"],["14:40","suiso"],["17:00","shio"],["18:50","ame"],["21:40","neji"]],"utsu":[["12:30","yagi"],["14:25","oto"],["17:15","neji"],["18:45","yagi"],["20:40","suiso"]]},"5":{"hi":[["12:20","ame"],["15:15","yagi"],["17:10","odori"],["19:40","oto"]],"utsu":[["12:05","shio"],["13:55","suiso"],["16:15","neji"],["17:50","suiso"],["20:10","shio"],["21:55","neji"]]},"6":{"hi":[["12:00","neji"],["13:30","yagi"],["15:25","ame"],["18:20","suiso"],["20:40","odori"]],"utsu":[["12:15","oto"],["15:05","shio"],["16:55","odori"],["19:25","yagi"],["21:20","shio"]]},"0":{"hi":[["12:00","neji"],["13:30","odori"],["16:00","oto"],["18:55","ame"]],"utsu":[["12:20","yagi"],["14:15","suiso"],["16:35","shio"],["18:25","yagi"],["20:20","suiso"]]},"1":{"hi":[["12:20","shio"],["14:10","ame"],["17:05","suiso"],["19:25","odori"]],"utsu":[["12:30","suiso"],["14:50","yagi"],["16:45","oto"],["19:40","shio"],["21:25","neji"]]},"2":{"hi":[["12:10","yagi"],["14:05","oto"],["17:00","neji"],["18:35","ame"],["21:30","shio"]],"utsu":[["12:20","odori"],["14:50","shio"],["16:40","suiso"],["19:00","odori"],["21:25","neji"]]}},"ban":{"ame":{"ja":"雨どいの夏／傘を返しに","en":"A Summer of Gutters / Returning the Umbrella","tag":"二本立て","tag_en":"Double bill","films":["amadoi","kasa"],"bu":[["予告",5],["雨どいの夏",62],["休憩",12],["傘を返しに",71]]},"shio":{"films":["shio"],"bu":[["予告",7],["本編",78]]},"suiso":{"films":["suiso"],"bu":[["予告",8],["本編",107]]},"yagi":{"films":["yagi"],"bu":[["予告",7],["本編",86]]},"odori":{"films":["odori"],"bu":[["予告",8],["本編",118]]},"oto":{"films":["oto"],"bu":[["予告",6],["前半",70],["休憩",10],["後半",62]]},"neji":{"films":["neji"],"bu":[["予告",5],["本編",64]]}},"films":{"amadoi":{"ja":"雨どいの夏","en":"A Summer of Gutters","year":1971,"kuni":"ハンガリー","kuni_en":"Hungary","fun":62,"go":"ハンガリー語・日本語字幕","go_en":"Hungarian, Japanese subtitles","img":["ama1","ama2"]},"kasa":{"ja":"傘を返しに","en":"Returning the Umbrella","year":1979,"kuni":"日本","kuni_en":"Japan","fun":71,"go":"日本語（字幕なし）","go_en":"Japanese, English subtitles","img":["kasa1","kasa2"]},"shio":{"ja":"塩の駅","en":"Salt Halt","year":1986,"kuni":"アルゼンチン","kuni_en":"Argentina","fun":78,"go":"スペイン語・日本語字幕","go_en":"Spanish, Japanese subtitles","img":["shio1","shio2"],"hito":"来ない列車のきっぷを毎朝一枚","hito_en":"One ticket a day for a train that never comes"},"suiso":{"ja":"夜勤の水槽","en":"Night Shift, Large Tank","year":2019,"kuni":"日本","kuni_en":"Japan","fun":107,"go":"日本語（字幕つき）","go_en":"Japanese, English subtitles","img":["suiso1","suiso2"],"hito":"引き継ぎのノートの中でだけ会う二人","hito_en":"Two people who meet only in a logbook"},"yagi":{"ja":"山羊とトランク","en":"The Goat and the Trunk","year":1994,"kuni":"ギリシャ","kuni_en":"Greece","fun":86,"go":"ギリシャ語・日本語字幕","go_en":"Greek, Japanese subtitles","img":["yagi1","yagi2"],"hito":"預かった山羊が、帽子と地図を食べる","hito_en":"The goat eats the hat, then the map"},"odori":{"ja":"踊り場の四人","en":"Four on the Landing","year":2003,"kuni":"ポルトガル","kuni_en":"Portugal","fun":118,"go":"ポルトガル語・日本語字幕","go_en":"Portuguese, Japanese subtitles","img":["odori1","odori2"],"hito":"停電の晩、階段に椅子が四つ出てくる","hito_en":"On the night of a power cut, four chairs"},"oto":{"ja":"録音技師の冬","en":"The Recordist’s Winter","year":2022,"kuni":"アイスランド","kuni_en":"Iceland","fun":132,"go":"アイスランド語・日本語字幕","go_en":"Icelandic, Japanese subtitles","img":["oto1","oto2"],"hito":"何も聞こえない一分間を探して歩く","hito_en":"Walking in search of one silent minute"},"neji":{"ja":"ねじまきの郵便夫","en":"The Clockwork Postman","year":1968,"kuni":"ポーランド","kuni_en":"Poland","fun":64,"go":"せりふなし","go_en":"No dialogue","img":["neji1","neji2"]}},"seki":{"hi":[10,10,10,10,11,11,10],"utsu":[7,7,8,8,8]},"ryo":[["一般","Adult",1900],["学生","Student",1500],["高校生以下","High school and under",1000],["60歳以上","60 and over",1300]],"nihon":400,"tsuishin":{"4":["今夜の二本、最後の雨音で選びました。お帰りの道で思い出していただけたら。","I chose tonight’s two films for the rain at the end of each. I hope it comes back to you on the way home."],"5":["金曜の遅い回に「録音技師の冬」を置きました。休憩で飲む物は、甘いほうが合います。","I put The Recordist’s Winter late on Friday. Something sweet goes well with the intermission."],"6":["お昼の紙人形は、大人おひとりでもどうぞ。最後の雪が落ちきるまで、扉は閉めておきます。","Grown-ups are welcome at the paper-puppet matinee on their own. We keep the doors closed until the last flake has landed."],"0":["日曜の夜の山羊は、八時前に終わります。笑って帰って、月曜の支度に間に合う時刻です。","On Sunday evening the goat is done before eight. Time to laugh, go home and get ready for Monday."],"1":["停電の映画を月曜に置いたのは、一週間がまだ長いからです。オリーブは売店にもあります。","I put the power-cut film on Monday because the week is still long. We sell olives at the counter, too."],"2":["火曜で今週の番組はおしまいです。水曜は休んで、木曜の朝に刷り直します。","Tuesday closes this week’s programme. We rest on Wednesday and reprint on Thursday."]}};
-/* 木曜灯映館　帰りたい時刻から、間に合う回に判を押す */
+/* 木曜灯映館　夕刊の一面。番組欄の回を押すと切符に写る。「時間から探す」を開くと、間に合う回に判が押される */
 (function(){
 'use strict';
 var D=window.EIGA, $=function(q,r){return (r||document).querySelector(q)}, $$=function(q,r){return [].slice.call((r||document).querySelectorAll(q))};
@@ -92,7 +92,56 @@ function kumu(){
   }
   hiku(false);
 }
-var ugoitaT=null;
+/* ── 一面の番組欄 ── 夜の回を先に、昼の回は下に小さく */
+var YORU=17*60, HI_E=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function shirushi(k){ // 作品の下の小さな印
+  var o=[], fs=k.b.films.map(function(f){return D.films[f]});
+  if(fs.length>1)o.push(L('二本立て','double bill'));
+  if(k.ban==='ame')o.push(L('休憩12分','12-min interval')); if(k.ban==='oto')o.push(L('休憩10分','10-min interval'));
+  if(fs.length<2)o.push(/字幕なし/.test(fs[0].go)?L('字幕なし','English subtitles'):/日本語字幕/.test(fs[0].go)?L('字幕','Japanese subtitles'):'');
+  return o.filter(Boolean).map(function(x){return '<i>'+x+'</i>'}).join('');
+}
+function bangumi(){
+  if(!ran)return;
+  $$('[data-b]').forEach(function(x){x.innerHTML=''});
+  $('#bg-na').textContent=S.d===today?L('今夜の番組','Tonight'):L(YOBI[S.d]+'曜の夜の番組',HI_E[S.d]+' night');
+  kaiOf(S.d).sort(function(a,b){return a.a-b.a}).forEach(function(k){
+    var y=k.a>=YORU, b=document.createElement('button'), fs=k.b.films.map(function(f){return D.films[f]}), oso=owari(k); b.type='button'; b.className='bk'; b.setAttribute('data-bk',k.id); b.disabled=oso;
+    b.innerHTML='<span class="bt"><span><b class="toki">'+hm(k.a)+'</b><small>'+L('開映','start')+'</small></span><span class="ow"><b class="toki">'+hm(k.e)+'</b><small>'+L('終映','end')+'</small></span></span><span class="bn">'+fs.map(function(f){return '<span>'+L(f.ja,f.en)+'</span>'}).join(y?'':L('／',' / '))+'</span>'+
+      (y?'<span class="bs">'+(fs.length<2?'<span class="nb">'+L(fs[0].kuni,fs[0].kuni_en)+'</span> <span class="nb">'+fs[0].year+L('年　',', ')+fs[0].fun+L('分',' min')+'</span>':'')+'<span class="in">'+(oso?'<i>'+L('始まりました','started')+'</i>':shirushi(k))+'</span></span>':oso?'<span class="bs">'+L('始まりました','started')+'</span>':'')+'<span class="ban" aria-hidden="true"></span>';
+    b.setAttribute('aria-label',L(title(k.b)+'　'+HOU[k.k].ja+'　'+hm(k.a)+'開映　'+hm(k.e)+'終映'+(oso?'　もう始まりました':''),title(k.b)+', '+HOU[k.k].en+', starts '+hm(k.a)+', ends '+hm(k.e)+(oso?', already started':'')));
+    b.addEventListener('click',function(){erabu(k)}); b._k=k;
+    $('[data-b='+k.k+(y?1:0)+']').appendChild(b);
+  });
+  var hz=kaiOf(S.d).filter(function(k){return k.a<YORU}).every(owari), hh=$('.bg-hiru'); hh.classList.toggle('sumi',hz); hh.textContent=hz?L('今日の昼の回は、もう始まりました','Today’s daytime screenings have started'):L('昼の回','Daytime');
+  /* 特集の二本が、いつ掛かるか */
+  var d=S.d, a; for(var i=0;i<8;i++){a=D.hi[d]?kaiOf(d).filter(function(k){return k.ban==='ame'&&!owari(k)}):[];if(a.length)break;d=(d+1)%7}
+  a=a[0]; $('.tk-kai').innerHTML='<span class="nb">'+L((a.d===today?(a.a>=YORU?'今夜':'今日'):YOBI[a.d]+'曜')+'　',(a.d===today?(a.a>=YORU?'Tonight':'Today'):YEN[a.d])+' ')+'<b class="toki">'+hm(a.a)+'</b>'+L('開映',' start')+'</span><span class="nb"><b class="toki">'+hm(a.e)+'</b>'+L('終映',' end')+'</span><span class="nb">'+L('二本で ','both films ')+'<b class="toki">'+yen(D.ryo[0][2]+D.nihon)+'</b>'+L('円',' yen')+'</span>';
+  osu(false);
+}
+var osareta=null;
+function osu(ugoku){ // 切符に写っている回に、判を一つだけ
+  var kawari=osareta!==S.d+S.s;
+  $$('.bk').forEach(function(b){
+    var on=b._k.id===S.s, h=$('.ban',b); b.setAttribute('aria-pressed',String(on));
+    if(kawari)b.classList.toggle('pon',on&&ugoku);
+    if(on)h.innerHTML=S.fure?L('この<br>回','this<br>one'):S.d===today&&b._k.a>=YORU?L(b._k.b.films.length>1?'今夜の<br>二本':'今夜の<br>一本','for<br>tonight'):L(b._k.b.films.length>1?'この日<br>の二本':'この日<br>の一本','our<br>pick');
+  });
+  osareta=S.d+S.s;
+}
+/* 「時間から探す」の開け閉め。開いた最初の一回だけ、線がひとりで下りる */
+var hiraki=false, hajimeta=false;
+function hiraku(v){
+  hiraki=v; var i=$('.ichimen'); i.classList.toggle('hiraku',v); $('.sagasu').hidden=!v;
+  $$('[data-sagasu]').forEach(function(b){b.setAttribute('aria-expanded',String(v));b.innerHTML=v?L('夕刊の一面にもどる','Front page'):L('時間から探す','Find by time')});
+  if(!v)tomeru(); nozoku();
+}
+function sagasuKiku(){
+  $$('[data-sagasu]').forEach(function(b){b.addEventListener('click',function(){
+    hiraku(!hiraki); if(hiraki&&!hajimeta){hajimeta=true;hajimari()}
+    var B=$('.bangumi'), t=B.getBoundingClientRect().top; if(hiraki&&(t<0||matchMedia('(max-width:900px)').matches))B.scrollIntoView({block:'start',behavior:'auto'}); if(!b.getClientRects().length)$('.bangumi [data-sagasu]').focus({preventScroll:true});
+  })});
+}
 function hiku(kaeta){
   var y=S.t-A0, n=0, nokori=0;
   $$('.t-ima').forEach(function(x){x.textContent=hm(S.t)});
@@ -108,6 +157,7 @@ function hiku(kaeta){
   var so=$('.soto'); if(so){so.style.order=2*hens.filter(function(h){return h._k.e<=S.t}).length;$('.kazari',so).textContent=hm(S.t)}
   var rg=$('.oyayubi input'); if(rg&&+rg.value!==S.t)rg.value=S.t; if(rg)rg.setAttribute('aria-valuetext',hm(S.t));
   $$('.kazu').forEach(function(x){x.innerHTML=n?L('までに終わる回は<b>'+n+'</b>つ<br>判を押しておきました','<b>'+n+'</b> screenings end<br>by then'):L('までに終わる回は、もうありません<br>線を下げるか、別の曜日をどうぞ','Nothing ends by then.<br>Move the line or pick another day')});
+  if(ran)osu(kaeta);
   sakai();
 }
 /* 今週の番組と作品のページの一覧にも、同じ線を引く */
@@ -131,7 +181,7 @@ function erabu(k){
   if(owari(k))return; tomeru();
   var betsu=S.d!==k.d||S.s!==k.id; S.d=k.d; S.s=k.id; S.fure=true; if(betsu){S.r=null}
   if(k.e>S.t){ /* 線より後の回を選んだときは、線は動かさず切符で知らせる */ }
-  nokosu(); modoru(); hiku(false); kitte(); okuri(); nozoku(true);
+  nokosu(); modoru(); if(ran)osu(true); hiku(false); kitte(); okuri(); nozoku(true);
 }
 
 /* ── 曜日の索引 ── */
@@ -149,7 +199,7 @@ function sakuin(){
   $$('[data-hizuke]').forEach(function(x){x.textContent=hidukeText(+x.getAttribute('data-hizuke'))});
   $$('.tsuishin').forEach(function(x){var t=D.tsuishin[S.d];x.innerHTML='<span class="na">'+L('追伸','P.S.')+'</span>　'+L(t[0],t[1])+L('','')+' <span class="na">'+L('選映係','The programmer')+'</span>'});
 }
-function hiNiSuru(d){tomeru();S.d=d;S.s=null;S.fure=false;S.r=null;kari();nokosu();modoru();sakuin();kumu();kitte();okuri()}
+function hiNiSuru(d){tomeru();S.d=d;S.s=null;S.fure=false;S.r=null;kari();nokosu();modoru();sakuin();kumu();bangumi();kitte();okuri()}
 
 /* ── 切符 ── */
 function fusagari(r,c){var k=ima(), x=(k.d*7919+k.a*131+r*389+c*977)%1000; x=(x*x*7+x*31+17)%100; return x<27}
@@ -237,10 +287,10 @@ function senKiku(){
   });
   tz.addEventListener('keydown',function(e){var v={ArrowDown:5,ArrowRight:5,ArrowUp:-5,ArrowLeft:-5,PageDown:30,PageUp:-30}[e.key];if(e.key==='Home')v=TMIN-S.t;if(e.key==='End')v=TMAX-S.t;if(v==null)return;e.preventDefault();tomeru();kaeruT(S.t+v,true)});
   var rg=$('.oyayubi input'); rg.addEventListener('input',function(){var v=+rg.value;tomeru();kaeruT(v,true)});
-  addEventListener('wheel',tomeru,{passive:true,once:true}); addEventListener('touchstart',tomeru,{passive:true,once:true});
 }
-function hajimari(){ // 開いてすぐ、線がひとりで下りて判を押していく
-  if(!ran||!ugoki||S.fure||scrollY>200||location.hash)return;
+function hajimari(){ // 「時間から探す」を開いてすぐ、線がひとりで下りて判を押していく
+  if(!ran||!ugoki||S.fure)return;
+  addEventListener('wheel',tomeru,{passive:true,once:true}); addEventListener('touchstart',tomeru,{passive:true,once:true});
   mokuhyo=S.t; var a=TMIN, b=S.t, t0=0, T=2300; S.t=a; hiku(false);
   function f(t){if(!t0)t0=t+350;var p=Math.max(0,Math.min(1,(t-t0)/T));p=1-Math.pow(1-p,2.1);var v=Math.round((a+(b-a)*p)/5)*5;if(v!==S.t){S.t=v;hiku(true)}if(p<1)raf=requestAnimationFrame(f);else{raf=0;S.t=b;hiku(true)}}
   raf=requestAnimationFrame(f);
@@ -250,9 +300,9 @@ function hajimari(){ // 開いてすぐ、線がひとりで下りて判を押�
    紙面の文の上には居座らない。下の端に紙面があるあいだは引っこみ、
    回を押したとき（下の階層では開いたとき）だけ顔を出して、送り始めると引っこむ */
 var mieru={ran:!!ran,kippu:false}, oshita=false, kao=!ran, kaoY=scrollY, kami=[];
-function nozoku(v){if(v){oshita=true;kao=true;kaoY=scrollY}var z=$('.nozoki');if(!z)return;var sp=matchMedia('(max-width:900px)').matches, yomu=kami.some(function(e){return sp||!e.classList.contains('kyou')});
-  z.classList.toggle('deru',!mieru.kippu&&(!yomu||kao)&&(ran?(!mieru.ran||(oshita&&!sp)):S.fure));
-  var o=$('.oyayubi');if(o)o.classList.toggle('shimau',!mieru.ran||mieru.kippu||yomu)}
+function nozoku(v){if(v){oshita=true;kao=true;kaoY=scrollY}var z=$('.nozoki');if(!z)return;var sp=matchMedia('(max-width:900px)').matches, yomu=kami.some(function(e){return sp?!hiraki||!e.classList.contains('omote'):!e.classList.contains('omote')});
+  z.classList.toggle('deru',!mieru.kippu&&(!yomu||kao)&&(ran?(!mieru.ran||(oshita&&!(sp&&hiraki))):S.fure));
+  var o=$('.oyayubi');if(o)o.classList.toggle('shimau',!hiraki||!mieru.ran||mieru.kippu||yomu)}
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(l){l.forEach(function(e){mieru[e.target.classList.contains('kippu')?'kippu':'ran']=e.isIntersecting});nozoku()},{rootMargin:'0px 0px -12% 0px'});
   if(ran)io.observe($('.ichimen')); if($('.kippu'))io.observe($('.kippu'));
@@ -268,7 +318,7 @@ function kotoba(l){S.l=l;root.setAttribute('data-l',l);root.lang=l;$$('[data-aj]
 function gyou(){
   $$('.dan p.j').forEach(function(p){
     if(p._h==null)p._h=p.innerHTML; else p.innerHTML=p._h;
-    if(en()||!p.getClientRects().length||getComputedStyle(p.parentNode).columnCount==='1'&&!p.closest('.kyou'))return;
+    if(en()||!p.getClientRects().length||getComputedStyle(p.parentNode).columnCount==='1')return;
     var W=p.getClientRects()[0].width, fs=parseFloat(getComputedStyle(p).fontSize)*(parseFloat(getComputedStyle(document.body).zoom)||1), R=document.createRange(), g=[], m=null;
     [].slice.call(p.childNodes).forEach(function(n){
       if(n.nodeType!==3)return; R.selectNodeContents(n); var r=R.getBoundingClientRect(), y=Math.round(r.top);
@@ -277,14 +327,20 @@ function gyou(){
     p.innerHTML=g.map(function(x,i){var a=W-(x.r-x.l)-(i?0:fs);return '<span class="gy'+(i<g.length-1&&a<fs*2.1?' wari':'')+'">'+x.t+'</span>'}).join('');
   });
 }
-function zenbu(){sakuin();kumu();kitte();sakai();okuri();gyou()}
+function zenbu(){sakuin();kumu();bangumi();if(ran)hiraku(hiraki);kitte();sakai();okuri();gyou()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gyou);
 var gyT=0;addEventListener('resize',function(){clearTimeout(gyT);gyT=setTimeout(gyou,150)});
 $$('[data-kotoba]').forEach(function(b){b.addEventListener('click',function(){tomeru();kotoba(en()?'ja':'en');nokosu();zenbu();nozoku()})});
-$$('.kai[data-k]').forEach(function(b){b.addEventListener('click',function(){var k=KAI[b.getAttribute('data-k')], d=S.d;erabu(k);if(d!==k.d){sakuin();kumu()}})});
-$$('.hibetsu .kai').forEach(function(b){b.addEventListener('click',function(){hiNiSuru(+b.getAttribute('data-d'));$('.toi').scrollIntoView({behavior:ugoki?'smooth':'auto'})})});
+$$('.kai[data-k]').forEach(function(b){b.addEventListener('click',function(){var k=KAI[b.getAttribute('data-k')], d=S.d;erabu(k);if(d!==k.d){sakuin();kumu();bangumi()}})});
+$$('.hibetsu .kai').forEach(function(b){b.addEventListener('click',function(){hiNiSuru(+b.getAttribute('data-d'));$('.bangumi').scrollIntoView({behavior:ugoki?'smooth':'auto'})})});
 
-kotoba(S.l); kari(); zenbu(); kippuKiku(); senKiku(); hajimari(); nozoku();
+kotoba(S.l); kari(); zenbu(); kippuKiku(); senKiku(); if(ran)sagasuKiku(); nozoku();
+/* 開いてすぐ: 紙が置かれ、見出しに雨が降り、番組欄の今夜の一本に判が押される */
+if(ran){var om=$('.omote');if(!ugoki||scrollY>200||location.hash)om.classList.remove('mada');else{om.classList.add('oku-kami');setTimeout(function(){ /* 判の押される回がまだ画面の下なら、見えたときに押す */
+  var osite=function(){om.classList.remove('mada');osareta=null;osu(true)}, h=$('.bk[aria-pressed=true]');
+  if(!h||!('IntersectionObserver' in window)||h.getBoundingClientRect().bottom<innerHeight+6)return osite();
+  var mi=new IntersectionObserver(function(l){if(l.some(function(e){return e.isIntersecting})){mi.disconnect();setTimeout(osite,120)}},{threshold:.7}); mi.observe(h); $('.bangumi').addEventListener('click',function(){if(om.classList.contains('mada')){mi.disconnect();om.classList.remove('mada')}},true);
+},1250)}}
 var habaMae=matchMedia('(max-width:900px)'); habaMae.addEventListener('change',function(){kumu();nozoku()});
 addEventListener('pageshow',function(e){if(e.persisted){yomu();kari();kotoba(S.l);zenbu()}});
 })();
