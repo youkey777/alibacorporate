@@ -179,6 +179,7 @@ if (demo) {
   }));
   set(MAX);
   once(demo, () => {
+    if (chosen) return;
     if (calm) return go('design');
     setTimeout(() => {
       if (chosen) return;
