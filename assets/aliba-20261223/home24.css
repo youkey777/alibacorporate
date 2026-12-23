@@ -144,15 +144,19 @@
   .work-card { height:176px; }
   .home .band-photo { border-radius:0; clip-path:inset(0) !important; }
   .samples { height:76px; margin-top:26px; gap:12px; padding:0 15px 0 24px; }
-  .samples-wall { justify-content:center; gap:12px; }
+  .samples-wall { container-type:inline-size; justify-content:center; gap:12px; }
   .samples-wall svg:nth-child(n+3) { display:none; }
-  .mini-site { width:78px; height:55px; margin-top:26px; }
+  .mini-site { width:min(78px, 86cqw); height:auto; aspect-ratio:10/7; margin-top:26px; }
   .mini-lp { width:40px; height:80px; }
+}
+@container (max-width:146px) {
+  .samples-wall .mini-lp { display:none; }
+  .samples-wall .mini-site { align-self:center; margin-top:0; }
 }
 @media (max-width:374px) {
   .work-copy { left:18px; width:47cqw; }
   .home .studio-works .work-copy h3 { font-size:18px; letter-spacing:0; }
   .work-copy p { font-size:13px; }
   .work-web .work-art { right:12px; width:40cqw; top:26px; }
-  .mini-lp { display:none; }
+  .samples { gap:6px; padding-left:16px; }
 }

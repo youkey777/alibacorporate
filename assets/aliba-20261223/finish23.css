@@ -8,6 +8,12 @@
  .oh .oh-field {height:clamp(400px,min(100svh - var(--hdr) - 104px,58vw),640px);container-type:size}
  .oh-apps .oh-art {width:min(66%,132cqh);top:-8cqh;translate:none}
  .oh-ai .oh-art {width:min(54%,100cqh);right:5%}
+ /* 封筒は見出しの上を横切る。上に余白がない時は飛ばさない */
+ .oh-ai .letters i {animation-name:post-above}
+ @keyframes post-above {from {transform:translateX(-220px);opacity:0}}
+ @container (max-height:579px) {
+  .oh-ai .letters {display:none}
+ }
  .oh-sns .oh-art {width:min(56%,102cqh);left:5%}
  .oh-web .oh-arch {left:53%;width:min(44%,104cqh);height:calc(100% - 30px)}
 }

@@ -155,7 +155,15 @@ if (demo) {
     grip.setAttribute('aria-valuenow', Math.round(w));
     grip.setAttribute('aria-valuetext', size.textContent);
   };
-  new ResizeObserver(() => { s = Math.min(1.12, fit.clientWidth / MAX); demo.style.setProperty('--s', s); }).observe(fit);
+  // 見本の高さが変わっても、同じ描画中に親のサイズを再計算しない。
+  const fitDemo = () => {
+    s = Math.min(1.12, fit.clientWidth / MAX);
+    demo.style.setProperty('--s', s);
+  };
+  fitDemo();
+  new ResizeObserver(() => {
+    if (Math.min(1.12, fit.clientWidth / MAX) !== s) requestAnimationFrame(fitDemo);
+  }).observe(fit);
   grip.addEventListener('pointerdown', e => {
     stop(); grip.setPointerCapture(e.pointerId);
     const x0 = e.clientX, w0 = w;
