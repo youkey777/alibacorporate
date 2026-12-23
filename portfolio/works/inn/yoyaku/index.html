@@ -43,11 +43,15 @@
     <div class="fields">
       <p class="field field--w"><em id="e-day" role="alert"></em></p>
       <label class="field"><span>お名前</span><input name="name" maxlength="30" autocomplete="name" aria-describedby="e-name"><em id="e-name" role="alert"></em></label>
-      <label class="field"><span>電話番号</span><input name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" aria-describedby="e-tel"><em id="e-tel" role="alert"></em></label>
+      <label class="field"><span>電話番号</span><input name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel" aria-describedby="s-tel e-tel"><small id="s-tel">道が閉じた日は、朝九時に、こちらから電話します。</small><em id="e-tel" role="alert"></em></label>
       <label class="field field--w"><span>メールの宛先</span><input name="mail" type="email" maxlength="80" autocomplete="email" aria-describedby="e-mail"><em id="e-mail" role="alert"></em></label>
-      <label class="field"><span>着く時刻</span><select name="time"><option>午後三時十分の迎えで</option><option>午後四時四十分の迎えで</option><option>車で、午後三時ごろ</option><option>車で、午後五時ごろ</option></select></label>
-      <label class="field"><span>夕食の時刻</span><select name="dinner"><option>六時から</option><option>七時から</option></select></label>
-      <label class="field field--w"><span>召し上がれない物、伝えておきたいこと（なければ空けたままで。百六十字まで）</span><textarea name="note" rows="4" maxlength="160"></textarea></label>
+      <label class="field"><span>着く時刻</span><select name="time"><option>午後三時十分の迎えで</option><option>午後四時四十分の迎えで</option><option>車で、午後三時ごろ</option><option>車で、午後五時ごろ</option></select><small>着くのは、午後三時から六時まで。</small></label>
+      <label class="field"><span>夕食の時刻</span><select name="dinner"><option>六時から</option><option>七時から</option></select><small><span class="nb">遅く着く日は、</span>おにぎりを用意します。</small></label>
+      <label class="field field--w"><span>召し上がれない物、伝えておきたいこと（なければ空けたままで。百六十字まで）</span><textarea name="note" rows="4" maxlength="160"></textarea><small>椀の中身は、前の日まで替えられます。</small></label>
+    </div>
+    <div class="form__mae">
+      <p>取り消しは、八日前までなら何もいただきません。七日前から宿代の二割、三日前から三割、前の日は半分、その日は全部です。</p>
+      <p>お代は、発つ朝に帳場で。現金と、主なカードが使えます。前払いはありません。</p>
     </div>
     <div class="form__go"><button class="btn" type="submit">内容を確かめる</button></div>
   </form>
@@ -64,18 +68,19 @@
 </main>
 <footer class="foot">
   <div class="foot__in">
-    <p class="foot__name"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M2 2h40v40H2zM11 11h22v22H11zM19 19h6v6h-6z"/></svg>宿　入れ子</p>
-    <p>京都府　苔野町　奥谷（架空の住所）<br>電話　〇〇〇の〇〇〇〇の〇〇〇〇<br>電話を取るのは、朝九時から夜八時まで</p>
+    <p class="foot__okuri">道に迷ったら、<br>電話をください。</p>
+    <p>電話　〇〇〇の〇〇〇〇の〇〇〇〇<br>朝九時から夜八時まで、宿の者が出ます<br>宿の休みは、水曜です</p>
+    <p>宿　入れ子<br>京都府　苔野町　奥谷（架空の住所）</p>
     <ul>
+      <li><a href="../michi/index.html">道順</a></li>
       <li><a href="../heya/index.html">四つの部屋</a></li>
       <li><a href="../shokuji/index.html">食事と湯</a></li>
       <li><a href="../ryokin/index.html">空きと料金</a></li>
-      <li><a href="../michi/index.html">道順</a></li>
       <li><a href="../yoyaku/index.html">予約</a></li>
     </ul>
   </div>
 </footer>
-<p class="mihon"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です</span></p>
+<p class="mihon"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です</span><span>合同会社aliba</span></p>
 <div class="doors" aria-hidden="true"><i></i><i></i></div>
 <script src="../assets/site.js" defer></script>
 

@@ -23,9 +23,9 @@
   --ji: #edf1ec;         /* 暗い地の文字 */
   --side: clamp(20px, 5vw, 88px);
   --gap: clamp(88px, 17vh, 190px);
-  --hon: clamp(17px, 1.22vw, 21px);
+  --hon: 17px;
   --okuri: 2.1;
-  --mi: clamp(30px, 3.5vw, 54px);
+  --mi: clamp(32px, 3.5vw, 54px);
   --ease: cubic-bezier(.22, .7, .2, 1);
 }
 * {
@@ -93,13 +93,13 @@ h3 {
   writing-mode: vertical-rl;
   text-orientation: mixed;
   font-feature-settings: "vert", "vkrn";
-  letter-spacing: .06em;
+  letter-spacing: .08em;
   line-break: strict;
 }
 h2 {
   font-size: var(--mi);
-  line-height: 1.5;
-  letter-spacing: .1em;
+  line-height: 1.65;
+  letter-spacing: .12em;
   white-space: nowrap;
 }
 .skip {
@@ -117,6 +117,9 @@ h2 {
 
 br.sp {
   display: none;
+}
+.nb {
+  white-space: nowrap;
 }
 
 /* ボタン: 縦長の行灯の形。朱は押せる所だけ */
@@ -490,13 +493,6 @@ br.sp {
   align-self: end;
   color: var(--koke);
 }
-.ireko__facts li {
-  padding: 0 .4em;
-  border-right: 1px solid rgba(169, 191, 174, .35);
-}
-.ireko__facts li:first-child {
-  border-right: 0;
-}
 .ireko__text {
   order: 3;
   height: 29em;
@@ -510,9 +506,12 @@ br.sp {
 .v,
 .v p,
 .v dd,
-.toi dd {
+.anai p {
   text-wrap: pretty;
 }
+p,
+.michimap span,
+.field small,
 .asa__text p,
 .top p,
 .aki__ttl p,
@@ -735,8 +734,15 @@ h2.v,
   right: 12.2%;
   bottom: 53.5%;
 }
-.wan__text {
+.futa {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+}
+.futa > div {
   height: 26em;
+}
+.wan__text {
   margin-right: 14vw;
 }
 .wan__asa {
@@ -768,8 +774,28 @@ h2.v,
   object-fit: cover;
   object-position: 50% 80%;
 }
-.yu .v {
-  height: 24em;
+
+.yu--saki {
+  padding-left: 6vw;
+}
+.yu--saki figure {
+  flex: none;
+  width: 36vw;
+}
+.yu--saki .anai > .v:not(h2) {
+  height: 23em;
+}
+.yu--saki .anai {
+  gap: 40px 2.6vw;
+}
+.yu--saki .anai > div.v:last-child {
+  margin-top: 4.2em;
+}
+.yu--saki .anai > .v:nth-child(2) {
+  margin-top: 0;
+}
+.yu .btn {
+  margin-right: 34px;
 }
 
 /* 空きと料金 */
@@ -780,8 +806,9 @@ h2.v,
   justify-content: space-between;
   gap: 3.4vw;
 }
-.aki > h2 {
-  height: auto;
+.aki__saki > p {
+  height: 13.6em;
+  margin: 52px 0 0 auto;
 }
 .aki__cal {
   flex: 1;
@@ -802,8 +829,8 @@ h2.v,
 }
 .aki__ttl h1 {
   font-size: var(--mi);
-  line-height: 1.5;
-  letter-spacing: .1em;
+  line-height: 1.65;
+  letter-spacing: .12em;
 }
 .aki__ttl p {
   height: 19em;
@@ -1124,22 +1151,16 @@ button.day[aria-pressed="true"]::before {
   writing-mode: vertical-rl;
   letter-spacing: .08em;
 }
-.foot__name {
-  font-size: 30px;
-  letter-spacing: .2em;
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-.foot__name svg {
-  width: 40px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
+.foot__okuri {
+  font-size: 32px;
+  line-height: 1.65;
+  letter-spacing: .12em;
+  white-space: nowrap;
 }
 .foot ul a {
   display: inline-block;
-  min-width: 40px;
+  min-width: 44px;
+  min-height: 44px;
   text-decoration-thickness: 1px;
   text-underline-offset: 6px;
 }
@@ -1227,9 +1248,9 @@ button.day[aria-pressed="true"]::before {
   text-shadow: 0 0 22px #060b08;
 }
 .top h1 {
-  font-size: clamp(44px, 5.6vw, 88px);
-  line-height: 1.25;
-  letter-spacing: .1em;
+  font-size: clamp(46px, 4.87vw, 70px);
+  line-height: 1.4;
+  letter-spacing: .12em;
 }
 .top p {
   text-wrap: balance;
@@ -1254,18 +1275,24 @@ button.day[aria-pressed="true"]::before {
   grid-template-columns: minmax(0, 1fr) auto auto;
   grid-template-areas: "pic txt na" "pic zu na";
   grid-template-rows: auto 1fr;
-  gap: 48px 5vw;
+  gap: 48px 4vw;
   align-items: start;
 }
 .shitsu h2 {
   grid-area: na;
-  font-size: clamp(60px, 8vw, 128px);
-  line-height: 1.1;
+  font-size: clamp(60px, 4.87vw, 70px);
+  line-height: 1.4;
 }
 .shitsu__txt {
   grid-area: txt;
-  height: 25em;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 1em;
   margin-top: 6vh;
+}
+.shitsu__txt > .v {
+  height: 25em;
 }
 .shitsu__pic {
   display: contents;
@@ -1336,21 +1363,67 @@ button.day[aria-pressed="true"]::before {
 .dark .plan {
   --plan-ji: var(--fukami);
 }
-.kazu {
-  margin-right: 1.4em;
-}
-.kazu div {
-  display: flex;
-  gap: 1.2em;
-  border-right: 1px solid var(--sen);
-  padding: 0 .2em;
-}
-.kazu dt {
-  min-height: 4.4em;
-  font-weight: 600;
-}
 .shitsu .btn {
   margin-right: 26px;
+}
+
+/* 取り消し: 入れ子の枠が、泊まる日に近いほど埋まる */
+.yame {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 9vh 4vw;
+  align-items: start;
+}
+.yame h2 {
+  order: 1;
+  grid-column: 3;
+}
+.yame__lead {
+  order: 2;
+  grid-column: 2;
+  grid-row: 1;
+  height: 19em;
+}
+.waku {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+}
+.waku i {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 26px;
+  box-shadow: inset 0 0 0 1px var(--ame);
+  display: grid;
+  place-items: center;
+}
+.waku i::after {
+  content: "";
+  width: calc(var(--k) * 100%);
+  height: calc(var(--k) * 100%);
+  background: var(--ame);
+}
+.waku p {
+  margin: 0 auto;
+}
+.waku b {
+  display: inline-block;
+  height: 7em;
+  font-weight: 600;
+}
+.yame .anai {
+  gap: 40px 7vw;
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+.yame .anai > .v {
+  height: 19em;
 }
 
 /* 縦の表 */
@@ -1362,8 +1435,7 @@ button.day[aria-pressed="true"]::before {
 }
 .hyo th,
 .hyo td {
-  border-right: 1px solid var(--sen);
-  padding: 1.1em .5em;
+  padding: 1.1em .35em;
   text-align: start;
   font-weight: 400;
   line-height: 1.9;
@@ -1390,8 +1462,9 @@ button.day[aria-pressed="true"]::before {
   height: auto;
 }
 .retsu h3 {
-  font-size: 25px;
-  line-height: 1.6;
+  font-size: 23px;
+  letter-spacing: .12em;
+  line-height: 1.65;
   margin-left: .8em;
 }
 
@@ -1399,8 +1472,25 @@ button.day[aria-pressed="true"]::before {
 .jun__sec {
   display: grid;
   grid-template-columns: 1fr auto auto;
-  gap: 0 4vw;
+  gap: 6vh 4vw;
   align-items: start;
+}
+.jun__ato {
+  gap: 40px 6vw;
+  order: 4;
+  grid-column: 1 / -1;
+}
+.jun__ato > .v:not(h2) {
+  height: 17em;
+}
+.jun__ato > .v:nth-child(2) {
+  margin-top: 3em;
+}
+.jun__ato > .v:nth-child(3) {
+  margin-top: 6em;
+}
+.jun__ato .jun__btn {
+  margin: 0 auto 0 0;
 }
 .jun__sec h2 {
   order: 3;
@@ -1487,7 +1577,11 @@ button.day[aria-pressed="true"]::before {
   -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
   mask-image: linear-gradient(90deg, #000 70%, transparent);
 }
+.nedan__txt {
+  height: 21em !important;
+}
 .nedan .retsu {
+  gap: 3.6vw;
   position: relative;
 }
 
@@ -1495,7 +1589,7 @@ button.day[aria-pressed="true"]::before {
 .michimap {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 0 6vw;
+  gap: 0 3vw;
   align-items: start;
 }
 .michimap h2 {
@@ -1503,18 +1597,25 @@ button.day[aria-pressed="true"]::before {
 }
 .michimap ol {
   order: 2;
-  writing-mode: vertical-rl;
-  height: 30em;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 0 1.5em;
   margin-left: auto;
 }
+/* 駅は下、門は上。道をのぼるにつれて、言葉も上がっていく */
 .michimap li {
   display: flex;
-  padding: 0 .5em;
-  border-right: 1px solid rgba(169, 191, 174, .4);
+  writing-mode: vertical-rl;
+  height: 28.5em;
+  margin-top: calc((6 - var(--i)) * 2.1em);
 }
-.michimap li:first-child {
-  border-right: 0;
-}
+.michimap li:nth-child(1) { --i: 1; }
+.michimap li:nth-child(2) { --i: 2; }
+.michimap li:nth-child(3) { --i: 3; }
+.michimap li:nth-child(4) { --i: 4; }
+.michimap li:nth-child(5) { --i: 5; }
+.michimap li:nth-child(6) { --i: 6; }
 .michimap b {
   flex: none;
   height: 7.4em;
@@ -1522,9 +1623,9 @@ button.day[aria-pressed="true"]::before {
   font-weight: 600;
 }
 .mapfig {
-  height: min(90vh, 820px);
+  height: min(84vh, 720px);
   order: 1;
-  margin-left: 5vw;
+  margin-top: 40px;
 }
 .mapfig * {
   fill: none;
@@ -1577,30 +1678,45 @@ button.day[aria-pressed="true"]::before {
 .mapfig .tb text {
   font-size: 30px;
 }
-.toi__sec {
+/* 案内: 宿の者が、着く→部屋→湯→食事→朝→発つの順に話す。ひとことごとに少しずつ下がる */
+.anai {
   display: flex;
   flex-direction: row-reverse;
   align-items: flex-start;
-  gap: 7vw;
+  gap: 40px 3.4vw;
 }
-.toi {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(3, auto);
+.anai > .v:not(h2) {
+  height: 20em;
+}
+.anai > .v:nth-child(2) {
+  margin-top: 4.2em;
+}
+.anai > .v:nth-child(3) {
+  margin-top: 8.4em;
+}
+.anai h3 {
+  font-size: 23px;
+  line-height: 1.65;
+  letter-spacing: .12em;
+  margin-left: .7em;
+}
+.tsuku {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 90px 6vw;
-  direction: rtl;
+  gap: 3.4vw;
 }
-.toi div {
-  writing-mode: vertical-rl;
-  height: 19em;
-  direction: ltr;
+.tsuku .anai {
+  gap: 40px 2.4vw;
 }
-.toi dt {
-  font-size: 22px;
-  line-height: 1.7;
-  font-weight: 600;
-  margin-left: .8em;
+.tsuku .anai > .v {
+  height: 22em;
+}
+.tsuku figure {
+  flex: none;
+  width: min(23vw, 380px);
+  margin: 60px 0 0 3vw;
 }
 
 /* 予約 */
@@ -1653,6 +1769,16 @@ button.day[aria-pressed="true"]::before {
 }
 .field input[aria-invalid="true"] {
   border: 2px solid var(--hi-dark);
+}
+/* 書く手が止まる所に、その場で答える */
+.field small {
+  display: block;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-top: 6px;
+}
+.form__mae {
+  margin-top: 44px;
 }
 .form__go {
   display: flex;
@@ -1758,7 +1884,7 @@ button.day[aria-pressed="true"]::before {
 }
 
 /* タブレットの縦 */
-@media (min-width: 900px) and (max-width: 1180px) {
+@media (min-width: 900px) and (max-width: 1360px) {
   .ireko {
     gap: 0 4vw;
     padding-right: 8vw;
@@ -1787,11 +1913,59 @@ button.day[aria-pressed="true"]::before {
   }
 }
 
+/* 狭いPC・横にしたタブレット: 地図と写真は、言葉の下へ送る */
+@media (min-width: 900px) and (max-width: 1360px) {
+  .michimap {
+    grid-template-columns: 1fr auto;
+    gap: 70px 3vw;
+  }
+  .michimap ol {
+    order: 4;
+  }
+  .michimap h2 {
+    order: 5;
+  }
+  .michimap ol,
+  .michimap h2 {
+    grid-row: 1;
+  }
+  .mapfig {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0 0 0 8vw;
+  }
+  .tsuku {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .tsuku figure {
+    width: 280px;
+    margin: 30px auto 30px 6vw;
+  }
+  .yu {
+    padding-left: 8vw;
+  }
+  .yu figure {
+    width: 36vw;
+  }
+  .yu--saki .anai {
+    flex-wrap: wrap;
+    padding-right: 48px;
+  }
+  .wan__asa {
+    width: 25vw;
+    margin-left: 6vw;
+  }
+  .wan__text {
+    margin-right: 7vw;
+  }
+}
+
 /* スマホ */
 @media (max-width: 899px) {
   :root {
     --hon: 16px;
-    --okuri: 2;
+    --okuri: 2.1;
     --mi: 32px;
     --gap: 110px;
   }
@@ -1937,7 +2111,7 @@ button.day[aria-pressed="true"]::before {
   }
   .ireko__facts {
     height: 23em;
-    margin: 0 auto;
+    margin: 64px auto 0 34px;
   }
 
   .heya {
@@ -2037,10 +2211,20 @@ button.day[aria-pressed="true"]::before {
     bottom: auto;
     height: 1.9em;
   }
+  .futa {
+    display: block;
+  }
+  .futa > h2 {
+    margin: 0 24px 48px auto;
+  }
+  .futa > div {
+    height: 24em;
+    margin: 0 30px 0 auto;
+  }
   .wan__text {
     order: 2;
-    height: 24em;
-    margin: 0 24px 90px auto;
+    width: 100%;
+    margin: 0 0 90px;
   }
   .wan__asa {
     order: 3;
@@ -2063,19 +2247,30 @@ button.day[aria-pressed="true"]::before {
   .yu figure img {
     height: auto;
   }
-  .yu .v {
-    height: 25em;
-    margin: 0 auto 0 34px;
-    max-width: calc(100% - 50px);
+  .yu--saki .anai {
+    padding: 0 24px;
+  }
+  .anai > .v:nth-child(n) {
+    margin-top: 0;
+  }
+  .anai > h2.v {
+    width: 100%;
   }
 
   .aki {
     display: block;
     padding: var(--gap) 20px;
   }
-  .aki > h2 {
-    height: 8em;
-    margin: 0 4px 50px auto;
+  .aki__saki {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-end;
+    gap: 34px;
+    margin: 0 4px 60px 0;
+  }
+  .aki__saki > p {
+    height: 14em;
+    margin: 0;
   }
   .cal {
     display: block;
@@ -2169,8 +2364,8 @@ button.day[aria-pressed="true"]::before {
     padding: 0 8px;
     margin-left: 8px;
   }
-  .foot__name {
-    font-size: 24px;
+  .foot__okuri {
+    font-size: 32px;
   }
 
   .top {
@@ -2217,9 +2412,16 @@ button.day[aria-pressed="true"]::before {
     margin: 60px auto 0;
   }
   .shitsu__txt {
-    height: 27em;
-    margin: 0 auto 56px;
-    line-height: 1.85;
+    display: block;
+    margin: 0 0 64px;
+  }
+  .shitsu__txt > .v {
+    height: 22em;
+    margin: 0 0 0 auto;
+  }
+  .shitsu__txt > .v + .v {
+    height: 17em;
+    margin: 52px auto 0 0;
   }
   .retsu {
     gap: 56px 26px;
@@ -2289,12 +2491,15 @@ button.day[aria-pressed="true"]::before {
     margin: 0 0 50px auto;
   }
   .michimap ol {
-    height: 33em;
-    margin: 0 auto;
-    line-height: 1.65;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 56px 0;
+    margin: 0;
   }
   .michimap li {
-    padding: 0 .22em;
+    flex: 0 0 33.3%;
+    height: 25em;
+    margin-top: calc(mod(6 - var(--i), 3) * 2.1em);
   }
   .michimap b {
     font-size: 17px;
@@ -2305,22 +2510,37 @@ button.day[aria-pressed="true"]::before {
     width: 88%;
     margin: 70px auto 0;
   }
-  .toi__sec {
+  .tsuku {
     display: block;
   }
-  .toi__sec h2 {
+  .tsuku h2 {
     margin: 0 0 56px auto;
   }
-  .toi {
-    grid-template-columns: auto auto;
-    gap: 60px 10px;
+  .tsuku figure {
+    width: 60%;
+    margin: 100px auto 30px 34px;
   }
-  .toi div {
-    height: 21em;
-    line-height: 1.8;
+  .anai {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 56px 20px;
   }
-  .toi dt {
-    font-size: 18px;
+  .yame {
+    display: block;
+  }
+  .yame h2 {
+    margin: 0 0 0 auto;
+  }
+  .yame__lead {
+    height: 17em;
+    margin: -60px auto 70px 20px;
+  }
+  .waku {
+    margin-bottom: 90px;
+  }
+  .waku i {
+    width: 54px;
+    height: 54px;
   }
   .yoyaku {
     padding-top: 210px;
@@ -2390,10 +2610,6 @@ button.day[aria-pressed="true"]::before {
   .jun li {
     line-height: 1.5;
   }
-  .yu .v {
-    margin-left: 26px;
-    line-height: 1.86;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2415,15 +2631,6 @@ button.day[aria-pressed="true"]::before {
   }
 }
 
-/* 細いスマホでは、部屋の説明・数・札の間を詰めて、画面に収める */
-@media (max-width: 380px) {
-  .shitsu__txt .kazu {
-    margin-right: 12px;
-  }
-  .shitsu__txt .btn {
-    margin-right: 14px;
-  }
-}
 
 /* 横に広い画面。縦に組んだ字を、画面の大きさに合わせて大きくする（1440以下は変えない） */
 @media (min-width: 1800px) and (min-aspect-ratio: 17/20) {
@@ -2546,7 +2753,6 @@ button.day[aria-pressed="true"]::before {
     min-height: 112px;
   }
   .michimap b,
-  .toi dt,
   .tegami--yoko h2 {
     font-size: 1.15em;
   }
@@ -2570,20 +2776,42 @@ button.day[aria-pressed="true"]::before {
   .mapfig {
     height: min(90vh, 1000px);
   }
-  .foot__name {
-    font-size: 40px;
+  .jun__btn {
+    padding: 24px 52px;
+  }
+  .yu--saki figure {
+    width: 31vw;
+  }
+  .foot__okuri {
+    font-size: 46px;
+  }
+  .anai h3 {
+    font-size: 1.35em;
+  }
+  .field small {
+    font-size: 21px;
+  }
+  .waku {
+    max-width: 1100px;
+  }
+  .waku i {
+    width: 116px;
+    height: 116px;
+  }
+  .tsuku figure {
+    width: min(24vw, 620px);
   }
   .top div {
     top: max(19vh, 200px);
   }
   .top h1 {
-    font-size: min(4.4vw, 11vh);
+    font-size: min(3.4vw, 9vh);
   }
   .shitsu {
     padding-inline: 9vw;
   }
   .shitsu h2 {
-    font-size: clamp(120px, 5.4vw, 180px);
+    font-size: clamp(88px, 3.4vw, 116px);
   }
   .plan {
     height: 440px;
