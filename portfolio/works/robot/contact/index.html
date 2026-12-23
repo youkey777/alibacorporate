@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>相談する｜ユズリ</title>
+<meta name="description" content="倉庫の広さと1日の注文の数から、最初の模型をお見せします。見学と採用の相談もこちらから。">
+<meta property="og:title" content="相談する｜ユズリ">
+<meta property="og:description" content="倉庫の広さと1日の注文の数から、最初の模型をお見せします。見学と採用の相談もこちらから。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../thumb.jpg">
+<meta name="theme-color" content="#dddfdd">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="p-contact">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bot"><rect x="6" y="6" width="108" height="108" rx="16" fill="#ffc400"/><rect x="34" y="6" width="52" height="5" fill="#1b1f23"/><rect x="34" y="109" width="52" height="5" fill="#1b1f23"/><rect x="6" y="34" width="5" height="52" fill="#1b1f23"/><rect x="109" y="34" width="5" height="52" fill="#1b1f23"/><circle cx="60" cy="60" r="37" fill="#2a2f34"/><circle cx="60" cy="60" r="29" fill="#454c53"/></g>
+</defs></svg>
+<a class="skip" href="#main">本文へ</a>
+<p class="note"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です <span style="white-space:nowrap">合同会社aliba</span></span></p>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="ユズリ トップ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="27" height="27" rx="5" fill="#ffc400"/><path d="M19 34v7a5 5 0 0 0 5 5h17a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-7v10a5 5 0 0 1-5 5Z" fill="#1b1f23"/></svg><b>ユズリ</b></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav"><a href="../product/index.html">製品</a><a data-carry="" href="../start/index.html">導入と費用</a><a href="../company/index.html">会社と採用</a><a class="cta" data-carry="" href="../contact/index.html" aria-current="page">相談する</a></nav>
+</header>
+<main id="main">
+<section class="ct">
+  <div class="ct-l">
+    <h1>床の広さと、<br>1日の数だけで<br>始められます。</h1>
+    <p class="lead">2営業日のうちに、担当からお返事します。分からない欄は、空けたままでかまいません。</p>
+    <div id="mine" class="mine" hidden></div>
+    <p class="tel">電話でも相談できます<b>000-0000-0000</b>平日 9時〜17時</p>
+  </div>
+  <div class="ct-r">
+    <form id="form" novalidate>
+      <fieldset><legend>相談の中身</legend><div class="pick">
+        <label><input type="radio" name="about" value="倉庫への導入" checked><span>倉庫への導入</span></label>
+        <label><input type="radio" name="about" value="試験場の見学"><span>試験場の見学</span></label>
+        <label><input type="radio" name="about" value="採用"><span>採用</span></label>
+      </div></fieldset>
+      <div class="two-f">
+        <p><label for="f-name">お名前 <em>必須</em></label><input id="f-name" name="お名前" autocomplete="name" required><span class="er" id="e-name"></span></p>
+        <p><label for="f-com">会社名</label><input id="f-com" name="会社名" autocomplete="organization"></p>
+      </div>
+      <p><label for="f-mail">メールアドレス <em>必須</em></label><input id="f-mail" name="メール" type="email" autocomplete="email" required inputmode="email"><span class="er" id="e-mail"></span></p>
+      <div class="two-f ware">
+        <p><label for="f-area">倉庫の広さ（㎡）</label><input id="f-area" name="倉庫の広さ" inputmode="numeric" placeholder="例 2400"></p>
+        <p><label for="f-day">1日に出す数（品）</label><input id="f-day" name="1日に出す数" inputmode="numeric" placeholder="例 12000"><span class="hint" id="h-day"></span></p>
+      </div>
+      <p><label for="f-msg">困っていること・聞きたいこと</label><textarea id="f-msg" name="内容" rows="5"></textarea></p>
+      <button class="btn" type="submit">内容を確かめる</button>
+    </form>
+    <div id="check" class="check" hidden tabindex="-1">
+      <h2>この内容でよろしいですか</h2>
+      <dl id="list"></dl>
+      <p class="warn">見本のため、送信されません。入れた内容はどこにも残りません。</p>
+      <div class="check-b"><button type="button" class="btn" id="send">送る</button><button type="button" class="mini" id="back">書き直す</button></div>
+    </div>
+    <div id="done" class="check" hidden tabindex="-1">
+      <h2>ここまでが見本です</h2>
+      <p>本物のサイトなら、ここで受付の番号が出て、確認のメールが届きます。今回は何も送っていません。</p>
+      <a class="go" href="../index.html">倉庫の画面へ戻る</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-a"><b>株式会社ユズリ</b><p>棚を運ぶロボットと、その道を決めるソフトの会社<br>汐ノ江市 北埠頭 3丁目（架空の住所）　電話 000-0000-0000</p></div>
+  <nav aria-label="下の案内"><a href="../index.html">トップ</a><a href="../product/index.html">製品</a><a data-carry="" href="../start/index.html">導入と費用</a><a href="../company/index.html">会社と採用</a><a data-carry="" href="../contact/index.html" aria-current="page">相談する</a></nav>
+  <p class="foot-n">この会社、製品、人、価格、募集は架空です。フォームの内容は送信されません。</p>
+</footer>
+<script src="../assets/contact.js"></script>
+</body>
+</html>

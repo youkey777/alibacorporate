@@ -1,0 +1,14 @@
+使った書体と素材
+
+■ Murecho（本文の書体。使う字だけに切り出し）
+Copyright The Murecho Project Authors
+SIL Open Font License, Version 1.1（全文: assets/licenses/OFL_murecho.txt）
+
+■ Kaeriuchi Tall（見出し・数字・ロゴ・革の字の書体。assets/tall.woff2）
+Murecho の輪郭を縦長にし、線を太らせて作り直した改変版。名前を変え、同じ SIL Open Font License 1.1 で配布します。
+
+■ 影絵（人物7点・持ち物7点）
+この作品のために画像生成で下絵を作り、線のデータに直したもの。実在の人物はモデルにしていません。
+
+■ 革の字の動き・グローブの絵・地図・音
+この作品のために書いたもの。外部の部品は使っていません。音は録音ではなく、その場で計算しています。

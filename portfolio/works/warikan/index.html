@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>チョッキリ｜品ごとに分ける、割り勘アプリ</title>
+<meta name="description" content="レシートを品ごとに分けて、頼んだ人に届ける割り勘アプリ。だれが、だれに、いくら渡すかを、一番少ない回数にまとめます。（架空の会社の制作見本です）">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b1526">
+<meta property="og:title" content="チョッキリ｜品ごとに分ける、割り勘アプリ">
+<meta property="og:description" content="だれが、だれに、いくら。一番少ない回数にまとめる割り勘アプリ。">
+<meta property="og:image" content="thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 60 4630 920"><clipPath id="lg1"><path d="M-99 -99H4669V400L-99 560Z"/></clipPath><clipPath id="lg2"><path d="M-99 604L4669 444V1200H-99Z"/></clipPath><g clip-path="url(#lg1)"><path d="M155 795Q248 789 305 774Q362 760 392 729Q423 698 434 642Q445 585 445 495V205H640V495Q640 619 618 705Q595 791 544 846Q493 900 408 928Q324 956 200 965ZM50 611V441H950V611ZM142 155Q209 155 288 150Q367 146 448 138Q529 131 604 120Q680 110 742 98Q803 87 842 75L893 240Q842 258 758 274Q675 289 572 300Q470 312 360 318Q249 325 142 325ZM1590 944V888H1122V732H1590V658H1154V506H1590V444H1122V288H1770V944ZM2040 760Q2174 748 2261 720Q2348 692 2398 639Q2449 586 2470 500Q2490 413 2490 284L2662 292Q2662 452 2630 566Q2599 680 2530 754Q2460 827 2346 867Q2233 907 2070 920ZM2022 620Q2009 548 1990 474Q1971 401 1950 336L2113 298Q2133 359 2152 433Q2170 507 2186 584ZM2238 600Q2223 523 2204 450Q2186 376 2166 312L2329 274Q2349 341 2368 416Q2388 491 2402 564ZM3111 975 3029 80 3229 65 3311 960ZM2723 755 2717 585 3618 555 3623 725ZM2763 403 2757 233 3578 207 3583 377ZM3815 765Q3950 762 4041 743Q4132 724 4186 684Q4239 644 4262 578Q4285 512 4285 415V100H4490V410Q4490 550 4454 650Q4417 750 4339 814Q4261 877 4138 908Q4014 938 3840 940ZM3750 570V100H3955V570Z"/></g><g transform="translate(52 0)"><g clip-path="url(#lg2)"><path d="M155 795Q248 789 305 774Q362 760 392 729Q423 698 434 642Q445 585 445 495V205H640V495Q640 619 618 705Q595 791 544 846Q493 900 408 928Q324 956 200 965ZM50 611V441H950V611ZM142 155Q209 155 288 150Q367 146 448 138Q529 131 604 120Q680 110 742 98Q803 87 842 75L893 240Q842 258 758 274Q675 289 572 300Q470 312 360 318Q249 325 142 325ZM1590 944V888H1122V732H1590V658H1154V506H1590V444H1122V288H1770V944ZM2040 760Q2174 748 2261 720Q2348 692 2398 639Q2449 586 2470 500Q2490 413 2490 284L2662 292Q2662 452 2630 566Q2599 680 2530 754Q2460 827 2346 867Q2233 907 2070 920ZM2022 620Q2009 548 1990 474Q1971 401 1950 336L2113 298Q2133 359 2152 433Q2170 507 2186 584ZM2238 600Q2223 523 2204 450Q2186 376 2166 312L2329 274Q2349 341 2368 416Q2388 491 2402 564ZM3111 975 3029 80 3229 65 3311 960ZM2723 755 2717 585 3618 555 3623 725ZM2763 403 2757 233 3578 207 3583 377ZM3815 765Q3950 762 4041 743Q4132 724 4186 684Q4239 644 4262 578Q4285 512 4285 415V100H4490V410Q4490 550 4454 650Q4417 750 4339 814Q4261 877 4138 908Q4014 938 3840 940ZM3750 570V100H3955V570Z"/></g></g></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<div class="edge"><a href="../../">作品一覧</a><span>架空の会社の制作見本です　合同会社aliba</span></div>
+<header class="head">
+  <a class="logo" href="#top" aria-label="チョッキリ　一番上へ"><svg aria-hidden="true"><use href="#logo"/></svg></a>
+  <nav class="nav" id="nav" aria-label="ページの中">
+    <a href="#try">試す</a>
+    <a href="#trip">旅行</a>
+    <a href="#money">お金の受け渡し</a>
+    <a href="#log">記録</a>
+    <a href="#price">料金</a>
+    <a href="#faq">質問</a>
+  </nav>
+  <a class="get" href="#get">アプリを入れる</a>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="stage" role="img" aria-label="長いレシートが品ごとに切れて、頼んだ5人へ飛んでいく。返す線は9本から3本にまとまる。アオイがミナに3,152円、ハルがミナに1,585円、ソウがケンタに745円。">
+    <canvas aria-hidden="true"></canvas>
+    <div class="st-people" aria-hidden="true"></div>
+    <div class="st-labels" aria-hidden="true"></div>
+    <p class="st-cap" aria-hidden="true"><span class="lw">3軒はしごした夜の、</span>9回の返しあいが<b>3回</b>に。</p>
+  </div>
+  <div class="copy">
+    <h1><span>ウーロン茶の人が、</span><span>損しない割り勘。</span></h1>
+    <p class="lead"><span class="lw">レシートを品ごとに分けて、頼んだ人へ。最後は「だれが、だれに、いくら」を、一番少ない回数にまとめます。</span><span class="ln">品ごとに分ける、割り勘アプリ。</span></p>
+    <div class="act"><a class="btn" href="#try">この割り勘を触ってみる</a><button class="st-again" type="button">もう一度見る</button></div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="wrap">
+    <div class="hd">
+      <h2>だれの分か、<br>押すだけ。</h2>
+      <p>顔を押すと、その品を分ける人が変わります。値段も、払った人も、人数も変えられます。計算はこの画面の中で、1円まで合わせています。</p>
+    </div>
+    <div class="desk">
+      <ul class="bar" id="bar" aria-label="1人ずつの金額"></ul>
+      <div class="left">
+        <div class="tabs" id="tabs" role="tablist" aria-label="レシートを選ぶ"></div>
+        <div class="paper" id="paper" role="tabpanel"></div>
+      </div>
+      <div class="right">
+        <div class="res">
+          <h3 id="times"></h3>
+          <div id="flow"></div>
+          <div class="ra"><button type="button" class="btn2" id="rawb" aria-pressed="false"></button><button type="button" class="btn2" id="copy">結果の文章をコピー</button></div>
+          <p id="check"></p>
+        </div>
+        <div class="set">
+          <fieldset class="ppl"><legend>いっしょにいた人</legend>
+            <ul id="who"></ul>
+            <button type="button" class="btn2" id="addp">人を足す</button>
+          </fieldset>
+          <form id="rule">
+            <fieldset><legend>端数を持つ人</legend>
+              <label><input type="radio" name="rest" value="payer" checked>払った人</label>
+              <label><input type="radio" name="rest" value="turn">みんなで順番に</label>
+              <label><input type="radio" name="rest" value="one">決めた1人</label>
+              <label class="sel"><span class="sr">端数を持つ1人</span><select id="one"></select></label>
+            </fieldset>
+            <fieldset><legend>そろえる単位</legend>
+              <label><input type="radio" name="unit" value="1" checked>1円</label>
+              <label><input type="radio" name="unit" value="10">10円</label>
+              <label><input type="radio" name="unit" value="100">100円</label>
+            </fieldset>
+          </form>
+          <button type="button" class="tl" id="reset">最初の例に戻す</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trip" id="trip">
+  <div class="wrap">
+    <div class="hd">
+      <h2>旅の途中は、<br>精算しなくていい。</h2>
+      <p>3日間、払える人が払っておく。貸し借りは途中で打ち消しあうので、精算は帰り道に1度だけです。</p>
+    </div>
+    <div class="tg">
+      <div class="dayb" id="days" role="group" aria-label="何日目まで見るか"><button type="button" data-day="1">1日目まで</button><button type="button" data-day="2">2日目まで</button><button type="button" data-day="3">3日目まで</button></div>
+      <div class="days">
+        <div class="dl">
+          <div class="day" data-d="1"><h3>1日目</h3><ul class="tix"></ul></div>
+          <div class="day" data-d="2"><h3>2日目<small>ハルが合流</small></h3><ul class="tix"></ul></div>
+          <div class="day" data-d="3"><h3>3日目</h3><ul class="tix"></ul></div>
+        </div>
+        <p class="hint">札を押すと、その支払いを外したり戻したりできます。</p>
+      </div>
+      <div class="bal">
+        <div class="ax" aria-hidden="true"><span>払う</span><span>受け取る</span></div>
+        <ul id="lanes"></ul>
+        <div class="tot"><p id="tsum"></p><p id="traw"></p><p id="tmin"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="money" id="money">
+  <div class="wrap">
+    <div class="mh2"><h2>お金は、<br>ここでは動きません。</h2><div class="pass" id="pass" aria-hidden="true"></div></div>
+    <div class="mg">
+      <div class="mt1">
+        <p>チョッキリは、送金の会社ではありません。計算して、記録するところまでが仕事です。渡すのは現金でも、振込でも、いつもの送金アプリでも。</p>
+        <dl>
+          <div><dt>すること</dt><dd>品ごとの計算、渡す相手と金額のまとめ、受け取った印</dd></div>
+          <div><dt>しないこと</dt><dd>送金、集金、お金を預かること、未払いの人への取り立て</dd></div>
+          <div><dt>聞かないこと</dt><dd>口座番号、カード番号、暗証番号</dd></div>
+        </dl>
+      </div>
+      <div class="gotb">
+        <h3>受け取った人が、印をつける</h3>
+        <p class="s">上で試した割り勘の、受け渡しです。</p>
+        <ul id="got"></ul>
+        <p id="gots" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="log" id="log">
+  <div class="wrap">
+    <div class="fpw"><div class="mini" id="fp"></div></div>
+    <div class="lt2">
+      <h2>記録も、レシートみたいに消えていく。</h2>
+      <label class="fl2"><span id="fd"></span><input type="range" id="fade" min="0" max="90" step="1" value="35" aria-label="精算が終わってからの日数"></label>
+      <p>精算が終わった割り勘は、90日たつと消えます。待たずに、自分で消すこともできます。</p>
+      <dl>
+        <div><dt>レシートの写真</dt><dd>スマホの中で字を読み、読み終えたら消します。外へは送りません。</dd></div>
+        <div><dt>預かる物</dt><dd>名前（あだ名でかまいません）、品の名前、金額の3つだけ。</dd></div>
+        <div><dt>見られる人</dt><dd>割り勘のリンクを受け取った人だけ。リンクは、幹事がいつでも止められます。</dd></div>
+        <div><dt>広告</dt><dd>無料でも出しません。記録を売ることもしません。</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="wrap">
+    <div class="hd">
+      <h2>払うとしても、<br>幹事1人だけ。</h2>
+      <p>ほかの人は、ずっと無料です。月に1、2回の飲み会なら、無料のままで足ります。</p>
+    </div>
+    <table>
+      <caption class="sr">無料とプラスの違い</caption>
+      <thead><tr><td></td><th scope="col"><span>無料</span><b>0円</b></th><th scope="col" class="pl"><span>プラス</span><b>月300円</b></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">1回の人数</th><td>8人まで</td><td>30人まで</td></tr>
+        <tr><th scope="row">同時に開ける割り勘</th><td>3つ</td><td>いくつでも</td></tr>
+        <tr><th scope="row">写真からの読み取り</th><td>月10枚</td><td>何枚でも</td></tr>
+        <tr><th scope="row">端数の寄せ方</th><td>全部使える</td><td>全部使える</td></tr>
+        <tr><th scope="row">外国のお金</th><td>使えない</td><td>使える</td></tr>
+        <tr><th scope="row">記録が残る日数</th><td>90日</td><td>90日か1年</td></tr>
+      </tbody>
+    </table>
+    <p class="pn2">値段は税込みです。プラスは1か月ごとで、やめた月の終わりまで使えます。<br>プラスのお金も割り勘にするなら、<strong id="per"></strong>です。</p>
+  </div>
+</section>
+
+<section class="getb" id="get">
+  <div class="slot" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="printer" aria-hidden="true"><div class="mini"></div></div>
+    <div class="gx">
+      <h2>次の会計の前に、<br>入れておく。</h2>
+      <p>会員登録はありません。入れてすぐ、1枚目のレシートを分けられます。</p>
+      <div class="gb"><button type="button" class="btn" data-get="iPhone">iPhoneに入れる</button><button type="button" class="btn" data-get="Android">Androidに入れる</button></div>
+      <p class="s">iOS 17以上、Android 11以上の設定で作った見本です。</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>よくある質問</h2>
+    <div class="ql">
+      <details open><summary>全員がアプリを入れないと使えませんか</summary><p>入れるのは幹事1人で足ります。ほかの人は、届いたリンクをブラウザで開けば、自分の分の内わけと、渡す相手が見られます。</p></details>
+      <details><summary>お通しやサービス料は、どう分けますか</summary><p>1つの品として足し、分ける人を選びます。足した時は全員が選ばれているので、そのままなら人数で割ります。</p></details>
+      <details><summary>先に帰った人がいます</summary><p>その人が頼んだ品だけ、顔を押しておきます。2軒目に行っていない人には、2軒目の分は1円も入りません。</p></details>
+      <details><summary>なぜ、受け渡しの回数が減るのですか</summary><p>1人ずつ「立て替えた額」から「使った額」を引き、足りない人から多く払った人へ直接渡す形に組み直すからです。組み合わせを全部調べて、一番少ない回数を選びます。</p></details>
+      <details><summary>100円単位にすると、合計はずれませんか</summary><p>ずれません。100円に満たない分は、選んだ人の負担に入ります。だれがいくら持ったかは、レシートの下に出ます。</p></details>
+      <details><summary>チョッキリの中で、送金できますか</summary><p>できません。計算と記録だけのアプリです。渡す方法は、2人で決めてください。</p></details>
+      <details><summary>電波が届かない店でも使えますか</summary><p>計算と、写真の読み取りは使えます。リンクを送る時だけ、電波が要ります。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <svg class="fl0" role="img" aria-label="チョッキリ"><use href="#logo"/></svg>
+    <p>チョッキリ株式会社（架空の会社）<br>東京都湊坂市ひより町（架空の住所）<br>電話 000-0000-0000</p>
+    <p class="fr"><a href="#top">一番上へ</a><a href="../../">作品一覧</a></p>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <h2 id="dt"></h2>
+  <p>このページは制作見本で、アプリは配っていません。登録も、お金のやり取りもありません。</p>
+  <p>試した割り勘は、この形で残ります。</p>
+  <div class="mini"></div>
+  <button type="button" class="btn" id="dc">閉じる</button>
+</dialog>
+<div id="note" role="status"></div>
+<div id="say" class="sr" role="status"></div>
+<script src="assets/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ユズリ｜棚を運ぶ小さなロボットと、道をゆずり合うソフト</title>
+<meta name="description" content="棚を運ぶ小さなロボット「Y1」と、ぶつからない道を決めるソフト「ミチワリ」。倉庫で人が歩いて探す時間をなくします。">
+<meta property="og:title" content="ユズリ｜棚を運ぶ小さなロボットと、道をゆずり合うソフト">
+<meta property="og:description" content="棚を運ぶ小さなロボット「Y1」と、ぶつからない道を決めるソフト「ミチワリ」。倉庫で人が歩いて探す時間をなくします。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#dddfdd">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="p-index">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bot"><rect x="6" y="6" width="108" height="108" rx="16" fill="#ffc400"/><rect x="34" y="6" width="52" height="5" fill="#1b1f23"/><rect x="34" y="109" width="52" height="5" fill="#1b1f23"/><rect x="6" y="34" width="5" height="52" fill="#1b1f23"/><rect x="109" y="34" width="5" height="52" fill="#1b1f23"/><circle cx="60" cy="60" r="37" fill="#2a2f34"/><circle cx="60" cy="60" r="29" fill="#454c53"/></g>
+</defs></svg>
+<a class="skip" href="#main">本文へ</a>
+<p class="note"><a href="../../">作品一覧</a><span>架空の会社の制作見本です <span style="white-space:nowrap">合同会社aliba</span></span></p>
+<header class="top">
+  <a class="logo" href="index.html" aria-label="ユズリ トップ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="27" height="27" rx="5" fill="#ffc400"/><path d="M19 34v7a5 5 0 0 0 5 5h17a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-7v10a5 5 0 0 1-5 5Z" fill="#1b1f23"/></svg><b>ユズリ</b></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav"><a href="product/index.html">製品</a><a data-carry="" href="start/index.html">導入と費用</a><a href="company/index.html">会社と採用</a><a class="cta" data-carry="" href="contact/index.html">相談する</a></nav>
+</header>
+<main id="main">
+<section id="stage" class="stage" aria-label="倉庫の動く模型">
+  <div class="s1">
+    <div class="intro">
+      <h1><span>240台が、</span><span>ゆずり合う</span><span>倉庫。</span></h1>
+      <p class="lead">人が棚を探しに歩くのを、やめました。小さなロボットが棚ごと持ち上げ、ぶつからない道を選んで、人の手元まで運んできます。</p>
+    </div>
+    <div class="orders">
+      <h2>注文を1つ押してみてください</h2>
+      <ul id="orders"></ul>
+      <p id="status" class="status" role="status"></p>
+    </div>
+  </div>
+  <div class="view" id="view">
+    <canvas id="c" aria-label="上から見た倉庫。ロボットが棚を持ち上げて運んでいる。棚を押すと、その棚が出荷口まで運ばれる" role="img"></canvas>
+    <div id="tag" class="tag" aria-hidden="true"><b></b><span></span></div>
+    <div class="ctl">
+      <div class="seg" role="group" aria-label="見え方">
+        <button type="button" data-mode="all" aria-pressed="true">全体</button>
+        <button type="button" data-mode="follow" aria-pressed="false">追いかける</button>
+      </div>
+      <button type="button" id="play" class="mini" aria-pressed="false">止める</button>
+      <p class="live"><span>動いている <b id="n-act">0</b>台</span><span><i>この画面で</i>出した <b id="n-out">0</b>品</span><span class="x3">3倍の速さ<i>で再生</i></span></p>
+    </div>
+  </div>
+  <div class="calc" id="calc">
+    <h2>何台あれば、<br>足りるのか。</h2>
+    <p class="lead">つまみを動かすと、倉庫が組み直され、1時間に出せる数をその場で計算します。</p>
+    <div class="sl"><label for="r-robots">ロボット</label><output id="o-robots"></output><input id="r-robots" data-k="robots" type="range"></div>
+    <div class="sl"><label for="r-shelves">棚</label><output id="o-shelves"></output><input id="r-shelves" data-k="shelves" type="range"></div>
+    <div class="sl"><label for="r-stations">出荷口</label><output id="o-stations"></output><input id="r-stations" data-k="stations" type="range"></div>
+    <div class="res">
+      <p class="big"><span>1時間に</span><b id="per">…</b><span>品</span></p>
+      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+      <p id="say" class="say" role="status"></p>
+    </div>
+    <figure class="graph">
+      <figcaption>この棚と出荷口のまま、台数だけを変えたとき</figcaption>
+      <svg id="graph" viewBox="0 0 420 190" role="img" aria-label="ロボットの台数と、1時間に出せる数の折れ線"></svg>
+    </figure>
+    <details class="how">
+      <summary>計算の決めごと</summary>
+      <ul>
+        <li>画面のロボットと同じ経路計算を、準備の3分のあと12分ぶん回し、1時間に直した数です。</li>
+        <li>1ますは1m。進むのに0.8秒（平均で秒速1.25m。加速と減速を含めた平均）。</li>
+        <li>棚の上げ下ろしは3.2秒ずつ。出荷口で人が1品を取るのに9.6秒。</li>
+        <li>棚を1回運ぶごとに1品。番号の若い2割の棚に、注文の約4割が集まる。</li>
+        <li>床の番号が青い2か所は、急ぎの注文のために空けておきます。画面で押した注文は、ここへ届きます。</li>
+        <li>充電、棚への補充、故障、人の休憩は入れていません。実際の倉庫では、この数より下がります。</li>
+      </ul>
+    </details>
+    <a class="btn" data-carry="#keisan" href="start/index.html">この台数で費用を見る</a>
+  </div>
+</section>
+
+<section class="yuzuru" id="yuzuru">
+  <div class="yz-t">
+    <h2>道の取り合いは、<br>走り出す前に終わっている。</h2>
+    <p>ロボットどうしが出会ってから避けるのでは、間に合いません。台数が増えるほど、通路でにらみ合って止まります。</p>
+    <p>ユズリのロボットは、出発する前に「何秒後に、どのますにいるか」を着くまで全部予約します。予約がある所には、あとのロボットは道を引けません。だから、角で待つ1.6秒も、出発のときには決まっています。</p>
+    <div class="seg" role="group" aria-label="予約のありなし">
+      <button type="button" data-yz="1" aria-pressed="true">予約する</button>
+      <button type="button" data-yz="0" aria-pressed="false">予約しない</button>
+    </div>
+  </div>
+  <div class="yz-v">
+    <svg id="cross" viewBox="0 0 760 760" role="img" aria-label="2台のロボットが十字路で出会う図"></svg>
+    <div class="yz-c">
+      <button type="button" id="yz-play" class="mini">止める</button>
+      <input id="yz-t" type="range" min="0" max="1000" value="0" aria-label="時刻を動かす">
+      <output id="yz-o">0.0秒</output>
+    </div>
+    <p id="yz-say" class="yz-say" role="status"></p>
+  </div>
+</section>
+
+<section class="two">
+  <div class="carry" id="carry1">
+    <svg class="bot" viewBox="0 0 120 120" aria-hidden="true"><use href="#bot"/></svg>
+    <a class="pic" href="product/index.html"><img src="assets/y1.jpg" width="1600" height="1000" alt="棚の下にもぐったロボット Y1。黄色い本体の高さは24センチ" loading="lazy"></a>
+  </div>
+  <div class="two-t">
+    <h2>高さ24cmの力持ち</h2>
+    <p>ロボット「Y1」は、棚の下にもぐり込み、5cm持ち上げて運びます。棚と中身を合わせて600kgまで。向きを変えずに前後左右へ走るので、曲がり角で場所を取りません。</p>
+    <dl class="spec">
+      <div><dt>大きさ</dt><dd>72 × 72 × 24<small>cm</small></dd></div>
+      <div><dt>運べる重さ</dt><dd>600<small>kg</small></dd></div>
+      <div><dt>通路の幅</dt><dd>1<small>m</small></dd></div>
+    </dl>
+    <a class="go" href="product/index.html">Y1 とソフト「ミチワリ」を見る</a>
+  </div>
+</section>
+
+<section class="when">
+  <div class="when-h">
+    <h2>今の倉庫のまま、<br>半分ずつ入れ替える。</h2>
+    <p>床に印を貼り、棚を移し、動かしながら広げます。出荷を止める日は、切り替えの2日だけで計画します。</p>
+  </div>
+  <ol class="tape">
+    <li style="--a:1;--b:3"><b>数を測る</b><span>4週間</span><p>1日の注文、よく出る物、今の歩く距離を測ります。</p></li>
+    <li style="--a:3;--b:6"><b>模型で決める</b><span>6週間</span><p>あなたの注文の記録を模型に流し、台数と棚の並びを決めます。</p></li>
+    <li style="--a:6;--b:9"><b>半分で動かす</b><span>6週間</span><p>床の半分だけで始めます。残り半分は今のやり方のままです。</p></li>
+    <li style="--a:9;--b:11"><b>残りを広げる</b><span>4週間</span><p>棚を移しながら台数を足し、全部をつなぎます。</p></li>
+  </ol>
+  <a class="go" data-carry="" href="start/index.html">進め方と費用をくわしく見る</a>
+</section>
+
+<section class="ask">
+  <h2>先に答えておきます</h2>
+  <div class="qa">
+    <details open><summary>何台から始められますか</summary><p>20台からです。上の計算で20台・棚448・出荷口16にすると、おおよその数が出ます。1日の注文が2,000品より少ない倉庫では、棚の並べ替えだけで足りることが多く、その場合はそうお伝えします。</p></details>
+    <details><summary>床の工事は要りますか</summary><p>掘る工事はしません。1mごとに8cm角の印を貼ります。床の傾きが3m で1cm を超える所や、継ぎ目の段差が5mm を超える所は、先に直します。</p></details>
+    <details><summary>人とロボットは一緒に歩けますか</summary><p>歩けません。ロボットの区画は柵で分け、人が入ると、その区画の全部が止まります。人がいるのは、出荷口と補充口だけです。</p></details>
+    <details><summary>1台が故障したらどうなりますか</summary><p>止まったますを通れない所として扱い、ほかのロボットが道を引き直します。人が区画に入って運び出すあいだは、その区画を止めます。</p></details>
+    <details><summary>倉庫の中の無線が切れたらどうなりますか</summary><p>予約済みの道が残っているあいだも、無線が2秒切れた台はその場で止まります。安全を先にしています。</p></details>
+  </div>
+</section>
+
+<section class="end">
+  <div>
+    <h2>あなたの倉庫の数で、<br>動かしてみませんか。</h2>
+    <p>床の広さと、1日の注文の数。この2つが分かれば、最初の模型をお見せできます。</p>
+    <a class="btn ink" data-carry="" href="contact/index.html">相談する</a>
+  </div>
+  <svg class="end-bots" viewBox="0 0 1200 420" aria-hidden="true" preserveAspectRatio="xMaxYMid slice"></svg>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-a"><b>株式会社ユズリ</b><p>棚を運ぶロボットと、その道を決めるソフトの会社<br>汐ノ江市 北埠頭 3丁目（架空の住所）　電話 000-0000-0000</p></div>
+  <nav aria-label="下の案内"><a href="index.html" aria-current="page">トップ</a><a href="product/index.html">製品</a><a data-carry="" href="start/index.html">導入と費用</a><a href="company/index.html">会社と採用</a><a data-carry="" href="contact/index.html">相談する</a></nav>
+  <p class="foot-n">この会社、製品、人、価格、募集は架空です。フォームの内容は送信されません。</p>
+</footer>
+<script src="assets/home.js"></script>
+</body>
+</html>

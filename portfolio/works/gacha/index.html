@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>コロンドン｜カプセルトイ1,512面の店、2027年3月20日開店</title>
+<meta name="description" content="星見台駅から歩いて3分。980㎡の売り場に、カプセルトイが1,512面。2027年3月20日（土）10時に開店します。開店3日間の整理券を受け付けています。">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="コロンドン｜カプセルトイ1,512面の店">
+<meta property="og:description" content="2027年3月20日（土）10時、開店。その前に、この1台を回していってください。">
+<meta property="og:image" content="thumb.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#wariai">本文へ進む</a>
+
+<header class="head" id="head">
+  <a class="head-logo" href="#top" aria-label="コロンドン　ページの先頭へ" data-logo></a>
+  <nav class="nav" id="nav" aria-label="ページの中の案内">
+    <a href="#wariai">出る割合</a>
+    <a href="#hirosa">広さと台数</a>
+    <a href="#floor">売り場</a>
+    <a href="#asobi">遊び方と両替</a>
+    <a href="#iku">行き方</a>
+    <a href="#shitsumon">質問</a>
+  </nav>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <a class="head-go" href="#seiriken">整理券</a>
+</header>
+
+<main>
+<section class="hero" id="top" aria-label="はじめに">
+  <img class="hero-still" id="still" src="assets/still.webp" alt="" width="900" height="1330" hidden>
+  <canvas id="mc" class="hero-gl" role="img" aria-label="透明な大きな筒に、赤・黄・青・緑・桃色のカプセルが積み上がったカプセルトイの機械"></canvas>
+  <div class="hero-copy">
+    <h1><span>カプセルトイ、</span><span class="num">1,512<b>面。</b></span></h1>
+    <p class="open"><b>3月20日（土）朝10時、開店。</b><span>星見台駅から歩いて3分</span></p>
+    <p class="hero-lead">店が開くまで、この1台を回していってください。お金はいりません。</p>
+    <a class="go" href="#seiriken">開店3日間の整理券を申し込む</a>
+  </div>
+  <div class="stage" id="stage">
+    <button type="button" class="grip" id="grip" aria-label="ハンドル。つかんで右へ回す。決定キーでも1回まわせます"></button>
+    <div class="got" id="got" aria-live="polite" hidden><p class="got-name" id="gotName"></p><p id="gotSay"></p></div>
+  </div>
+  <div class="play">
+    <p class="play-tip" id="tip">赤いハンドルをつかんで、右へ1回転。</p>
+    <div class="play-btn"><button type="button" class="turn" id="turn">1回まわす</button><button type="button" class="snd" id="snd" aria-pressed="false">音を出す</button></div>
+    <div class="shelf"><p class="shelf-h"><span>出た物の棚</span><span id="kinds">0種類／10種類</span></p><ul class="slots" id="slots"></ul></div>
+  </div>
+</section>
+
+<div class="slope s1" aria-hidden="true"><i></i></div>
+<section class="odds" id="wariai" aria-labelledby="odds-h">
+  <div class="odds-text">
+    <h2 id="odds-h">10回まわせば、<br>10種類そろう。</h2>
+    <p>上の機械は、10種類を1個ずつ、10個で1組にしています。1組を出し切るまで、同じ物は出ません。次の組の1個目も、直前に出た物は外して選びます。だから、同じ物が続くことはありません。</p>
+    <p>どれも長い目で見れば10回に1回。次の1回で出る割合は、残りの数で変わります。表に出しているのは、いまの本当の数字です。</p>
+    <p class="odds-now" id="oddsNow"></p>
+    <div class="honest"><h3>店の台は、しくみが違います。</h3><p>店の台は中で玉が混ざるので、同じ物が続くことがあります。そのかわり、すべての台の札に「種類の数」「入れた数」「1種類あたりの割合」を書きます。続いた物は、店のまん中の交換だなで、同じ値段の物と取りかえられます。</p></div>
+  </div>
+  <div class="odds-list">
+    <table><caption>次の1回で出る割合</caption><thead><tr><th scope="col">中身</th><th scope="col">出た数</th><th scope="col">次に出る割合</th></tr></thead><tbody id="oddsBody"></tbody></table>
+    <button type="button" class="turn2" data-turn>上へ戻って、もう1回まわす</button>
+  </div>
+</section>
+
+<div class="slope s2" aria-hidden="true"><i></i></div>
+<section class="wall" id="hirosa" aria-labelledby="wall-h">
+  <h2 id="wall-h"><span class="big">1,512</span><span class="wall-sub">面を、1つずつ描きました。</span></h2>
+  <div class="wall-ctl">
+    <fieldset class="seg" id="sort"><legend>並べかえる</legend>
+      <label><input type="radio" name="sort" value="0" checked><span>売り場</span></label>
+      <label><input type="radio" name="sort" value="1"><span>値段</span></label>
+      <label><input type="radio" name="sort" value="2"><span>払い方</span></label>
+    </fieldset>
+    <ul class="legend" id="legend"></ul>
+  </div>
+  <canvas id="dots" role="img" aria-label="1,512個のカプセルの絵。1個が1面を表す"></canvas>
+  <dl class="facts">
+    <div><dt>売り場の広さ</dt><dd><b>980</b>㎡<small>間口35m、奥行き28m</small></dd></div>
+    <div><dt>台と台のあいだ</dt><dd><b>2.4</b>m以上<small>車いすとベビーカーがすれ違える幅</small></dd></div>
+    <div><dt>全部を横に並べると</dt><dd>約<b>151</b>m<small>幅30cmの台が504列、3段</small></dd></div>
+  </dl>
+</section>
+
+<div class="slope s3" aria-hidden="true"><i></i></div>
+<section class="map" id="floor" aria-labelledby="map-h">
+  <div class="map-head"><h2 id="map-h">5つの売り場を、<br>先に歩いておく。</h2><p>番号を押すと、その通路に立てます。床の色が売り場の目印です。</p></div>
+  <div class="map-view" id="mapView">
+    <canvas id="fc" role="img" aria-label="店の中の立体の案内図"></canvas>
+    <img id="fstill" src="assets/floor.webp" alt="店の中の立体の案内図" width="1400" height="860" hidden>
+    <div class="pins" id="pins"></div>
+    <button type="button" class="back" id="back" hidden>店の全体に戻る</button>
+  </div>
+  <div class="map-side">
+    <div class="tabs" id="tabs" role="group" aria-label="売り場を選ぶ"></div>
+    <div class="zone" id="zone" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="slope s4" aria-hidden="true"><i></i></div>
+<section class="how" id="asobi" aria-labelledby="how-h">
+  <h2 id="how-h">100円玉、<br>何枚いりますか。</h2>
+  <div class="calc">
+    <fieldset class="seg" id="price"><legend>1回の値段</legend></fieldset>
+    <div class="times"><span id="tl">回す数</span><div role="group" aria-labelledby="tl"><button type="button" id="minus" aria-label="1回減らす">−</button><output id="times">3</output><button type="button" id="plus" aria-label="1回増やす">＋</button></div></div>
+    <p class="coin-n" aria-live="polite"><b id="coins">9</b>枚<small id="coinSub"></small></p>
+    <a class="line-link" href="#seiriken">この予算で行く日を決める</a>
+  </div>
+  <div class="stack-box"><canvas id="stack" role="img" aria-label="必要な枚数の100円玉を、同じ縮尺で積んだ絵"></canvas></div>
+  <ol class="steps">
+    <li><img src="assets/step1.webp" alt="両替機の前" width="640" height="480" loading="lazy"><h3>両替する</h3><p>入口のすぐ左に両替機が8台。千円札、5千円札、1万円札が使えます。</p></li>
+    <li><img src="assets/step2.webp" alt="赤いハンドルと歯車" width="640" height="480" loading="lazy"><h3>入れて、右へ回す</h3><p>1,134面は100円玉で。378面はカード、交通系IC、スマホの画面で払えます。</p></li>
+    <li><img src="assets/step3.webp" alt="店の中の丸い机" width="640" height="480" loading="lazy"><h3>その場で開ける</h3><p>丸い机が3つ。空のカプセルは机の下の回収箱へ。洗って、詰め直して使います。</p></li>
+    <li><img src="assets/step4.webp" alt="店のまん中の交換だな" width="640" height="480" loading="lazy"><h3>続いたら、取りかえる</h3><p>交換だなは1日5個まで。袋を開けていない、同じ値段の物どうしで。</p></li>
+  </ol>
+</section>
+
+<div class="slope s5" aria-hidden="true"><i></i></div>
+<section class="visit" id="iku" aria-labelledby="visit-h">
+  <h2 id="visit-h"><span class="date">3.20</span><span>土曜日の朝10時に開けます。</span></h2>
+  <div class="cal"><table id="cal"><caption>2027年3月</caption></table><p>21日は春分の日、22日は休日。20日からの3日間は「券の日」。整理券の時間ごとにご案内します。23日（火）からは、いつでもそのまま入れます。</p></div>
+  <div class="way">
+    <svg viewBox="0 0 400 330" role="img" aria-label="星見台駅の東口を出て、大通りを160メートル進み、角を右へ80メートルで店に着く地図"><g fill="#fff"><rect x="0" y="0" width="150" height="104" rx="5"/><rect x="186" y="0" width="214" height="104" rx="5"/><rect x="92" y="152" width="112" height="178" rx="5"/></g><rect x="0" y="140" width="56" height="190" rx="5" fill="#12131a"/><path d="M28 146V330" stroke="#fff" stroke-width="4" stroke-dasharray="11 9"/><rect x="4" y="192" width="48" height="76" rx="6" fill="#fff"/><path d="M54 230H74V128H226V236H244" fill="none" stroke="#ff3d22" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><circle cx="226" cy="128" r="10" fill="#ffc400" stroke="#12131a" stroke-width="3.500"/><rect x="246" y="152" width="154" height="150" rx="8" fill="#1747ff"/><g font-weight="700" font-size="18" fill="#12131a"><text x="10" y="236">駅</text><text x="98" y="236">東口</text><text x="142" y="94" text-anchor="end">大通り160m</text><text x="198" y="190" text-anchor="end">80m</text></g><g fill="#fff" font-weight="700" font-size="18"><text x="260" y="238">みなと座ビル</text><text x="260" y="264">1階</text></g><g id="mapLogo" transform="translate(260 180) scale(.235)"></g></svg>
+    <dl><div><dt>場所</dt><dd>星見市みなと座町 みなと座ビル1階<small style="white-space:nowrap">（架空の住所）</small></dd></div><div><dt>電車</dt><dd>みなと線 星見台駅の東口から240m、歩いて3分</dd></div><div><dt>車</dt><dd>地下の駐車場90台。2,000円以上回した方は2時間まで無料。受付で機械の回数票を見せてください。</dd></div><div><dt>時間</dt><dd>10時〜21時。両替と受付は20時45分まで。休みは1月1日だけ。</dd></div></dl>
+  </div>
+</section>
+
+<div class="slope s6" aria-hidden="true"><i></i></div>
+<section class="tick" id="seiriken" aria-labelledby="tick-h">
+  <h2 id="tick-h">開店3日間の整理券</h2>
+  <p class="tick-lead">1つの時間に120人まで。90分ごとに6回です。無料で、入ったあとは閉店までいられます。</p>
+  <form id="form" novalidate>
+    <fieldset class="pick" id="fday"><legend>来る日</legend></fieldset>
+    <fieldset class="pick slotp" id="fslot"><legend>入る時間</legend></fieldset>
+    <fieldset class="pick numb" id="fnum"><legend>人数</legend></fieldset>
+    <div class="field"><label for="nick">券に書く名前</label><input id="nick" name="nick" maxlength="10" autocomplete="nickname" aria-describedby="nickn"><small id="nickn">10文字まで。呼び名でかまいません。</small></div>
+    <fieldset class="pick art" id="fart"><legend>券の絵　<small>回して出た物から選べます</small></legend><div id="arts"></div></fieldset>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button type="submit" class="go">内容を確かめる</button>
+  </form>
+  <div class="ticket-wrap" id="tw">
+    <div class="ticket" id="ticket"><div class="t-art" id="tArt"></div><div class="t-main"><span class="t-logo" data-logo></span><p class="t-day" id="tDay"></p><p class="t-time"><b id="tTime"></b><span id="tNum"></span></p><p class="t-name" id="tName"></p></div></div>
+    <div class="done" id="done" tabindex="-1" hidden><h3>この内容でよければ、券の絵を残せます。</h3><p id="doneText"></p><p>見本のため、申し込みは送信されません。入力した内容も残りません。</p><div><button type="button" class="go" id="save">券の絵を保存する</button><button type="button" class="line-link" id="edit">内容を直す</button></div></div>
+  </div>
+</section>
+
+<div class="slope s7" aria-hidden="true"><i></i></div>
+<section class="qa" id="shitsumon" aria-labelledby="qa-h">
+  <h2 id="qa-h">行く前の質問</h2>
+  <div class="qs">
+    <details open><summary>整理券がないと入れませんか。</summary><p>3月20日から22日の3日間は、整理券の方が先です。各回の30分後に空きがあれば、券のない方も並んだ順に入れます。23日からは券はいりません。</p></details>
+    <details><summary>お目当ての物が、売り切れていないか分かりますか。</summary><p>台の札の「入れた数」は、補充のたびに書きかえます。残りが1割を切った台には黄色い札が付きます。取り置きと、中身を選んで買うことはできません。</p></details>
+    <details><summary>子どもだけで入れますか。</summary><p>小学生は18時まで、中学生は20時まで。小さい部品が入った物があるので、3歳未満のお子さんには渡さないでください。台の札に対象の年齢を書いています。</p></details>
+    <details><summary>壊れていたり、空だったりしたら。</summary><p>カプセルと中身を持って、その日のうちに赤い受付へ。同じ台の新しい1個と取りかえます。台が止まったときは、台の番号を伝えてください。</p></details>
+    <details><summary>両替だけでも使えますか。</summary><p>両替機は、店で遊ぶ方のためのものです。残った100円玉は、受付で千円札に戻せます。</p></details>
+    <details><summary>店の催しに、うちの商品を置けますか。</summary><p>1列3面から、2週間ずつお貸しします。台の札と天井の札も一緒に作れます。受付の「置きたい方へ」の紙をご覧ください。</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-logo" data-logo></div>
+  <dl><div><dt>店</dt><dd>コロンドン 星見台店</dd></div><div><dt>運営</dt><dd>株式会社コロンドン</dd></div><div><dt>電話</dt><dd>000-0000-0000（10時〜20時）</dd></div><div><dt>開店</dt><dd>2027年3月20日（土）10時</dd></div></dl>
+  <p class="sample"><a href="../../">作品一覧</a><span>架空の会社の制作見本です　合同会社aliba</span></p>
+</footer>
+<script src="assets/main.js"></script>
+</body>
+</html>

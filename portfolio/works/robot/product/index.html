@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>製品｜棚を運ぶロボット Y1 とソフト ミチワリ｜ユズリ</title>
+<meta name="description" content="高さ24cm、600kgまで運べる棚搬送ロボット「Y1」の仕様と、道を予約するソフト「ミチワリ」でできること。">
+<meta property="og:title" content="製品｜棚を運ぶロボット Y1 とソフト ミチワリ｜ユズリ">
+<meta property="og:description" content="高さ24cm、600kgまで運べる棚搬送ロボット「Y1」の仕様と、道を予約するソフト「ミチワリ」でできること。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../thumb.jpg">
+<meta name="theme-color" content="#dddfdd">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="p-product">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bot"><rect x="6" y="6" width="108" height="108" rx="16" fill="#ffc400"/><rect x="34" y="6" width="52" height="5" fill="#1b1f23"/><rect x="34" y="109" width="52" height="5" fill="#1b1f23"/><rect x="6" y="34" width="5" height="52" fill="#1b1f23"/><rect x="109" y="34" width="5" height="52" fill="#1b1f23"/><circle cx="60" cy="60" r="37" fill="#2a2f34"/><circle cx="60" cy="60" r="29" fill="#454c53"/></g>
+</defs></svg>
+<a class="skip" href="#main">本文へ</a>
+<p class="note"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です <span style="white-space:nowrap">合同会社aliba</span></span></p>
+<header class="top">
+  <a class="logo" href="../index.html" aria-label="ユズリ トップ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="27" height="27" rx="5" fill="#ffc400"/><path d="M19 34v7a5 5 0 0 0 5 5h17a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-7v10a5 5 0 0 1-5 5Z" fill="#1b1f23"/></svg><b>ユズリ</b></a>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+  <nav id="nav"><a href="../product/index.html" aria-current="page">製品</a><a data-carry="" href="../start/index.html">導入と費用</a><a href="../company/index.html">会社と採用</a><a class="cta" data-carry="" href="../contact/index.html">相談する</a></nav>
+</header>
+<main id="main">
+<section class="y1">
+  <div class="y1-t">
+    <h1>Y1</h1>
+    <p class="lead">棚の下にもぐって、持ち上げて、運ぶ。<br>仕事はこの3つだけです。</p>
+    <div class="steps" role="group" aria-label="動きを選ぶ">
+      <button type="button" data-s="0" aria-pressed="true"><b>もぐる</b><span>棚の脚のあいだは74cm。左右1cmのすき間で入ります。</span></button>
+      <button type="button" data-s="1" aria-pressed="false"><b>持ち上げる</b><span>台が上がり、棚を床から5cm浮かせます。3.2秒。</span></button>
+      <button type="button" data-s="2" aria-pressed="false"><b>運ぶ</b><span>車輪の向きだけを変えて、真横へ走ります。</span></button>
+    </div>
+    <label class="scrub"><span>ゆっくり動かす</span><input id="y-t" type="range" min="0" max="1000" value="0"></label>
+  </div>
+  <div class="y1-v" id="y1v">
+    <canvas id="y1c" role="img" aria-label="ロボット Y1 が棚の下に入り、持ち上げて横へ運ぶ立体の図"></canvas>
+    <p class="dim" id="d-w">72cm</p><p class="dim" id="d-h">24cm</p><p class="dim blue" id="d-l">＋5cm</p>
+  </div>
+</section>
+
+<section class="sheet">
+  <h2>仕様</h2>
+  <div class="tbl"><table>
+    <tbody>
+      <tr><th scope="row">大きさ</th><td>幅72cm × 奥行72cm × 高さ24cm</td></tr>
+      <tr><th scope="row">重さ</th><td>128kg</td></tr>
+      <tr><th scope="row">運べる重さ</th><td>600kgまで（棚の重さを含む）</td></tr>
+      <tr><th scope="row">速さ</th><td>空のとき 秒速1.8m／棚をのせて 秒速1.5m（どちらも最高）</td></tr>
+      <tr><th scope="row">止まる距離</th><td>最高の速さから、棚をのせて 0.9m以内</td></tr>
+      <tr><th scope="row">位置の読み取り</th><td>床の印（8cm角・1mごと）を下向きのカメラで読む。ずれは1cm以内</td></tr>
+      <tr><th scope="row">電池</th><td>1回の満充電で約8時間。手の空いたときに自分で充電場所へ行く。10分の充電で約1.5時間</td></tr>
+      <tr><th scope="row">使える床</th><td>乾いた屋内のコンクリート。傾き3mで1cmまで、段差5mmまで</td></tr>
+      <tr><th scope="row">使える気温</th><td>0〜40度。冷凍庫では使えません</td></tr>
+      <tr><th scope="row">専用の棚</th><td>幅・奥行80cm × 高さ2.2mまで。段の高さは5cmごとに変えられる</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section class="safe">
+  <img src="../assets/bench.jpg" width="1300" height="867" alt="作業机の上の、車輪と電子基板と工具" loading="lazy">
+  <div>
+    <h2>止まれることを、<br>先に決めました。</h2>
+    <p>速さより先に、止まり方を設計しています。</p>
+    <ul class="plain">
+      <li><b>四方の距離計</b>前後左右の2m先までを見張り、物があれば手前で止まります。</li>
+      <li><b>ぶつかると止まる縁</b>本体の下の縁に触れると、電気を切って止まります。</li>
+      <li><b>区画の柵と扉</b>人が扉を開けると、区画の中の全台が止まります。閉めて、人が確認のボタンを押すまで動きません。</li>
+      <li><b>床を照らす黄色い光</b>これから通る道を、床に黄色で映します。人が見て、次にどこへ動くか分かります。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="michi">
+  <div class="michi-t">
+    <h2>ミチワリ</h2>
+    <p>全部のロボットの道を決めるソフトです。倉庫の中の1台のパソコンで動き、外の通信が切れても止まりません。</p>
+    <p>どの通路が混むのかも、先に分かります。この図は、トップページの倉庫（棚700・出荷口32）を8分ぶん動かして、通った回数をますごとに数えたものです。</p>
+    <div class="seg" role="group" aria-label="台数">
+      <button type="button" data-h="80" aria-pressed="false">80台</button>
+      <button type="button" data-h="200" aria-pressed="true">200台</button>
+      <button type="button" data-h="340" aria-pressed="false">340台</button>
+    </div>
+    <p id="heat-say" class="say" role="status"></p>
+  </div>
+  <figure class="heat">
+    <canvas id="heat" width="1040" height="780" role="img" aria-label="倉庫を真上から見た、通路の混み具合の図"></canvas>
+    <figcaption><i style="background:#fff"></i>通らない<i style="background:#ffe48f"></i><i style="background:#ffc400"></i><i style="background:#c47a00"></i><i style="background:#1b1f23"></i>よく通る</figcaption>
+  </figure>
+  <dl class="does">
+    <div><dt>道の予約</dt><dd>出発の前に、着くまでの全部のますと時刻を押さえます。</dd></div>
+    <div><dt>棚の置き直し</dt><dd>よく出る物の棚を、戻すときに出荷口の近くへ寄せます。</dd></div>
+    <div><dt>今の仕組みとつなぐ</dt><dd>在庫のソフトから注文を受け取ります。表の書き出し（CSV）か、API（ソフトどうしの受け渡し口）で。</dd></div>
+    <div><dt>記録</dt><dd>1台ごとの走った距離と、待った時間が残ります。点検の時期も、ここから決めます。</dd></div>
+  </dl>
+</section>
+
+<section class="end">
+  <div><h2>実物は、汐ノ江の試験場で<br>動いています。</h2><p>10台と棚60で、もぐる音や、止まり方まで見ていただけます。</p><a class="btn ink" href="../contact/index.html">見学を相談する</a></div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="foot-a"><b>株式会社ユズリ</b><p>棚を運ぶロボットと、その道を決めるソフトの会社<br>汐ノ江市 北埠頭 3丁目（架空の住所）　電話 000-0000-0000</p></div>
+  <nav aria-label="下の案内"><a href="../index.html">トップ</a><a href="../product/index.html" aria-current="page">製品</a><a data-carry="" href="../start/index.html">導入と費用</a><a href="../company/index.html">会社と採用</a><a data-carry="" href="../contact/index.html">相談する</a></nav>
+  <p class="foot-n">この会社、製品、人、価格、募集は架空です。フォームの内容は送信されません。</p>
+</footer>
+<script src="../assets/product.js"></script>
+</body>
+</html>
