@@ -1,12 +1,13 @@
 このページで使っている物と条件
 
 書体（使う字だけに切り出しています）
-- BIZ UDPGothic Regular / Bold（本文）  SIL Open Font License 1.1  assets/licenses/OFL_bizudpgothic.txt
-- Klee One SemiBold（小見出し）  SIL Open Font License 1.1  assets/licenses/OFL_kleeone.txt
-- 見出しの切り文字は、M PLUS 1（SIL Open Font License 1.1）の輪郭を、このページのために直線で刻み直した図形です。assets/licenses/OFL_mplus1.txt
+- Yomogi Regular（子どもの一言・小見出し）  SIL Open Font License 1.1  assets/licenses/OFL_yomogi.txt
+- BIZ UDPGothic Regular（本文）  SIL Open Font License 1.1  assets/licenses/OFL_bizudpgothic.txt
+- Caveat（時刻・ものさしの数字）  SIL Open Font License 1.1  assets/licenses/OFL_caveat.txt
 
 画像
-- クレヨンの絵8枚と教室の写真6枚は、このページのために画像生成で作った物です。実在の子ども・教室・作品ではありません。
+- クレヨンの絵と、机の上の道具の写真は、このページのために画像生成で作った物です。実在の子ども・教室・作品ではありません。
+- マット、段ボール、わら半紙、新聞紙の地は、このページのために計算で描いた物です。
 
 プログラム
 - three.js  MIT License（下に全文）

@@ -15,25 +15,37 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#usui">本文へ進む</a>
+<a class="skip" href="#chigai">本文へ進む</a>
 
 <svg width="0" height="0" class="defs" aria-hidden="true">
   <symbol id="logo" viewBox="0 0 236 64"><g fill="none" stroke="currentColor" stroke-width="4.2"><path d="M4 21H58"/><path d="M34 4V15M34 27C33 42 26 53 12 60"/><path d="M89 21H106M118 21H141"/><path d="M106 4L113.6 33M116 44L120 60"/><path d="M85 39H147"/><path d="M141 3L146 12M150 1L155 10"/><path d="M217 6C209 28 197 46 176 59"/><path d="M181 22L198 34M209 42L224 54"/></g></symbol>
+
+  <symbol id="w1" viewBox="0 0 60 48"><path d="M4 12l6 30h40l6-30M4 12q6.5 6 13 0t13 0"/><path d="M53 6q-8 1-12 9l-9 12M41 15l-3-3"/></symbol>
+  <symbol id="w2" viewBox="0 0 60 48"><path d="M30 5L54 44H6zM8 6l44 38M52 6L8 44"/></symbol>
+  <symbol id="w3" viewBox="0 0 60 48"><path d="M10 4h40v40H10z"/><circle cx="30" cy="24" r="17"/><path d="M8 2l44 44M52 2L8 46"/></symbol>
+  <symbol id="w4" viewBox="0 0 60 48"><path d="M10 4h40v40H10zM30 10v28M10 20L26 4"/></symbol>
+  <symbol id="w5" viewBox="0 0 60 48"><path d="M4 40q3-20 24-20h22M16 8h30l8 32H4"/><circle class="dot" cx="25" cy="31" r="2.4"/><circle class="dot" cx="35" cy="31" r="2.4"/></symbol>
 </svg>
 
-<header class="head">
-  <p class="sample"><a href="../../">作品一覧</a><span>架空の会社の制作見本です</span></p>
-  <div class="head-row">
-    <a class="head-logo" href="#top" aria-label="ナギメ　ページの先頭へ"><svg aria-hidden="true"><use href="#logo"></use></svg></a>
-    <nav class="head-nav" aria-label="ページの中の案内">
-      <a href="#iro">糸の色</a>
-      <a href="#usui">薄さと寸法</a>
-      <a href="#maki">巻き方</a>
-      <a href="#arau">洗い方</a>
-      <a href="#shitsumon">質問</a>
-    </nav>
-    <a class="head-buy" href="#kau"><canvas class="chip" data-chip width="72" height="48" aria-hidden="true"></canvas><span>16,500円</span></a>
-  </div>
+<!-- 布の端に縫い付けた織りネーム。押すと、めくれて裏の目次が出る -->
+<header class="name" id="name">
+  <button type="button" class="omote" id="omote" aria-expanded="false" aria-controls="ura">
+    <span class="omote-logo"><span class="hide">ナギメ</span><svg aria-hidden="true"><use href="#logo"></use></svg></span>
+    <canvas class="chip" data-chip width="264" height="44" aria-hidden="true"></canvas>
+    <span class="omote-iro"><span class="hide">選んでいる糸　</span><span data-short>生成り × 青磁</span></span>
+    <span class="omote-ne"><span>16,500円</span><i>目次</i></span>
+  </button>
+  <nav class="ura" id="ura" aria-label="目次" hidden>
+    <div class="ura-logo" aria-hidden="true"><svg aria-hidden="true"><use href="#logo"></use></svg></div>
+    <a href="#iro">糸の色</a>
+    <a href="#usui">薄さ</a>
+    <a href="#naga">長さと幅</a>
+    <a href="#maki">巻き方</a>
+    <a href="#arau">洗い方</a>
+    <a href="#oru">届くまでの10日</a>
+    <a href="#kau">値段と注文</a>
+    <button type="button" id="tojiru">表に返す</button>
+  </nav>
 </header>
 
 <main>
@@ -48,6 +60,7 @@
       </picture>
       <div class="veil-host" id="hostA"><canvas class="veil" id="veil" aria-hidden="true"></canvas></div>
       <h1 id="hero-h"><span>むこうが、</span><span>透ける。</span></h1>
+      <p class="sample" id="sample"><a href="../../">作品一覧</a><span>架空の会社の<wbr>制作見本です</span><span>合同会社aliba</span></p>
       <div class="hero-foot" id="heroFoot">
         <p>麻の糸を1cmに20本だけ。<br>軽くて薄い、平織りのストールです。</p>
         <div class="hero-act">
@@ -60,28 +73,41 @@
     <section class="iro" id="iroPane" aria-labelledby="iro-h">
       <canvas class="loom" id="loom" role="img" aria-label="織り目の拡大図。縦糸と横糸が1本ずつ交わっている"></canvas>
       <div class="sheet">
-        <h2 id="iro-h">縦と横、4色から<br>1色ずつ選ぶ。</h2>
-        <p class="sheet-lead">色が決まるのは、糸が交わった所です。<br>縦と横のマスを1つ選んでください。</p>
+        <h2 id="iro-h">縦糸と横糸</h2>
+        <p class="sheet-lead">色が決まるのは、糸が交わった所です。<span class="ku">マスを1つ選んでください。</span></p>
         <div class="grid" id="grid" role="radiogroup" aria-label="糸の色の組み合わせ16通り"></div>
         <p class="picked"><span>選んでいる色</span><strong data-pair>縦 生成り × 横 青磁</strong></p>
-        <a class="tag" href="#kau">この色の1枚を見る</a>
+        <div class="sheet-act"><a class="tag" href="#kau">この色の1枚を見る</a><a class="line" href="#chigai">届く布の色との違い</a></div>
       </div>
     </section>
   </div>
 </div>
 <div class="fringe" id="fringe" aria-hidden="true"></div>
 
+<div class="hon">
+<div class="mimi" aria-hidden="true"><canvas id="mimi"></canvas></div>
+
+<!-- 糸: 色の違いの答え -->
+<section class="chigai" id="chigai" aria-labelledby="chigai-h">
+  <figure class="chika"><div class="tama" id="tamaChika"><img src="assets/thread_still.webp" width="1040" height="900" loading="lazy" alt="布に顔を近づけたところ。縦糸と横糸が別々の色に見える"></div><figcaption>目の前</figcaption></figure>
+  <figure class="tooi"><canvas id="tamaTooi" role="img" aria-label="腕をのばして見た布。2色が混ざって1つの色に見える"></canvas><figcaption>腕の先</figcaption></figure>
+  <div class="chigai-text">
+    <h2 id="chigai-h">離すと<br>色が混ざる</h2>
+    <p>画面の色は、届く布の色に近づけていますが、同じではありません。織り目が細かいので、離れると2色が混ざって見え、近づくと糸の色に分かれます。明るい窓ぎわで見ると、実物に近くなります。</p>
+  </div>
+</section>
+
 <section class="usui" id="usui" aria-labelledby="usui-h">
-  <figure class="photo usui-photo" data-photo="hand" style="--r:1700/1133"><img src="assets/hand.webp" width="1700" height="1133" loading="lazy" alt="吊るしたストールの裏から手のひらを当てたところ。指の形がはっきり見え、手首へいくほどぼやける"></figure>
+  <figure class="photo usui-photo" data-photo="hand" style="--hi:1700/1133"><img src="assets/hand.webp" width="1700" height="1133" loading="lazy" alt="吊るしたストールの裏から手のひらを当てたところ。指の形がはっきり見え、手首へいくほどぼやける"></figure>
+  <h2 id="usui-h">指を<wbr>布の<wbr>向こうに<br>置いてみる</h2>
   <div class="usui-text">
-    <h2 id="usui-h">手をあてれば、<br>指の数まで分かる。</h2>
-    <p>糸の太さは約0.17mm。となりの糸までは約0.33mm空いています。布の4割は、糸のないすき間です。</p>
+    <p>指の数まで分かります。糸の太さは約0.17mm。<span class="n">となりの</span>糸までは約0.33mm空いています。布の4割は、糸のないすき間です。</p>
     <p>重さは約110g。卵2個ほどです。たたむと上着のポケットに入ります。</p>
   </div>
 </section>
 
 <section class="naga" id="naga" aria-labelledby="naga-h">
-  <h2 id="naga-h">端から端まで、190cm。</h2>
+  <h2 id="naga-h">端から端まで<br><span>190cm</span></h2>
   <div class="scale" id="scale">
     <div class="roll" aria-hidden="true"><canvas data-roll width="120" height="600"></canvas></div>
     <canvas id="flat" role="img" aria-label="ストール1枚を広げた図。長さ190cm、幅70cm。両端に縦糸と同じ色のしまと、5cmの房がある"></canvas>
@@ -94,34 +120,73 @@
     <p class="haba"><b>幅 70cm</b><span>広げると、肩から<br>ひじまで隠れます</span></p>
   </div>
   <dl class="spec">
-    <div><dt>素材</dt><dd>麻（リネン）100%、80番手の糸</dd></div>
-    <div><dt>織り</dt><dd>平織り。縦横とも1cmに20本</dd></div>
-    <div><dt>大きさ</dt><dd>幅70×長さ190cm（房を含む）</dd></div>
+    <div><dt>素材</dt><dd>麻（リネン）100%<br>80番手の糸</dd></div>
+    <div><dt>織り</dt><dd>平織り<br>縦横とも1cmに20本</dd></div>
+    <div><dt>大きさ</dt><dd>幅70×長さ190cm<br>（房を含む）</dd></div>
     <div><dt>重さ</dt><dd>約110g</dd></div>
   </dl>
 </section>
 
 <section class="maki" id="maki" aria-labelledby="maki-h">
-  <h2 id="maki-h">巻き方は、<br>3つで足りる。</h2>
   <article class="way way-a">
-    <figure class="photo" data-photo="wrap_one" style="--r:900/1350"><img src="assets/wrap_one.webp" width="900" height="1350" loading="lazy" alt="首に1周巻き、両端を前に長さを変えて垂らした姿。白いシャツを着ている"></figure>
-    <div><h3>ひと巻き</h3><p>片側を長めに持ち、首のうしろから1周。両端の長さを20cmほどずらすと、房が重なりません。</p><p class="when">冷房の強い部屋、襟のないシャツに</p></div>
+    <figure class="photo" data-photo="wrap_one" style="--hi:900/1350"><img src="assets/wrap_one.webp" width="900" height="1350" loading="lazy" alt="首に1周巻き、両端を前に長さを変えて垂らした姿。白いシャツを着ている"></figure>
+    <h2 id="maki-h">三通りに巻く</h2>
+    <div>
+      <h3>ひと巻き</h3>
+      <p>片側を長めに持ち、首のうしろから1周。両端の長さを20cmほどずらすと、房が重なりません。冷房の<span class="n">強い部屋、</span>襟のないシャツに。</p>
+      <p class="kotae"><b>首に当たる感じ</b>麻の中では細い糸を使い、織ったあとに水を通してやわらかくしています。それでも綿や絹より張りがあります。ちくちくするのが気になる方、肌が弱い方は、襟のある服の上から巻いてください。</p>
+    </div>
   </article>
   <article class="way way-b">
-    <figure class="photo" data-photo="wrap_shoulder" style="--r:960/1440"><img src="assets/wrap_shoulder.webp" width="960" height="1440" loading="lazy" alt="ストールを広げて両肩に掛けた後ろ姿。白いシャツの縫い目が布ごしに透けて見える"></figure>
-    <div><h3>肩に掛ける</h3><p>横長に広げて、まん中を首のうしろへ。両端はひじの内側で受けると落ちません。</p><p class="when">日差しの下、袖のない服に</p></div>
+    <figure class="photo" data-photo="wrap_shoulder" style="--hi:960/1440"><img src="assets/wrap_shoulder.webp" width="960" height="1440" loading="lazy" alt="ストールを広げて両肩に掛けた後ろ姿。白いシャツの縫い目が布ごしに透けて見える"></figure>
+    <div>
+      <h3>肩に掛ける</h3>
+      <p>横長に広げて、まん中を首のうしろへ。両端はひじの内側で受けると落ちません。日差しの下、袖のない服に。</p>
+    </div>
+    <p class="soe">下のシャツの <span class="n">縫い目まで見える</span></p>
   </article>
   <article class="way way-c">
-    <figure class="photo" data-photo="wrap_knot" style="--r:900/1350"><img src="assets/wrap_knot.webp" width="900" height="1350" loading="lazy" alt="二つ折りにして首に回し、輪に両端を通した巻き方。白いジャケットを着ている"></figure>
-    <div><h3>輪に通す</h3><p>二つ折りにして首に回し、できた輪へ両端をまとめて通します。引く強さで、首元のあきを決めます。</p><p class="when">風のある日、上着の下に</p></div>
+    <figure class="photo" data-photo="wrap_knot" style="--hi:900/1350"><img src="assets/wrap_knot.webp" width="900" height="1350" loading="lazy" alt="二つ折りにして首に回し、輪に両端を通した巻き方。白いジャケットを着ている"></figure>
+    <div>
+      <h3>輪に通す</h3>
+      <p>二つ折りにして首に回し、できた輪へ両端をまとめて通します。引く強さで、首元のあきを決めます。風のある日、上着の下に。</p>
+      <p class="kotae"><b>冬に巻くとき</b>風を通す布なので、これ1枚では暖かくありません。冬は上着の襟元に入れて、首に触れる布として使う方に向きます。</p>
+      <p class="note">写真の布の色は、選んだ糸の色に合わせて計算で置き換えています。端のしまは写していません。</p>
+    </div>
   </article>
-  <p class="note">写真の布の色は、選んだ糸の色に合わせて計算で置き換えています。端のしまは写していません。</p>
+</section>
+
+<section class="arau" id="arau" aria-labelledby="arau-h">
+  <figure class="photo arau-wash" data-photo="wash" style="--hi:1400/933"><img src="assets/wash.webp" width="1400" height="933" loading="lazy" alt="白いほうろうの洗面器の水に沈めたストールを真上から見たところ"></figure>
+  <p class="soe arau-soe">沈めると ゆっくりひらく</p>
+  <h2 id="arau-h">水で洗って<br>しわごと巻く</h2>
+  <div class="arau-1">
+    <p>麻は、ぬれると強くなる糸です。洗うほどやわらかくなります。</p>
+    <h3>押して洗う</h3>
+    <p>30℃までの水に中性洗剤を少し。3分ほど沈めて、手のひらで押します。こすると毛羽が立ちます。</p>
+    <h3>タオルで水を取る</h3>
+    <p>しぼらず、バスタオルに巻いて軽く押さえます。</p>
+    <h3>陰で干す</h3>
+    <p>横長に掛けて、端を軽く引きます。薄いので、厚い布より早く乾きます。</p>
+  </div>
+  <figure class="photo arau-dry" data-photo="dry" style="--hi:900/1350"><img src="assets/dry.webp" width="900" height="1350" loading="lazy" alt="白い壁の中庭で、木の洗濯ばさみで留めて陰干ししているストール。壁に淡い影が落ちている"></figure>
+  <div class="arau-2">
+    <p class="kotae"><b>洗ったあとの縮み</b>織ったあとに一度水へ通し、先に縮ませてあります。そのあとの縮みは、長さで2cmほどまでを見込んでください。</p>
+    <p class="kotae"><b>ほつれてきたら</b>房のつけ根は1段だけ縫い止めてあります。端の横糸が1本ほどけてきたら、<span class="n">引っぱらずに、</span><span class="n">はさみで</span>切ってください。布はそこから先へほどけません。</p>
+    <ul class="care" aria-label="洗濯の表示">
+      <li><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#w1"></use></svg>手洗い</li>
+      <li><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#w2"></use></svg>漂白しない</li>
+      <li><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#w3"></use></svg>乾燥機は不可</li>
+      <li><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#w4"></use></svg>陰でつり干し</li>
+      <li><svg viewBox="0 0 60 48" aria-hidden="true"><use href="#w5"></use></svg>アイロン中温</li>
+    </ul>
+  </div>
 </section>
 
 <section class="oru" id="oru" aria-labelledby="oru-h">
-  <figure class="photo oru-photo" data-photo="loom" style="--r:1700/1133"><img src="assets/loom.webp" width="1700" height="1133" loading="lazy" alt="古い力織機。張られた白い縦糸の手前に、織り上がった薄い布が巻かれている"></figure>
+  <figure class="photo oru-photo" data-photo="loom" style="--hi:1700/1133"><img src="assets/loom.webp" width="1700" height="1133" loading="lazy" alt="古い力織機。張られた白い縦糸の手前に、織り上がった薄い布が巻かれている"></figure>
+  <h2 id="oru-h">注文のあとに<br>横糸を通す</h2>
   <div class="oru-text">
-    <h2 id="oru-h">横糸は、<br>注文のあとに通します。</h2>
     <p>織機には、1,400本の縦糸を4色ぶん掛けてあります。注文が入ると、選ばれた色の横糸を通しはじめます。1枚で3,600回。1分に120回の速さで、30分かかります。</p>
     <p>使う糸は、縦と横をつなぐと約5.2kmになります。</p>
   </div>
@@ -131,37 +196,16 @@
     <li><b>8日目まで</b><span>水に通して縮ませ、陰で干します</span></li>
     <li><b>10日目まで</b><span>1枚ずつ光に透かして確かめ、発送します</span></li>
   </ol>
-</section>
-
-<section class="arau" id="arau" aria-labelledby="arau-h">
-  <div class="arau-head">
-    <h2 id="arau-h">水で洗って、<br>しわのまま使う。</h2>
-    <p>麻は、ぬれると強くなる糸です。洗うほどやわらかくなります。</p>
-  </div>
-  <figure class="photo arau-wash" data-photo="wash" style="--r:1400/933"><img src="assets/wash.webp" width="1400" height="933" loading="lazy" alt="白いほうろうの洗面器の水に沈めたストールを真上から見たところ"></figure>
-  <figure class="photo arau-dry" data-photo="dry" style="--r:900/1350"><img src="assets/dry.webp" width="900" height="1350" loading="lazy" alt="白い壁の中庭で、木の洗濯ばさみで留めて陰干ししているストール。壁に淡い影が落ちている"></figure>
-  <ol class="steps">
-    <li><h3>押して洗う</h3><p>30℃までの水に中性洗剤を少し。3分ほど沈めて、手のひらで押します。こすると毛羽が立ちます。</p></li>
-    <li><h3>タオルで水を取る</h3><p>しぼらず、バスタオルに巻いて軽く押さえます。</p></li>
-    <li><h3>陰で干す</h3><p>横長に掛けて、端を軽く引きます。薄いので、厚い布より早く乾きます。</p></li>
-  </ol>
-  <ul class="care" aria-label="洗濯の表示">
-    <li><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M4 12l6 30h40l6-30M4 12q6.5 6 13 0t13 0"/><path d="M53 6q-8 1-12 9l-9 12M41 15l-3-3"/></svg>手洗い</li>
-    <li><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M30 5L54 44H6zM8 6l44 38M52 6L8 44"/></svg>漂白しない</li>
-    <li><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M10 4h40v40H10z"/><circle cx="30" cy="24" r="17"/><path d="M8 2l44 44M52 2L8 46"/></svg>乾燥機は不可</li>
-    <li><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M10 4h40v40H10zM30 10v28M10 20L26 4"/></svg>陰でつり干し</li>
-    <li><svg viewBox="0 0 60 48" aria-hidden="true"><path d="M4 40q3-20 24-20h22M16 8h30l8 32H4"/><circle class="dot" cx="25" cy="31" r="2.4"/><circle class="dot" cx="35" cy="31" r="2.4"/></svg>アイロン中温</li>
-  </ul>
-  <div class="hotsure">
-    <h3>ほつれも、そのままに。</h3>
-    <p>房のつけ根は1段だけ縫い止めてあります。端の横糸が1本ほどけてきたら、引っぱらずに、はさみで切ってください。布はそこから先へほどけません。</p>
-  </div>
+  <figure class="todoku">
+    <div class="photo" data-photo="fold" style="--hi:1300/867"><img src="assets/fold.webp" width="1300" height="867" loading="lazy" alt="白木の机に置いた、四つ折りのストール。横に白い紙箱と、同じ色の麻糸の糸巻き"></div>
+    <figcaption>四つ折りにして届きます。箱と糸は、贈り物のときに付きます。</figcaption>
+  </figure>
 </section>
 
 <section class="kau" id="kau" aria-labelledby="kau-h">
   <div class="kau-cloth" id="hostB"><canvas class="kau-still" id="kauStill" aria-hidden="true"></canvas></div>
   <div class="kau-side">
-    <h2 id="kau-h">選んだ1枚。</h2>
+    <h2 id="kau-h">選んだ1枚</h2>
     <p class="kau-pair" data-pair>縦 生成り × 横 青磁</p>
     <form class="form" id="form" novalidate>
       <div class="step" data-step="1">
@@ -180,7 +224,10 @@
           <div><dt>送料</dt><dd data-s="ship"></dd></div>
           <div class="total"><dt>合計<small>（税込）</small></dt><dd data-s="total"></dd></div>
         </dl>
-        <p class="small" id="kawatta" role="status" hidden></p><p class="small">このページは見本で、注文は送信されません。送料は全国一律550円、2枚からは無料です。注文から10日以内に発送します。</p>
+        <p class="kawatta" id="kawatta" role="status" hidden></p>
+        <p>送料は全国一律550円、2枚からは無料です。注文から10日以内に発送します。</p>
+        <p class="kotae"><b>返品</b>届いてから7日のあいだ、使う前なら受けます。返送の送料はお客様の負担です。糸切れなど織りの不具合は、送料もこちらで持ち、同じ色で織り直します。</p>
+        <p class="small">このページは見本で、注文は送信されません。</p>
         <button type="button" class="tag wide" data-next="2">届け先の入力へ</button>
       </div>
       <div class="step" data-step="2" hidden>
@@ -198,13 +245,13 @@
         <button type="button" class="line" data-next="1">色と枚数に戻る</button>
       </div>
       <div class="step" data-step="3" hidden>
-        <h3 tabindex="-1">この内容でよろしいですか</h3>
+        <h3 tabindex="-1">この内容で<wbr>よろしいですか</h3>
         <dl class="conf" id="conf"></dl>
         <button type="button" class="tag wide" data-next="4">注文する</button>
         <button type="button" class="line" data-next="2">届け先を直す</button>
       </div>
       <div class="step" data-step="4" hidden>
-        <h3 tabindex="-1">ここまでが見本です。</h3>
+        <h3 tabindex="-1">ここまでが<wbr>見本です</h3>
         <p>見本のため、注文は送信されていません。商品も実在しません。実際のお店では、このあと確認のメールが届きます。</p>
         <button type="button" class="line" data-next="1">はじめに戻る</button>
       </div>
@@ -212,41 +259,33 @@
   </div>
 </section>
 
-<section class="faq" id="shitsumon" aria-labelledby="faq-h">
-  <div class="faq-side">
-    <h2 id="faq-h">買う前の質問</h2>
-    <figure>
-      <div class="photo" data-photo="fold" style="--r:1300/867"><img src="assets/fold.webp" width="1300" height="867" loading="lazy" alt="白木の机に置いた、四つ折りのストール。横に白い紙箱と、同じ色の麻糸の糸巻き"></div>
-      <figcaption>四つ折りにして届きます。箱と糸は、贈り物のときに付きます。</figcaption>
-    </figure>
-  </div>
-  <div>
-    <details open><summary>画面の色と、届く布の色は同じですか。</summary><p>近づけていますが、同じではありません。織り目が細かいので、離れると2色が混ざって見え、近づくと糸の色に分かれます。明るい窓ぎわで見ると、実物に近くなります。</p></details>
-    <details><summary>首にちくちくしませんか。</summary><p>麻の中では細い糸を使い、織ったあとに水を通してやわらかくしています。それでも綿や絹より張りがあります。肌が弱い方は、襟のある服の上から巻いてください。</p></details>
-    <details><summary>冬も使えますか。</summary><p>風を通す布なので、これ1枚では暖かくありません。冬は上着の襟元に入れて、首に触れる布として使う方に向きます。</p></details>
-    <details><summary>洗うと縮みますか。</summary><p>織ったあとに一度水へ通し、先に縮ませてあります。そのあとの縮みは、長さで2cmほどまでを見込んでください。</p></details>
-    <details><summary>返品はできますか。</summary><p>届いてから7日のあいだ、使う前なら受けます。返送の送料はお客様の負担です。糸切れなど織りの不具合は、送料もこちらで持ち、同じ色で織り直します。</p></details>
+<!-- 布のいちばん下の縁と、縫い付けた札 -->
+<section class="owari" id="kaisha" aria-labelledby="kaisha-h">
+  <canvas class="suso" id="suso" aria-hidden="true"></canvas>
+  <div class="fuda">
+    <div class="fuda-1">
+      <h2 id="kaisha-h">ナギメ織物株式会社</h2>
+      <p class="fuda-so">麻 100%</p>
+      <div class="fuda-shirushi" aria-hidden="true"><svg viewBox="0 0 60 48"><use href="#w1"></use></svg><svg viewBox="0 0 60 48"><use href="#w2"></use></svg><svg viewBox="0 0 60 48"><use href="#w3"></use></svg><svg viewBox="0 0 60 48"><use href="#w4"></use></svg><svg viewBox="0 0 60 48"><use href="#w5"></use></svg></div>
+      <dl>
+        <div><dt>工場</dt><dd>滋賀県 静野市 織辻町<br>（架空の住所）</dd></div>
+        <div><dt>電話</dt><dd>000-0000-0000<br>平日 9時から16時</dd></div>
+        <div><dt>つくる物</dt><dd>麻のストール1種類<br>色は16通り</dd></div>
+        <div><dt>支払い</dt><dd>クレジットカード<br>銀行振込</dd></div>
+        <div><dt>返品</dt><dd>到着から7日以内、使用前に限ります。返送料はお客様の負担です</dd></div>
+      </dl>
+    </div>
+    <div class="fuda-2">
+      <p>架空の会社の制作見本です<br>合同会社aliba</p>
+      <p>会社、商品、値段は実在しません</p>
+      <p class="fuda-iki"><a href="#top">いちばん上へ</a><a href="../../">作品一覧</a></p>
+    </div>
   </div>
 </section>
-
-<section class="kaisha" id="kaisha" aria-labelledby="kaisha-h">
-  <h2 id="kaisha-h">織っている所</h2>
-  <dl>
-    <div><dt>会社</dt><dd>ナギメ織物株式会社</dd></div>
-    <div><dt>工場</dt><dd>滋賀県 静野市 織辻町（架空の住所）</dd></div>
-    <div><dt>電話</dt><dd>000-0000-0000（平日 9時から16時）</dd></div>
-    <div><dt>つくる物</dt><dd>麻のストール1種類。色は16通り</dd></div>
-    <div><dt>支払い</dt><dd>クレジットカード、銀行振込</dd></div>
-    <div><dt>返品</dt><dd>到着から7日以内、使用前に限ります。返送料はお客様の負担です</dd></div>
-  </dl>
-</section>
+</div>
 </main>
 
-<footer class="foot">
-  <svg class="foot-logo" aria-hidden="true"><use href="#logo"></use></svg>
-  <nav aria-label="ページの下の案内"><a href="#iro">糸の色</a><a href="#maki">巻き方</a><a href="#kau">値段と注文</a><a href="#shitsumon">質問</a><a href="#top">いちばん上へ</a></nav>
-  <p>このページは制作見本です。会社、商品、値段は実在しません。</p>
-</footer>
+
 <script src="assets/main.js"></script>
 </body>
 </html>
