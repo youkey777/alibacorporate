@@ -198,10 +198,10 @@
   .home .kv-sub { margin-top:12px; }
   .home .kv-more { display:none; }
 }
-/* スマホは、縦長の写真1枚＋切り替えの帯で、最初の画面に収める。縦に長いスマホでは、文字と商品の間が空かない高さ（135vw）で止め、次の区分を少し見せる。文字は写真の上の余白に。
+/* スマホは、縦長の写真1枚＋切り替えの帯で、最初の画面に収める。縦に長いスマホでは、次の「くらし BRANDS」の名札（--peek）が画面の一番下にちょうど来る高さにする。文字は写真の上の余白に。
    写真は下にそろえる。高さの低い画面では、商品が文字に重ならないよう写真を下へずらす（--drop） */
 @media (max-width:599px) {
-  .home .kv { --kvh:clamp(104vw, calc(100svh - var(--hdr) - var(--tabs)), 135vw); --drop:clamp(0px, 124vw - var(--kvh), 20vw);
+  .home .kv { --peek:calc(var(--sec-y) + 50px); --fit:calc(100svh - var(--hdr) - var(--tabs)); --kvh:max(104vw, min(var(--fit), max(142vw, var(--fit) - var(--peek)))); --drop:clamp(0px, 124vw - var(--kvh), 20vw);
     height:var(--kvh); overflow:hidden; background:#efe8df; }
   .home .kv-box { position:absolute; inset:0; display:block; }
   .home .kv-visual { position:absolute; inset:auto 0 calc(var(--drop) * -1); width:100%; aspect-ratio:1000 / 1900; }

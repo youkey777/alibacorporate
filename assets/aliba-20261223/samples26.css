@@ -1,0 +1,172 @@
+/* しごとの詳細4ページの「制作見本を見る」。
+   トップの同じ入口（home24.css の .samples）と同じ黄色の帯に、実物の作品を並べる。
+   置き場所は、流れを読み終えて相談の欄に入る手前 */
+.o-samples {
+  padding-bottom:clamp(88px, 10vw, 156px);
+}
+/* ゲーム制作は、すぐ上の区分が色つきなので上にも間を取る */
+.op-apps .o-samples {
+  padding-top:clamp(112px, 11vw, 168px);
+}
+.smp {
+  position:relative;
+  display:block;
+  height:clamp(222px, 27vw, 300px);
+  border-radius:36px;
+  background:#fbe7b4;
+  color:#14181f;
+  text-decoration:none;
+  transition:background .3s;
+  -webkit-tap-highlight-color:transparent;
+}
+.smp-name {
+  position:absolute;
+  z-index:2;
+  left:clamp(36px, 5vw, 72px);
+  top:50%;
+  display:grid;
+  gap:22px;
+  translate:0 -50%;
+  font-size:clamp(26px, 2.7vw, 36px);
+  font-weight:500;
+  line-height:1.4;
+  letter-spacing:.04em;
+  white-space:nowrap;
+}
+.smp-go {
+  display:grid;
+  place-items:center;
+  width:56px;
+  height:56px;
+  border-radius:50%;
+  background:#fff;
+  transition:background .3s, color .3s;
+}
+.smp-go .o-arw {
+  width:22px;
+  height:22px;
+}
+/* 作品は帯の上へ少しはみ出し、下は動画の絵だけが帯の縁で切れる（文字のある作品は全部見せる） */
+.smp-wall {
+  position:absolute;
+  inset:-44px 0 0;
+  overflow:hidden;
+  border-radius:0 0 36px 36px;
+  pointer-events:none;
+}
+.smp-wall > span {
+  position:absolute;
+  overflow:hidden;
+  border-radius:12px;
+  box-shadow:0 10px 22px #6b4d1238;
+  transition:translate .55s var(--ease);
+}
+.smp-wall img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+.smp-print {
+  left:35%;
+  top:14%;
+  width:17%;
+  rotate:-4deg;
+}
+.smp-site {
+  left:51.500%;
+  top:7.500%;
+  width:29.500%;
+  rotate:2deg;
+}
+.smp-movie {
+  left:54.500%;
+  top:60%;
+  width:25.500%;
+  rotate:-3deg;
+}
+.smp-lp {
+  left:81.500%;
+  top:9%;
+  width:12.8%;
+  rotate:4deg;
+}
+@media (hover:hover) {
+  .smp:hover {
+    background:#f8dd97;
+  }
+  .smp:hover .smp-go {
+    background:#14181f;
+    color:#fff;
+  }
+  .smp:hover .smp-wall > span {
+    translate:0 -10px;
+  }
+  .smp:hover .smp-wall > :nth-child(even) {
+    transition-delay:60ms;
+  }
+}
+.smp:focus-visible .smp-go {
+  background:#14181f;
+  color:#fff;
+}
+/* スマホ: 題名と矢印を上の1行に、作品をその下に */
+@media (max-width:767px) {
+  .o-samples {
+    padding-bottom:84px;
+  }
+  .op-apps .o-samples {
+    padding-top:84px;
+  }
+  .smp {
+    height:auto;
+    aspect-ratio:350 / 316;
+    border-radius:28px;
+  }
+  .smp-name {
+    left:24px;
+    right:20px;
+    top:22px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    translate:none;
+    font-size:clamp(21px, 6.2vw, 27px);
+  }
+  .smp-go {
+    width:48px;
+    height:48px;
+    flex:none;
+  }
+  .smp-wall {
+    inset:88px 0 0;
+    border-radius:0 0 28px 28px;
+  }
+  .smp-wall > span {
+    border-radius:8px;
+  }
+  .smp-print {
+    left:4.500%;
+    top:22%;
+    width:28%;
+  }
+  .smp-site {
+    left:31%;
+    top:12%;
+    width:44%;
+  }
+  .smp-movie {
+    left:32%;
+    top:58%;
+    width:42%;
+  }
+  .smp-lp {
+    left:73.500%;
+    top:20%;
+    width:22%;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .smp-wall > span {
+    transition:none;
+  }
+}
