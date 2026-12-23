@@ -223,9 +223,13 @@ if (deck) {
     if (on) hearts($('.post-photo', c));
   };
   /* 前の投稿は払った方へ抜け、束のいちばん後ろへ戻る */
-  const next = (x = -30, y = -620, from = 'none') => {
+  const next = (x, y, from = 'none') => {
     if (busy) return;
     const c = cards[top];
+    // 縦に並ぶ画面では説明文の領域へカードを飛ばさない。
+    const stacked = matchMedia('(max-width:767px)').matches;
+    if (x === undefined) x = stacked ? -deck.parentElement.clientWidth : -30;
+    y = stacked ? 0 : (y ?? -620);
     top = (top + 1) % n;
     c.style.transform = '';
     if (calm) return lay();

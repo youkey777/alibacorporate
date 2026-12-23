@@ -152,7 +152,7 @@
 }
 @media (max-width:767px) {
   .oh-sns .oh-field { container-type:inline-size; }
-  .oh-posts { position:relative; order:2; width:auto; height:auto; padding:30px 0 34px; }
+  .oh-posts { position:relative; overflow:clip; order:2; width:auto; height:auto; padding:30px 0 34px; }
   .deck { --pw:min(56cqw, 300px); position:relative; left:auto; top:auto; margin-inline:auto; translate:none; }
   .deck .post[data-d="1"] { transform:translate(26%, 1%) rotate(7deg) scale(.88); }
   .deck .post[data-d="2"] { transform:translate(-26%, 2%) rotate(-10deg) scale(.84); }
