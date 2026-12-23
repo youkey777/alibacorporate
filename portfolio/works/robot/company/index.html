@@ -2,84 +2,92 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>会社と採用｜ユズリ</title>
-<meta name="description" content="棚を運ぶロボットと経路計算のソフトを、同じ建物で作っている会社です。会社の概要と、いま募集している3つの仕事。">
-<meta property="og:title" content="会社と採用｜ユズリ">
-<meta property="og:description" content="棚を運ぶロボットと経路計算のソフトを、同じ建物で作っている会社です。会社の概要と、いま募集している3つの仕事。">
+<title>会社と募集｜倉庫ロボット ユズリ</title>
+<meta name="description" content="棚を運ぶロボットと経路計算のソフトを、同じ建物で作っている会社です。23人の配置と、いま空いている3つの仕事、5人分。">
+<meta property="og:title" content="会社と募集｜倉庫ロボット ユズリ">
+<meta property="og:description" content="棚を運ぶロボットと経路計算のソフトを、同じ建物で作っている会社です。23人の配置と、いま空いている3つの仕事、5人分。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../thumb.jpg">
-<meta name="theme-color" content="#dddfdd">
+<meta name="theme-color" content="#0a2427">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="p-company">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="bot"><rect x="6" y="6" width="108" height="108" rx="16" fill="#ffc400"/><rect x="34" y="6" width="52" height="5" fill="#1b1f23"/><rect x="34" y="109" width="52" height="5" fill="#1b1f23"/><rect x="6" y="34" width="5" height="52" fill="#1b1f23"/><rect x="109" y="34" width="5" height="52" fill="#1b1f23"/><circle cx="60" cy="60" r="37" fill="#2a2f34"/><circle cx="60" cy="60" r="29" fill="#454c53"/></g>
-</defs></svg>
 <a class="skip" href="#main">本文へ</a>
-<p class="note"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です <span style="white-space:nowrap">合同会社aliba</span></span></p>
-<header class="top">
-  <a class="logo" href="../index.html" aria-label="ユズリ トップ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="27" height="27" rx="5" fill="#ffc400"/><path d="M19 34v7a5 5 0 0 0 5 5h17a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-7v10a5 5 0 0 1-5 5Z" fill="#1b1f23"/></svg><b>ユズリ</b></a>
-  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
-  <nav id="nav"><a href="../product/index.html">製品</a><a data-carry="" href="../start/index.html">導入と費用</a><a href="../company/index.html" aria-current="page">会社と採用</a><a class="cta" data-carry="" href="../contact/index.html">相談する</a></nav>
-</header>
+<div class="state" role="group" aria-label="今の状態">
+<p>在籍<b>23</b>人</p>
+  <p class="w">試験場の車体<b>10</b>台</p>
+  <p class="w">募集<b>5</b>人</p>
+  <p class="now" id="now" role="status">人の配置を表示中</p>
+</div>
 <main id="main">
-<section class="hall">
-  <img src="../assets/floor.jpg" width="1800" height="1200" alt="のこぎり屋根の工場を直した試験場。床に黄色いテープで1mのます目が貼られている">
-  <h1>設計の机から、<br>試験場まで22歩。</h1>
-</section>
-<section class="about">
-  <p class="lead">ユズリは、機械を作る人と、計算を書く人が、同じ建物で働く会社です。使われなくなった部品工場を直し、1階を試験場、2階を事務所にしました。</p>
-  <p>書いた計算は、その日のうちに床の上で走らせます。画面の中ではうまくいったのに、床では止まる。その理由を、1階へ下りて見に行ける近さを大事にしています。</p>
-</section>
-<section class="rule">
-  <h2>仕事で決めていること</h2>
-  <ul>
-    <li><h3>割に合わないときは、そう言う</h3><p>測って、ロボットが要らないと分かったら、その数字をそのままお渡しして終わりにします。</p></li>
-    <li><h3>人の歩く道を、先に引く</h3><p>倉庫の図面は、人の通り道と逃げ道から描き始めます。ロボットの道は、残った所に引きます。</p></li>
-    <li><h3>止まった理由を、全部残す</h3><p>止まった時刻、場所、わけを記録し、お客さまも同じ画面で見られるようにしています。</p></li>
-  </ul>
-</section>
-<section class="data">
-  <h2>会社概要</h2>
-  <div class="tbl"><table><tbody>
-    <tr><th scope="row">会社名</th><td>株式会社ユズリ</td></tr>
-    <tr><th scope="row">始まり</th><td>2022年4月</td></tr>
-    <tr><th scope="row">代表</th><td>三雲 航（みくも わたる）</td></tr>
-    <tr><th scope="row">人数</th><td>23人（機械と電気 9人、ソフト 8人、導入と保守 4人、総務 2人）</td></tr>
-    <tr><th scope="row">資本金</th><td>9,000万円</td></tr>
-    <tr><th scope="row">場所</th><td>汐ノ江市 北埠頭 3丁目（架空の住所）</td></tr>
-    <tr><th scope="row">仕事の中身</th><td>棚搬送ロボットの設計と製造、経路計算ソフトの開発、倉庫の設計と保守</td></tr>
-  </tbody></table></div>
-</section>
-<section class="jobs" id="jobs">
-  <div class="jobs-h">
-    <div><h2>一緒に働く人を<br>さがしています</h2><p>倉庫で働いたことがなくても大丈夫です。入って最初の1週間は、全員が出荷口に立って、棚から物を取る仕事をします。</p></div>
-    <img src="../assets/office.jpg" width="1500" height="1000" alt="2階の事務所。長い机と、試験場を見下ろす窓" loading="lazy">
+<section class="hero hall">
+  <img src="../assets/floor.jpg" width="1536" height="1024" alt="のこぎり屋根の工場を直した試験場。床に黄色いテープで1mのます目が貼られ、奥に白い棚が6本並ぶ">
+  <div class="plate">
+    <h1>会社と募集</h1>
+    <p>倉庫ロボット ユズリ。機械を作る人と、計算を書く人が、同じ建物で働く会社</p>
   </div>
-  <div class="job">
-    <details open><summary><b>経路計算のソフトを書く人</b><span>年 560万〜880万円</span></summary><div><p>何百台もの道を、0.1秒より短い時間で決める計算を書きます。道の探し方を考え、床の上で確かめ、遅い所を削ります。</p><dl><dt>ほしい力</dt><dd>C++ か Rust を仕事で3年以上。グラフ（点と線で表すデータ）の計算が好きなこと</dd><dt>あるとうれしい</dt><dd>競技プログラミング、ゲームの経路さがしの経験</dd><dt>人数</dt><dd>2人</dd></dl></div></details>
-    <details><summary><b>足まわりを設計する人</b><span>年 520万〜820万円</span></summary><div><p>4つの車輪と、棚を持ち上げる台を設計します。600kgをのせて、床の継ぎ目を1日に何千回も越えます。静かに、長くもつ形を考えます。</p><dl><dt>ほしい力</dt><dd>機械の設計を3年以上。図面から試作、壊れた理由調べまでの経験</dd><dt>あるとうれしい</dt><dd>台車、昇降機、自転車など、動く物の設計</dd><dt>人数</dt><dd>1人</dd></dl></div></details>
-    <details><summary><b>倉庫に通って、導入を進める人</b><span>年 460万〜700万円</span></summary><div><p>お客さまの倉庫で数を測り、棚を移す順番を決め、動き出すまで付き添います。働く人の不安を聞くのも、大事な仕事です。</p><dl><dt>ほしい力</dt><dd>倉庫・工場・店のどれかで、現場をまとめたこと</dd><dt>あるとうれしい</dt><dd>フォークリフトの免許。表計算での集計</dd><dt>人数</dt><dd>2人</dd></dl></div></details>
+  <div class="tag on">
+    <p class="t-st">汐ノ江 試験場　1階</p>
+    <p>使われなくなった部品工場を直した建物です。2階の事務所から22歩。書いた計算を、その日のうちに床の上で走らせます。</p>
   </div>
-  <dl class="cond">
-    <div><dt>働く時間</dt><dd>1日8時間。始まりは8時〜10時で選ぶ</dd></div>
-    <div><dt>休み</dt><dd>土日・祝日、夏5日、年末年始6日。年120日以上</dd></div>
-    <div><dt>家で働く日</dt><dd>ソフトの人は週2日まで</dd></div>
-    <div><dt>手当など</dt><dd>社会保険、通勤（月3万円まで）、工具と本の費用（年8万円まで）</dd></div>
-    <div><dt>選び方</dt><dd>書類 → 試験場の見学と話 → 半日の仕事体験（1万円をお支払い）→ 決定。約4週間</dd></div>
-  </dl>
-  <a class="btn" href="../contact/index.html?about=job">見学から申し込む</a>
+</section>
+<section class="ch c-men" id="jobs">
+  <div class="men" role="group" aria-label="人の配置と、空いている席">
+    <div class="hd"><h2>人の配置</h2><p>白は在籍、水色は空席。水色を押すと仕事の中身</p></div>
+    <div class="desks" id="desks"></div>
+  </div>
+  <div class="col">
+    <div class="pl jobp" id="job" aria-live="polite"></div>
+    <figure class="pl ph"><img src="../assets/office.jpg" width="1500" height="1000" alt="2階の事務所。長い机と、試験場を見下ろす窓" loading="lazy"><figcaption>2階の事務所。窓の下が試験場</figcaption></figure>
+  </div>
+</section>
+<section class="ch c-corp">
+  <div class="col">
+  <div class="pl cond2">
+    <h2>働く条件</h2>
+    <dl class="rows">
+      <div><dt>時間</dt><dd>1日8時間。始まりは8時〜10時で選択</dd></div>
+      <div><dt>休み</dt><dd>土日・祝日、夏5日、年末年始6日。年120日以上</dd></div>
+      <div><dt>家で働く日</dt><dd>ソフトの人は週2日まで</dd></div>
+      <div><dt>手当など</dt><dd>社会保険、通勤（月3万円まで）、工具と本の費用（年8万円まで）</dd></div>
+      <div><dt>入って1週間</dt><dd>全員が出荷口に立ち、棚から物を取る仕事。倉庫の経験は不要</dd></div>
+      <div><dt>選び方</dt><dd>書類、試験場の見学と話、半日の仕事体験（1万円をお支払い）の順。約4週間</dd></div>
+    </dl>
+  </div>
+  </div>
+  <div class="col">
+    <div class="pl">
+      <h2>会社の記録</h2>
+      <dl class="rows">
+        <div><dt>会社名</dt><dd>株式会社ユズリ</dd></div>
+        <div><dt>始まり</dt><dd>2022年4月</dd></div>
+        <div><dt>代表</dt><dd>三雲 航（みくも わたる）</dd></div>
+        <div><dt>資本金</dt><dd>9,000万円</dd></div>
+        <div><dt>場所</dt><dd>汐ノ江市 北埠頭 3丁目（架空の住所）</dd></div>
+        <div><dt>仕事</dt><dd>棚搬送ロボットの設計と製造、経路計算ソフトの開発、倉庫の設計と保守</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="pl note3">
+    <h2>毎日の申し送り</h2>
+    <ul class="dots">
+      <li>測ってロボットが要らないと分かったら、その数字をそのままお渡しして終わり</li>
+      <li>倉庫の図面は、人の通り道と逃げ道から。ロボットの経路は残った所に</li>
+      <li>止まった時刻、場所、わけを全部記録。お客さまも同じ画面で確認可</li>
+    </ul>
+  </div>
 </section>
 
 </main>
 <footer class="foot">
-  <div class="foot-a"><b>株式会社ユズリ</b><p>棚を運ぶロボットと、その道を決めるソフトの会社<br>汐ノ江市 北埠頭 3丁目（架空の住所）　電話 000-0000-0000</p></div>
-  <nav aria-label="下の案内"><a href="../index.html">トップ</a><a href="../product/index.html">製品</a><a data-carry="" href="../start/index.html">導入と費用</a><a href="../company/index.html" aria-current="page">会社と採用</a><a data-carry="" href="../contact/index.html">相談する</a></nav>
-  <p class="foot-n">この会社、製品、人、価格、募集は架空です。フォームの内容は送信されません。</p>
+  <p><span>株式会社ユズリ　</span><span>汐ノ江市 北埠頭 3丁目（架空の住所）　</span><span>電話 000-0000-0000</span></p>
+  <p><span>架空の会社の制作見本です　</span><span>合同会社aliba　</span><a href="../../../">作品一覧</a></p>
+  <p>会社、製品、人、価格、募集は架空。相談票の中身は送信されません。</p>
 </footer>
-<script src="../assets/sub.js"></script>
+<nav class="keys" aria-label="区画"><a data-carry="" href="../index.html" aria-label="倉庫"><span class="l">倉庫</span><span class="s">倉庫</span></a><a data-carry="" href="../product/index.html" aria-label="車体の点検表"><span class="l">車体の点検表</span><span class="s">車体</span></a><a data-carry="" href="../start/index.html" aria-label="配置図と費用"><span class="l">配置図と費用</span><span class="s">費用</span></a><a data-carry="" href="../company/index.html" aria-current="page" aria-label="会社と募集"><span class="l">会社と募集</span><span class="s">会社</span></a><a class="ask" data-carry="" href="../contact/index.html" aria-label="相談する"><span class="l">相談する</span><span class="s">相談</span></a></nav>
+<script src="../assets/company.js"></script>
 </body>
 </html>

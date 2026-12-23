@@ -1,12 +1,13 @@
 ユズリ（架空の会社の制作見本）で使っている物と条件
 
 書体（SIL Open Font License 1.1。使う字だけに切り出し。全文は assets/licenses/）
-- LINE Seed JP（Regular / Bold / ExtraBold）
+- M PLUS 1 Code（可変の太さ）
+- Barlow Condensed SemiBold
 
 写真4枚（floor / bench / shelf / office）
 画像生成でつくった架空の場所です。実在の会社や建物ではありません。
 
-ロボット・棚・人・倉庫の立体、Y1 の絵（y1.jpg）、一覧の絵（thumb.jpg）、ロゴ、図、経路計算、文章
+ロボット・棚・人・倉庫の立体、立体から撮った絵（y1.jpg・open.jpg・thumb.jpg）、図、経路計算、文章
 この作品のためにつくりました。合同会社aliba
 
 three.js 0.188

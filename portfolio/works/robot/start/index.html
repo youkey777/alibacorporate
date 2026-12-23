@@ -2,90 +2,93 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>導入の流れと費用の考え方｜ユズリ</title>
-<meta name="description" content="数を測ってから動き出すまでの約20週間の流れと、ロボット・棚・出荷口ごとの費用の目安。台数を入れると、1品あたりの費用まで計算できます。">
-<meta property="og:title" content="導入の流れと費用の考え方｜ユズリ">
-<meta property="og:description" content="数を測ってから動き出すまでの約20週間の流れと、ロボット・棚・出荷口ごとの費用の目安。台数を入れると、1品あたりの費用まで計算できます。">
+<title>配置図と費用｜倉庫ロボット ユズリ</title>
+<meta name="description" content="測るところから全部がつながるまでの20週の配置図と、ロボット・棚・出荷口ごとの費用の内訳。台数を変えると、1品あたりの費用まで計算できます。">
+<meta property="og:title" content="配置図と費用｜倉庫ロボット ユズリ">
+<meta property="og:description" content="測るところから全部がつながるまでの20週の配置図と、ロボット・棚・出荷口ごとの費用の内訳。台数を変えると、1品あたりの費用まで計算できます。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../thumb.jpg">
-<meta name="theme-color" content="#dddfdd">
+<meta name="theme-color" content="#0a2427">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="p-start">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<g id="bot"><rect x="6" y="6" width="108" height="108" rx="16" fill="#ffc400"/><rect x="34" y="6" width="52" height="5" fill="#1b1f23"/><rect x="34" y="109" width="52" height="5" fill="#1b1f23"/><rect x="6" y="34" width="5" height="52" fill="#1b1f23"/><rect x="109" y="34" width="5" height="52" fill="#1b1f23"/><circle cx="60" cy="60" r="37" fill="#2a2f34"/><circle cx="60" cy="60" r="29" fill="#454c53"/></g>
-</defs></svg>
 <a class="skip" href="#main">本文へ</a>
-<p class="note"><a href="../../../">作品一覧</a><span>架空の会社の制作見本です <span style="white-space:nowrap">合同会社aliba</span></span></p>
-<header class="top">
-  <a class="logo" href="../index.html" aria-label="ユズリ トップ"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="2" y="2" width="27" height="27" rx="5" fill="#ffc400"/><path d="M19 34v7a5 5 0 0 0 5 5h17a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-7v10a5 5 0 0 1-5 5Z" fill="#1b1f23"/></svg><b>ユズリ</b></a>
-  <button type="button" class="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
-  <nav id="nav"><a href="../product/index.html">製品</a><a data-carry="" href="../start/index.html" aria-current="page">導入と費用</a><a href="../company/index.html">会社と採用</a><a class="cta" data-carry="" href="../contact/index.html">相談する</a></nav>
-</header>
+<div class="state" role="group" aria-label="今の状態">
+<p>ロボット<b data-c="robots">240</b>台</p>
+  <p class="w">棚<b data-c="shelves">700</b>台</p>
+  <p class="w">出荷口<b data-c="stations">32</b>か所</p>
+  <p class="now" id="now" role="status">配置図を表示中</p>
+</div>
 <main id="main">
-<section class="head">
-  <h1>測ってから、<br>決める。</h1>
-  <p class="lead">台数を先に決めません。あなたの注文の記録を模型に流し、足りる数を確かめてから見積もります。測るところまでは無料です。</p>
+<section class="hero lay" id="lay">
+  <div class="plate">
+    <h1>配置図と費用</h1>
+    <p>倉庫ロボット ユズリ。測る所から、全部がつながるまでの20週</p>
+  </div>
+  <div class="pv"><canvas id="plan" role="img" aria-label="上から見た倉庫の配置図"></canvas></div>
+  <div class="tag on" id="w-tag">
+    <p class="t-st" id="w-st">1〜4週目　数を測る</p>
+    <p id="w-x"></p>
+    <dl class="rows"><div><dt>ご用意</dt><dd id="w-need"></dd></div><div><dt>費用</dt><dd id="w-cost"></dd></div></dl>
+  </div>
+  <div class="weeks" role="group" aria-label="週を選ぶ">
+    <button type="button" data-w="0" style="--n:4"><b>1〜4</b><span>数を測る</span></button>
+    <button type="button" data-w="1" style="--n:6"><b>5〜10</b><span>模型で決める</span></button>
+    <button type="button" data-w="2" style="--n:6"><b>11〜16</b><span>半分で動かす</span></button>
+    <button type="button" data-w="3" style="--n:4"><b>17〜20</b><span>残りを広げる</span></button>
+  </div>
 </section>
-
-<section class="flow">
-  <ol>
-    <li><div class="wk"><b>1〜4</b>週目</div><div><h2>数を測る</h2><p>3か月分の注文の記録をお預かりし、1時間に何品出ているか、どの品がよく出るかを数えます。床の傾きと柱の位置も測ります。</p></div><dl><dt>用意していただく物</dt><dd>注文の記録、倉庫の図面、1日の立ち会い</dd><dt>費用</dt><dd>無料</dd></dl></li>
-    <li><div class="wk"><b>5〜10</b>週目</div><div><h2>模型で決める</h2><p>同じ経路計算の模型に、あなたの注文を流します。一番忙しい日でも間に合う台数、棚の並び、出荷口の数を決めます。ロボットでは割に合わないと分かったら、そこで終わりにします。</p></div><dl><dt>用意していただく物</dt><dd>週1回の打ち合わせ</dd><dt>費用</dt><dd>設計と試運転の費用に含む</dd></dl></li>
-    <li><div class="wk"><b>11〜16</b>週目</div><div><h2>半分で動かす</h2><p>床の半分に印を貼り、柵を立て、棚を移します。残り半分は今のやり方で出荷を続けます。働く人への説明は、少人数で3回に分けます。</p></div><dl><dt>用意していただく物</dt><dd>出荷を止める日を1日</dd><dt>費用</dt><dd>ロボット・棚・出荷口の半分</dd></dl></li>
-    <li><div class="wk"><b>17〜20</b>週目</div><div><h2>残りを広げる</h2><p>残りの棚を移しながら台数を足します。全部がつながってから2週間、うちの社員が1人、倉庫に通います。</p></div><dl><dt>用意していただく物</dt><dd>出荷を止める日を1日</dd><dt>費用</dt><dd>残りの半分</dd></dl></li>
-  </ol>
-</section>
-
-<section class="money" id="keisan">
-  <div class="money-l">
-    <h2>費用を、台数から見る</h2>
-    <p>税別の目安です。床の直し、電気の工事、運送は、倉庫ごとに違うため入れていません。</p>
+<section class="ch c-money" id="keisan">
+  <div class="col">
+  <div class="pl set">
+    <div class="hd"><h2>台数と時間</h2><p>上の配置図も変わります</p></div>
     <div class="sl"><label for="r-robots">ロボット</label><output id="o-robots"></output><input id="r-robots" data-k="robots" type="range"></div>
     <div class="sl"><label for="r-shelves">棚</label><output id="o-shelves"></output><input id="r-shelves" data-k="shelves" type="range"></div>
     <div class="sl"><label for="r-stations">出荷口</label><output id="o-stations"></output><input id="r-stations" data-k="stations" type="range"></div>
     <div class="sl"><label for="r-hours">1日に動かす時間</label><output id="o-hours"></output><input id="r-hours" type="range" min="6" max="20" step="2" value="10"></div>
   </div>
-  <div class="slip" aria-live="polite">
-    <table>
-      <caption>はじめの費用</caption>
-      <tbody id="slip"></tbody>
-      <tfoot><tr><th scope="row">合計</th><td id="sum"></td></tr></tfoot>
-    </table>
+  <div class="pl cnd">
+    <h2>この金額の条件</h2>
+    <ul class="dots" id="fine"></ul>
+    <h3>入れていないもの</h3>
+    <ul class="dots"><li>床の直し、電気の工事、運送。倉庫ごとに違います</li><li>人件費と電気代</li></ul>
+  </div>
+  </div>
+  <div class="pl slipm" aria-live="polite">
+    <div class="hd"><h2>費用の内訳</h2><p>税別の目安</p></div>
+    <table><tbody id="slip"></tbody><tfoot><tr><th scope="row">はじめの費用</th><td id="sum"></td></tr></tfoot></table>
     <dl class="run">
-      <div><dt>毎年の費用</dt><dd id="year"></dd></div>
+      <div><dt>毎年の費用</dt><dd><b id="year"></b></dd></div>
       <div><dt>1時間に出せる数</dt><dd id="s-per"></dd></div>
-      <div class="hit"><dt>1品を出すのにかかる費用</dt><dd id="one"></dd></div>
+      <div><dt>1品を出す費用</dt><dd id="one"></dd></div>
     </dl>
-    <p class="fine" id="fine"></p>
     <a class="btn" data-carry="" href="../contact/index.html">この内容で相談する</a>
   </div>
 </section>
-
-<section class="fit">
-  <div class="fit-l"><h2>向いている倉庫、<br>向いていない倉庫</h2><img src="../assets/shelf.jpg" width="1300" height="867" alt="白い棚に、たたんだTシャツや紙の小箱、マグカップが入った樹脂の箱が並ぶ" loading="lazy"></div>
-  <div class="tbl"><table>
-    <thead><tr><td></td><th scope="col">向いている</th><th scope="col">ほかの方法がよい</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">出す数</th><td>1日 5,000品から</td><td>1日 2,000品より少ない</td></tr>
-      <tr><th scope="row">品の種類</th><td>3,000種類から。少しずつ、いろいろ出る</td><td>同じ物を箱ごと大量に出す</td></tr>
-      <tr><th scope="row">物の大きさ</th><td>両手で持てる大きさまで</td><td>家具や長い材料</td></tr>
-      <tr><th scope="row">広さ</th><td>1,400㎡から。天井は2.7mで足りる</td><td>柱が3mおきにある、床の段差が多い</td></tr>
-      <tr><th scope="row">契約</th><td>同じ場所を5年以上使う予定</td><td>2年以内に引っ越す予定</td></tr>
-    </tbody>
-  </table></div>
+<section class="ch c-fit">
+  <div class="pl fitp">
+    <div class="hd"><h2>受け入れの目安</h2><p>測って割に合わなければ、そこで終わりにします</p></div>
+    <table><thead><tr><td></td><th scope="col">向いている倉庫</th><th scope="col">ほかの方法がよい倉庫</th></tr></thead><tbody>
+      <tr><th scope="row">出す数</th><td data-t="向いている">1日 5,000品から</td><td data-t="ほかの方法">1日 2,000品より少ない</td></tr>
+      <tr><th scope="row">品の種類</th><td data-t="向いている">3,000種類から。少しずつ、いろいろ出る</td><td data-t="ほかの方法">同じ物を箱ごと大量に出す</td></tr>
+      <tr><th scope="row">物の大きさ</th><td data-t="向いている">両手で持てる大きさまで</td><td data-t="ほかの方法">家具や長い材料</td></tr>
+      <tr><th scope="row">広さ</th><td data-t="向いている">1,400㎡から。天井は2.7mで足りる</td><td data-t="ほかの方法">柱が3mおきにある、床の段差が多い</td></tr>
+      <tr><th scope="row">契約</th><td data-t="向いている">同じ場所を5年以上使う予定</td><td data-t="ほかの方法">2年以内に引っ越す予定</td></tr>
+    </tbody></table>
+  </div>
+  <figure class="pl ph"><img src="../assets/shelf.jpg" width="1300" height="867" alt="白い棚に、たたんだTシャツや紙の小箱、マグカップが入った樹脂の箱が並ぶ" loading="lazy"><figcaption>両手で持てる品を、段ごとに分けた棚</figcaption></figure>
 </section>
-<section class="end"><div><h2>測るところまでは、<br>無料です。</h2><p>割に合わないと分かることも、測る理由の1つです。</p><a class="btn ink" data-carry="" href="../contact/index.html">相談する</a></div></section>
 
 </main>
 <footer class="foot">
-  <div class="foot-a"><b>株式会社ユズリ</b><p>棚を運ぶロボットと、その道を決めるソフトの会社<br>汐ノ江市 北埠頭 3丁目（架空の住所）　電話 000-0000-0000</p></div>
-  <nav aria-label="下の案内"><a href="../index.html">トップ</a><a href="../product/index.html">製品</a><a data-carry="" href="../start/index.html" aria-current="page">導入と費用</a><a href="../company/index.html">会社と採用</a><a data-carry="" href="../contact/index.html">相談する</a></nav>
-  <p class="foot-n">この会社、製品、人、価格、募集は架空です。フォームの内容は送信されません。</p>
+  <p><span>株式会社ユズリ　</span><span>汐ノ江市 北埠頭 3丁目（架空の住所）　</span><span>電話 000-0000-0000</span></p>
+  <p><span>架空の会社の制作見本です　</span><span>合同会社aliba　</span><a href="../../../">作品一覧</a></p>
+  <p>会社、製品、人、価格、募集は架空。相談票の中身は送信されません。</p>
 </footer>
+<nav class="keys" aria-label="区画"><a data-carry="" href="../index.html" aria-label="倉庫"><span class="l">倉庫</span><span class="s">倉庫</span></a><a data-carry="" href="../product/index.html" aria-label="車体の点検表"><span class="l">車体の点検表</span><span class="s">車体</span></a><a data-carry="" href="../start/index.html" aria-current="page" aria-label="配置図と費用"><span class="l">配置図と費用</span><span class="s">費用</span></a><a data-carry="" href="../company/index.html" aria-label="会社と募集"><span class="l">会社と募集</span><span class="s">会社</span></a><a class="ask" data-carry="" href="../contact/index.html" aria-label="相談する"><span class="l">相談する</span><span class="s">相談</span></a></nav>
 <script src="../assets/start.js"></script>
 </body>
 </html>

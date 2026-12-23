@@ -1,0 +1,12 @@
+使った書体（すべて SIL Open Font License 1.1。使う字だけに切り出して同梱）
+- Klee One SemiBold ／ Copyright 2020 The Klee Project Authors
+- BIZ UDPMincho Regular ／ Copyright 2022 The BIZ UDMincho Project Authors
+- Fraunces ／ Copyright 2018 The Fraunces Project Authors
+条件の全文は assets/licenses/ にあります。
+
+写真の裏の手書き（画像に描いたもの。書体ファイルは同梱していません）
+- Zen Kurenaido、Yomogi、Yuji Mai、Yuji Boku、Klee One（いずれも SIL Open Font License 1.1）を一文字ずつ変形
+
+写真
+- 見本の写真7枚と作業の写真2枚は画像生成で作ったもの。写っている人物、家、店、車は実在しません
+- 紙、台紙、鉛筆の線、封筒は計算とSVGで作ったもの
