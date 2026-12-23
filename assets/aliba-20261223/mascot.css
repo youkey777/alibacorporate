@@ -1,0 +1,112 @@
+/* The photo and the screen share a single parallax transform. */
+.kv-visual{position:absolute;inset:0;transform:translateY(var(--hero-depth,0px)) scale(1.025);pointer-events:none}
+.kv-pic img{transform:none}
+.kv-phone{position:absolute;left:62.69%;top:46.48%;width:10.54%;height:39.42%;transform:translate(-50%,-50%) rotate(-11.6deg);border-radius:11% / 5.4%;overflow:hidden;opacity:0;transition:box-shadow .15s}
+.kv-phone.is-ready{opacity:1}
+.kv-phone.is-near{box-shadow:0 0 0 3px white,0 0 22px 8px #ffb623}
+.kv-phone img{width:100%;height:100%;max-width:none}
+.kv-phone::before,.kv-phone::after{content:"";position:absolute;left:50%;transform:translateX(-50%);background:#14171d}
+.kv-phone::before{top:-1%;height:4.9%;width:36%;border-radius:0 0 12% 12% / 0 0 50% 50%}
+.kv-phone::after{bottom:1.65%;height:1%;width:36%;border-radius:10px;background:white}
+.kv{cursor:pointer;touch-action:pan-y pinch-zoom}
+.kv-stage{position:absolute;inset:0;pointer-events:none;visibility:hidden;z-index:4;--size:clamp(84px,9.3vw,158px)}
+.kv-character{display:block;position:absolute;top:0;left:0;width:var(--size);height:auto;aspect-ratio:522/556;border:none;background:none;padding:0;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;will-change:transform;z-index:1}
+.kv-figure{display:block;width:100%;height:100%;rotate:var(--lean,0deg);transition:rotate .16s;transform-origin:center 85%;pointer-events:none}
+.kv-figure img{width:100%;height:100%;filter:drop-shadow(0 5px 6px #75330a30)}
+.kv-stage:is([data-state=inside],[data-state=returning],[data-state=dragging]) .kv-figure{rotate:0deg}
+.kv-stage[data-state=inside] img{filter:none}
+.kv-stage[data-state=dragging] .kv-character{cursor:grabbing}
+.kv-stage[data-state=landed] .kv-figure{translate:0 var(--nod,0px)}
+.kv-stage[data-state=landed] .kv-figure img{animation:kv-breathe 1.6s ease-in-out alternate infinite;transform-origin:center bottom}
+@keyframes kv-breathe{to{transform:scale(1.025,.955)}}
+.kv-pad:not([hidden]){position:absolute;width:calc(var(--size)*.9);height:calc(var(--size)*.125);translate:-50% -50%;border:2px solid #ffaf39;background:radial-gradient(ellipse,#ffce59,#fff6d8 64%);border-radius:50%;box-shadow:0 3px 0 #e98718,0 4px 10px #b161274a,0 0 14px #ffd248}
+.kv-scroll{z-index:6}
+@media(min-width:1024px){.kv{--kvh:min(74vw,clamp(560px,calc(100svh - var(--hdr)),860px))}}
+@media(max-width:1023px){
+  .kv-visual{position:relative;aspect-ratio:1000/912;inset:auto}
+  .kv-pic{display:block;width:100%;height:100%;overflow:hidden}
+  .kv-phone{left:39.52%;top:46.52%;width:17.08%;height:38.78%}
+  .kv-stage{--size:clamp(55px,17vw,118px)}
+}
+@media(prefers-reduced-motion:reduce){.kv-visual{transform:scale(1.025)}}
+/* The translated text creates a separate compositing group. Give multiply the actual zone colour. */
+.zone--kurashi .band-text{background:var(--z-bg)}
+.zone--kurashi .band-logo{background:transparent;mix-blend-mode:multiply}
+.about-row .recruit-art{object-position:50% 36%;height:auto;aspect-ratio:1.65}
+@media(min-width:768px){
+  .v3-plan2 .about-row{grid-template-columns:minmax(0,1.55fr) minmax(0,.9fr) minmax(0,1fr);align-items:center}
+  .v3-plan2 .about-lead{font-size:clamp(17px,1.65vw,23px)}
+}
+@media(max-width:767px){.about-row .recruit-art{aspect-ratio:1.8}}
+.games-card .game-particles{width:100%;height:100%;z-index:1}.games-card{cursor:pointer}.games-card .logo-full{object-fit:contain}
+
+/* 白×深緑。写真とスマホと文字を同じ比率の枠に入れる */
+.v3-plan1 .sh-in,.v3-plan1 .switch .in {
+  max-width:1840px;
+  margin-inline:auto;
+}
+.v3-plan1 .kv-visual {
+  transform:none;
+}
+.v3-plan1 .kv-phone {
+  pointer-events:auto;
+  cursor:pointer;
+  padding:0;
+  border:none;
+  background:transparent;
+  touch-action:manipulation;
+}
+.v3-plan1 .kv-phone:is(:hover,:focus-visible) {
+  box-shadow:0 0 0 2px #fff, 0 0 24px #ffcd5e;
+}
+.v3-plan1 .kv-ambience {
+  pointer-events:none;
+}
+@media(min-width:1024px) {
+  .v3-plan1 .kv {
+    width:min(100%, 1760px, max(1100px, (100svh - var(--hdr)) * 1.7762));
+    margin-inline:auto;
+    height:auto;
+    aspect-ratio:2000/1126;
+  }
+  .v3-plan1 .kv-box {
+    top:0;
+    transform:none;
+    width:100%;
+    height:100%;
+  }
+  .v3-plan1 .kv-scroll {
+    left:5%;
+  }
+  .v3-plan1 .kv-text {
+    top:28%;
+  }
+  .v3-plan1 .kv-sub {
+    max-width:38cqw;
+  }
+  .v3-plan1 .kv-stage {
+    --size:clamp(80px,8vw,130px);
+  }
+}
+@media (min-width:768px) {
+  /* 画面の広さで商品の上下が隠れないようにする */
+  .v3-plan1 .band {
+    max-width:1440px;
+    margin-inline:auto;
+  }
+  .v3-plan1 .band-photo {
+    width:100%;
+    height:auto;
+    aspect-ratio:4/3;
+  }
+}
+.v3-plan1 .zone--kurashi .band-photo img[src*="jewelry"] {
+  object-position:50% 59% !important;
+}
+
+@media(min-width:1024px) {
+  .v3-plan1 .kv {
+    box-shadow:0 0 0 100vmax #f8f5f0;
+    clip-path:inset(0 -100vmax);
+  }
+}

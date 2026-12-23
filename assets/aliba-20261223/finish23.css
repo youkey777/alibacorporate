@@ -1,0 +1,105 @@
+/* 相談は一つのボタンで。作品の入口は各作品のそばに置く。 */
+.games-home {display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;color:#074d3c;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+.games-home svg {width:20px;height:20px}
+.opus main p {font-weight:500}
+.opus main .oh-field {max-width:1440px;margin-inline:auto}
+@media(min-width:1024px){
+ .oh .oh-field {height:clamp(625px,54vw,780px)}
+ .oh-apps .oh-art {width:63%;top:50%;translate:0 -47%}
+ .oh-ai .oh-art {width:min(54%,772px);right:1%}
+ .oh-sns .oh-art {width:min(54%,780px)}
+ .oh-web .oh-arch {left:51%}
+}
+@media(min-width:768px) and (max-width:1023px){
+ .oh-apps .oh-art {width:66%;right:-5%;mask:linear-gradient(90deg,transparent,#000 25%),linear-gradient(transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+ .oh-apps .oh-text {width:39%}
+}
+.wp .seal {pointer-events:none;background:transparent;color:var(--pine);left:-11%;bottom:-2%;rotate:-16deg}
+.seal span {font:36px Georgia,serif}
+.seal svg {font-size:12px;font-weight:700;animation:none!important}
+.wp .part h3 {margin:0 0 14px}
+.wp .spot img {height:auto;aspect-ratio:1;object-fit:contain}
+.wp .intro h1 {color:#00543f}
+.wp .wf-dot {font:500 21px Outfit,sans-serif}
+.wp .wf li {padding-left:48px}
+[data-work=apps] .wp .line {font-family:"Noto Sans JP",sans-serif;font-weight:900;line-height:1.38;letter-spacing:.035em}
+[data-work=apps] .art {border-radius:52% 48% 42% 58% / 52% 40% 60% 48%}
+[data-work=apps] #apps {background:var(--mist);border-radius:0 80px 0 0}
+[data-work=apps] .feature {background:#fff}
+[data-work=apps] .wcta {padding-top:0}
+[data-work=apps] #apps .ws-head {text-align:center}
+[data-work=apps] #apps .ws-head p {margin-inline:auto}
+[data-work=web] .feature {background:var(--mist);border-radius:0 0 72px 0}
+[data-work=web] .wp .line {font-family:"Noto Sans JP",sans-serif;font-weight:500;letter-spacing:.04em}
+.chapter {border-bottom:1px solid #1749343d}
+.chapter summary {list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:80px;padding-block:13px}
+.chapter summary::-webkit-details-marker {display:none}
+.chapter summary:after {content:"＋";font:400 22px system-ui}
+.chapter[open] summary:after {content:"−"}
+.chapter summary h3 {font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.chapter[open] h3,.chapter summary:hover h3 {color:#185993}
+.chapter .wc-body {padding:0 0 28px}
+.chapter .spot {width:min(60%,280px);margin:0 auto 28px}
+[data-work=sns] .wp .feature {border-radius:50% 50% 0 0 / 64px 64px 0 0}
+[data-work=sns] .feature .wp-wrap {display:block}
+[data-work=sns] .feature .ws-head {text-align:center;position:static}
+[data-work=sns] .feature .ws-head p {margin-inline:auto;max-width:38em}
+[data-work=sns] .feature .wk {margin-top:55px}
+[data-work=sns] .part {display:flex;flex-direction:column;gap:16px}
+[data-work=sns] .part+.part {margin:0;padding:0;border:none}
+[data-work=sns] .spot {width:min(76%,250px);align-self:center}
+[data-work=sns] .part h3 {text-align:center}
+[data-work=sns] .stories {display:grid;gap:40px;margin-top:44px}
+@media(min-width:901px){
+ [data-work=sns] .stories {grid-template-columns:repeat(3,minmax(0,1fr));gap:5%}
+ [data-work=sns] .part:nth-child(2) {margin-top:58px}
+ [data-work=web] .feature .wp-wrap {grid-template-columns:44% 49%;position:relative}
+ [data-work=web] .feature .ws-head {position:static}
+ [data-work=web] .chapter .spot {position:absolute;left:2%;top:183px;width:min(34%,325px)}
+ [data-work=web] .stories {min-height:520px}
+ [data-work=web] .wk {margin-top:44px}
+ [data-work=web] .ws:has(.wf) .wp-wrap {display:block}
+ [data-work=web] .wp .wf {display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+ [data-work=web] .wp .wf li {padding:20px 0 0;border-top:2px solid #6194ce}
+ [data-work=web] .wp .wf-dot {position:static;display:block;text-align:left;width:auto;margin:0 0 10px}
+ [data-work=sns] .wp .wf-dot {color:#ab463a}
+ [data-work=sns] .wp .wf li {padding:22px 18px 22px 68px;border-radius:18px;border:none;background:white;margin-bottom:12px}
+ [data-work=sns] .wp .wf-dot {left:16px}
+}
+@media(min-width:741px){
+ [data-work=web] .cover,[data-work=sns] .cover {grid-template-columns:45% 48%;gap:7%}
+ [data-work=web] .intro,[data-work=sns] .intro {grid-area:1/2}
+ [data-work=web] .print,[data-work=sns] .print {grid-area:1/1}
+ [data-work=sns] .art {border-radius:50%;rotate:-5deg}
+ [data-work=web] .wp .line,[data-work=apps] .wp .line {font-size:clamp(26px,3.5vw,49px)}
+}
+@media(max-width:740px){
+ .wp .seal {left:-9%}
+ .seal span {font-size:26px}
+ .wp .wp-act a {font-size:15px}
+ .wp .line {font-size:clamp(24px,7.5vw,39px)}
+ .wp .intro {padding-bottom:0}
+ [data-work=sns] .wp .feature {border-radius:50% 50% 0 0 / 26px 26px 0 0}
+ .chapter summary {min-height:66px}
+}
+@media(min-width:768px){.oh .oh-text:has(.neon-tag) {bottom:clamp(50px,6vw,84px)}}
+.neon-tag {text-wrap:balance}
+
+
+.sh-in {max-width:1840px;margin-inline:auto}
+[data-work=web] .ws:has(.wf) {background:white}
+[data-work=web] .wcta {padding-top:0}
+[data-copy=neon] .wcta-txt h2,[data-copy=neon] .cta-text h2 {text-wrap:balance}
+@media(max-width:740px){
+  [data-copy=neon] .wp .line {font-size:clamp(23px,7.25vw,38px)}
+  .wp-crumb {padding-top:12px}
+  .cover {padding-top:14px}
+  .wp .print {width:min(72%,320px)}
+  .wp .intro {padding-top:22px}
+  .wp .wp-act {margin-top:17px}
+}
+@media(min-width:1024px){
+ .oh-web .oh-text {width:min(38%,494px)}
+ .oh-web h1 {font-size:clamp(42px,5.15vw,72px)}
+ .oh-web .oh-lead {max-width:25em}
+}

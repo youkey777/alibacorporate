@@ -78,8 +78,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <title>合同会社aliba（アリバ）公式｜くらしのブランドとゲーム</title>
-<link rel="preload" as="image" href="/images/home/kv.jpg" media="(min-width:1024px)" fetchpriority="high">
-<link rel="preload" as="image" href="/images/home/kv_sp.jpg" media="(max-width:1023px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/aliba-20261223/v3_base/images/home/kv.jpg" media="(min-width:1024px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/aliba-20261223/v3_base/images/home/kv_sp.jpg" media="(max-width:1023px)" fetchpriority="high">
   <meta name="description" content="ジュエリーの aliba jewelry、座り心地のケアの relax heal、サウナハットの Sauna Crown、そしてスマホゲームの aliba games。毎日をここちよく、たのしくするものをつくる京都の合同会社aliba（アリバ）です。">
   <link rel="canonical" href="https://www.aliba.online/">
   <meta name="msvalidate.01" content="A2CB099061ACFE3265E26FF6673B09C0" />
@@ -93,7 +93,7 @@
   <meta name="twitter:title" content="合同会社aliba（アリバ）公式｜くらしのブランドとゲーム">
   <meta name="twitter:description" content="ジュエリーの aliba jewelry、座り心地のケアの relax heal、サウナハットの Sauna Crown、そしてスマホゲームの aliba games。毎日をここちよく、たのしくするものをつくる京都の合同会社aliba（アリバ）です。">
   <meta name="twitter:image" content="https://www.aliba.online/images/og-corporate.jpg">
-  <link rel="icon" href="/ロゴ/aliba-logo%20-%20%E3%82%B3%E3%83%94%E3%83%BC.png?v=4" type="image/png">
+
   <link rel="apple-touch-icon" href="/ロゴ/aliba-logo%20-%20%E3%82%B3%E3%83%94%E3%83%BC.png?v=4">
   <script type="application/ld+json">
   {
@@ -167,672 +167,299 @@
     "publisher": { "@id": "https://www.aliba.online/#organization" }
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=20261104">
-<style>
-/* =========================================================
-   トップページ（2026-10-06 早川さん追加指示: 4つの区分）
-   くらし（BRANDS・紺）→ あそび（aliba games・オレンジ）→ しごと（WORKS・深い緑）→ インフォ（INFORMATION・墨のグレー）
-   4区分とも同じ作法: 区分の頭に同じ型の名札（区分の色の短い線＋日本語＋英字）、地は区分ごとのごく淡い色、
-   見出し・本文の書体と大きさの段は4区分共通。色は名札・線・ボタンにだけ使う
-   余白の物差し: 区分の上下 --sec-y／見出しと中身 --head-gap／カード内 --card-pad
-   ========================================================= */
-:root{
-  --sec-y:120px; --head-gap:48px; --card-pad:24px; --tabs:64px; --wrap:1200px;
-}
-@media (max-width:599px){ :root{ --sec-y:80px; --head-gap:32px; --tabs:60px; } }
-
-*,*::before,*::after{ box-sizing:border-box; }
-html{ scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
-body{
-  margin:0; font-family:var(--f-base); color:var(--ink); background:var(--paper);
-  font-size:16px; line-height:1.85; font-weight:400; overflow-x:clip;
-}
-img{ max-width:100%; height:auto; display:block; }
-a{ color:inherit; }
-h1,h2,h3,p,ul,dl,dd,figure{ margin:0; }
-ul{ padding:0; list-style:none; }
-:focus-visible{ outline:3px solid var(--corp); outline-offset:3px; }
-h1,h2,h3,p,.news-list .tt{ word-break:auto-phrase; }
-h2,h3{ text-wrap:balance; }
-.nw{ white-space:nowrap; }
-.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-.wrap{ width:100%; max-width:calc(var(--wrap) + var(--gutter) * 2); margin:0 auto; padding:0 var(--gutter); }
-[id]{ scroll-margin-top:var(--tabs); }
-
-/* ---------- ボタン（角丸6pxまで。色は区分の色） ---------- */
-.btn{
-  display:inline-flex; align-items:center; justify-content:center; gap:10px;
-  min-height:52px; padding:0 26px; border-radius:var(--radius);
-  font-weight:700; font-size:16px; text-decoration:none; line-height:1.3;
-  border:2px solid transparent; transition:background-color .2s, color .2s;
-}
-.btn .arw{ width:18px; height:18px; flex:none; }
-.btn--corp{ background:var(--corp); color:#fff; }
-.btn--corp:hover{ background:var(--corp-dark); }
-.btn--white{ background:#fff; color:var(--ink); }
-.btn--white .arw{ color:#a8440a; }
-.btn--white:hover{ background:var(--ink); color:#fff; }
-.btn--white:hover .arw{ color:#fff; }
-.btn--z{ background:var(--z); color:#fff; }
-.btn--z:hover{ background:var(--ink); }
-.btn--z-line, .btn--corp-line{ background:transparent; color:var(--z, var(--corp)); border-color:var(--z, var(--corp)); }
-.btn--z-line:hover, .btn--corp-line:hover{ background:var(--z, var(--corp)); color:#fff; }
-
-/* ---------- ピクセル風の飾り（SNSバナーの世界観） ---------- */
-.px{ position:absolute; display:block; pointer-events:none; }
-.px svg{ display:block; width:100%; height:100%; fill:currentColor; }
-
-/* =========================================================
-   第一画面: キービジュアル（2026-10-06 早川さん追加指示 04）
-   PC: 絵を画面いっぱいに敷き、左の空いたテーブル面に見出しと添え書きを文字で置く
-       絵と文字を同じ箱（.kv-box＝絵の縦横比 1672:941）に入れ、文字の位置と大きさは箱の幅に対する割合で決める
-       → 画面の縦横比が変わっても、文字は絵の同じ場所（商品に重ならない場所）に乗る
-   スマホ・タブレット: 上に文字・下に絵（右寄りの切り出し kv_sp）
-   ========================================================= */
-.kv{
-  --kvh:clamp(560px, calc(100svh - var(--hdr)), 860px);
-  position:relative; height:var(--kvh); overflow:hidden; background:#f9f6f2;
-}
-.kv-box{
-  position:absolute; left:0; top:50%; transform:translateY(-50%); /* 左端（文字の場所）は切らず、はみ出す分は右と上下で切る */
-  width:max(100%, calc(var(--kvh) * 1672 / 941)); aspect-ratio:1672 / 941;
-  container-type:inline-size;
-}
-.kv-pic, .kv-pic img{ position:absolute; inset:0; width:100%; height:100%; margin:0; }
-.kv-pic img{ object-fit:cover; }
-.kv-text{ position:absolute; left:5cqw; top:31.5%; z-index:2; }
-.kv-h{
-  font-size:min(3.4cqw, 64px); font-weight:900; line-height:1.36; letter-spacing:.02em;
-  color:var(--ink); font-feature-settings:"palt";
-}
-.kv-h span{ display:block; white-space:nowrap; }
-.kv-sub{
-  margin-top:max(20px, 1.7cqw); max-width:34cqw;
-  font-size:clamp(16px, 1.25cqw, 19px); line-height:1.9; font-weight:500; color:var(--ink);
-}
-.kv-scroll{
-  position:absolute; left:5cqw; bottom:24px; z-index:3; display:none;
-  align-items:center; gap:10px; text-decoration:none; color:var(--ink);
-  font-size:12px; font-weight:700; letter-spacing:.2em;
-}
-.kv-scroll svg{ width:16px; height:16px; }
-@media (min-width:1024px){ .kv-scroll{ display:inline-flex; left:calc(max(100%, var(--kvh) * 1672 / 941) * .05); } }
-
-@media (max-width:1023px){
-  .kv{ height:auto; overflow:visible; }
-  .kv-box{ position:static; transform:none; width:auto; aspect-ratio:auto; container-type:normal; }
-  .kv-text{ position:static; padding:28px var(--gutter) 24px; }
-  .kv-h{ font-size:min(calc((100vw - var(--gutter) * 2) / 12.2), 46px); }
-  .kv-sub{ max-width:36em; margin-top:14px; font-size:16px; line-height:1.8; }
-  .kv-pic{ position:static; }
-  .kv-pic img{ position:static; height:auto; aspect-ratio:1000 / 912; object-fit:cover; }
-}
-@media (max-width:599px){
-  .kv-text{ padding:22px var(--gutter) 18px; }
-  .kv-sub{ font-size:15px; margin-top:10px; }
-}
-
-/* =========================================================
-   切り替えの帯（上部に固定）: 4区分。今いる区分の色で下線
-   ========================================================= */
-.switch{ position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--line); height:var(--tabs); }
-.switch .in{ height:100%; display:flex; align-items:stretch; justify-content:space-between; padding:0 var(--gutter); gap:24px; }
-.switch .mini{ display:flex; align-items:center; min-width:44px; }
-.switch .mini img{ height:26px; width:auto; }
-.switch ul{ display:flex; align-items:stretch; gap:4px; }
-.switch li{ display:flex; }
-.switch .tab{ position:relative; display:flex; align-items:center; gap:10px; padding:0 18px; text-decoration:none; color:var(--ink); white-space:nowrap; }
-.switch .tab b{ font-size:18px; font-weight:700; letter-spacing:.08em; }
-.switch .tab small{ font-size:14px; color:var(--sub); font-weight:500; letter-spacing:.08em; }
-.switch .tab::after{
-  content:""; position:absolute; left:12px; right:12px; bottom:0; height:4px;
-  background:var(--tz); transform:scaleX(0); transition:transform .3s;
-}
-.switch .tab[data-tab="brands"]{ --tz:var(--corp); }
-.switch .tab[data-tab="games"]{ --tz:var(--games); }
-.switch .tab[data-tab="works"]{ --tz:#1f6b5c; }
-.switch .tab[data-tab="info"]{ --tz:#3d4148; }
-.switch .tab.is-active::after{ transform:scaleX(1); }
-.switch .tab:hover::after{ transform:scaleX(.5); }
-.switch .tab.is-active:hover::after{ transform:scaleX(1); }
-.switch .cta{ display:flex; align-items:center; }
-.switch .cta .btn{ min-height:44px; padding:0 18px; font-size:15px; }
-@media (max-width:1023px){
-  .switch .mini, .switch .cta{ display:none; }
-  .switch .in{ padding:0; }
-  .switch ul{ flex:1; gap:0; }
-  .switch li{ flex:1; }
-  .switch .tab{ flex:1; justify-content:center; padding:0 4px; }
-}
-@media (max-width:599px){
-  .switch .tab{ flex-direction:column; justify-content:center; gap:0; line-height:1.25; }
-  .switch .tab b{ font-size:16px; }
-  .switch .tab small{ font-size:14px; letter-spacing:0; }
-  .switch .tab::after{ left:6px; right:6px; }
-}
-
-/* =========================================================
-   区分の共通の作法
-   ========================================================= */
-.zone{ padding:var(--sec-y) 0; background:var(--z-bg); }
-.zone--kurashi{ --z:var(--corp);  --z-line:var(--corp);  --z-bg:#eff3f7; }
-.zone--asobi{   --z:#a8440a;      --z-line:var(--games); --z-bg:var(--games-soft); }
-.zone--shigoto{ --z:#1f6b5c;      --z-line:#1f6b5c;      --z-bg:#edf5f2; }
-.zone--info{    --z:#3d4148;      --z-line:#3d4148;      --z-bg:#f2f2f1; }
-.zone :focus-visible{ outline-color:var(--z); }
-.zone-tag{ display:flex; align-items:center; gap:14px; margin:0 0 40px; line-height:1; }
-.zone-tag i{ display:block; width:44px; height:6px; border-radius:3px; background:var(--z-line); flex:none; }
-.zone-tag b{ font-size:30px; font-weight:900; letter-spacing:.14em; color:var(--z); }
-.zone-tag span{ font-size:15px; font-weight:700; letter-spacing:.22em; color:var(--z); }
-.sec-head{ margin-bottom:var(--head-gap); max-width:900px; }
-.zone h2{ font-size:40px; line-height:1.4; font-weight:900; letter-spacing:.03em; color:var(--ink); }
-.zone h3{ font-size:26px; line-height:1.4; font-weight:900; letter-spacing:.03em; color:var(--ink); }
-.sec-head p.lead{ margin-top:20px; font-size:17px; }
-.sub-block + .sub-block{ margin-top:112px; }
-@media (max-width:1023px){ .zone h2{ font-size:32px; } .zone h3{ font-size:23px; } }
-@media (max-width:599px){
-  .zone h2{ font-size:26px; } .zone h3{ font-size:21px; }
-  .zone-tag{ margin-bottom:28px; gap:12px; } .zone-tag b{ font-size:26px; } .zone-tag i{ width:36px; }
-  .sec-head p.lead{ font-size:16px; }
-  .sub-block + .sub-block{ margin-top:80px; }
-}
-
-/* ---------- くらし: 写真が端まで広がる3段 ---------- */
-.band{
-  display:grid;
-  grid-template-columns:minmax(var(--gutter),1fr) minmax(0,600px) minmax(0,600px) minmax(var(--gutter),1fr);
-  align-items:center;
-}
-.band + .band{ margin-top:var(--head-gap); }
-.band-photo{ height:540px; overflow:hidden; }
-.band-photo img{ width:100%; height:100%; object-fit:cover; }
-.band--l .band-photo{ grid-column:1 / 3; grid-row:1; }
-.band--l .band-text{ grid-column:3; grid-row:1; padding-left:72px; }
-.band--r .band-photo{ grid-column:3 / 5; grid-row:1; }
-.band--r .band-text{ grid-column:2; grid-row:1; padding-right:72px; }
-.band-logo{ height:64px; width:auto; margin-bottom:24px; mix-blend-mode:multiply; } /* ロゴ画像の白い四角を地になじませる */
-.band-logo.sc{ height:84px; border-radius:4px; }
-.band h3{ margin-bottom:16px; }
-.band p{ font-size:17px; margin-bottom:28px; max-width:30em; }
-@media (max-width:1023px){
-  .band{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-  .band-photo{ height:420px; }
-  .band--l .band-photo{ grid-column:1; }
-  .band--l .band-text{ grid-column:2; padding:0 var(--gutter) 0 36px; }
-  .band--r .band-photo{ grid-column:2; }
-  .band--r .band-text{ grid-column:1; padding:0 36px 0 var(--gutter); }
-  .band p{ font-size:16px; }
-}
-@media (max-width:599px){
-  .band{ grid-template-columns:1fr; }
-  .band-photo{ height:auto; aspect-ratio:4/3; }
-  .band--l .band-photo, .band--r .band-photo{ grid-column:1; grid-row:1; }
-  .band--l .band-text, .band--r .band-text{ grid-column:1; grid-row:2; padding:28px var(--gutter) 0; }
-  .band + .band{ margin-top:56px; }
-  .band-logo{ height:52px; margin-bottom:18px; }
-  .band-logo.sc{ height:68px; }
-  .band .btn{ width:100%; }
-}
-
-/* ---------- あそび: aliba games（個別のタイトルは出さず、ブランドとSNSだけ） ---------- */
-.games-intro{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:56px; align-items:center; }
-.games-intro .sec-head{ margin-bottom:0; }
-.games-card{
-  position:relative; background:#ffe6cc; border-radius:var(--radius);
-  aspect-ratio:5/4; display:flex; align-items:center; justify-content:center; overflow:hidden;
-  box-shadow:0 16px 36px rgba(120,60,10,.14);
-}
-.games-card .logo-full{ position:relative; z-index:2; width:min(300px, 62%); height:auto; }
-.games-card .px{ z-index:1; }
-.games-card .c-cloud1{ left:4%; top:8%; width:26%; aspect-ratio:120/56; color:#fff; }
-.games-card .c-cloud2{ right:2%; top:30%; width:22%; aspect-ratio:120/56; color:#fff; }
-.games-card .c-star1{ left:10%; top:52%; width:9%; aspect-ratio:1; color:#f79a4f; }
-.games-card .c-star2{ right:12%; top:14%; width:7%; aspect-ratio:1; color:#f79a4f; }
-.games-card .c-heart{ right:9%; top:54%; width:9%; aspect-ratio:7/6; color:#ef5a3c; }
-.games-card .c-plus1{ left:24%; top:20%; width:4%; aspect-ratio:1; color:#f79a4f; }
-.games-card .c-plus2{ right:24%; bottom:8%; width:4.4%; aspect-ratio:1; color:#f79a4f; }
-.games-card .c-sq1{ left:16%; bottom:16%; width:10px; height:10px; background:#f8b27c; }
-.games-card .c-sq2{ right:20%; top:34%; width:8px; height:8px; background:#f8b27c; }
-.games-card .c-hill{ left:-6%; right:-6%; bottom:-30%; height:48%; border-radius:50% 50% 0 0; background:#fdd3a8; }
-.band-photo.games-card{ aspect-ratio:auto; border-radius:0; box-shadow:none; height:540px; }
-.band-photo.games-card .logo-full{ width:min(280px, 46%); }
-.band-logo.ag{ height:40px; }
-.games-sns{ margin-top:96px; }
-.games-sns > p{ margin-top:14px; font-size:17px; }
-.games-more{ margin-top:56px; display:flex; justify-content:center; }
-@media (max-width:1023px){
-  .games-intro{ grid-template-columns:1fr; gap:40px; }
-  .band-photo.games-card{ height:420px; }
-  .band-photo.games-card .logo-full{ width:min(240px, 56%); }
-  .games-sns{ margin-top:80px; }
-}
-@media (max-width:599px){
-  .band-photo.games-card{ height:auto; aspect-ratio:4/3; }
-  .band-photo.games-card .logo-full{ width:min(220px, 58%); }
-  .band-logo.ag{ height:32px; }
-  .games-sns{ margin-top:64px; }
-  .games-sns > p{ font-size:16px; }
-  .games-more{ margin-top:40px; }
-  .games-more .btn{ width:100%; }
-}
-
-/* ---------- しごと: AI活用支援・制作事業（4つ） ---------- */
-.works-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; }
-.wcard{ background:var(--paper); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; border:1px solid #d5e5df; }
-.wcard img{ width:100%; aspect-ratio:16/9; object-fit:cover; }
-.wcard .body{ padding:var(--card-pad); display:flex; flex-direction:column; flex:1; }
-.wcard h3{ margin-bottom:10px; }
-.wcard h3 small{ font-size:15px; font-weight:500; color:var(--sub); margin-left:4px; }
-.wcard p{ font-size:16px; margin-bottom:20px; }
-.more{
-  margin-top:auto; display:inline-flex; align-items:center; gap:8px; min-height:44px; align-self:flex-start;
-  font-weight:700; color:var(--z); text-decoration:none; border-bottom:2px solid var(--z);
-}
-.more svg{ width:16px; height:16px; }
-.more:hover{ color:var(--ink); border-color:var(--ink); }
-@media (max-width:1199px){ .works-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; } }
-@media (max-width:767px){ .works-grid{ grid-template-columns:1fr; } }
-
-/* ---------- しごと（2026-11-29 5回目）: 白い地・深い緑の1色・書体は共通。左に切り替わる写真、右に4つの一覧 ---------- */
-.zone--shigoto{ --z:#1f6b5c; --z-line:#1f6b5c; --z-bg:#fff; position:relative; overflow:hidden; }
-.zone--shigoto > .wrap{ position:relative; z-index:2; }
-.wk-arc{ position:absolute; z-index:1; right:-330px; top:-360px; width:760px; height:760px; pointer-events:none; }
-.wk-lay{ display:grid; grid-template-columns:minmax(0,11fr) minmax(0,13fr); gap:80px; align-items:start; }
-.wk-lay .sec-head{ margin-bottom:0; }
-.wk-stage{ position:relative; margin-top:44px; aspect-ratio:4 / 3; border-radius:104px 6px 6px 6px; overflow:hidden; background:#e9f1ec; }
-.wk-stage img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:scale(1.05); transition:opacity .7s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
-.wk-stage img.is-on{ opacity:1; transform:none; }
-.wk-list{ border-top:1px solid #d9e2df; }
-.wk{ display:grid; grid-template-columns:minmax(0,1fr) 48px; align-items:center; column-gap:24px; padding:30px 8px; border-bottom:1px solid #d9e2df; text-decoration:none; color:var(--ink); transition:background-color .3s, padding .3s; }
-.wk-th{ display:none; }
-.wk-en{ display:block; margin-bottom:6px; font-family:'Outfit','Noto Sans JP',sans-serif; font-weight:500; font-size:13px; letter-spacing:.2em; text-transform:uppercase; color:var(--z); line-height:1.4; }
-.zone .wk h3{ font-size:24px; font-weight:700; line-height:1.5; letter-spacing:.04em; transition:color .3s; }
-.wk h3 small{ font-size:14px; font-weight:500; color:var(--sub); margin-left:8px; letter-spacing:.02em; }
-.wk p{ margin-top:8px; font-size:16px; line-height:1.85; color:var(--sub); }
-.wk-go{ width:48px; height:48px; border-radius:50%; border:1px solid #b7cbc4; color:var(--z); display:flex; align-items:center; justify-content:center; transition:background-color .3s, color .3s, border-color .3s, transform .3s; }
-.wk-go svg{ width:18px; height:18px; }
-.wk:hover, .wk.is-on{ background:#f4f9f6; padding-left:22px; }
-.wk:hover h3, .wk.is-on h3{ color:var(--z); }
-.wk:hover .wk-go, .wk.is-on .wk-go{ background:var(--z); border-color:var(--z); color:#fff; }
-.wk:hover .wk-go{ transform:translateX(4px); }
-.rv-on .zone--shigoto .rv{ opacity:0; transform:translateY(22px); transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-.rv-on .zone--shigoto .rv.is-in{ opacity:1; transform:none; }
-@media (max-width:1023px){
-  .wk-lay{ grid-template-columns:1fr; gap:40px; }
-  .wk-stage{ display:none; }
-  .wk{ grid-template-columns:96px minmax(0,1fr) 44px; column-gap:20px; padding:24px 0; }
-  .wk-th{ display:block; width:96px; height:96px; object-fit:cover; border-radius:32px 4px 4px 4px; }
-  .wk:hover, .wk.is-on{ background:none; padding-left:0; }
-  .wk.is-on h3{ color:var(--ink); } .wk.is-on .wk-go{ background:none; color:var(--z); border-color:#b7cbc4; }
-  .wk-go{ width:44px; height:44px; }
-}
-@media (max-width:599px){
-  .wk-lay{ gap:28px; }
-  .wk{ grid-template-columns:72px minmax(0,1fr); column-gap:16px; align-items:start; }
-  .wk-th{ width:72px; height:72px; border-radius:24px 4px 4px 4px; margin-top:4px; }
-  .wk-go{ display:none; }
-  .zone .wk h3{ font-size:20px; }
-  .wk-arc{ right:-300px; top:-320px; width:560px; height:560px; }
-}
-
-/* ---------- インフォ: 新着情報・採用・会社情報・お問い合わせ ---------- */
-.news-list{ border-top:1px solid #d6d6d4; }
-.news-list a{
-  display:grid; grid-template-columns:120px 92px 1fr 24px; align-items:center; gap:16px;
-  min-height:76px; padding:16px 8px; border-bottom:1px solid #d6d6d4; text-decoration:none;
-}
-.news-list a:hover{ background:var(--paper); }
-.news-list time{ font-size:16px; font-weight:500; color:var(--sub); }
-.news-list .cat{ justify-self:start; font-size:14px; font-weight:700; letter-spacing:.08em; line-height:1; padding:6px 8px; border:1.5px solid var(--z); color:var(--z); border-radius:4px; }
-.news-list .cat.media{ background:var(--z); color:#fff; }
-.news-list .tt{ font-size:16px; font-weight:500; }
-.news-list svg{ width:18px; height:18px; color:var(--sub); }
-.news-foot{ margin-top:40px; }
-.recruit-grid{ display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:64px; align-items:center; }
-.recruit-grid img{ width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:var(--radius); }
-.recruit-grid .sec-head{ margin-bottom:24px; }
-.recruit-grid p.lead{ margin-bottom:32px; font-size:17px; }
-.company-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:start; }
-.info{ border-top:2px solid var(--ink); }
-.info div{ display:grid; grid-template-columns:120px 1fr; gap:16px; padding:20px 4px; border-bottom:1px solid #d6d6d4; }
-.info dt{ font-weight:700; font-size:16px; }
-.info dd{ font-size:16px; }
-.contact-box{ background:var(--paper); border-radius:var(--radius); padding:40px; border-left:6px solid var(--z); }
-.contact-box h3{ margin-bottom:14px; }
-.contact-box p{ margin-bottom:28px; }
-@media (max-width:1023px){ .recruit-grid{ gap:40px; } .company-grid{ grid-template-columns:1fr; gap:48px; } }
-@media (max-width:599px){
-  .news-list a{ grid-template-columns:auto 1fr 18px; grid-template-areas:"d c i" "t t i"; gap:8px 12px; padding:18px 4px; }
-  .news-list time{ grid-area:d; }
-  .news-list .cat{ grid-area:c; }
-  .news-list .tt{ grid-area:t; }
-  .news-list svg{ grid-area:i; }
-  .news-foot .btn{ width:100%; }
-  .recruit-grid{ grid-template-columns:1fr; gap:32px; } .recruit-grid .btn{ width:100%; }
-  .info div{ grid-template-columns:1fr; gap:4px; padding:16px 4px; }
-  .contact-box{ padding:28px 22px; }
-  .contact-box .btn{ width:100%; }
-}
-
-@media (prefers-reduced-motion:reduce){
-  html{ scroll-behavior:auto; }
-  .kp-track, .acct-big, .switch .tab::after{ transition:none !important; }
-}
-</style>
+<link href="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" rel="icon" type="image/png"/>
+<link href="/assets/aliba-20261223/v3_base/css/site.css" rel="stylesheet"/>
+<link href="/assets/aliba-20261223/v3-shared.css" rel="stylesheet"/>
+<link href="/assets/aliba-20261223/mascot.css?v=23" rel="stylesheet"/>
 </head>
-<body class="home">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="px-star" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"/></symbol>
-  <symbol id="px-heart" viewBox="0 0 7 6" shape-rendering="crispEdges"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"/></symbol>
-  <symbol id="px-plus" viewBox="0 0 3 3" shape-rendering="crispEdges"><path d="M1 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1z"/></symbol>
-  <symbol id="px-cloud" viewBox="0 0 120 56"><path d="M24 54C10 54 2 46 2 37s8-17 19-17c2-10 11-18 23-18 10 0 18 5 22 13 3-2 7-3 11-3 12 0 21 8 22 19 10 0 19 7 19 16s-8 7-18 7z"/></symbol>
+<body class="home v3-plan1">
+<svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
+<symbol id="px-star" shape-rendering="crispEdges" viewbox="0 0 7 7"><path d="M3 0h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1z"></path></symbol>
+<symbol id="px-heart" shape-rendering="crispEdges" viewbox="0 0 7 6"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"></path></symbol>
+<symbol id="px-plus" shape-rendering="crispEdges" viewbox="0 0 3 3"><path d="M1 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1z"></path></symbol>
+<symbol id="px-cloud" viewbox="0 0 120 56"><path d="M24 54C10 54 2 46 2 37s8-17 19-17c2-10 11-18 23-18 10 0 18 5 22 13 3-2 7-3 11-3 12 0 21 8 22 19 10 0 19 7 19 16s-8 7-18 7z"></path></symbol>
 </svg>
-
 <header class="sh">
-  <div class="sh-in">
-    <a class="sh-logo" href="/" aria-label="合同会社aliba トップへ">
-      <img src="/images/brand/aliba_logo.png" alt="aliba" width="372" height="256">
-      <span>合同会社aliba</span>
-    </a>
-    <button class="sh-menu" type="button" aria-expanded="false" aria-controls="shNav" aria-label="メニューを開く">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-    </button>
-    <nav class="sh-nav" id="shNav" aria-label="メインメニュー">
-      <ul>
-        <li><a href="/#brands">ブランド</a></li>
-        <li><a class="is-games" href="/games/">aliba games</a></li>
-        <li><a href="/#works">AI・制作</a></li>
-        <li><a href="/news/">NEWS</a></li>
-        <li><a href="/#recruit">採用</a></li>
-        <li><a href="/#company">会社概要</a></li>
-        <li><a class="sh-cta" href="/contact/">お問い合わせ</a></li>
-      </ul>
-    </nav>
-  </div>
+<div class="sh-in">
+<a aria-label="合同会社aliba トップへ" class="sh-logo" href="#top">
+<img alt="aliba" height="256" src="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" width="372"/>
+<span>合同会社aliba</span>
+</a>
+<button aria-controls="shNav" aria-expanded="false" aria-label="メニューを開く" class="sh-menu" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+</button>
+<nav aria-label="メインメニュー" class="sh-nav" id="shNav">
+<ul>
+<li><a href="#brands">ブランド</a></li>
+<li><a class="is-games" href="#games">aliba games</a></li>
+<li><a href="#works">AI・制作</a></li>
+<li><a href="#news">NEWS</a></li>
+<li><a href="#recruit">採用</a></li>
+<li><a href="#company">会社概要</a></li>
+<li><a class="sh-cta" href="/contact/">お問い合わせ</a></li>
+</ul>
+</nav>
+</div>
 </header>
-
 <main>
 <!-- ================= 第一画面（キービジュアル） ================= -->
-<section class="kv" id="top" aria-labelledby="kv-h">
-  <div class="kv-box">
-    <div class="kv-text">
-      <h1 class="kv-h" id="kv-h"><span>くらしに、ここちよさを。</span><span>毎日に、あそびを。</span></h1>
-      <p class="kv-sub" id="kv-sub"><span class="nw">合同会社aliba</span>は、日々を心地よくするブランドと、毎日にちょっとした夢中を届けるゲーム「<span class="nw">aliba games</span>」をつくる会社です。<span class="nw">AIの活用支援と制作のお仕事も</span><span class="nw">お受けしています。</span></p>
-    </div>
-    <picture class="kv-pic">
-      <source media="(max-width:1023px)" srcset="/images/home/kv_sp.jpg" width="1000" height="912">
-      <img src="/images/home/kv.jpg" alt="明るいテーブルの上に並んだ aliba jewelry のネックレス、Sauna Crown のサウナハット、relax heal のゲルクッション、aliba games のゲーム画面が映ったスマートフォン" width="2000" height="1126" fetchpriority="high">
-    </picture>
-  </div>
-  <a class="kv-scroll" href="#brands">SCROLL<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+<section aria-labelledby="kv-h" class="kv" id="top">
+<div class="kv-box">
+<div class="kv-text">
+<h1 class="kv-h" id="kv-h"><span class="kv-line"><span>くらしに、ここちよさを。</span></span><span class="kv-line"><span>毎日に、あそびを。</span></span></h1>
+<div class="kv-sub-mask"><p class="kv-sub" id="kv-sub"><span class="nw">合同会社aliba</span>は、日々を心地よくするブランドと、毎日にちょっとした夢中を届けるゲーム「<span class="nw">aliba games</span>」をつくる会社です。<span class="nw">AIの活用支援と制作のお仕事も</span><span class="nw">お受けしています。</span></p></div>
+</div>
+<div class="kv-visual">
+<picture class="kv-pic">
+<source height="912" media="(max-width:1023px)" srcset="/assets/aliba-20261223/v3_base/images/home/kv_sp.jpg" width="1000"/>
+<img alt="明るいテーブルの上に並んだ aliba jewelry のネックレス、Sauna Crown のサウナハット、relax heal のゲルクッション、aliba games のキャラクターが映ったスマートフォン" fetchpriority="high" height="1126" src="/assets/aliba-20261223/v3_base/images/home/kv.jpg" width="2000"/>
+</picture>
+<button aria-label="スマホからアリバちゃんを出す" class="kv-phone" type="button"><img alt="" fetchpriority="high" src="/assets/aliba-20261223/v3_base/images/motion/phone.webp"/></button>
+</div>
+<div aria-hidden="true" class="kv-ambience"></div>
+</div>
+<div class="kv-stage">
+<div aria-hidden="true" class="kv-pad" hidden=""></div>
+<button aria-label="アリバちゃんをスマホから飛び出させる" class="kv-character" type="button">
+<span class="kv-figure"><img alt="" draggable="false" height="556" src="/assets/aliba-20261223/v3_base/images/games/chara.png" width="522"/></span>
+</button>
+</div>
+<a class="kv-scroll" href="#brands">SCROLL<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a>
 </section>
-
 <!-- ================= 切り替えの帯（4区分） ================= -->
-<nav class="switch" aria-label="区分の切り替え">
-  <div class="in">
-    <a class="mini" href="#top" aria-label="ページの先頭へ"><img src="/images/brand/aliba_logo.png" alt="aliba" width="372" height="256"></a>
-    <ul>
-      <li><a class="tab" data-tab="brands" href="#brands"><b>くらし</b><small>BRANDS</small></a></li>
-      <li><a class="tab" data-tab="games" href="#games"><b>あそび</b><small>aliba games</small></a></li>
-      <li><a class="tab" data-tab="works" href="#works"><b>しごと</b><small>WORKS</small></a></li>
-      <li><a class="tab" data-tab="info" href="#info"><b>インフォ</b><small>INFO</small></a></li>
-    </ul>
-    <div class="cta"><a class="btn btn--corp" href="/contact/">お問い合わせ</a></div>
-  </div>
+<nav aria-label="区分の切り替え" class="switch">
+<div class="in">
+<a aria-label="ページの先頭へ" class="mini" href="#top"><img alt="aliba" height="256" src="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" width="372"/></a>
+<ul>
+<li><a class="tab" data-tab="brands" href="#brands"><b>くらし</b><small>BRANDS</small></a></li>
+<li><a class="tab" data-tab="games" href="#games"><b>あそび</b><small>aliba games</small></a></li>
+<li><a class="tab" data-tab="works" href="#works"><b>しごと</b><small>WORKS</small></a></li>
+<li><a class="tab" data-tab="info" href="#info"><b>インフォ</b><small>INFO</small></a></li>
+</ul>
+<div class="cta"><a class="btn btn--corp" href="/contact/">お問い合わせ</a></div>
+</div>
 </nav>
-
 <!-- ================= くらし ================= -->
-<section class="zone zone--kurashi" id="brands" aria-labelledby="brands-h">
-  <div class="wrap">
-    <p class="zone-tag"><i></i><b>くらし</b><span>BRANDS</span></p>
-    <div class="sec-head">
-      <h2 id="brands-h">毎日に溶け込む、ここちよいモノを。</h2>
-      <p class="lead">ジュエリー、座り心地のケア、サウナのアイテム。毎日の中で「あると嬉しい」「あると落ち着く」ものを、自社ブランドとして企画・販売しています。</p>
-    </div>
-  </div>
-
-  <article class="band band--l">
-    <div class="band-photo"><img src="/images/brand/jewelry_2.jpg" alt="白い台に飾られた aliba jewelry のピアス" width="1024" height="1024" loading="lazy" style="object-position:50% 50%"></div>
-    <div class="band-text">
-      <img class="band-logo" src="/images/brand/aliba_logo.png" alt="" width="372" height="256">
-      <h3>aliba jewelry</h3>
-      <p>日常に溶け込むミニマルジュエリー。使うたびに気持ちが整う、控えめで美しいデザイン。</p>
-      <a class="btn btn--corp-line" href="/jewelry/">aliba jewelry を見る<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </article>
-
-  <article class="band band--r">
-    <div class="band-photo"><img src="/images/brand/relaxheal_3.jpg" alt="木の椅子に置かれた relax heal の黒いゲルクッション" width="1400" height="1149" loading="lazy" style="object-position:60% 55%"></div>
-    <div class="band-text">
-      <img class="band-logo" src="/images/brand/relaxheal_logo.png" alt="" width="996" height="253">
-      <h3>relax heal</h3>
-      <p>姿勢や疲れに寄り添う癒しケアブランド。デスクワークや在宅時間の座り心地を支えるアイテム。</p>
-      <a class="btn btn--corp-line" href="/relaxheal/">relax heal を見る<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </article>
-
-  <article class="band band--l">
-    <div class="band-photo"><img src="/images/brand/sauna_1.jpg" alt="岩場に置かれた Sauna Crown の黒いサウナハット" width="1063" height="647" loading="lazy" style="object-position:40% 50%"></div>
-    <div class="band-text">
-      <img class="band-logo sc" src="/images/brand/saunacrown_logo.jpg" alt="" width="857" height="751">
-      <h3>Sauna Crown</h3>
-      <p>サウナ時間を豊かにするサウナハットのブランド。</p>
-      <a class="btn btn--corp-line" href="/saunacrown/">Sauna Crown を見る<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </article>
-
+<section aria-labelledby="brands-h" class="zone zone--kurashi" id="brands">
+<div class="wrap">
+<p class="zone-tag"><i></i><b>くらし</b><span>BRANDS</span></p>
+<div class="sec-head">
+<h2 id="brands-h">毎日に溶け込む、ここちよいモノを。</h2>
+<p class="lead">ジュエリー、座り心地のケア、サウナのアイテム。毎日の中で「あると嬉しい」「あると落ち着く」ものを、自社ブランドとして企画・販売しています。</p>
+</div>
+</div>
+<article class="band band--l">
+<div class="band-photo"><img alt="白い台に飾られた aliba jewelry のピアス" height="1024" loading="lazy" src="/assets/aliba-20261223/v3_base/images/brand/jewelry_2.jpg" style="object-position:50% 50%" width="1024"/></div>
+<div class="band-text">
+<img alt="" class="band-logo" height="256" src="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" width="372"/>
+<h3>aliba jewelry</h3>
+<p>日常に溶け込むミニマルジュエリー。使うたびに気持ちが整う、控えめで美しいデザイン。</p>
+<a class="btn btn--corp-line" href="/jewelry/">aliba jewelry を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+<article class="band band--r">
+<div class="band-photo"><img alt="木の椅子に置かれた relax heal の黒いゲルクッション" height="1149" loading="lazy" src="/assets/aliba-20261223/v3_base/images/brand/relaxheal_3.jpg" style="object-position:60% 55%" width="1400"/></div>
+<div class="band-text">
+<img alt="" class="band-logo" height="253" src="/assets/aliba-20261223/v3_base/images/brand/relaxheal_logo.png" width="996"/>
+<h3>relax heal</h3>
+<p>姿勢や疲れに寄り添う癒しケアブランド。デスクワークや在宅時間の座り心地を支えるアイテム。</p>
+<a class="btn btn--corp-line" href="/relaxheal/">relax heal を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+<article class="band band--l">
+<div class="band-photo"><img alt="岩場に置かれた Sauna Crown の黒いサウナハット" height="647" loading="lazy" src="/assets/aliba-20261223/v3_base/images/brand/sauna_1.jpg" style="object-position:40% 50%" width="1063"/></div>
+<div class="band-text">
+<img alt="" class="band-logo sc" height="751" src="/assets/aliba-20261223/v3_base/images/brand/saunacrown_logo.jpg" width="857"/>
+<h3>Sauna Crown</h3>
+<p>サウナ時間を豊かにするサウナハットのブランド。</p>
+<a class="btn btn--corp-line" href="/saunacrown/">Sauna Crown を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
 </section>
-
 <!-- ================= あそび ================= -->
-<section class="zone zone--asobi" id="games" aria-labelledby="games-h">
-  <div class="wrap">
-    <p class="zone-tag"><i></i><b>あそび</b><span>aliba games</span></p>
-    <div class="sec-head">
-      <h2 id="games-h">指先ひとつで、ちょっと夢中に。</h2>
-      <p class="lead">スマホでさっと遊べて、つい夢中になるゲームを、ジャンルを問わずつくっています。企画から制作、公開後の運営まで、すべて自社で行っています。</p>
-    </div>
-  </div>
-
-  <article class="band band--l">
-    <div class="band-photo games-card">
-        <span class="px c-hill"></span>
-        <span class="px c-cloud1"><svg><use href="#px-cloud"/></svg></span>
-        <span class="px c-cloud2"><svg><use href="#px-cloud"/></svg></span>
-        <span class="px c-star1"><svg><use href="#px-star"/></svg></span>
-        <span class="px c-star2"><svg><use href="#px-star"/></svg></span>
-        <span class="px c-heart"><svg><use href="#px-heart"/></svg></span>
-        <span class="px c-plus1"><svg><use href="#px-plus"/></svg></span>
-        <span class="px c-plus2"><svg><use href="#px-plus"/></svg></span>
-        <span class="px c-sq1"></span><span class="px c-sq2"></span>
-        <img class="logo-full" src="/images/games/chara.png" alt="aliba games のキャラクター" width="522" height="556" loading="lazy">
-    </div>
-    <div class="band-text">
-      <img class="band-logo ag" src="/images/games/logotype.png" alt="" width="661" height="119">
-      <h3>aliba games</h3>
-      <p>合同会社alibaのゲームブランド。公開中のタイトルや新作の情報は、aliba games のページでご覧いただけます。</p>
-      <a class="btn btn--z-line" href="/games/">aliba games を見る<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </article>
-
-  <div class="wrap">
-    <div class="games-sns">
-      <h3>新作や遊び方の動画は、SNSで。</h3>
-      <p>開発のようすや、ちょっとした遊び方の動画を届けています。</p>
-      <div class="acct-grid">
-      <a class="acct-big" href="https://www.instagram.com/alibagames/" target="_blank" rel="noopener">
-        <span class="sns-ic sns-ic--ig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="#fff" stroke="none"/></svg></span>
-        <span class="tx"><span class="nm">Instagram</span><span class="hd">@alibagames</span></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-        <span class="sr-only">（新しいタブで開きます）</span>
-      </a>
-      <a class="acct-big" href="https://x.com/gamesaliba" target="_blank" rel="noopener">
-        <span class="sns-ic sns-ic--x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
-        <span class="tx"><span class="nm">X</span><span class="hd">@gamesaliba</span></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-        <span class="sr-only">（新しいタブで開きます）</span>
-      </a>
-      <a class="acct-big" href="https://www.youtube.com/@gamesaliba" target="_blank" rel="noopener">
-        <span class="sns-ic sns-ic--yt"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg></span>
-        <span class="tx"><span class="nm">YouTube</span><span class="hd">@gamesaliba</span></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-        <span class="sr-only">（新しいタブで開きます）</span>
-      </a>
-      <a class="acct-big" href="https://www.tiktok.com/@gamesaliba.online" target="_blank" rel="noopener">
-        <span class="sns-ic sns-ic--tt"><svg viewBox="-1 -1 26 26" aria-hidden="true"><path fill="#25F4EE" transform="translate(-0.9 -0.9)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(0.9 0.9)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span>
-        <span class="tx"><span class="nm">TikTok</span><span class="hd">@gamesaliba.online</span></span>
-        <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
-        <span class="sr-only">（新しいタブで開きます）</span>
-      </a>
-      </div>
-    </div>
-  </div>
+<section aria-labelledby="games-h" class="zone zone--asobi" id="games">
+<canvas aria-hidden="true" class="game-particles"></canvas>
+<div class="wrap">
+<p class="zone-tag"><i></i><b>あそび</b><span>aliba games</span></p>
+<div class="sec-head">
+<h2 id="games-h">指先ひとつで、ちょっと夢中に。</h2>
+<p class="lead">スマホでさっと遊べて、つい夢中になるゲームを、ジャンルを問わずつくっています。企画から制作、公開後の運営まで、すべて自社で行っています。</p>
+</div>
+</div>
+<article class="band band--l">
+<div class="band-photo games-card">
+<span class="px c-hill"></span>
+<span class="px c-cloud1"><svg><use href="#px-cloud"></use></svg></span>
+<span class="px c-cloud2"><svg><use href="#px-cloud"></use></svg></span>
+<span class="px c-star1"><svg><use href="#px-star"></use></svg></span>
+<span class="px c-star2"><svg><use href="#px-star"></use></svg></span>
+<span class="px c-heart"><svg><use href="#px-heart"></use></svg></span>
+<span class="px c-plus1"><svg><use href="#px-plus"></use></svg></span>
+<span class="px c-plus2"><svg><use href="#px-plus"></use></svg></span>
+<span class="px c-sq1"></span><span class="px c-sq2"></span>
+<img alt="aliba games のキャラクター" class="logo-full" height="556" loading="lazy" src="/assets/aliba-20261223/v3_base/images/games/chara.png" width="522"/>
+</div>
+<div class="band-text">
+<img alt="" class="band-logo ag" height="119" src="/assets/aliba-20261223/v3_base/images/games/logotype.png" width="661"/>
+<h3>aliba games</h3>
+<p>合同会社alibaのゲームブランド。公開中のタイトルや新作の情報は、aliba games のページでご覧いただけます。</p>
+<a class="btn btn--z-line" href="/games/">aliba games を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</article>
+<div class="wrap">
+<div class="games-sns">
+<h3>新作や遊び方の動画は、SNSで。</h3>
+<p>開発のようすや、ちょっとした遊び方の動画を届けています。</p>
+<div class="acct-grid">
+<a class="acct-big" href="https://www.instagram.com/alibagames/" rel="noopener" target="_blank">
+<span class="sns-ic sns-ic--ig"><svg aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" viewbox="0 0 24 24"><rect height="19" rx="5.5" width="19" x="2.5" y="2.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.6" cy="6.4" fill="#fff" r="1.2" stroke="none"></circle></svg></span>
+<span class="tx"><span class="nm">Instagram</span><span class="hd">@alibagames</span></span>
+<svg aria-hidden="true" class="go" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+<span class="sr-only">（新しいタブで開きます）</span>
+</a>
+<a class="acct-big" href="https://x.com/gamesaliba" rel="noopener" target="_blank">
+<span class="sns-ic sns-ic--x"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#fff"></path></svg></span>
+<span class="tx"><span class="nm">X</span><span class="hd">@gamesaliba</span></span>
+<svg aria-hidden="true" class="go" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+<span class="sr-only">（新しいタブで開きます）</span>
+</a>
+<a class="acct-big" href="https://www.youtube.com/@gamesaliba" rel="noopener" target="_blank">
+<span class="sns-ic sns-ic--yt"><svg aria-hidden="true" viewbox="0 0 28 20"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"></path><path d="M11.2 14.3 18.5 10l-7.3-4.3z" fill="#fff"></path></svg></span>
+<span class="tx"><span class="nm">YouTube</span><span class="hd">@gamesaliba</span></span>
+<svg aria-hidden="true" class="go" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+<span class="sr-only">（新しいタブで開きます）</span>
+</a>
+<a class="acct-big" href="https://www.tiktok.com/@gamesaliba.online" rel="noopener" target="_blank">
+<span class="sns-ic sns-ic--tt"><svg aria-hidden="true" viewbox="-1 -1 26 26"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.9 -0.9)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.9 0.9)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fff"></path></svg></span>
+<span class="tx"><span class="nm">TikTok</span><span class="hd">@gamesaliba.online</span></span>
+<svg aria-hidden="true" class="go" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"></path></svg>
+<span class="sr-only">（新しいタブで開きます）</span>
+</a>
+</div>
+</div>
+</div>
 </section>
-
-<!-- ================= しごと ================= -->
-<section class="zone zone--shigoto" id="works" aria-labelledby="works-h">
-  <svg class="wk-arc" viewBox="0 0 680 680" fill="none" aria-hidden="true"><circle cx="340" cy="340" r="339" stroke="#1f6b5c" stroke-opacity=".14"/><circle cx="340" cy="340" r="262" stroke="#1f6b5c" stroke-opacity=".11"/><circle cx="340" cy="340" r="186" fill="#f1f7f4"/><circle cx="101" cy="452" r="7" fill="#1f6b5c"/></svg>
-  <div class="wrap">
-    <p class="zone-tag"><i></i><b>しごと</b><span>WORKS</span></p>
-    <div class="wk-lay">
-      <div class="rv">
-        <div class="sec-head">
-          <h2 id="works-h">AIの活用支援から制作まで、まとめてお手伝い。</h2>
-          <p class="lead">AIの使い方のご相談から、仕組みやサービスづくり、Web・LP・SNS・ゲームの制作まで、まとめてお受けしています。</p>
-        </div>
-        <div class="wk-stage" aria-hidden="true">
-          <img class="is-on" src="/images/services/v9/ai_system.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%">
-          <img src="/images/services/v9/web_design.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%">
-          <img src="/images/services/v9/sns_create.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%">
-          <img src="/images/services/v9/apps_make.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%">
-        </div>
-      </div>
-      <div class="wk-list rv">
-        <a class="wk is-on" href="/services/ai/"><img class="wk-th" src="/images/services/v9/ai_system.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"><div><span class="wk-en">AI Consulting</span><h3>AI活用支援<small>（コンサル）</small></h3><p>AIを何にどう使うかのご相談から、毎日の仕事を<span style="white-space:nowrap">AIで回す</span>仕組みづくり、AIを使ったサービスづくりまで。</p></div><span class="wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-        <a class="wk" href="/services/web/"><img class="wk-th" src="/images/services/v9/web_design.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"><div><span class="wk-en">Web &amp; LP</span><h3>Web・LP制作</h3><p>サイトもLP（商品や募集の1枚ページ）も、企画・設計・デザイン・公開まで一気通貫。運用まで見据えて、早く手頃に。</p></div><span class="wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-        <a class="wk" href="/services/sns/"><img class="wk-th" src="/images/services/v9/sns_create.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"><div><span class="wk-en">Social Media</span><h3>SNS運用代行</h3><p>Instagram・X などを、企画・投稿・改善まで一貫して支援。</p></div><span class="wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-        <a class="wk" href="/services/apps/"><img class="wk-th" src="/images/services/v9/apps_make.jpg" alt="" width="1200" height="675" loading="lazy" decoding="async" style="object-position:50% 50%"><div><span class="wk-en">Game Studio</span><h3>ゲーム制作<small>（aliba games）</small></h3><p>スマホ・PC・ブラウザのゲームの企画・制作・運営。自社タイトルの開発で、遊びやすさの改善を重ねています。</p></div><span class="wk-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></span></a>
-      </div>
-    </div>
-  </div>
-  <script>(function(){var z=document.getElementById('works');if(!z)return;var r=z.querySelectorAll('.wk'),m=z.querySelectorAll('.wk-stage img');function on(i){for(var k=0;k<r.length;k++){r[k].classList.toggle('is-on',k===i);if(m[k])m[k].classList.toggle('is-on',k===i);}}for(var i=0;i<r.length;i++)(function(i){r[i].addEventListener('mouseenter',function(){on(i);});r[i].addEventListener('focus',function(){on(i);});})(i);})();</script>
+<section aria-labelledby="works-h" class="zone studio-works" id="works">
+<div class="wrap">
+<p class="zone-tag"><i></i><b>しごと</b><span>WORKS</span></p>
+<h2 id="works-h">アイデアを、動くかたちに。</h2>
+<div class="service-row">
+<a class="service-card" data-reveal="" href="/services/ai/" style="--order:0">
+<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_ai.jpg"/></div>
+<div class="service-copy">
+<div><h3>AI活用支援</h3><p>AIの導入から活用まで支援します。</p></div>
+<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
+</div>
+</a>
+<a class="service-card" data-reveal="" href="/services/web/" style="--order:1">
+<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_web.jpg"/></div>
+<div class="service-copy">
+<div><h3>Web・LP制作</h3><p>伝わるWebサイトをつくります。</p></div>
+<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
+</div>
+</a>
+</div>
+<div class="service-row">
+<a class="service-card" data-reveal="" href="/services/sns/" style="--order:0">
+<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_sns.jpg"/></div>
+<div class="service-copy">
+<div><h3>SNS運用代行</h3><p>企画から日々の発信まで。</p></div>
+<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
+</div>
+</a>
+<a class="service-card" data-reveal="" href="/services/apps/" style="--order:1">
+<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_game.jpg"/></div>
+<div class="service-copy">
+<div><h3>ゲーム制作</h3><p>遊びのアイデアを形にします。</p></div>
+<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
+</div>
+</a>
+</div>
+</div>
 </section>
+<section aria-labelledby="info-tag" class="zone studio-info" id="info">
+<div class="wrap">
+<h2 class="zone-tag" id="info-tag"><i></i><b>インフォ</b><span>INFO</span></h2>
+<div data-reveal="" id="news">
+<h3 class="news-title">NEWS</h3>
+<div class="news-list">
+<a href="/games/"><time datetime="2026-07-16">2026.07.16</time><span class="cat">NEWS</span><span class="tt">ゲーム事業「aliba games」を立ち上げました</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/news/"><time datetime="2025-09-12">2025.09.12</time><span class="cat">NEWS</span><span class="tt">aliba公式オンラインストアをリニューアルしました</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/news/"><time datetime="2025-07-25">2025.07.25</time><span class="cat">NEWS</span><span class="tt">Sauna Crownの新作サウナハットを発売しました</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/news/"><time datetime="2025-06-18">2025.06.18</time><span class="cat media">MEDIA</span><span class="tt">Sauna Crownが雑誌「SAUNABROS」に掲載されました</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/news/"><time datetime="2025-03-22">2025.03.22</time><span class="cat">NEWS</span><span class="tt">Relax Healのケアアイテムが全国のサロンで採用されました</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="/news/"><time datetime="2025-03-15">2025.03.15</time><span class="cat media">MEDIA</span><span class="tt">alibaのアクセサリーが雑誌「BEGIN」に掲載されました</span><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></svg></a>
+</div>
+<a class="info-link news-link" href="/news/">新着情報の一覧へ <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></a>
+</div>
+<div class="about-row" id="recruit">
+<img alt="会議室で作業するメンバー" class="recruit-art" data-reveal="" decoding="async" height="825" loading="lazy" src="/assets/aliba-20261223/v3_base/images/home/recruit-team.jpg" width="1100"/>
+<div class="recruit-copy" data-reveal="">
+<h3>採用</h3>
+<p class="about-lead">つくるのが好きな人と、働きたい。</p>
+<a class="info-link" href="/contact/">お問い合わせから応募する <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></a>
+</div>
+<div class="company-copy" data-reveal="" id="company">
+<h3>会社情報</h3>
+<p class="about-lead">合同会社aliba</p>
+<address>〒600-8223<br/>京都府京都市下京区七条通油小路東入<wbr/><span class="nw">大黒町227番地</span><br/>第２キョートビル402<br/>TEL <a href="tel:05031713449">050-3171-3449</a></address>
 
-<!-- ================= インフォ ================= -->
-<section class="zone zone--info" id="info" aria-labelledby="info-tag">
-  <div class="wrap">
-    <p class="zone-tag" id="info-tag"><i></i><b>インフォ</b><span>INFORMATION</span></p>
-
-    <div class="sub-block" id="news">
-      <div class="sec-head"><h2>新着情報</h2></div>
-      <div class="news-list">
-      <a href="/games/"><time datetime="2026-07-16">2026.07.16</time><span class="cat">NEWS</span><span class="tt">ゲーム事業「aliba games」を立ち上げました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="/news/"><time datetime="2025-09-12">2025.09.12</time><span class="cat">NEWS</span><span class="tt">aliba公式オンラインストアをリニューアルしました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="/news/"><time datetime="2025-07-25">2025.07.25</time><span class="cat">NEWS</span><span class="tt">Sauna Crownの新作サウナハットを発売しました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="/news/"><time datetime="2025-06-18">2025.06.18</time><span class="cat media">MEDIA</span><span class="tt">Sauna Crownが雑誌「SAUNABROS」に掲載されました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="/news/"><time datetime="2025-03-22">2025.03.22</time><span class="cat">NEWS</span><span class="tt">Relax Healのケアアイテムが全国のサロンで採用されました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <a href="/news/"><time datetime="2025-03-15">2025.03.15</time><span class="cat media">MEDIA</span><span class="tt">alibaのアクセサリーが雑誌「BEGIN」に掲載されました</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      </div>
-      <div class="news-foot"><a class="btn btn--z-line" href="/news/">一覧を見る</a></div>
-    </div>
-
-    <div class="sub-block recruit-grid" id="recruit">
-      <img src="/images/home/recruit-team.jpg" alt="会議室で作業するメンバー" width="1100" height="825" loading="lazy">
-      <div>
-        <div class="sec-head"><h2>つくるのが好きな人と、働きたい。</h2></div>
-        <p class="lead">ブランドづくり、ゲーム開発、AI活用支援と制作事業。職種や経験を問わず、一緒に価値を育てていける方を歓迎します。</p>
-        <a class="btn btn--z" href="/contact/">お問い合わせから応募する<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      </div>
-    </div>
-
-    <div class="sub-block" id="company">
-      <div class="sec-head"><h2>会社情報</h2></div>
-      <div class="company-grid">
-        <dl class="info">
-          <div><dt>会社名</dt><dd>合同会社aliba</dd></div>
-          <div><dt>所在地</dt><dd>〒600-8223<br>京都府京都市下京区七条通油小路東入大黒町227番地<span class="nw">第２キョートビル402</span></dd></div>
-          <div><dt>電話</dt><dd>TEL 050-3171-3449</dd></div>
-        </dl>
-        <div class="contact-box" id="contact">
-          <h3>ご相談・お問い合わせ</h3>
-          <p>ブランド、ゲーム、AI活用支援・制作事業に関するご相談は、こちらからお気軽にどうぞ。</p>
-          <a class="btn btn--z" href="/contact/">お問い合わせフォームへ<svg class="arw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-      </div>
-    </div>
-  </div>
+</div>
+</div>
+</div>
+<div class="studio-contact" id="contact">
+<div aria-hidden="true" class="contact-ribbon"></div>
+<div class="wrap">
+<h3>ご相談・お問い合わせ</h3>
+<a class="contact-button" href="/contact/">お問い合わせフォームへ <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></a>
+</div>
+</div>
 </section>
 </main>
-
 <footer class="sf">
-  <div class="sf-wrap">
-    <div class="sf-top">
-      <div>
-        <p class="sf-name">合同会社aliba</p>
-        <p class="sf-addr">〒600-8223 京都府京都市下京区七条通油小路東入大黒町227番地<span class="nw">第２キョートビル402</span><br>TEL 050-3171-3449</p>
-        <div class="sf-sns">
-          <a href="https://www.instagram.com/alibagames/" target="_blank" rel="noopener" aria-label="aliba games の Instagram（新しいタブで開きます）"><span class="sns-ic sns-ic--ig"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.4"/><circle cx="17.6" cy="6.4" r="1.2" fill="#fff" stroke="none"/></svg></span></a>
-          <a href="https://x.com/gamesaliba" target="_blank" rel="noopener" aria-label="aliba games の X（新しいタブで開きます）"><span class="sns-ic sns-ic--x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span></a>
-          <a href="https://www.youtube.com/@gamesaliba" target="_blank" rel="noopener" aria-label="aliba games の YouTube（新しいタブで開きます）"><span class="sns-ic sns-ic--yt"><svg viewBox="0 0 28 20" aria-hidden="true"><path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z"/><path fill="#fff" d="M11.2 14.3 18.5 10l-7.3-4.3z"/></svg></span></a>
-          <a href="https://www.tiktok.com/@gamesaliba.online" target="_blank" rel="noopener" aria-label="aliba games の TikTok（新しいタブで開きます）"><span class="sns-ic sns-ic--tt"><svg viewBox="-1 -1 26 26" aria-hidden="true"><path fill="#25F4EE" transform="translate(-0.9 -0.9)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(0.9 0.9)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#fff" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></span></a>
-        </div>
-      </div>
-      <div>
-        <p class="sf-h">SITEMAP</p>
-        <ul class="sf-list">
-          <li><a href="/#company">会社について</a></li>
-          <li><a href="/#brands">ブランド</a></li>
-          <li><a href="/games/">aliba games</a></li>
-          <li><a href="/#works">AI・制作</a></li>
-          <li><a href="/news/">NEWS</a></li>
-          <li><a href="/#recruit">採用</a></li>
-          <li><a href="/contact/">お問い合わせ</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="sf-h">POLICY</p>
-        <ul class="sf-list">
-          <li><a href="/policies/privacy/">プライバシーポリシー</a></li>
-          <li><a href="/policies/personal-info/">個人情報の取り扱いについて</a></li>
-          <li><a href="/policies/antisocial/">反社会的勢力に対する基本方針</a></li>
-          <li><a href="/policies/apps/">アプリのプライバシーポリシー</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="sf-bottom">
-      <p>AppleおよびAppleのロゴは、米国その他の国で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。</p>
-      <p>Google Play および Google Play ロゴは Google LLC の商標です。</p>
-      <p>© 2026 合同会社aliba</p>
-    </div>
-  </div>
+<div class="sf-wrap">
+<div class="sf-top">
+<div>
+<p class="sf-name">合同会社aliba</p>
+<p class="sf-addr">〒600-8223 京都府京都市下京区七条通油小路東入大黒町227番地<span class="nw">第２キョートビル402</span><br/>TEL 050-3171-3449</p>
+<div class="sf-sns">
+<a aria-label="aliba games の Instagram（新しいタブで開きます）" href="https://www.instagram.com/alibagames/" rel="noopener" target="_blank"><span class="sns-ic sns-ic--ig"><svg aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" viewbox="0 0 24 24"><rect height="19" rx="5.5" width="19" x="2.5" y="2.5"></rect><circle cx="12" cy="12" r="4.4"></circle><circle cx="17.6" cy="6.4" fill="#fff" r="1.2" stroke="none"></circle></svg></span></a>
+<a aria-label="aliba games の X（新しいタブで開きます）" href="https://x.com/gamesaliba" rel="noopener" target="_blank"><span class="sns-ic sns-ic--x"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#fff"></path></svg></span></a>
+<a aria-label="aliba games の YouTube（新しいタブで開きます）" href="https://www.youtube.com/@gamesaliba" rel="noopener" target="_blank"><span class="sns-ic sns-ic--yt"><svg aria-hidden="true" viewbox="0 0 28 20"><path d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9z" fill="#FF0000"></path><path d="M11.2 14.3 18.5 10l-7.3-4.3z" fill="#fff"></path></svg></span></a>
+<a aria-label="aliba games の TikTok（新しいタブで開きます）" href="https://www.tiktok.com/@gamesaliba.online" rel="noopener" target="_blank"><span class="sns-ic sns-ic--tt"><svg aria-hidden="true" viewbox="-1 -1 26 26"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#25F4EE" transform="translate(-0.9 -0.9)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#FE2C55" transform="translate(0.9 0.9)"></path><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z" fill="#fff"></path></svg></span></a>
+</div>
+</div>
+<div>
+<p class="sf-h">SITEMAP</p>
+<ul class="sf-list">
+<li><a href="#company">会社について</a></li>
+<li><a href="#brands">ブランド</a></li>
+<li><a href="#games">aliba games</a></li>
+<li><a href="#works">AI・制作</a></li>
+<li><a href="#news">NEWS</a></li>
+<li><a href="#recruit">採用</a></li>
+<li><a href="/contact/">お問い合わせ</a></li>
+</ul>
+</div>
+<div>
+<p class="sf-h">POLICY</p>
+<ul class="sf-list">
+<li><a href="/policies/privacy/">プライバシーポリシー</a></li>
+<li><a href="/policies/personal-info/">個人情報の取り扱いについて</a></li>
+<li><a href="/policies/antisocial/">反社会的勢力に対する基本方針</a></li>
+<li><a href="/policies/apps/">アプリのプライバシーポリシー</a></li>
+</ul>
+</div>
+</div>
+<div class="sf-bottom">
+<p>AppleおよびAppleのロゴは、米国その他の国で登録されたApple Inc.の商標です。App StoreはApple Inc.のサービスマークです。</p>
+<p>Google Play および Google Play ロゴは Google LLC の商標です。</p>
+<p>© 2026 合同会社aliba</p>
+</div>
+</div>
 </footer>
+<script defer="" src="/assets/aliba-20261223/v3_base/js/site.js"></script>
 
-<script src="/js/site.js?v=20261104"></script>
-<script>
-(() => {
-
-  /* ---- 切り替えの帯: 今いる区分に下線 ---- */
-  const tabs = [...document.querySelectorAll('.switch .tab')];
-  const secs = tabs.map(t => document.getElementById(t.dataset.tab));
-  const bar = document.querySelector('.switch');
-  const mark = () => {
-    const y = bar.getBoundingClientRect().bottom + 2;
-    let active = null;
-    secs.forEach((s, i) => {
-      const r = s.getBoundingClientRect();
-      if (r.top <= y && r.bottom > y) active = i;
-    });
-    tabs.forEach((t, i) => {
-      t.classList.toggle('is-active', i === active);
-      if (i === active) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current');
-    });
-  };
-  window.addEventListener('scroll', mark, { passive: true });
-  window.addEventListener('resize', mark);
-  mark();
-})();
-</script>
-<script src="/js/work.js?v=20261129k" defer></script></body>
+<script src="/assets/aliba-20261223/v3-shared.mjs?v=23" type="module"></script>
+</body>
 </html>
