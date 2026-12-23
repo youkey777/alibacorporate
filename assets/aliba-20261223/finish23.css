@@ -1,5 +1,5 @@
 /* 相談は一つのボタンで。作品の入口は各作品のそばに置く。 */
-.games-home {display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;color:#074d3c;text-decoration:underline;text-underline-offset:5px;font-weight:600}
+.games-home {display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;color:#14181f;text-decoration:underline;text-underline-offset:5px;font-weight:600}
 .games-home svg {width:20px;height:20px}
 .opus main p {font-weight:500}
 .opus main .oh-field {max-width:1440px;margin-inline:auto}

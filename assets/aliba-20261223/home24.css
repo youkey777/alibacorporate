@@ -3,15 +3,19 @@
 @font-face { font-family:"Zen Kaku H"; font-weight:400 900; font-display:swap; src:url("./home-zen-500.woff2") format("woff2"); }
 
 .home {
-  --pine:#0b4a3a;
-  --ink-g:#0c3a2f;
-  --text:#35524a;
-  --leaf:#1c7f62;
+  --pine:#14181f;   /* 押せる所・印 */
+  --ink-g:#14181f;  /* 見出し */
+  --text:#4c535e;   /* 本文 */
+  --leaf:#3b4451;   /* 重ねたとき */
   --round:36px;
   --ease:cubic-bezier(.22, .8, .24, 1);
 }
 .home main { color:var(--text); font-family:"Zen Kaku H", "Noto Sans JP", system-ui, sans-serif; font-weight:500; letter-spacing:.03em; }
-.home .switch { font-family:var(--f-base); letter-spacing:normal; }
+.home .switch { --ink:#14181f; font-family:var(--f-base); letter-spacing:normal; }
+.home .switch .tab:not([data-tab="games"]) { --tz:var(--pine); }
+.home .switch .btn--corp { background:var(--pine); }
+.home .switch .btn--corp:hover { background:var(--leaf); }
+.home :is(.zone--kurashi, .studio-works, .studio-info) { --z:var(--pine); --z-line:var(--pine); --ink:var(--ink-g); }
 .home main :is(h1, h2, h3) { color:var(--ink-g); font-weight:500; letter-spacing:.04em; font-feature-settings:"palt"; }
 .home .kv-h { letter-spacing:.03em; }
 .home .kv-sub { color:var(--ink-g); letter-spacing:.02em; }
@@ -110,7 +114,14 @@
 .mini-print { width:58px; height:80px; margin-top:4px; }
 
 /* ---------- インフォ ---------- */
-.home .studio-info { --z-bg:#f2f8f5; border-top:0; }
+.home .studio-info { --z-bg:#f3f4f6; border-top:0; }
+.home .studio-info .news-list { --news-line:#d9dde3; }
+.home .studio-info .news-list .cat { background:#e3e6eb; color:var(--ink-g); }
+.home .studio-info .news-list svg { color:var(--ink-g); }
+.home .info-link { color:var(--ink-g); }
+.home .info-link:hover { color:var(--leaf); }
+.home .company-copy { border-color:#c3c9d2; }
+.home .studio-contact h3 { color:var(--ink-g); }
 .home .studio-info .news-title { color:var(--ink-g); font-family:inherit; font-weight:500; }
 .home .studio-info .news-list a:hover { background:#fff; }
 .home .recruit-art { border-radius:var(--round); }
@@ -168,3 +179,8 @@
   .work-web .work-art { right:12px; width:40cqw; top:26px; }
   .samples { gap:6px; padding-left:16px; }
 }
+
+/* 制作見本の帯の小さな絵 */
+[id^="mini-"] [stroke="#0b4a3a"] { stroke:#14181f; }
+[id^="mini-"] [fill="#0b4a3a"] { fill:#14181f; }
+#mini-print [fill="#c7dcc8"] { fill:#dbe7f1; }

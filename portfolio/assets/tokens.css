@@ -6,6 +6,8 @@ body.pf{
   --c-ink:#14181f; --c-text:#4c535e; --c-line:#e2e5e9;              /* 見出し・本文・細い線 */
   --c-key:#14181f; --c-key-on:#3b4451; --c-key-ink:#fff;            /* 押せる所・いまいる所 */
   --c-dot:#8d95a1; --c-edge:#14181f17; --c-shade:#14181f47;         /* 切り替えの点・絵のふち・紙の影 */
+  --c-ad:#ffc794; --c-ad-soft:#fff2e6; --c-ad-mark:#e8772e;          /* 動画のタブ: 商品・イベント（選択中・未選択・印） */
+  --c-med:#a3dcf8; --c-med-soft:#eaf6fd; --c-med-mark:#1c8fcc;      /* 動画のタブ: 医療 */
   --c-view:#0d1015; --c-view-ink:#fff;                              /* 動画と絵を大きく見る画面 */
   /* 書体と字の大きさ */
   --f:'Zen Kaku O','Noto Sans JP',system-ui,sans-serif; --w:500; --ls:.03em; --lh:1.9;

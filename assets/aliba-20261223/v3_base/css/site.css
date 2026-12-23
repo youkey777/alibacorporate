@@ -31,6 +31,7 @@
    ヘッダー
    ========================================================= */
 .sh{
+  --ink:#14181f; --sub:#4c535e; --corp:#14181f; --corp-dark:#3b4451;
   position:sticky; top:0; z-index:900; height:var(--hdr);
   background:var(--paper); border-bottom:1px solid var(--line);
   font-family:var(--f-base); color:var(--ink); line-height:1.5;

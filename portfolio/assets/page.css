@@ -5,7 +5,7 @@ body.pf{ margin:0; background:var(--c-bg); overflow-x:clip; }
 :where(.pf main,.kinds,.vw) :where(h1,h2,p,ul){ margin:0; padding:0; list-style:none; font-size:inherit; }
 :where(.pf main,.kinds) :where(a){ color:inherit; text-decoration:none; }
 :where(.pf main,.kinds) :where(img,video){ display:block; width:100%; height:auto; }
-:where(.pf main,.vw) :where(button){ font:inherit; letter-spacing:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+:where(.pf main,.kinds,.vw) :where(button){ font:inherit; letter-spacing:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
 .pf main [hidden]{ display:none !important; }
 .pf :is(main,.kinds) :focus-visible{ outline:2px solid var(--c-key); outline-offset:4px; border-radius:4px; }
 .wrap{ width:min(100% - var(--side) * 2,var(--max)); margin-inline:auto !important; }
@@ -70,8 +70,21 @@ a:hover .ply{ scale:1.1; }
 /* 種類のページの頭 */
 .kh{ padding:var(--top) 0 clamp(24px,2.8vw,40px); }
 .kh > p:first-child a{ display:inline-block; padding:4px 0; font-size:var(--s-small); line-height:1.6; text-decoration:underline; text-underline-offset:.4em; text-decoration-thickness:1px; text-decoration-color:var(--c-dot); } .kh > p:first-child a:hover{ color:var(--c-ink); text-decoration-color:currentColor; }
-.tabs{ display:flex; gap:32px; margin-top:16px; border-bottom:var(--line); }
-.tabs button{ position:relative; min-height:48px; font-size:var(--s-menu); line-height:1.4; transition:color .3s; } .tabs button:hover,.tabs [aria-selected=true]{ color:var(--c-ink); }
+
+/* 動画のタブ2つ。共通メニューのすぐ下にくっつけて、下へ送っても両方いつも見せる。読み上げも画面と同じくタブを先にする */
+.tabs{ --tab-h:44px; display:flex; justify-content:center; gap:8px; padding:6px 12px; background:var(--c-bg); border-top:var(--line); }
+.tabs button{ --on:var(--c-ad); --off:var(--c-ad-soft); --mark:var(--c-ad-mark); position:relative; flex:0 1 280px; min-width:0; min-height:var(--tab-h); display:flex; align-items:center; justify-content:center; gap:10px; overflow:hidden; border-radius:var(--r-btn); background:var(--off); color:var(--c-ink); font-size:var(--s-menu); line-height:1.4; transition:background .3s; }
+.tabs #t-med{ --on:var(--c-med); --off:var(--c-med-soft); --mark:var(--c-med-mark); }
+.tabs button::before{ content:''; width:9px; height:9px; flex:none; border-radius:50%; background:var(--mark); }
+.tabs button::after{ bottom:0; height:3px; background:var(--mark); }
+.tabs button:hover{ background:color-mix(in srgb,var(--on) 45%,var(--off)); } .tabs [aria-selected=true],.tabs [aria-selected=true]:hover{ background:var(--on); }
+.pf .tabs :focus-visible{ outline-offset:-4px; }
+.kinds:has(.tabs) + main{ --menu:calc(var(--nav-pic) + 25px); }
+[role=tabpanel],[role=tabpanel] .wall li{ scroll-margin-top:calc(var(--hdr) + var(--menu) + 80px); } [role=tabpanel] .wall a{ scroll-margin-top:calc(var(--hdr) + var(--menu) + 80px); }
+@media (max-width:599px){   /* スマホ: 送ったら、共通メニューの丸い絵だけを上の帯の下へ隠して、場所を取らない */
+  .tabs{ --tab-h:40px; } .tabs button{ flex:1 1 0; }
+  .kinds:has(.tabs){ top:calc(var(--hdr) - 42px); } .kinds:has(.tabs) + main{ --menu:33px; }
+}
 
 /* ホームページ・LP。絵と名前だけ。スマホも PC も、同じ大きさの2列。5つ目の右は余白 */
 .cards{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--row) var(--gap); }

@@ -3,7 +3,7 @@
 .sn-ic { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; overflow:visible; }
 
 /* ---------- 投稿の1枚 ---------- */
-.post { container-type:inline-size; position:relative; width:var(--pw, 280px); border-radius:calc(var(--pw, 280px) * .07); background:#fff; color:#173a31; box-shadow:0 1px 2px #4d14241a, 0 22px 44px -18px #6b1c3566; }
+.post { container-type:inline-size; position:relative; width:var(--pw, 280px); border-radius:calc(var(--pw, 280px) * .07); background:#fff; color:#14181f; box-shadow:0 1px 2px #4d14241a, 0 22px 44px -18px #6b1c3566; }
 .post-top { display:flex; align-items:center; gap:3cqw; height:16cqw; padding:0 4.5cqw; font-size:max(9px, 4.7cqw); font-weight:500; line-height:1; letter-spacing:.02em; white-space:nowrap; }
 .post-top em { width:1.2cqw; height:1.2cqw; margin-left:auto; margin-right:3.4cqw; border-radius:50%; background:currentColor; box-shadow:-2.6cqw 0, 2.6cqw 0; }
 .face { flex:none; width:9.5cqw; aspect-ratio:1; border-radius:50%; background:#fff center / cover; box-shadow:0 0 0 .8cqw #fff, 0 0 0 1.5cqw #f0657f; }
@@ -55,9 +55,9 @@
 .pic img { position:absolute; max-width:none; width:calc(var(--z) * 100%); height:calc(var(--z) * 100%); left:clamp((1 - var(--z)) * 100%, (.5 - var(--x) * var(--z)) * 100%, 0%); top:clamp((1 - var(--z)) * 100%, (.5 - var(--y) * var(--z)) * 100%, 0%); }
 .pic-say1 { background:#ffd84d; }
 .pic-say2 { background:#1f5f86; }
-.opus main .pic b { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font-size:14cqw; font-weight:500; line-height:1.55; letter-spacing:.02em; color:#173a31; white-space:nowrap; }
+.opus main .pic b { position:absolute; inset:0; display:grid; place-content:center; text-align:center; font-size:14cqw; font-weight:500; line-height:1.55; letter-spacing:.02em; color:#14181f; white-space:nowrap; }
 .opus main .pic-say2 b { color:#fff; font-size:18cqw; }
-.pic-play { position:absolute; left:50%; top:50%; width:38%; translate:-50% -50%; padding:7%; box-sizing:border-box; border-radius:50%; background:#fff; fill:#173a31; }
+.pic-play { position:absolute; left:50%; top:50%; width:38%; translate:-50% -50%; padding:7%; box-sizing:border-box; border-radius:50%; background:#fff; fill:#14181f; }
 
 /* ---------- 支えの3つ: 予定・撮る・見直す ---------- */
 .trio { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:clamp(24px, 3.4vw, 48px); }
@@ -123,7 +123,7 @@
 .day[aria-pressed=false] small { opacity:.72; }
 .week-say { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 18px; margin-top:30px; }
 .week-say b { color:var(--ink-g); font-size:26px; font-weight:500; line-height:1.5; }
-.profile { padding:9px; border-radius:42px; background:#173a31; box-shadow:0 40px 60px -34px #6b1c3599; }
+.profile { padding:9px; border-radius:42px; background:#14181f; box-shadow:0 40px 60px -34px #6b1c3599; }
 .profile-in { overflow:hidden; border-radius:34px; background:#fff; }
 .profile-top { container-type:inline-size; display:flex; align-items:center; gap:16px; padding:34px 20px 22px; }
 .profile-top .face { width:58px; box-shadow:0 0 0 3px #fff, 0 0 0 5px #f0657f; }

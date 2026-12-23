@@ -41,8 +41,17 @@
   /* 動画のページの切り替え2つ。#名前 で開いたら、その動画のある方を出す */
   var tabs = $('[role=tab]');
   if (tabs.length) {
+    // キーボード操作で、固定メニューの下に隠れたリンクを画面に戻す。
+    var menu = document.querySelector('.kinds');
+    document.querySelector('main').addEventListener('focusin', function (e) {
+      if (!e.target.matches(':focus-visible')) return;
+      var gap = e.target.getBoundingClientRect().top - menu.getBoundingClientRect().bottom;
+      if (gap < 8) window.scrollBy({top:gap - 12,behavior:'instant'});
+    });
     var pick = function (t) { tabs.forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; document.getElementById(b.getAttribute('aria-controls')).hidden = !on; }); };
-    tabs.forEach(function (b, i) { b.addEventListener('click', function () { pick(b); }); b.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { var t = tabs[(i + 1) % tabs.length]; pick(t); t.focus(); } }); });
+    // 下の方で切り替えたら、もう片方の動画の先頭から見せる
+    var turn = function (b) { pick(b); var e = document.getElementById(b.getAttribute('aria-controls')); if (e.getBoundingClientRect().top < b.getBoundingClientRect().bottom) e.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    tabs.forEach(function (b, i) { b.addEventListener('click', function () { turn(b); }); b.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); var t = tabs[(i + 1) % tabs.length]; turn(t); t.focus({ preventScroll: true }); } }); });
     var jump = function () { var e = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1))), p = e && e.closest('[role=tabpanel]'); pick(p ? document.getElementById(p.getAttribute('aria-labelledby')) : tabs[0]); if (p) e.scrollIntoView({ block: 'start', behavior: 'instant' }); };
     jump(); addEventListener('hashchange', jump);
   }

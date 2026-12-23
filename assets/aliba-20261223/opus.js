@@ -65,7 +65,7 @@ if (flight) {
 const stage = $('.desk-stage');
 if (stage) {
   const NS = 'http://www.w3.org/2000/svg', N = 12;
-  const C = { w: '#ffffff', c: '#fdf3dc', d: '#0b4a3a', g: '#1c7f62', m: '#7cc0a8', p: '#d5eadd', b: '#24408f', s: '#bcd8f1', o: '#f7a877', y: '#f5cf55' };
+  const C = { w: '#ffffff', c: '#fdf3dc', d: '#24408f', g: '#3a7fae', m: '#a9cbb0', p: '#dbe9dc', b: '#24408f', s: '#bcd8f1', o: '#f7a877', y: '#f5cf55' };
   const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
   /* 片づいた形: x, y, 幅, 高さ, 角の丸み, 色, 傾き */
   const rows = (n, f) => Array.from({ length: n }, (_, i) => f(i));
@@ -77,7 +77,7 @@ if (stage) {
     [[320, 220, 480, 408, 26, 'w'], [206, 150, 196, 212, 20, 's'], [206, 122, 74, 74, 37, 'o'], [430, 66, 200, 28, 14, 'd'], ...rows(5, i => [i === 4 ? 392 : 430, 112 + i * 30, i === 4 ? 124 : 200, 12, 6, 'm']), [320, 296, 420, 12, 6, 'p'], [320, 322, 420, 12, 6, 'p'], [320, 376, 420, 52, 26, 'g']],
     rows(12, i => { const c = i / 4 | 0, x = 112 + c * 208, k = i % 4, big = c === 1 ? 1 : .9; return k === 0 ? [x, 220, 188 * big, 356 * big, 24, ['s', 'o', 'p'][c]] : k === 1 ? [x + [30, 0, -34][c], [140, 172, 200][c], [70, 108, 58][c], [70, 108, 58][c], 54, ['y', 'c', 'o'][c]] : k === 2 ? [x + [-20, 0, 14][c], [272, 282, 266][c], [104, 128, 112][c], [70, 58, 84][c], [35, 29, 14][c], ['g', 'b', 'm'][c]] : [x, 220 + 142 * big, 120 * big, 16, 8, c === 1 ? 'w' : 'w']; })
   ];
-  const tick = (x, y, c = '#0b4a3a') => `<path d="M${x - 8},${y}l6,7 11,-13" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const tick = (x, y, c = '#14181f') => `<path d="M${x - 8},${y}l6,7 11,-13" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
   const ln = (x, y, w, c, o = 1, t = 7) => `<path d="M${x},${y}h${w}" stroke="${c}" stroke-width="${t}" stroke-linecap="round" opacity="${o}"/>`;
   const deco = [
     [186, 330, 462].map((x, i) => ln(x - 38, 92, [70, 56, 44][i], C.g, .7)).join('') + tick(548, 52),
@@ -92,7 +92,7 @@ if (stage) {
     const col = i % 4, row = i / 4 | 0;
     return [92 + col * 152 + (rnd(c, i) - .5) * 96, 86 + row * 132 + (rnd(i, c + 3) - .5) * 80, 84 + rnd(i, c) * 26, 106 + rnd(c + 1, i) * 24, 8, ['w', 'c', 'w', 's'][(i + c) % 4], (rnd(i + 5, c) - .5) * 92];
   });
-  stage.innerHTML = rows(N, i => `<g><rect stroke="#0b4a3a" stroke-opacity=".13"/><path stroke="#9ab8ab" stroke-width="5" stroke-linecap="round"/></g>`).join('') + '<g class="deco"></g>';
+  stage.innerHTML = rows(N, i => `<g><rect stroke="#14181f" stroke-opacity=".13"/><path stroke="#a4b1c4" stroke-width="5" stroke-linecap="round"/></g>`).join('') + '<g class="deco"></g>';
   const gs = $$('g', stage).slice(0, N), rect = gs.map(g => g.firstChild), mark = gs.map(g => g.lastChild), top = $('.deco', stage);
   const norm = a => a.map(p => ({ v: [p[0], p[1], p[2], p[3], p[4], p[6] || 0], f: hex(C[p[5]]) }));
   let from = norm(messy(0)), to = norm(tidy[0]), cur = [], p = 1, stop = () => {};
@@ -335,6 +335,8 @@ if (week) {
 const shelf = $('.shelf');
 if (shelf) {
   const phones = $$('.phone', shelf), n = phones.length;
+  /* 選んだゲームごとの、うしろの地の色 */
+  const TINT = ['#e9e6f8', '#f6e6d8', '#dcebf8', '#fbe6da', '#fdebd0', '#eeebe6'];
   let now = 0;
   const place = (at, silent) => phones.forEach((el, i) => {
     let d = i - at; d = ((d + n / 2) % n + n) % n - n / 2;
@@ -344,7 +346,7 @@ if (shelf) {
     el.style.zIndex = 10 - Math.round(a * 2);
     el.classList.toggle('is-on', a < .5);
   });
-  const pick = tabset($('.icons'), i => { now = i; place(i); shelf.parentElement.style.setProperty('--shelf', phones[i].dataset.tint); });
+  const pick = tabset($('.icons'), i => { now = i; place(i); shelf.parentElement.style.setProperty('--shelf', TINT[i] || phones[i].dataset.tint); });
   pick(0);
   addEventListener('resize', () => place(now));
   let x0 = null, dx = 0;
