@@ -184,3 +184,16 @@
 [id^="mini-"] [stroke="#0b4a3a"] { stroke:#14181f; }
 [id^="mini-"] [fill="#0b4a3a"] { fill:#14181f; }
 #mini-print [fill="#c7dcc8"] { fill:#dbe7f1; }
+
+/* ---------- 一番上（2026-12-23）: 触った時に枠ごと青く光る・選ばれるのを止める ---------- */
+.home :is(.kv, .games-card) { -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.home :is(.kv, .games-card):focus:not(:focus-visible) { outline:none; }
+
+/* スマホ・タブレットは、写真を一番上に。文字はその下で短く */
+@media (max-width:1023px) {
+  .home .kv-box { display:flex; flex-direction:column; }
+  .home .kv-visual { order:-1; }
+  .home .kv-text { padding:26px var(--gutter) 34px; }
+  .home .kv-sub { margin-top:12px; }
+  .home .kv-more { display:none; }
+}

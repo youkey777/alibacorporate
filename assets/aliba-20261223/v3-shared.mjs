@@ -1,4 +1,4 @@
-import {mountMascot} from './mascot.mjs?v=23';
+import {mountMascot} from './mascot.mjs?v=6c5d80';
 import {setupSparkles} from './games-sparkle.mjs';
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 

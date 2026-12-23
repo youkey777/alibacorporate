@@ -29,8 +29,16 @@ export function mountMascot(hero, motion) {
     return Math.abs(dx*.98-dy*.201)<phone.offsetWidth*.54+7 &&
            Math.abs(dy*.98+dx*.201)<phone.offsetHeight*.54+6;
   }
+  // スマホは写真の下に文字があるので、動く範囲を写真の中にする
+  const small=matchMedia('(max-width:1023px)');
+  function field() {
+    if(!small.matches) return [0,H];
+    const v=box.getBoundingClientRect(), b=stage.getBoundingClientRect();
+    return [v.top-b.top,v.bottom-b.top];
+  }
   function limit(x,y) {
-    return {x:clamp(x,size*.57,W-size*.57),y:clamp(y,size*.59,H-size*.64),s:1,a:0};
+    const [top,end]=field();
+    return {x:clamp(x,size*.57,W-size*.57),y:clamp(y,top+size*.59,end-size*.64),s:1,a:0};
   }
   function paint(p) {
     spot=p;
@@ -95,13 +103,12 @@ export function mountMascot(hero, motion) {
   const stops=[[.77,.36],[.84,.72],[.47,.77],[.24,.82],[.17,.25],[.55,.16],[.87,.44],[.55,.83],[.17,.52]];
   function hop(kind='auto'){
     if(!ready||drag||!stage.clientWidth) return;
-    const visual=box.getBoundingClientRect(), bounds=stage.getBoundingClientRect();
-    const mobile=matchMedia('(max-width:1023px)').matches;
-    const offset=mobile?visual.top-bounds.top:0;
+    const bounds=stage.getBoundingClientRect(), [top,end]=field();
+    const mobile=small.matches;
     const r=copy.getBoundingClientRect();
     for(let k=0;k<stops.length;k++){
       const [x,y]=stops[step++%stops.length];
-      const p=limit(W*x,offset+(H-offset)*y);
+      const p=limit(W*x,top+(end-top)*y);
       if(Math.hypot(spot.x-p.x,spot.y-p.y)<size*1.24||byPhone(p.x,p.y)) continue;
       if(!mobile&&p.x+size*.55>r.left-bounds.left&&p.x-size*.55<r.right-bounds.left&&p.y+size*.56>r.top-bounds.top&&p.y-size*.56<r.bottom-bounds.top) continue;
       fly(p,kind);return;
