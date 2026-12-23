@@ -1,217 +1,180 @@
-(()=>{var y=[{id:"ichigo",name:"いちごあめ",en:"RED",no:"赤",lip:"#c4041c",bg:"#c90a22",ink:"#ffffff",sub:"#ffb3d1",subInk:"#4d0310",deep:"#4d0310",deepInk:"#ffd9e6",say:"黄みにも|青みにも寄らない、|まっすぐな赤。"},{id:"anzu",name:"あんずあめ",en:"ORANGE",no:"橙",lip:"#ee3f0c",bg:"#ff5a1f",ink:"#2b0700",sub:"#d9c2ff",subInk:"#2b0700",deep:"#5a1300",deepInk:"#ffd8c4",say:"日なたで目を引く、|熟した橙。"},{id:"momo",name:"ももあめ",en:"PINK BEIGE",no:"桃",lip:"#dd7169",bg:"#f59a8f",ink:"#3d0a10",sub:"#7a1226",subInk:"#ffe3dd",deep:"#430713",deepInk:"#ffd5cd",btn:"#ffc9bf",btnInk:"#430713",say:"肌の色に近い桃。|毎日の1本に。"},{id:"tsutsuji",name:"つつじあめ",en:"MAGENTA",no:"紅",lip:"#d1035f",bg:"#d6006a",ink:"#ffffff",sub:"#ffb21a",subInk:"#470022",deep:"#4f0028",deepInk:"#ffd0e4",say:"青みを利かせた、|はっきりした紅。"},{id:"bekko",name:"べっこうあめ",en:"BROWN",no:"茶",lip:"#8d2f10",bg:"#93380f",ink:"#ffffff",sub:"#a9dcf5",subInk:"#331103",deep:"#331103",deepInk:"#ffdfc6",say:"煮つめた砂糖の、|赤みのある茶。"},{id:"budo",name:"ぶどうあめ",en:"PLUM",no:"紫",lip:"#66064c",bg:"#5c0f4a",ink:"#ffffff",sub:"#d8f04a",subInk:"#2b0424",deep:"#2b0424",deepInk:"#f3d3ec",say:"黒に近い紫。|薄く塗ると|赤が出る。"}],E=[{id:"tsuya",name:"つや",rough:0,lame:.35,cover:.8},{id:"urumi",name:"うるみ",rough:.42,lame:1,cover:.64},{id:"matte",name:"マット",rough:1,lame:0,cover:.95}],j=[{name:"とても明るい",hex:"#f3d6c2"},{name:"明るい",hex:"#e6bd9f"},{name:"中くらい",hex:"#cf9a76"},{name:"小麦色",hex:"#a66f4c"},{name:"深い色",hex:"#6a412c"}],T=t=>[1,3,5].map(e=>parseInt(t.slice(e,e+2),16)/255);var yt=`#version 300 es
-in vec2 p; out vec2 uv; void main(){ uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`,A=`
+(()=>{var d=[{id:"ichigo",name:"いちごあめ",tone:"赤",lip:"#bf0634",gnd:"#b80632",say:["いちごあめの赤と、","ひと筋のつや"],note:["光の芯まで、","まっすぐな赤"]},{id:"anzu",name:"あんずあめ",tone:"橙",lip:"#ee3f0c",gnd:"#ad320c",say:["あんずあめの橙と、","日なたのつや"],note:["熟した実の、","明るい橙"]},{id:"momo",name:"ももあめ",tone:"桃",lip:"#dd7169",gnd:"#97443f",say:["ももあめの桃と、","湯上がりのつや"],note:["素の唇に近い、","やわらかな桃"]},{id:"tsutsuji",name:"つつじあめ",tone:"紅",lip:"#d1035f",gnd:"#a8034c",say:["つつじあめの紅と、","冴えたつや"],note:["青みを一滴、","目の覚める紅"]},{id:"bekko",name:"べっこうあめ",tone:"茶",lip:"#8d2f10",gnd:"#74260d",say:["べっこうあめの茶と、","焦がし砂糖のつや"],note:["煮つめた砂糖の、","赤みの茶"]},{id:"budo",name:"ぶどうあめ",tone:"紫",lip:"#66064c",gnd:"#520a3e",say:["ぶどうあめの紫と、","夜のつや"],note:["黒のとなりの、","深い紫"]}],k=[{id:"tsuya",name:"つや",fin:[0,.18,.1],cover:.95},{id:"urumi",name:"うるみ",fin:[.4,1,.42],cover:.8},{id:"matte",name:"マット",fin:[1,0,1.25],cover:1.05}],S=[{name:"とても明るい肌",hex:"#f3d6c2"},{name:"明るい肌",hex:"#e6bd9f"},{name:"中くらいの肌",hex:"#cf9a76"},{name:"小麦色の肌",hex:"#a66f4c"},{name:"深い色の肌",hex:"#6a412c"}],X=[{n:1,price:1980,ship:280,text:"送料280円"},{n:2,price:3740,ship:280,text:"1本ずつより220円安い組。|送料280円"},{n:3,price:5400,ship:0,text:"1本ずつより540円安い組。|送料なし"}];function W(e){let t=[1,3,5].map(i=>parseInt(e.slice(i,i+2),16)/255).map(i=>i<=.04045?i/12.92:((i+.055)/1.055)**2.4),a=i=>i>.008856?Math.cbrt(i):7.787*i+16/116,o=a((.4124*t[0]+.3576*t[1]+.1805*t[2])/.95047),n=a(.2126*t[0]+.7152*t[1]+.0722*t[2]),c=a((.0193*t[0]+.1192*t[1]+.9505*t[2])/1.08883);return[116*n-16,500*(o-n),200*(n-c)]}var me=e=>Math.hypot(e[1],e[2]),ve=(e,t)=>Math.round(Math.hypot(...W(e).map((a,o)=>a-W(t)[o])));var Ae=`#version 300 es
+in vec2 p; out vec2 uv; void main(){ uv=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;function he(e,t=!1){let a=e.getContext("webgl2",{alpha:t,antialias:!1,depth:!1,stencil:!1,premultipliedAlpha:!0,powerPreference:"high-performance",preserveDrawingBuffer:!1});if(!a)return null;let o=a.createBuffer();return a.bindBuffer(a.ARRAY_BUFFER,o),a.bufferData(a.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),a.STATIC_DRAW),a.enableVertexAttribArray(0),a.vertexAttribPointer(0,2,a.FLOAT,!1,0,0),a}function M(e,t){let a=e.getExtension("KHR_parallel_shader_compile"),o=e.createProgram(),n=[];for(let[f,r]of[[e.VERTEX_SHADER,Ae],[e.FRAGMENT_SHADER,t]]){let l=e.createShader(f);e.shaderSource(l,r),e.compileShader(l),n.push(l),e.attachShader(o,l)}e.bindAttribLocation(o,0,"p"),e.linkProgram(o);let c=null,i=()=>{if(!e.getProgramParameter(o,e.LINK_STATUS)&&!e.isContextLost())throw new Error(n.map(r=>e.getShaderInfoLog(r)).join()+e.getProgramInfoLog(o));c={};let f=e.getProgramParameter(o,e.ACTIVE_UNIFORMS)||0;for(let r=0;r<f;r++){let l=e.getActiveUniform(o,r);c[l.name.replace("[0]","")]={l:e.getUniformLocation(o,l.name),t:l.type}}};return{ready:()=>!a||e.isContextLost()||e.getProgramParameter(o,a.COMPLETION_STATUS_KHR),use(f={}){c||i(),e.useProgram(o);let r=0;for(let l in f){let m=c[l];if(!m)continue;let h=f[l];m.t===e.SAMPLER_2D?(e.activeTexture(e.TEXTURE0+r),e.bindTexture(e.TEXTURE_2D,h),e.uniform1i(m.l,r++)):m.t===e.FLOAT?e.uniform1f(m.l,h):m.t===e.FLOAT_VEC2?e.uniform2fv(m.l,h):m.t===e.FLOAT_VEC3?e.uniform3fv(m.l,h):m.t===e.FLOAT_VEC4?e.uniform4fv(m.l,h):e.uniform1i(m.l,h)}}}}var ee=e=>new Promise(t=>{let a=performance.now();(function o(){e.every(n=>n.ready())||performance.now()-a>15e3?t():setTimeout(o,16)})()});function O(e,t,a,o=!1){let n=e.createTexture();e.bindTexture(e.TEXTURE_2D,n),e.texImage2D(e.TEXTURE_2D,0,e.RGBA16F,t,a,0,e.RGBA,e.HALF_FLOAT,null),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MIN_FILTER,o?e.LINEAR_MIPMAP_LINEAR:e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_MAG_FILTER,e.LINEAR),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_S,e.CLAMP_TO_EDGE),e.texParameteri(e.TEXTURE_2D,e.TEXTURE_WRAP_T,e.CLAMP_TO_EDGE),o&&e.generateMipmap(e.TEXTURE_2D);let c=e.createFramebuffer();e.bindFramebuffer(e.FRAMEBUFFER,c),e.framebufferTexture2D(e.FRAMEBUFFER,e.COLOR_ATTACHMENT0,e.TEXTURE_2D,n,0);let i=e.checkFramebufferStatus(e.FRAMEBUFFER)===e.FRAMEBUFFER_COMPLETE;return{t:n,f:c,w:t,h:a,ok:i,free(){e.deleteTexture(n),e.deleteFramebuffer(c)}}}function $(e,t,a,o){e.bindFramebuffer(e.FRAMEBUFFER,t),e.viewport(0,0,a,o),e.drawArrays(e.TRIANGLES,0,3)}var B=`#version 300 es
+precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o;`,te=`
 float hash(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+vec2 hash2(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yzx+33.33); return fract((q.xx+q.yz)*q.zy); }
 vec3 hash3(vec2 p){ vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)); q+=dot(q,q.yxz+33.33); return fract((q.xxy+q.yzz)*q.zyx); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
-`,S=`
-vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
-// 四角い照明。ふちのぼけは、塗り心地の粗さで広がる
-float box(vec2 r,vec2 c,vec2 s,float b){ vec2 d=abs(r-c)-s; return smoothstep(b,-b,d.x)*smoothstep(b,-b,d.y); }
-// 撮影台の光。上に大きな面光源、左に縦長の窓、右下に弱い返し
-float studio(vec2 r,float k){
-  float b=mix(.035,.62,k), g=mix(1.,.36,k);
-  float a=box(r,vec2(-.12,.66),vec2(.52,.15),b)*1.25;
-  a+=box(r,vec2(-.80,.02),vec2(.085,.46),b)*.95;
-  a+=box(r,vec2(.70,.30),vec2(.05,.30),b)*.6;
-  a+=box(r,vec2(.35,-.74),vec2(.42,.05),b*1.4)*.34;
-  // 部屋全体のやわらかい明暗
-  a+=(smoothstep(-.4,.9,r.y)*.005+smoothstep(.75,.0,length(r-vec2(-.35,.45)))*.010);
-  return a*g;
-}
-vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
-vec3 outc(vec3 c){ return pow(clamp(c,0.,1.),vec3(1./2.2)); }
-// 口紅の材質。n＝面の向き、cav＝くぼみ(-)と盛り上がり(+)、k＝粗さ、gl＝ラメの光
-vec3 lip(vec3 n,vec3 col,float cav,float k,float gl){
-  vec3 L=normalize(vec3(-.35,.72,.62));
-  float df=clamp(dot(n,L)*.62+.42,0.,1.);
-  float thick=smoothstep(-.5,.6,cav);
-  // 厚い所は色が深く、薄い所は明るく透ける
-  vec3 deep=col*col*1.05+col*.10;
-  vec3 body=mix(deep,col,.55+.45*df)*mix(.36,1.52,df)*mix(.62,1.12,thick);
-  body+=col*pow(1.-n.z,2.)*.16*(1.-k*.3);
-  vec3 r=reflect(vec3(0,0,-1),n);
-  float fr=.045+.955*pow(1.-clamp(n.z,0.,1.),5.);
-  float s=studio(r.xy,k);
-  float amt=mix(1.05,.15,smoothstep(0.,1.,k));
-  vec3 c=body+s*amt*mix(vec3(1.),col+.25,.10)*mix(.45,1.,thick)+s*fr*.4*(1.-k*.8);
-  c+=fr*vec3(.10,.09,.11)*(1.-k);
-  c+=gl*(vec3(1.,.93,.88)*.75+col*.6);
-  return c;
-}
-// 1ますに1粒のラメ。粒ごとに向きが違い、面が動くと順に光る
-float lame(vec2 p,vec3 n,float seed){
-  vec2 i=floor(p),f=fract(p)-.5; vec3 h=hash3(i+seed);
-  vec2 o=(h.xy-.5)*.5; float d=length(f-o);
-  vec3 m=normalize(vec3((hash3(i+seed+71.).xy-.5)*1.5,1.));
-  vec3 q=normalize(n+m*.9-vec3(0,0,.9));
-  float a=pow(clamp(dot(q,normalize(vec3(-.2,.42,.9))),0.,1.),46.);
-  return a*smoothstep(.42*h.z+.10,.02,d)*step(.45,h.z);
-}
-`;function C(t,e=!1){let n=t.getContext("webgl2",{alpha:e,antialias:!1,depth:!1,stencil:!1,premultipliedAlpha:!0,powerPreference:"high-performance",preserveDrawingBuffer:!1});if(!n)return null;let s=n.createBuffer();return n.bindBuffer(n.ARRAY_BUFFER,s),n.bufferData(n.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),n.STATIC_DRAW),n.enableVertexAttribArray(0),n.vertexAttribPointer(0,2,n.FLOAT,!1,0,0),n}function F(t,e){let n=t.getExtension("KHR_parallel_shader_compile"),s=t.createProgram(),o=[];for(let[u,r]of[[t.VERTEX_SHADER,yt],[t.FRAGMENT_SHADER,e]]){let d=t.createShader(u);t.shaderSource(d,r),t.compileShader(d),o.push(d),t.attachShader(s,d)}t.bindAttribLocation(s,0,"p"),t.linkProgram(s);let a=null,p=()=>{if(!t.getProgramParameter(s,t.LINK_STATUS)&&!t.isContextLost())throw new Error(o.map(r=>t.getShaderInfoLog(r)).join()+t.getProgramInfoLog(s));a={};let u=t.getProgramParameter(s,t.ACTIVE_UNIFORMS)||0;for(let r=0;r<u;r++){let d=t.getActiveUniform(s,r);a[d.name.replace("[0]","")]={l:t.getUniformLocation(s,d.name),t:d.type}}};return{ready:()=>!n||t.isContextLost()||t.getProgramParameter(s,n.COMPLETION_STATUS_KHR),use(u={}){a||p(),t.useProgram(s);let r=0;for(let d in u){let m=a[d];if(!m)continue;let l=u[d];m.t===t.SAMPLER_2D?(t.activeTexture(t.TEXTURE0+r),t.bindTexture(t.TEXTURE_2D,l),t.uniform1i(m.l,r++)):m.t===t.FLOAT?t.uniform1f(m.l,l):m.t===t.FLOAT_VEC2?t.uniform2fv(m.l,l):m.t===t.FLOAT_VEC3?t.uniform3fv(m.l,l):m.t===t.FLOAT_VEC4?t.uniform4fv(m.l,l):t.uniform1i(m.l,l)}}}}var it=t=>new Promise(e=>{let n=performance.now();(function s(){t.every(o=>o.ready())||performance.now()-n>15e3?e():setTimeout(s,16)})()});function W(t,e,n,s=!1){let o=t.createTexture();t.bindTexture(t.TEXTURE_2D,o),t.texImage2D(t.TEXTURE_2D,0,t.RGBA16F,e,n,0,t.RGBA,t.HALF_FLOAT,null),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MIN_FILTER,s?t.LINEAR_MIPMAP_LINEAR:t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_MAG_FILTER,t.LINEAR),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.CLAMP_TO_EDGE),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.CLAMP_TO_EDGE),s&&t.generateMipmap(t.TEXTURE_2D);let a=t.createFramebuffer();t.bindFramebuffer(t.FRAMEBUFFER,a),t.framebufferTexture2D(t.FRAMEBUFFER,t.COLOR_ATTACHMENT0,t.TEXTURE_2D,o,0);let p=t.checkFramebufferStatus(t.FRAMEBUFFER)===t.FRAMEBUFFER_COMPLETE;return{t:o,f:a,w:e,h:n,ok:p,free(){t.deleteTexture(o),t.deleteFramebuffer(a)}}}function I(t,e,n,s){t.bindFramebuffer(t.FRAMEBUFFER,e),t.viewport(0,0,n,s),t.drawArrays(t.TRIANGLES,0,3)}var wt=`#version 300 es
-precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o;`,Ut=wt+A+`
-uniform sampler2D H; uniform vec2 px; uniform float asp,flow,T,level;
-uniform vec4 A[4]; uniform vec4 B[4]; uniform vec4 V[4];
+`,Se=B+te+`
+uniform vec2 size; uniform int N; uniform vec4 P[12]; uniform vec4 Q[12];
 void main(){
-  vec2 q=vec2(uv.x*asp,uv.y); vec2 v=vec2(0.);
-  // 3つの大きな渦が、位置を変えながら面を練る
-  for(int i=0;i<4;i++){ vec2 d=q-V[i].xy; float r=V[i].z; v+=vec2(-d.y,d.x)*V[i].w*exp(-dot(d,d)/(r*r)); }
-  vec2 s=uv-vec2(v.x/asp,v.y)*flow;
-  vec4 c=textureLod(H,s,0.);
-  vec4 av=(textureLod(H,s+vec2(px.x,0),0.)+textureLod(H,s-vec2(px.x,0),0.)+textureLod(H,s+vec2(0,px.y),0.)+textureLod(H,s-vec2(0,px.y),0.))*.25;
-  c.r=mix(c.r,av.r,level); c.r=mix(c.r,.42,.0006); c.g*=.9995;
-  for(int i=0;i<4;i++){
-    if(A[i].w<=0.) continue;
-    vec2 a=A[i].xy,b=B[i].xy; float R=A[i].z; vec2 ab=b-a; float L=length(ab); if(L<1e-5) continue;
-    vec2 d=ab/L; vec2 w=q-a; float t=clamp(dot(w,d),0.,L); vec2 near=w-d*t; float dist=length(near)/R;
-    if(dist>1.5) continue;
-    float side=dot(w,vec2(-d.y,d.x))/R; float ahead=dot(w,d)-L; float sd=B[i].z;
-    // ヘラの断面: 中は浅い筋、両わきに押し出された山
-    float br=vn(vec2(side*2.6+sd*7.,sd))*.60+vn(vec2(side*6.+sd*3.,sd+9.))*.30+vn(vec2(side*15.,sd+5.))*.10;
-    float trough=.24+.34*br;
-    // 押し出された山は、両わきから先端へ丸くつながる（先を平らな坂にすると、照明が四角く映る）
-    float rr=ahead>0.?length(w-ab)/R:abs(side);
-    float rim=exp(-pow((rr-.93)/.15,2.))*.52;
-    float tgt=trough+rim*(.7+.6*vn(vec2(T*1.7+side,sd)));
-    float m=smoothstep(1.16,.86,dist);
-    float k=A[i].w; tgt=mix(.42,tgt,B[i].w);
-    c.r=mix(c.r,tgt,m*k);
-    if(i==3) c.g=mix(c.g,1.,m*k*.5);
+  vec2 w=uv*size; float h=0.,g=0.,c=0.;
+  for(int i=0;i<N;i++){
+    float an=P[i].z,W=P[i].w,k=Q[i].x,L=Q[i].y,sd=Q[i].z,dry=Q[i].w;
+    vec2 d=w-P[i].xy; float ca=cos(an),sa=sin(an); vec2 l=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca);
+    // 手の弧。まっすぐな線ではなく、ゆるい円の上を走らせる
+    float s=l.x,t=l.y; if(abs(k)>.001){ float R=1./k; vec2 z=vec2(l.x,R-l.y); float rr=length(z)*sign(R); t=R-rr; s=atan(z.x*sign(R),z.y*sign(R))*R; }
+    s/=W; t/=W; float LL=L/W;
+    t+=(vn(vec2(s*.55,sd))-.5)*.10+(vn(vec2(s*1.7,sd+4.))-.5)*.035;
+    float ww=1.+(vn(vec2(s*.8,sd+9.))-.5)*.12+(vn(vec2(s*3.,sd+2.*sign(t)))-.5)*.022; float u=t/ww;
+    // 筋。太い筋ほど深く、長く続く
+    float b1=vn(vec2(u*2.2+sd*3.1,s*.12+sd)),b2=vn(vec2(u*5.5+sd*1.7,s*.16+sd*2.)),b3=vn(vec2(u*13.+sd*2.3,s*.22+sd)),b4=vn(vec2(u*31.+sd,s*.40)),b5=vn(vec2(u*74.+sd,s*.9+sd)),b6=vn(vec2(u*160.,s*2.1+sd));
+    float st=b1*.66+b2*.24+b3*.07+b4*.02+b5*.01;
+    float cap=s<0.?length(vec2(s*1.15,u)):abs(u); cap+=(b2-.5)*.03*smoothstep(0.,-.45,s);
+    // 塗り始めの丸い縁では、細かい筋を消してなめらかにつなぐ
+    float calm=smoothstep(.50,.78,cap)*smoothstep(.15,-.25,s); st=mix(st,b1*.66+.17,calm);
+    float edge=1.-smoothstep(.955,1.,cap+(vn(vec2(s*5.,sd+u*2.))-.5)*.035);
+    // 終わりは筋の濃い所だけ残って途切れる
+    float tail=(s-(LL-dry))/max(dry,.01); float th=smoothstep(tail-.12,tail+.16,st*1.18+.02);
+    float m=edge*th; if(m<=0.) continue;
+    float au=abs(u);
+    float body=.34+.56*st+.10*(b1-.5)+.10*(vn(vec2(s*.45+sd,u*1.1))-.5);
+    // 両わきへ押し出された縁
+    float rim=exp(-pow((cap-.90)/.075,2.))*(.20+.42*vn(vec2(s*.9+sd,sd*3.+sign(u))))+exp(-pow((cap-.78)/.16,2.))*.10;
+    float start=exp(-pow((s-.10)/.42,2.))*.22;
+    float hh=(body+rim+start)*mix(1.,smoothstep(1.02,.86,cap),1.)*mix(.55,1.,th);
+    float gg=((b3-.5)*.16+(b4-.5)*.12+(b5-.5)*.055+(b6-.5)*.022)*(1.-.5*rim)*(1.-calm);
+    // 前の塗りを押しのけて上に載る。縁の外側は、少しだけ盛り上がりが残る
+    float mm=smoothstep(0.,.55,m);
+    h=mix(h,h*.07+hh,mm); g=mix(g,gg,mm); c=max(c*(1.-mm*.0),smoothstep(0.,.6,m)*mix(.80,1.,smoothstep(.2,.5,hh)));
   }
-  o=vec4(clamp(c.r,-.2,1.6),clamp(c.g,0.,1.),0.,1.);
-}`,Bt=wt+A+S+`
-uniform sampler2D H,F; uniform vec2 px,res,wpx; uniform vec4 box4; uniform vec3 col,col2; uniform float asp,k,lm,up,cell,T,seed,relief;
-// なめらかな高さ（9点を重ねて、粗い網の角を消す）
-vec4 tap(vec2 p){ vec2 h=px*.75; return texture(H,p)*.4+(texture(H,p+h)+texture(H,p-h)+texture(H,p+vec2(h.x,-h.y))+texture(H,p+vec2(-h.x,h.y)))*.15; }
-vec2 fuv(vec2 p){ return (p-box4.xy)/box4.zw; }
-float letter(vec2 p){ if(up<=0.) return 0.; vec2 f=fuv(p); if(f.x<0.||f.y<0.||f.x>1.||f.y>1.) return 0.;
-  vec2 q=wpx*.8; float c=texture(F,f).r*.4+(texture(F,f+q).r+texture(F,f-q).r+texture(F,f+vec2(q.x,-q.y)).r+texture(F,f+vec2(-q.x,q.y)).r)*.15;
-  // 芯から外へ向かって盛り上がる
-  float g=max(0.,c-(1.-up)); return g*mix(1.6,1.,up); }
-float swell(vec2 p){ vec2 q=vec2(p.x*asp,p.y); return (vn(q*2.1+vec2(T*.05,seed))+vn(q*3.7-vec2(seed,T*.06))*.45)*.55; }
-float hgt(vec2 p){ float l=letter(p); float h=tap(p).r+swell(p); return mix(h,h*.30+.45,smoothstep(0.,.3,l))+l*1.05; }
-// 影さがし用の、1点だけ読む軽い高さ
-float fast(vec2 p){ float h=textureLod(H,p,0.).r; if(up<=0.) return h; vec2 f=fuv(p); if(f.x<0.||f.y<0.||f.x>1.||f.y>1.) return h; float g=max(0.,textureLod(F,f,0.).r-(1.-up))*mix(1.6,1.,up); return mix(h,h*.30+.45,smoothstep(0.,.3,g))+g*1.05; }
+  o=vec4(h,g,c,1.);
+}`,_e=B+`
+uniform sampler2D H; uniform vec2 px; uniform float rad;
+void main(){ vec4 c=texture(H,uv); float a=0.,w=0.;
+  for(int y=-3;y<=3;y++)for(int x=-3;x<=3;x++){ vec2 d=vec2(float(x),float(y)); float k=exp(-dot(d,d)*.16); a+=texture(H,uv+d*px*rad).r*k; w+=k; }
+  a/=w; o=vec4(a,c.g+(c.r-a)*.5,c.b,1.); }`,qe=B+te+`
+vec2 cell(vec2 p,float N){ vec2 i=floor(p),f=fract(p); float a=9.,b=9.;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ vec2 g=vec2(float(x),float(y)); vec2 q=mod(i+g,N); vec2 r=g+.5+(hash2(q)-.5)*.86-f; float d=dot(r,r); if(d<a){ b=a; a=d; } else if(d<b) b=d; }
+  return vec2(sqrt(a),sqrt(b)); }
+float pn(vec2 p,float N){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(hash(mod(i,N)),hash(mod(i+vec2(1,0),N)),f.x),mix(hash(mod(i+vec2(0,1),N)),hash(mod(i+vec2(1,1),N)),f.x),f.y); }
 void main(){
-  vec2 e=px*1.05; float h0=fast(uv); vec4 c=tap(uv); float l=letter(uv);
-  float h=hgt(uv),hx=hgt(uv+vec2(e.x,0))-hgt(uv-vec2(e.x,0)),hy=hgt(uv+vec2(0,e.y))-hgt(uv-vec2(0,e.y));
-  // px は網1ますの大きさ。高さの単位を画面の縦に合わせて傾きにする
-  vec2 g=vec2(hx/(2.*e.x*asp),hy/(2.*e.y))*relief;
-  vec3 n=normalize(vec3(-g,1.));
-  float lo=textureLod(H,uv,4.5).r, cav=(c.r-lo)*2.6+l*.5;
-  // 光の来る方へ少しずつ進み、手前の山がかぶせる影を見る
-  float sh=0.; for(int i=1;i<=7;i++){ float t=float(i)*.0072; vec2 q=uv+vec2(-.45*t/asp,.9*t); sh=max(sh,((fast(q)-h0)*relief-t*.62)/(.012+t)); }
-  sh=smoothstep(0.,1.1,sh);
-  vec2 P=vec2(uv.x*res.x,uv.y*res.y)/cell;
-  float gl=0.; if(lm>.01) gl=(lame(P,n,seed)*1.1+lame(P*.47+7.3,n,seed+3.)*1.5*step(.6,lm))*lm;
-  vec3 base=mix(col,col2,smoothstep(.02,.3,l)); base=mix(base,base*.80,c.g*.55);
-  vec3 s=lip(n,base,cav,k,gl)*mix(1.,.38,sh); s=mix(s,s*.80,smoothstep(0.,.2,l));
-  // 周りをわずかに落として、真ん中へ目を寄せる
-  vec2 z=uv-.5; s*=1.-dot(z,z)*.32;
-  o=vec4(outc(s),1.);
-}`,ct=[.33,.43,.38],V=class{constructor(e){this.cv=e;let n=this.gl=C(e);if(!n||!n.getExtension("EXT_color_buffer_float")&&!n.getExtension("EXT_color_buffer_half_float"))throw new Error("nogl");this.step=F(n,Ut),this.show=F(n,Bt),this.t=0,this.up=0,this.k=0,this.lm=.35,this.col=[1,0,0],this.col2=[1,.6,.7],this.queue=[],this.calm=0,this.scale=1,this.sweeps=[],this.auto=0}resize(e,n,s){let o=this.gl;this.w=e,this.h=n,this.dpr=s,this.asp=e/n;let a=23e5,p=e*n*s*s,u=Math.min(1,Math.sqrt(a/p))*this.scale;this.cv.width=Math.round(e*s*u),this.cv.height=Math.round(n*s*u);let r=Math.round(Math.min(760,Math.max(520,n*.8))),d=Math.round(r*this.asp),m=Math.min(1,1600/Math.max(d,r)),l=Math.round(d*m),x=Math.round(r*m);if(this.a&&this.a.w===l&&this.a.h===x)return;this.a?.free(),this.b?.free();let w=(v,k)=>[W(o,v,k,!0),W(o,v,k,!0)];[this.a,this.b]=w(l>>1,x>>1),o.bindFramebuffer(o.FRAMEBUFFER,this.a.f),o.clearColor(.42,0,0,1),o.clear(o.COLOR_BUFFER_BIT),this.t=3;for(let v=0;v<210;v++)this.tick(1/7,!0);let[f,b]=[this.a,this.b];[this.a,this.b]=w(l,x),o.bindFramebuffer(o.READ_FRAMEBUFFER,f.f),o.bindFramebuffer(o.DRAW_FRAMEBUFFER,this.a.f),o.blitFramebuffer(0,0,f.w,f.h,0,0,l,x,o.COLOR_BUFFER_BIT,o.LINEAR),f.free(),b.free();for(let v=0;v<44;v++)this.tick(1/50,!0)}setWord(e,n){let s=this.gl,o=e.width,a=e.height,p=e.getContext("2d").getImageData(0,0,o,a).data,u=o*a,r=new Float32Array(u),d=new Float32Array(u);for(let f=0;f<u;f++)r[f]=p[f*4]/255;let m=1.93;for(let f=0;f<140;f++)for(let b=0;b<2;b++)for(let v=1;v<a-1;v++)for(let k=1+(v+b&1),g=v*o+k;k<o-1;k+=2,g+=2){if(r[g]<.02)continue;let X=(d[g-1]+d[g+1]+d[g-o]+d[g+o]+1)*.25;d[g]=Math.max(0,d[g]+m*(X-d[g]))*(r[g]>.9?1:r[g])}let l=0;for(let f=0;f<u;f++)l=Math.max(l,d[f]);let x=new Float32Array(u);for(let f=0;f<u;f++)x[f]=Math.pow(d[f]/l,.56);for(let f=0;f<5;f++){let b=new Float32Array(u);for(let v=1;v<a-1;v++)for(let k=1,g=v*o+1;k<o-1;k++,g++)b[g]=x[g]*.4+(x[g-1]+x[g+1]+x[g-o]+x[g+o])*.15;x=b}let w=new Float32Array(u*4);for(let f=0;f<a;f++)for(let b=0;b<o;b++)w[((a-1-f)*o+b)*4]=x[f*o+b];this.word?.free(),this.word=W(s,o,a),s.bindTexture(s.TEXTURE_2D,this.word.t),s.texSubImage2D(s.TEXTURE_2D,0,0,0,o,a,s.RGBA,s.FLOAT,w),this.wpx=[1/o,1/a],this.box=n}pt(e,n){return[e/this.h,1-n/this.h]}paint(e,n,s,o,a){let p=this.pt(e,n),u=this.pt(s,o);this.queue.push([p,u,a/this.h]),this.queue.length>60&&this.queue.shift(),this.calm=7}spatula(e,n){let s=this.asp,o=ct[e],a=e*2.1,p=s>1.2?[.5,.24,.77][e]:.5,u=s>1.2?[.55,.3,.3][e]:.56;return[s*(p+u*Math.sin(n*o+a)*Math.cos(n*o*.31+a*.6)),.5+.54*Math.sin(n*o*1.73+a*1.3)]}tick(e,n){let s=this.gl;this.calm=Math.max(0,this.calm-e);let o=n?1:Math.max(0,1-this.calm/1.5),a=this.t;this.t+=e*o;let p=this.t,u=this.asp,r=[];if(o>.02)for(let l=0;l<3;l++){let x=this.spatula(l,a),w=this.spatula(l,p),f=Math.floor(p*ct[l]/3.14),b=Math.abs(Math.sin(p*ct[l]*.5));r.push([x,w,[.19,.12,.15][l]*Math.min(1.15,.45+.45*u),.55*o*Math.min(1,b*2.2),3.1+l*5.7+f,1])}else r.push(null,null,null);let d=[];for(let l=0;l<4;l++){let x=l*1.9;d.push(u*(.5+.42*Math.sin(p*.07+x*1.7)),.5+.4*Math.cos(p*.09+x),.26+.1*Math.sin(x),(l%2?1:-1)*.62)}let m=Math.max(1,Math.min(6,this.queue.length));for(let l=0;l<m;l++){let x=this.queue.shift(),w=l?[null,null,null]:r.slice();w.push(x?[x[0],x[1],x[2],.9,2.3,1]:null);let f=[],b=[];for(let v of w)v?(f.push(v[0][0],v[0][1],v[2],v[3]),b.push(v[1][0],v[1][1],v[4],v[5])):(f.push(0,0,1,0),b.push(0,0,0,0));this.step.use({H:this.a.t,px:[1/this.a.w,1/this.a.h],asp:u,flow:l?0:e*.8*o,T:p,level:l?0:.16,A:f,B:b,V:d}),I(s,this.b.f,this.b.w,this.b.h),[this.a,this.b]=[this.b,this.a]}}render(){let e=this.gl;e.activeTexture(e.TEXTURE0),e.bindTexture(e.TEXTURE_2D,this.a.t),e.generateMipmap(e.TEXTURE_2D);let n=s=>s.map(o=>Math.pow(o,2.2));this.show.use({H:this.a.t,F:this.word?this.word.t:this.a.t,wpx:this.wpx||[1,1],px:[1/this.a.w,1/this.a.h],res:[this.w,this.h],box4:this.box||[0,0,1,1],col:n(this.col),col2:n(this.col2),asp:this.asp,k:this.k,lm:this.lm,up:this.word?this.up:0,cell:3.2,T:this.t,seed:5,relief:.115}),I(e,null,this.cv.width,this.cv.height)}};var rt=`#version 300 es
-precision highp float; precision highp sampler2D; in vec2 uv; out vec4 o;`,Et=`
-uniform float fine;
-float bris(vec2 q,float sd){ return vn(vec2(q.y*2.7+sd*7.,q.x*.10+sd))*.55+vn(vec2(q.y*7.+sd,q.x*.16+sd*3.))*.30*fine+vn(vec2(q.y*19.+sd*5.,q.x*.3))*.15*fine+.225*(1.-fine); }
-vec2 stroke(vec2 q,float L,float sd,float dry){
-  float w=1.+(vn(vec2(q.x*.7,sd))-.5)*.10+(vn(vec2(q.x*2.3,sd+3.))-.5)*.04;
-  float b=bris(q,sd); float y=q.y/w;
-  float cap=q.x<0.?length(vec2(q.x,y)):abs(y);
-  float m=smoothstep(1.,.93,cap);
-  float tail=(q.x-(L-dry))/dry;
-  m*=smoothstep(tail-.10,tail+.10,b*1.15-.02);
-  float h=.22+.46*b+exp(-pow((cap-.86)/mix(.17,.10,fine),2.))*.42;
-  h+=exp(-pow((q.x-.15)/.55,2.))*.25;
-  return vec2(h*smoothstep(1.02,.80,cap)*mix(1.,m,.8),m);
-}`,Dt=rt+A+S+Et+`
-uniform vec3 S[5]; uniform vec3 C[6]; uniform float rows,k,lm,cover,coat,bands,cell,len,sel; uniform vec2 res; uniform float gap;
+  vec2 p=uv; vec2 q=p*88.+vec2(pn(p*22.,22.),pn(p*22.+5.,22.))*2.2; q=vec2(q.x,q.y);
+  vec2 a=cell(q,88.), b=cell(p*170.+3.,170.);
+  float f1=smoothstep(-.12,.62,a.y-a.x), f2=smoothstep(-.15,.7,b.y-b.x);
+  float h=f1*.42+f2*.34; h*=.35+.75*pn(p*9.,9.);
+  float pore=0.; vec2 z=p*15.; vec2 zi=floor(z); vec2 zf=fract(z)-.5-(hash2(mod(zi,15.)+40.)-.5)*.6; pore=smoothstep(.085,.02,length(zf*vec2(1.,1.25)))*step(.35,hash(mod(zi,15.)+9.));
+  h-=pore*.22;
+  float t=pn(p*5.,5.)*.5+pn(p*13.,13.)*.3+pn(p*37.,37.)*.2;
+  o=vec4(h,t,pore,1.);
+}`,ae=`
+vec3 lin(vec3 c){ return pow(c,vec3(2.2)); }
+vec3 outc(vec3 c){ return pow(clamp(c,0.,1.),vec3(1./2.2)); }
+float sb(float x,float a,float b,float e0,float e1){ return smoothstep(a-e0,a+e0,x)*(1.-smoothstep(b-e1,b+e1,x)); }
+// 撮影台の光。上に大きな布の光、斜めに細い光の筋、下から弱い返し。k＝粗さ、lx＝光の位置
+float studio(vec2 r,float k,float lx){
+  float e=mix(.03,.50,k); vec2 q=vec2(r.x*.97+r.y*.24,r.y*.97-r.x*.24);
+  float x=q.x-lx;
+  // 主の光: 上の辺はくっきり、下へ向かってゆっくり消える
+  float key=sb(q.y,.30,.86,mix(.16,.5,k),e)*sb(x,-.95,.75,.30+e,.18+e); key*=mix(.55+.45*smoothstep(.25,.8,q.y),.7,k);
+  float slit=sb(x,-.62,-.50,e*.8,e*.8)*sb(q.y,-.75,.55,.25+e,.2+e);
+  float slit2=sb(x,.47,.515,e*.7,e*.7)*sb(q.y,-.55,.62,.3+e,.2+e);
+  float low=sb(q.y,-.86,-.62,e,.12+e)*sb(x,-.3,.7,.3,.3);
+  return key*1.18*mix(1.,.55,k)+slit*.85*mix(1.,.40,k)+slit2*.55*mix(1.,.35,k)+low*.20+.030*smoothstep(-.6,.9,q.y);
+}`,Pe=B+te+ae+`
+uniform sampler2D H,K; uniform vec2 size,px,res; uniform vec4 view; uniform float clear;
+uniform vec3 A,B,S[5]; uniform vec3 fin; uniform vec4 seam; uniform float lx,skins,coat,skz,cover,edge,bal,skd;
+vec2 hx(vec2 p,float fine){ vec4 a=textureLod(H,p,0.); return vec2(a.r+a.g*fine,a.b); }
 void main(){
-  vec2 p=vec2(uv.x,1.-uv.y);
-  float bi=min(floor(p.x*bands),bands-1.); vec3 sk=lin(S[int(bi)]);
-  // 肌のごく細かなきめ
-  vec2 pp=p*res; sk*=.985+.03*vn(pp*.55);
-  float r=floor(p.y*rows); float fy=fract(p.y*rows); float rh=res.y/rows;
-  float hw=rh*(1.-gap)*.5; float cy=gap+(1.-gap)*.5;
-  vec2 q=vec2((p.x*res.x)/hw-1.12,((fy-cy)*rh)/hw*1.08); q.y+=sin(q.x*.35+r*1.7)*.05;
-  float L=(res.x/hw-2.0)*len; float sd=r*1.37+1.; vec3 c=lin(C[int(r)]);
-  float e=1.2/hw; vec2 a=stroke(q,L,sd,2.4);
-  float hx=stroke(q+vec2(e,0),L,sd,2.4).x-stroke(q-vec2(e,0),L,sd,2.4).x, hy=stroke(q+vec2(0,e),L,sd,2.4).x-stroke(q-vec2(0,e),L,sd,2.4).x;
-  vec3 n=normalize(vec3(-hx/(2.*e)*mix(.40,.62,fine),hy/(2.*e)*mix(.40,.62,fine),1.));
-  float th=clamp(a.x*1.5,0.,1.); float al=clamp(cover*mix(.72,1.12,th),0.,1.); if(coat>1.) al=1.-pow(1.-al,2.1);
-  al=clamp(al,0.,1.);
-  vec3 under=sk*mix(vec3(1.),c*1.25+.05,.75);
-  vec3 col=mix(under,c,al);
-  float gl=lm>.01?(lame(pp/cell,n,sd)*.8+lame(pp/cell*.5,n,sd+4.)*step(.6,lm))*lm:0.;
-  vec3 s=lip(n,col,(a.x-.42)*1.2,k,gl);
-  float shd=stroke(q+vec2(-.05,-.10),L,sd,2.4).y; sk*=1.-.34*shd*(1.-a.y);
-  o=vec4(outc(mix(sk,s,a.y)),1.);
-}`,Ot=rt+A+S+Et+`
-uniform vec2 res; uniform vec3 col; uniform float front,tail,k,sd;
-float hh(vec2 q){ return stroke(vec2(front-q.x,q.y*.90),60.,sd,.5).x; }
-void main(){
-  float asp=res.x/res.y; vec2 q=vec2(uv.x*asp*2.,(uv.y-.5)*2.);
-  q.x+=q.y*q.y*.10;
-  vec2 a=stroke(vec2(front-q.x,q.y*.72),60.,sd,.5);
-  float e=.008; float hx=hh(q+vec2(e,0))-hh(q-vec2(e,0)),hy=hh(q+vec2(0,e))-hh(q-vec2(0,e));
-  vec3 n=normalize(vec3(-hx/(2.*e)*.7,-hy/(2.*e)*.7,1.));
-  float b=bris(q,sd+2.); float tl=smoothstep(-.025,.025,q.x-tail+(b-.5)*4.2);
-  float m=a.y*tl; vec3 s=lip(n,lin(col),(a.x-.45)*1.1,k,0.);
-  o=vec4(outc(s)*m,m);
-}`,Nt=rt+A+S+`
-uniform vec2 res; uniform vec3 cas,lipc; uniform float k,out_,cap,turn,zoom,cx,cy,lm; uniform int aa;
-float rbox(vec3 p,vec3 b,float r){ vec3 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r; }
+  // 画面の点 → 塗り跡の点
+  vec2 sp=vec2(uv.x*res.x,uv.y*res.y); vec2 hp=(view.xy+uv*view.zw)/size; vec3 F=fin; vec3 col; vec3 sk=S[0];
+  float row=0.;
+  if(skins>1.5){ float y=(1.-uv.y)*skins; row=min(floor(y),skins-1.); sk=S[int(row)]; hp=vec2(view.x+uv.x*view.z,view.y+(1.-fract(y))*view.w)/size; }
+  col=mix(A,B,smoothstep(-.7,.7,dot(sp-seam.xy,seam.zw)));
+  float k=F.x,lm=F.y,fine=F.z; col=lin(col); sk=lin(sk);
+  vec2 kp=hp*size*skz; vec3 kt=texture(K,kp).rgb;
+  vec2 e=px*1.4; vec2 c0=hx(hp,fine);
+  float ax=hx(hp+vec2(e.x,0),fine).x,bx=hx(hp-vec2(e.x,0),fine).x,ay=hx(hp+vec2(0,e.y),fine).x,by=hx(hp-vec2(0,e.y),fine).x;
+  vec2 g=vec2(ax-bx,ay-by)/(2.*e*size)*edge;
+  // 肌の溝。薄く塗れた所には溝が透けて出る
+  vec2 ke=vec2(1./1024.); vec2 kg=vec2(texture(K,kp+vec2(ke.x,0)).r-texture(K,kp-vec2(ke.x,0)).r,texture(K,kp+vec2(0,ke.y)).r-texture(K,kp-vec2(0,ke.y)).r);
+  float lo=textureLod(H,hp,5.).r, lo2=textureLod(H,hp,3.).r, cav=c0.x-mix(lo,lo2,.5);
+  float thick=c0.x*mix(1.,1.35,step(1.5,coat));
+  float thin=1.-smoothstep(.10,.46,thick);
+  vec3 n=normalize(vec3(-g-kg*thin*skd*.7,1.));
+  vec3 ns=normalize(vec3(-kg*skd,1.));
+  vec3 L=normalize(vec3(-.42+lx*.5,.74,.60));
+  // --- 肌
+  float sd=clamp(dot(ns,L)*.75+.42,0.,1.2);
+  vec3 sc=sk*(.90+.20*(kt.g-.5)*vec3(.8,1.05,1.15))*mix(.95,1.02,smoothstep(.1,.8,kt.r)); sc*=mix(vec3(1.),vec3(1.06,.92,.86),smoothstep(.35,.75,kt.g)*.55); sc*=1.-kt.b*.05;
+  vec3 rs=reflect(vec3(0,0,-1),ns); float ssp=studio(rs.xy*.9+vec2(0,.28),.62,lx);
+  vec3 skin=sc*mix(.52,1.02,sd)+ssp*(.030+.02*(1.-sk.g));
+  // 塗った縁が肌に落とす影と、縁の赤み
+  vec2 so=vec2(.0060,-.0085)/size; float sh=textureLod(H,hp-so*vec2(1.,1.),2.).b; float sh2=textureLod(H,hp,4.).b;
+  skin*=1.-.42*sh; skin*=mix(vec3(1.),vec3(.98,.86,.84),sh2*.6);
+  // --- 紅
+  float cv=clamp(c0.y*mix(cover*.70,1.12,smoothstep(.12,.62,thick)),0.,1.); if(coat>1.5) cv=1.-pow(1.-cv,2.2);
+  float df=clamp(dot(n,L)*.70+.34,0.,1.15);
+  float ao=smoothstep(-.20,.12,cav);
+  vec3 deep=col*col*.78+col*.05;
+  vec3 body=mix(deep,col,clamp(df*1.02,0.,1.))*mix(.34,1.16,df)*mix(.46,1.05,ao);
+  // 薄い所は下の肌の明るさを拾う
+  body=mix(body,(sc*.45+.55*max(max(col.r,col.g),col.b))*mix(vec3(1.),col/max(max(col.r,col.g),col.b)+.02,.93)*mix(.6,1.05,df),thin*.40*(1.-k*.7));
+  body+=col*vec3(1.,.35,.30)*pow(1.-n.z,1.5)*.20;
+  vec2 mic=(vec2(vn(sp*.55),vn(sp*.55+19.))-.5)*mix(.012,.16,k);
+  vec3 nn=normalize(vec3(n.xy+mic,n.z)); vec3 r=reflect(vec3(0,0,-1),nn);
+  float s=studio(r.xy,k,lx); float s2=studio(r.xy,min(1.,k+.30),lx);
+  float fr=.05+.95*pow(1.-clamp(nn.z,0.,1.),5.);
+  float amt=mix(.86,.085,smoothstep(0.,1.,k));
+  vec3 spec=(s*.78+s2*.30)*amt*mix(vec3(1.),col*1.3+.42,.22+.3*k)*mix(.42,1.,ao)+fr*s2*.35*(1.-k);
+  spec*=mix(col*2.2+.06,vec3(1.),smoothstep(.04,.80,s)); vec3 lip=body+spec;
+  // 細かい粒の光
+  if(lm>.01){ vec2 q=sp/bal; vec2 i=floor(q); vec3 z=hash3(i+7.); vec2 f=fract(q)-.5-(z.xy-.5)*.6; vec3 mm=normalize(vec3((hash3(i+31.).xy-.5)*1.3,1.));
+    float gl=pow(clamp(dot(normalize(n+mm*.8-vec3(0,0,.8)),normalize(vec3(-.18+lx*.5,.40,.9))),0.,1.),60.)*smoothstep(.40*z.z+.12,.04,length(f))*step(.62,z.z); lip+=gl*lm*(vec3(1.,.90,.84)*.55+col*.5); }
+  vec3 c=mix(skin,lip,cv);
+  // 明るすぎる所を白で潰さず、なだらかに丸める
+  c=c/(1.+max(vec3(0.),c-.72)*.62);
+  vec2 v=uv-.5; c*=1.-dot(v,v)*.16;
+  c+=(hash(sp+.5)-.5)*.006;
+  if(clear>.5){ lip*=mix(1.,.86,smoothstep(.25,.55,uv.y)); float al=clamp(cv*1.15,0.,1.); o=vec4(outc(lip/(1.+max(vec3(0.),lip-.72)*.62))*al,max(al,sh*.45)); return; }
+  o=vec4(outc(c),1.);
+}`,T=e=>[1,3,5].map(t=>parseInt(e.slice(t,t+2),16)/255),j=class{constructor(){this.cv=document.createElement("canvas");let t=this.gl=he(this.cv,!0);if(!t||!t.getExtension("EXT_color_buffer_float")&&!t.getExtension("EXT_color_buffer_half_float"))throw new Error("nogl");this.p={relief:M(t,Se),level:M(t,_e),skin:M(t,qe),shade:M(t,Pe)},this.map={}}begin(){let t=this.gl;this.k=O(t,1024,1024,!0),this.p.skin.use({}),$(t,this.k.f,1024,1024),t.bindTexture(t.TEXTURE_2D,this.k.t),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_S,t.REPEAT),t.texParameteri(t.TEXTURE_2D,t.TEXTURE_WRAP_T,t.REPEAT),t.generateMipmap(t.TEXTURE_2D)}relief(t,a,o,n,c=1){let i=this.gl,f=Math.min(1,4e3/(n*a[0]/a[1])),r=Math.round(n*f),l=Math.round(r*a[0]/a[1]),m=O(i,l,r),h=O(i,l,r,!0),L=[],b=[];for(let g=0;g<12;g++){let u=o[g]||[0,0,0,1,0,0,0,1];L.push(u[0],u[1],u[2],u[3]),b.push(u[4],u[5],u[6],u[7])}this.p.relief.use({size:a,N:o.length,P:L,Q:b}),$(i,m.f,l,r),this.p.level.use({H:m.t,px:[1/l,1/r],rad:c*r/1e3}),$(i,h.f,l,r),i.bindTexture(i.TEXTURE_2D,h.t),i.generateMipmap(i.TEXTURE_2D),m.free(),this.map[t]?.t.free(),this.map[t]={t:h,size:a,px:[1/l,1/r]}}shade(t,a,o,n,c){let i=this.gl,f=this.map[a];(this.cv.width!==o||this.cv.height!==n)&&(this.cv.width=o,this.cv.height=n);let r=[];for(let l=0;l<5;l++)r.push(...c.S[l]||c.S[0]);if(this.p.shade.use({H:f.t.t,K:this.k.t,size:f.size,px:f.px,res:[o,n],view:c.view||[0,0,...f.size],A:c.A,B:c.B||c.A,S:r,fin:c.fin,clear:c.clear?1:0,seam:c.seam||[1e6,0,1,0],lx:c.lx||0,skins:c.skins||1,coat:c.coat||1,skd:c.skd??.5,skz:c.skz||.9,cover:c.cover??1,edge:c.edge??.055,bal:c.bal||3.4}),$(i,null,o,n),t){(t.width!==o||t.height!==n)&&(t.width=o,t.height=n);let l=t.getContext("2d");l.clearRect(0,0,o,n),l.drawImage(this.cv,0,0)}}};var Fe=`#version 300 es
+precision highp float; in vec2 uv; out vec4 o;`+ae+`
+uniform vec2 res; uniform vec3 lipc,gnd; uniform float k,out_,turn,lx,H0; uniform vec4 cam; uniform int aa;
 float cyl(vec3 p,float r,float h,float e){ vec2 d=vec2(length(p.xz)-r+e,abs(p.y)-h+e); return min(max(d.x,d.y),0.)+length(max(d,0.))-e; }
 float smax(float a,float b,float s){ float h=clamp(.5-.5*(b-a)/s,0.,1.); return mix(b,a,h)+s*h*(1.-h); }
-// 角の丸い四角を縦に伸ばした、飴の包みのような容器
-float body(vec3 p,float h){ float pf=.05*cos(clamp(p.y/h,-1.,1.)*1.4); vec2 w=abs(p.xz)-vec2(.40+pf)+.33; float a=length(max(w,0.))+min(max(w.x,w.y),0.)-.33; vec2 d=vec2(a,abs(p.y)-h)+.10; return min(max(d.x,d.y),0.)+length(max(d,0.))-.10; }
 vec2 U(vec2 a,vec2 b){ return a.x<b.x?a:b; }
+vec3 rot(vec3 p){ float c=cos(turn),s=sin(turn); return vec3(c*p.x-s*p.z,p.y,s*p.x+c*p.z); }
 vec2 map(vec3 p){
-  vec3 q=p; float c=cos(turn),s=sin(turn); q.xz=mat2(c,-s,s,c)*q.xz;
-  vec2 d=vec2(body(q,.72),1.);
-  d=U(d,vec2(cyl(p-vec3(0,.90,0),.292,.25,.02),2.));
-  d=U(d,vec2(cyl(p-vec3(0,1.13,0),.308,.030,.016),2.));
-  float top=1.02+out_*.86; vec3 b=p-vec3(0,top-.7,0);
-  float bl=cyl(b,.240,.7,.06); vec3 nn=normalize(vec3(-.52,.82,.16));
-  bl=smax(bl,dot(b-vec3(.02,.46,0),nn),.12);
-  d=U(d,vec2(bl,3.));
-  if(cap>.5){ vec3 g=p-vec3(-1.12,-.02,-.30); float c2=cos(.5),s2=sin(.5); g.xz=mat2(c2,-s2,s2,c2)*g.xz; d=U(d,vec2(body(g,.70),1.2)); }
-  return d;
-}
-vec3 nor(vec3 p){ vec2 e=vec2(.0012,-.0012); return normalize(e.xyy*map(p+e.xyy).x+e.yyx*map(p+e.yyx).x+e.yxy*map(p+e.yxy).x+e.xxx*map(p+e.xxx).x); }
+  // 外の軸・色の輪・中の軸・芯
+  vec2 d=vec2(cyl(p-vec3(0,.56,0),.350,.56,.022),1.);
+  d=U(d,vec2(cyl(p-vec3(0,1.135,0),.336,.030,.008),4.));
+  d=U(d,vec2(cyl(p-vec3(0,1.185,0),.350,.026,.010),1.));
+  d=U(d,vec2(cyl(p-vec3(0,1.44,0),.283,.30,.012),2.));
+  float top=1.74+out_*.86; vec3 b=p-vec3(0,top-.7,0); vec3 q=rot(b);
+  float bl=cyl(b,.236,.7,.05); vec3 nn=normalize(vec3(-.80,.60,.0));
+  // 切り口は、わずかにくぼむ
+  float cut=dot(q-vec3(.0,.42,0),nn); float w=length(cross(q-vec3(0,.42,0),nn)); cut+=.012*smoothstep(.22,.0,w);
+  bl=smax(bl,cut,.045); d=U(d,vec2(bl,3.)); return d; }
+vec3 nor(vec3 p){ vec3 n=vec3(0.); for(int i=min(aa,0);i<4;i++){ vec3 e=vec3(float(((i+3)>>1)&1),float((i>>1)&1),float(i&1))*2.-1.; n+=e*map(p+e*.0009).x; } return normalize(n); }
+// 銀に映る部屋。縦に長い明かりと暗い布が交互に並ぶ。下は床の色
+vec3 room(vec3 r,float k2){
+  float x=r.x-lx*.35; float e=mix(.02,.25,k2);
+  float m=.035+.95*sb(x,-.80,-.42,e,.10+e)+.50*sb(x,-.20,-.13,e,e)+.80*sb(x,.52,.66,.03+e,e)+.16*sb(x,.80,.97,.05,.05)+.10*smoothstep(-.1,.4,x)*smoothstep(.5,.3,x);
+  m*=mix(.75,1.05,smoothstep(-.4,.5,r.y)); vec3 c=vec3(m)*vec3(1.,.985,.975); c=mix(c,gnd*(.25+.9*m)+.02,smoothstep(-.22,-.62,r.y)*.75);
+  return c+vec3(1.)*smoothstep(.70,.95,r.y)*.55; }
 vec4 shot(vec2 q){
-  vec3 ro=vec3(cx*.0,1.35,7.2), ta=vec3(0.,.0,0.); vec3 f=normalize(ta+vec3(0,cy,0)-ro),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);
-  vec3 rd=normalize(f*zoom+r*(q.x+cx)+u*q.y);
-  float t=4.; vec2 h=vec2(1.,0.); int i=0;
-  for(;i<90;i++){ h=map(ro+rd*t); if(h.x<.0006*t*.3||t>12.) break; t+=h.x*.86; }
-  vec3 L=normalize(vec3(-.45,.85,.55));
-  float gt=(-.72-ro.y)/rd.y;
-  if(t>12.||(gt>0.&&gt<t)){
-    if(gt<0.||gt>14.) return vec4(0.);
-    vec3 g=ro+rd*gt; float sh=1.,s=.03; for(int j=0;j<30;j++){ float d=map(g+L*s).x; sh=min(sh,5.*d/s+.02); s+=clamp(d,.03,.2); if(s>4.) break; }
-    float ao=clamp(map(g+vec3(0,.10,0)).x/.10,0.,1.)*.5+.5*clamp(map(g+vec3(0,.3,0)).x/.3,0.,1.);
-    float a=(1.-clamp(sh,0.,1.))*.34+(1.-ao)*.42; a*=smoothstep(4.2,1.6,length(g.xz*vec2(.8,1.)))*smoothstep(1.,.62,abs(q.x)/(res.x/res.y))*smoothstep(-1.,-.90,q.y);
-    return vec4(0.,0.,0.,a);
-  }
-  vec3 p=ro+rd*t,n=nor(p); vec3 v=-rd; vec3 rf=reflect(rd,n);
-  vec3 vn3=vec3(dot(n,r),dot(n,u),dot(n,-f)); vec3 vr=vec3(dot(rf,r),dot(rf,u),dot(rf,-f));
-  float ao=clamp(.35+.65*map(p+n*.16).x/.16,0.,1.);
-  float fr=.045+.955*pow(1.-clamp(dot(n,v),0.,1.),5.); vec3 c;
-  if(h.y<1.5){
-    float gr=h.y<1.1?smoothstep(.016,.006,abs(p.y-.40)):0.;
-    // 容器は樹脂。光を足さず、白へ寄せて色を残す
-    c=lip(vn3,lin(cas),.25,1.,0.)*.86; c=mix(c,vec3(1.),clamp(studio(vr.xy,.07)*.50+fr*.25,0.,.72)); c*=1.-gr*.72;
-  } else if(h.y<2.5){
-    float x=vr.x; float m=.10+.95*smoothstep(-.75,-.45,x)*smoothstep(-.05,-.35,x)+.55*smoothstep(.45,.65,x)*smoothstep(.95,.75,x)+.12*smoothstep(-.2,.6,vr.y);
-    c=mix(vec3(1.,.93,.88),lin(cas)+.3,.22)*m;
-  } else {
-    float gl=lm>.5?lame(vec2(atan(p.x,p.z)*14.,p.y*40.),vn3,2.)*lm*.8:0.;
-    c=lip(vn3,lin(lipc),.3,k,gl);
-    c*=mix(.6,1.,smoothstep(1.16,1.45,p.y));
-  }
-  c*=mix(vec3(.45),vec3(1.),ao); return vec4(outc(c),1.);
+  vec3 ro=vec3(0.,cam.y+1.35,9.), ta=vec3(0.,cam.y,0.); vec3 f=normalize(ta-ro),r=normalize(cross(f,vec3(0,1,0))),u=cross(r,f);
+  vec3 rd=normalize(f*cam.x+r*(q.x+cam.z)+u*q.y); float t=6.5; vec2 h=vec2(1.,0.);
+  for(int i=0;i<110;i++){ h=map(ro+rd*t); if(h.x<.0008||t>13.) break; t+=h.x*.88; }
+  vec3 L=normalize(vec3(-.55,1.05,.50)); float gt=-ro.y/rd.y;
+  if(t>13.||(gt>0.&&gt<t)){
+    if(gt<0.||gt>16.) return vec4(0.);
+    vec3 g=ro+rd*gt; float sh=1.,s=.02; for(int j=0;j<40;j++){ float d=map(g+L*s).x; sh=min(sh,4.*d/s+.02); s+=clamp(d,.02,.16); if(s>4.) break; }
+    float ao=clamp(map(g+vec3(0,.05,0)).x/.22,0.,1.); float a=(1.-clamp(sh,0.,1.))*.40+(1.-ao)*.38;
+    // 塗膜の床に、軸がうっすら映る
+    vec3 rr=reflect(rd,vec3(0,1,0)); float t2=.01; vec2 h2; for(int i=0;i<60;i++){ h2=map(g+rr*t2); if(h2.x<.002||t2>4.) break; t2+=h2.x*.9; }
+    vec3 rc=vec3(0.); float ra=0.; if(t2<4.){ vec3 p2=g+rr*t2,n2=nor(p2); vec3 z=reflect(rr,n2); rc=h2.y>2.5?lin(lipc)*.7:room(vec3(z.x,abs(z.y),z.z),.4)*.8; ra=.20*exp(-t2*.9); }
+    a*=smoothstep(1.,.80,abs(q.x)/(res.x/res.y))*smoothstep(-1.,-.90,q.y); float al=max(a,ra); vec3 cc=rc*ra/max(al,.001); return vec4(outc(cc),clamp(al,0.,.8)); }
+  vec3 p=ro+rd*t,n=nor(p); vec3 rf=reflect(rd,n); vec3 vv=vec3(dot(n,r),dot(n,u),dot(n,-f)); vec3 vr=vec3(dot(rf,r),dot(rf,u),dot(rf,-f));
+  float ao=clamp(.30+.70*map(p+n*.12).x/.12,0.,1.); float fr=pow(1.-clamp(dot(n,-rd),0.,1.),5.); vec3 c;
+  if(h.y<1.5) c=room(vr,.0)*vec3(.95,.95,.96)+fr*.1;
+  else if(h.y<2.5){ float rg=sin(p.y*95.); vec3 z=normalize(vr+vec3(0.,rg*.05,0.)); c=room(z,.35)*.92; c*=.86+.14*smoothstep(-1.,.2,rg); }
+  else if(h.y>3.5) c=lin(lipc)*.30+vec3(.5)*studio(vr.xy,.2,lx)*.5;
+  else { vec3 col=lin(lipc); float df=clamp(dot(vv,normalize(vec3(-.42,.74,.60)))*.70+.36,0.,1.15);
+    vec3 body=mix(col*col*.7+col*.04,col,clamp(df,0.,1.))*mix(.34,1.14,df); body+=col*vec3(1.,.35,.3)*pow(1.-vv.z,1.5)*.25;
+    float kk=min(1.,k*.75+.16); float s=studio(vr.xy,kk,lx); float fade=mix(1.,smoothstep(1.95,2.62,p.y+vv.x*.25)*.85+.10,smoothstep(.25,.7,vv.y)); c=body+s*fade*mix(.44,.09,k)*mix(vec3(1.),col*1.3+.35,.45); c+=fr*.25*(1.-k); c*=mix(.42,1.,smoothstep(1.72,1.96,p.y)); }
+  c*=mix(.35,1.,ao); c=c/(1.+max(vec3(0.),c-.78)*.5); return vec4(outc(c),1.);
 }
-void main(){
-  vec2 px=1./res; vec4 a=vec4(0.); int N=aa;
-  for(int y=0;y<N;y++)for(int x=0;x<N;x++){ vec2 j=(vec2(float(x),float(y))+.5)/float(N)-.5; vec2 q=((uv+j*px)*2.-1.)*vec2(res.x/res.y,1.); vec4 s=shot(q); a+=vec4(s.rgb*s.a,s.a); }
-  o=a/float(N*N);
-}`,kt=t=>t.flat(),K=class{constructor(){if(this.cv=document.createElement("canvas"),this.gl=C(this.cv,!0),!this.gl)throw new Error("nogl");this.pSkin=F(this.gl,Dt),this.pStick=F(this.gl,Nt)}put(e,n,s){(e.width!==n||e.height!==s)&&(e.width=n,e.height=s);let o=e.getContext("2d");o.clearRect(0,0,n,s),o.drawImage(this.cv,0,0)}size(e,n){this.cv.width!==e&&(this.cv.width=e),this.cv.height!==n&&(this.cv.height=n)}skin(e,n){let s=Math.min(2,devicePixelRatio||1),o=Math.round(n.w*s),a=Math.round(n.h*s);this.size(o,a);let p=n.cols.slice();for(;p.length<6;)p.push([0,0,0]);this.pSkin.use({S:kt(n.skins),C:kt(p),rows:n.cols.length,bands:n.bands||5,k:n.k,lm:n.lm,cover:n.cover,coat:n.coat,cell:2.6*s,fine:.12+.88*n.k,len:n.len||1,res:[o,a],gap:n.gap??.3}),I(this.gl,null,o,a),this.put(e,o,a)}stick(e,n){let s=Math.min(2,devicePixelRatio||1)*(n.fast?.6:1),o=Math.round(n.w*s),a=Math.round(n.h*s);this.size(o,a),this.pStick.use({res:[o,a],cas:n.cas,lipc:n.lip,k:n.k,lm:n.lm||0,out_:n.out,cap:n.cap?1:0,turn:n.turn??.42,zoom:n.zoom||5.2,cx:n.cx||0,cy:n.cy??.5,aa:n.fast?1:2}),I(this.gl,null,o,a),this.put(e,o,a)}},G=class{constructor(e){if(this.cv=e,this.gl=C(e,!0),!this.gl)throw new Error("nogl");this.p=F(this.gl,Ot),this.n=0}run(e,n,s){let o=innerWidth,a=innerHeight,p=Math.min(1.5,Math.sqrt(11e5/(o*a)));this.cv.width=Math.round(o*p),this.cv.height=Math.round(a*p),this.cv.style.visibility="visible";let u=++this.n,r=o/a*2,d=1050,m=0,l=!1,x=w=>{if(u!==this.n){l||(l=!0,s());return}m||(m=w);let f=Math.min(1,(w-m)/d),b=g=>g<0?0:g>1?1:g*g*(3-2*g),v=-.4+(r+3.4)*b(f/.56),k=-2.2+(r+4.4)*b((f-.44)/.56);!l&&f>=.52&&(l=!0,s()),this.p.use({res:[this.cv.width,this.cv.height],col:e,front:v,tail:k,k:Math.min(n,.35),fine:.35,sd:1.7+u%5}),I(this.gl,null,this.cv.width,this.cv.height),f<1?requestAnimationFrame(x):this.cv.style.visibility="hidden"};requestAnimationFrame(x)}};var i=t=>document.querySelector(t),R=t=>[...document.querySelectorAll(t)],tt=matchMedia("(prefers-reduced-motion:reduce)"),et=document.documentElement,U=t=>t.toLocaleString("ja-JP"),O=[{n:1,price:1980,ship:280,text:"送料280円"},{n:2,price:3740,ship:280,text:"1本ずつより220円安い。送料280円"},{n:3,price:5400,ship:0,text:"1本ずつより540円安い。送料なし"}],Xt=[{p:"光の形が、そのまま映るつや。塗った直後の濡れたような面が、いちばんきれいに出ます。",l:[["光り方","窓の形が映る"],["透け方","少し透ける"],["ラメ","ごく細かい粒を少し"]]},{p:"光がにじんで、輪郭がやわらかく見えます。細かいラメが、口を動かすたびに順に光ります。",l:[["光り方","やわらかくにじむ"],["透け方","いちばん透ける"],["ラメ","細かい粒をたっぷり"]]},{p:"光をほとんど返さず、色だけが残ります。塗り跡の筋まで見える、さらりとした面です。",l:[["光り方","ほとんど映らない"],["透け方","1回でしっかり隠れる"],["ラメ","なし"]]}],c={color:0,fin:0,coat:1,plan:0,slots:[{c:0,f:0},{c:2,f:1},{c:5,f:2}],out:1},h=null,q=null,dt=null,It=!1;i("#chips").innerHTML=y.map((t,e)=>`<button class="chip" type="button" data-color="${e}" style="--c:${t.bg};--ci:${t.ink}" aria-label="${t.name}"><span>${t.name}</span></button>`).join("");i("#cols").innerHTML=y.map((t,e)=>`<div class="col" style="--c:${t.bg};--ci:${t.ink}"><button class="pick" type="button" data-color="${e}"><span>${t.name}</span><i aria-hidden="true">${t.en}</i></button><div class="more"><div class="say"><p>${t.say.split("|").map(n=>`<span class="nb">${n}</span>`).join("")}</p><a class="link" href="#skin">肌の上で見る</a><br><a class="link" href="#price">この色を買う</a></div><canvas aria-hidden="true" data-stick="${e}"></canvas></div></div>`).join("");i("#fins").innerHTML=E.map((t,e)=>`<button class="fin" type="button" data-fin="${e}">${t.name}</button>`).join("");i("#coat").innerHTML=[1,2].map(t=>`<button type="button" data-coat="${t}">${t}回塗り</button>`).join("");i("#tones").innerHTML=j.map(t=>`<span>${t.name.replace("とても","とても<wbr>")}</span>`).join("");i("#rows").innerHTML=y.map((t,e)=>`<button class="row" type="button" data-color="${e}" aria-label="${t.name}を選ぶ"><span>${t.name}</span></button>`).join("");i("#plans").innerHTML=O.map((t,e)=>`<button class="plan" type="button" data-plan="${e}"><b>${t.n}本</b><em>${U(t.price)}<small>円</small></em><span>${t.text}</span></button>`).join("");var Tt=new WeakMap;function ot(t,e,n,s={}){if(!q){t.style.background=`url(assets/stick_${y[e].id}.webp) center bottom/contain no-repeat`;return}let o=t.getBoundingClientRect();if(!o.width||!o.height)return;let a=y[e],p=E[n],u=[e,n,o.width|0,o.height|0,JSON.stringify(s)].join();Tt.get(t)!==u&&(Tt.set(t,u),t.style.background="",q.stick(t,{w:o.width,h:o.height,cas:T(a.sub),lip:T(a.lip),k:p.rough,lm:p.lame,out:1,...s}))}var ut=new Set,N=new Map,jt=new IntersectionObserver(t=>{for(let e of t)e.isIntersecting?(ut.add(e.target),N.get(e.target)?.()):ut.delete(e.target)},{rootMargin:"30% 0px"});function z(t,e){N.set(t,e),jt.observe(t)}function M(){for(let t of ut)N.get(t)?.()}z(i("#cols"),()=>R("[data-stick]").forEach(t=>ot(t,+t.dataset.stick,c.fin,innerWidth<900?{}:{zoom:4.5,cy:.46})));z(i("#skins"),()=>{let t=i("#skins"),e=E[c.fin],n=t.getBoundingClientRect();if(It){if(!q){t.width=n.width,t.height=n.height;let s=t.getContext("2d");j.forEach((o,a)=>{s.fillStyle=o.hex,s.fillRect(a*n.width/5,0,n.width/5+1,n.height)}),y.forEach((o,a)=>{s.globalAlpha=c.coat>1?1:e.cover,s.fillStyle=o.lip,s.beginPath(),s.roundRect(10,n.height/6*(a+.36),n.width-30,n.height/6*.56,40),s.fill()});return}q.skin(t,{w:n.width,h:n.height,skins:j.map(s=>T(s.hex)),cols:y.map(s=>T(s.lip)),k:e.rough,lm:e.lame,cover:e.cover,coat:c.coat,gap:.34})}});var B=i("#big"),bt=!1;z(B,()=>{let t=B.getBoundingClientRect(),e=t.width/t.height;ot(B,c.color,c.fin,{out:c.out,cap:1,cx:-.42,cy:.42,zoom:Math.min(5.1,6*e*1),fast:bt})});R("[data-step]").forEach(t=>z(t,()=>{let e=t.getBoundingClientRect(),n=y[c.color],s=E[c.fin];if(!q)return;let o=+t.dataset.step,a=T(n.sub);q.skin(t,{w:e.width,h:e.height,skins:[a,a,a,a,a],cols:[T(n.lip)],k:s.rough,lm:s.lame,cover:s.cover,coat:o>1?2:1,gap:.12,len:[.36,.96,.96][o]})}));z(i("#slots"),()=>R(".slot").forEach((t,e)=>ot(t.querySelector("canvas"),c.slots[e].c,c.slots[e].f,{zoom:4.6,cy:.52})));z(i("#pack"),Wt);var qt=document.createElement("canvas");function Wt(){let t=i("#pack"),e=t.getBoundingClientRect(),n=O[c.plan].n;if(!e.width)return;if(!q){ot(t,c.slots[0].c,c.slots[0].f);return}t.style.background="";let s=Math.min(2,devicePixelRatio||1);t.width=e.width*s,t.height=e.height*s;let o=t.getContext("2d"),a=e.height,p=a*1.05,u=Math.min((e.width-a*.42)/Math.max(1,n-1),a*.37);for(let r=n-1;r>=0;r--){let d=c.slots[r],m=E[d.f];q.stick(qt,{w:p,h:a,cas:T(y[d.c].sub),lip:T(y[d.c].lip),k:m.rough,lm:m.lame,out:1,zoom:4.7,cy:.52,turn:.42+r*.25});let l=e.width/2-p/2+(r-(n-1)/2)*u;o.drawImage(qt,l*s,(r%2?-a*.05:0)*s,p*s,a*s)}}function Vt(t){let e=c.slots[t],n=y[e.c];return`<div class="slot" style="--sc:${n.bg};--sci:${n.ink}"><canvas aria-hidden="true"></canvas><h3>${n.name}<small>${O[c.plan].n>1?`${t+1}本目　`:""}${E[e.f].name}</small></h3><div class="sw" role="group" aria-label="${t+1}本目の色">${y.map((s,o)=>`<button type="button" data-slot="${t}" data-c="${o}" style="--c:${s.bg};--ci:${s.ink}" aria-label="${s.name}" aria-pressed="${e.c===o}"></button>`).join("")}</div><div class="sf" role="group" aria-label="${t+1}本目の塗り心地">${E.map((s,o)=>`<button type="button" data-slot="${t}" data-f="${o}" aria-pressed="${e.f===o}">${s.name}</button>`).join("")}</div></div>`}function Y(){let t=O[c.plan],e=i("#slots"),n=document.activeElement,s=n&&n.dataset&&n.dataset.slot!==void 0?`[data-slot="${n.dataset.slot}"]${n.dataset.c!==void 0?`[data-c="${n.dataset.c}"]`:`[data-f="${n.dataset.f}"]`}`:"";e.className=`slots n${t.n}`,e.innerHTML=c.slots.slice(0,t.n).map((o,a)=>Vt(a)).join(""),s&&e.querySelector(s)?.focus({preventScroll:!0}),R("[data-plan]").forEach((o,a)=>o.setAttribute("aria-pressed",a===c.plan)),i("#lines").innerHTML=c.slots.slice(0,t.n).map(o=>`<li><i style="--c:${y[o.c].lip}"></i><span>${y[o.c].name}</span><span>${E[o.f].name}</span></li>`).join(""),i("#sum").innerHTML=`<div><dt>ペカリ ${t.n}本</dt><dd>${U(t.price)}円</dd></div><div><dt>送料</dt><dd>${t.ship?U(t.ship)+"円":"無料"}</dd></div><div class="all"><dt>合計（税込）</dt><dd>${U(t.price+t.ship)}<small>円</small></dd></div>`,i("#done").hidden=!0}function $t(){let t=y[c.color],e={bg:t.bg,ink:t.ink,sub:t.sub,subink:t.subInk,deep:t.deep,deepink:t.deepInk,lip:t.lip,btn:t.btn||t.deep,btnink:t.btnInk||t.deepInk};for(let n in e)et.style.setProperty("--"+n,e[n]);et.classList.toggle("deepsub",t.id==="momo"),i("meta[name=theme-color]").content=t.bg,R("[data-color]").forEach(n=>n.setAttribute("aria-pressed",+n.dataset.color===c.color)),R(".col").forEach((n,s)=>n.classList.toggle("on",s===c.color)),i("#bar-name").textContent=t.name,h&&(h.col=T(t.lip),h.col2=T(t.sub))}function mt(){let t=E[c.fin];R("[data-fin]").forEach((n,s)=>n.setAttribute("aria-pressed",s===c.fin));let e=Xt[c.fin];i("#fintext").innerHTML=`<p>${e.p}</p><ul>${e.l.map(([n,s])=>`<li><b>${n}</b><span>${s}</span></li>`).join("")}</ul>`,i("#bar-fin").textContent=t.name}function St(){$t(),mt(),Y(),M(),h&&!D&&h.render()}var _t=!1;function Kt(){if(_t)return;let t=[2,5,0].filter(e=>e!==c.color);c.slots[1].c=t[0],c.slots[2].c=t[1]}function Mt(t){if(t===c.color)return;c.color=t,c.slots[0].c=t,Kt(),i("#live").textContent=`${y[t].name}に替えました`;let e=()=>{St(),tt.matches||setTimeout(M,600)};dt&&!tt.matches?dt.run(T(y[t].lip),E[c.fin].rough,e):e()}document.addEventListener("click",t=>{let e=t.target.closest("button,a");if(!e)return;let n=e.dataset;if(n.color!==void 0)Mt(+n.color);else if(n.fin!==void 0)c.fin=+n.fin,c.slots[0].f=c.fin,mt(),Y(),M(),_();else if(n.coat!==void 0)c.coat=+n.coat,zt(),M();else if(n.plan!==void 0)c.plan=+n.plan,Y(),M();else if(n.slot!==void 0){let s=c.slots[+n.slot];if(n.slot!=="0"&&(_t=!0),n.c!==void 0?s.c=+n.c:s.f=+n.f,n.slot==="0"&&n.c!==void 0&&+n.c!==c.color){let o=s.c;s.c=c.color,Mt(o);return}n.slot==="0"&&n.f!==void 0&&(c.fin=s.f,mt(),_()),Y(),M()}else if(e.id==="menu")J(!i("#nav").classList.contains("open"));else if(e.id==="confirm"){let s=O[c.plan],o=i("#done");o.innerHTML=`<b>確認できました。</b>ペカリ ${s.n}本、合計 ${U(s.price+s.ship)}円（税込）です。見本のため、注文は送信されません。<br><button class="again" type="button">選び直す</button>`,o.hidden=!1,o.focus({preventScroll:!0}),o.scrollIntoView({block:"nearest"})}else e.classList.contains("again")&&(i("#done").hidden=!0,i("#price").scrollIntoView(),i("#plans button").focus({preventScroll:!0}));e.closest("#nav")&&J(!1),e.classList.contains("brand")&&(t.preventDefault(),J(!1),scrollTo(0,0))});function J(t){i("#nav").classList.toggle("open",t);let e=i("#menu");e.setAttribute("aria-expanded",t),e.textContent=t?"閉じる":"メニュー",et.style.overflow=t?"hidden":""}addEventListener("keydown",t=>{t.key==="Escape"&&i("#nav").classList.contains("open")&&(J(!1),i("#menu").focus())});i("#top").addEventListener("focusin",()=>{i("#top").classList.contains("off")&&scrollTo({top:0,behavior:"instant"})});function zt(){R("[data-coat]").forEach(t=>t.setAttribute("aria-pressed",+t.dataset.coat===c.coat))}var vt=i("#out"),lt=0;vt.addEventListener("input",()=>{c.out=vt.value/100,bt=!0,lt||(lt=requestAnimationFrame(()=>{lt=0,N.get(B)()}))});vt.addEventListener("change",()=>{bt=!1,N.get(B)()});var D=!1,L=!0,st=!1,Ct=!1,Q=0,Pt=()=>h&&!document.hidden&&(L||st)&&!i("#nav").classList.contains("open");function nt(){if(!h)return;let t=innerWidth,e=i("#paste").getBoundingClientRect().height;h.resize(t,e,Math.min(2,devicePixelRatio||1));let n=i("#chips").getBoundingClientRect(),s=i("#top").getBoundingClientRect(),o=i(".brand").getBoundingClientRect().height+4,a=n.top-s.top-(t<900?4:8),p=t/(a-o)<1.75?["PEK","ARI"]:["PEKARI"],u=p.length,r=p.length>1?190:150,d=document.createElement("canvas"),m=d.getContext("2d",{willReadFrequently:!0}),l=.8;m.font=`${r}px Pk`;let x=p.map(at=>m.measureText(at).width),w=Math.max(...x),f=14;d.width=Math.ceil(w+f*2),d.height=Math.ceil((p.length-1)*r*l+r*.76+f*2),m.fillStyle="#000",m.fillRect(0,0,d.width,d.height),m.fillStyle="#fff",m.font=`${r}px Pk`,p.forEach((at,gt)=>{m.save(),m.translate(f,f+r*.735+gt*r*l),m.scale(w/x[gt],1),m.fillText(at,0,0),m.restore()});let b=t*(t<900?.95:.955),v=b*d.height/d.width,k=(a-o)*(t<900?.93:.94);v>k&&(b*=k/v,v=k);let g=(o+a)/2,X=[.5-b/t/2,1-(g+v/2)/e,b/t,v/e];h.wkey!==u?(h.setWord(d,X),h.wkey=u):h.box=X}var xt=0,P=0,Z=0,ft=0,Lt=!1,H=[];function Ht(t){if(!Pt()){D=!1;return}requestAnimationFrame(Ht);let e=Math.min(.1,Math.max(0,(t-xt)/1e3));xt=t;let n=E[c.fin],s=1-Math.exp(-e*6);h.k+=(n.rough-h.k)*s,h.lm+=(n.lame-h.lm)*s,Q||(Q=t);let o=Math.min(1,Math.max(0,(t-Q-350)/1500)),a=L&&!st?1-Math.pow(1-o,3):0;if(h.up=o<1&&a?a:h.up+(a-h.up)*(1-Math.exp(-e*5)),Math.abs(a-h.up)<.002&&(h.up=a),P=Math.min(P+e,.06),P<1/61)return;let p=0;for(;P>=1/61&&p<3;)(!Ct||h.queue.length)&&h.tick(1/60),P-=1/60,p++;h.render(),Gt(t)}function Gt(t){if(Z&&H.push(t-Z),Z=t,t-Q<1500||H.length<30)return;let e=H.sort((n,s)=>n-s)[15];if(H.length=0,!(e<=22||Lt)){if(ft&&e>ft*.88){h.scale=1,Lt=!0,nt();return}ft=e,h.scale>.4?(h.scale*=.8,nt()):e>45&&(Ct=!0)}}function _(){if(h){if(tt.matches){let t=E[c.fin];h.k=t.rough,h.lm=t.lame,h.up=L&&!st?1:0,h.render();return}!D&&!L&&(h.up=0),!D&&Pt()&&(D=!0,Z=0,H.length=0,xt=performance.now(),requestAnimationFrame(Ht))}}new IntersectionObserver(t=>{L=t[0].isIntersecting,$()},{rootMargin:"0px"}).observe(i("#color").previousElementSibling);new IntersectionObserver(t=>{st=t[0].isIntersecting,$()}).observe(i("#pad-fin"));function $(){L=i("#color").getBoundingClientRect().top>0,i("#top").classList.toggle("off",!L),!L&&h&&(h.up=0);let t=i("#buy").getBoundingClientRect(),e=i("#price").getBoundingClientRect(),n=i("#bar");n.hidden=!1;let s=e.top<innerHeight*.7&&e.bottom>innerHeight*.3||t.top<innerHeight*.8;n.classList.toggle("down",i("#color").getBoundingClientRect().top>innerHeight*.4||s),_()}var ht=0,pt=0;addEventListener("scroll",()=>{let t=scrollY;Math.abs(t-pt)>6&&(i(".top").classList.toggle("away",t>pt&&t>innerHeight*.6&&!i("#nav").classList.contains("open")),pt=t),ht||(ht=requestAnimationFrame(()=>{ht=0,$()}))},{passive:!0});document.addEventListener("visibilitychange",_);for(let t of[i("#pad-hero"),i("#pad-fin")]){let e=null,n=()=>Math.max(19,Math.min(62,innerWidth*.026+10)),s=o=>{if(!h)return;let a=[o.clientX,o.clientY],p=o.getCoalescedEvents?o.getCoalescedEvents():[o];for(let u of p.length?p:[o]){let r=[u.clientX,u.clientY];e&&Math.hypot(r[0]-e[0],r[1]-e[1])>5&&(h.paint(e[0],e[1],r[0],r[1],n()),e=r),e||(e=r)}if(tt.matches){for(;h.queue.length;)h.tick(1/60);h.render()}else _()};t.addEventListener("pointerdown",o=>{e=[o.clientX,o.clientY],h?.paint(e[0]-5,e[1],e[0]+5,e[1],n()),_()}),t.addEventListener("pointermove",s);for(let o of["pointerup","pointercancel","pointerleave"])t.addEventListener(o,()=>{e=null})}St();zt();var Rt=0,At=innerWidth;addEventListener("resize",()=>{clearTimeout(Rt),Rt=setTimeout(()=>{if(innerWidth===At&&innerWidth<900){$();return}At=innerWidth,nt(),M(),$()},160)});function Ft(){h=null,i("#paste").classList.remove("go"),et.classList.add("nogl")}document.fonts.load("100px Pk","PEKARI").catch(()=>{}).then(async()=>{try{let t=new V(i("#paste"));await it([t.step,t.show]),h=t,h.k=E[c.fin].rough,nt(),$t(),i("#paste").addEventListener("webglcontextlost",e=>{e.preventDefault(),Ft()}),h.render(),i("#paste").classList.add("go"),$()}catch{Ft()}try{let t=new K,e=new G(i("#wipe"));await it([t.pSkin,t.pStick,e.p]),q=t,dt=e}catch{q=null}It=!0,M()});$();})();
+void main(){ vec2 px=1./res; vec4 a=vec4(0.); int N=aa; for(int y=0;y<N;y++)for(int x=0;x<N;x++){ vec2 j=(vec2(float(x),float(y))+.5)/float(N)-.5; vec4 s=shot(((uv+j*px)*2.-1.)*vec2(res.x/res.y,1.)); a+=vec4(s.rgb*s.a,s.a); } o=a/float(N*N); }`,K=class{constructor(t){this.gl=t,this.p=M(t,Fe)}render(t,a,o){let n=this.gl;(n.canvas.width!==t||n.canvas.height!==a)&&(n.canvas.width=t,n.canvas.height=a),this.p.use({res:[t,a],lipc:o.lip,gnd:o.gnd.map(c=>c**2.2),k:o.k,out_:o.out??1,turn:o.turn??.5,lx:o.lx||0,cam:[o.zoom||6.4,o.cy??1.28,o.cx||0,0],aa:o.aa||2}),$(n,null,t,a)}};var p=e=>document.querySelector(e),E=e=>[...document.querySelectorAll(e)],U=document.documentElement,re=matchMedia("(prefers-reduced-motion:reduce)"),V=e=>e.toLocaleString("ja-JP"),x=.22,_=Math.hypot(1,x),oe=["一","二","三"],s={pair:[0,5],old:1,tb:innerWidth<900,cut:.5,coat:1,plan:1,slots:[{c:0,f:0},{c:5,f:0},{c:2,f:0}],own:!1,lx:0},z=s.pair.map(e=>T(d[e].lip)),ue=[{say:"窓の形まで映る、ぬれた面",p:["少し透ける、ごく細かな粒入り。","三つの中では、いちばんコップに移る油の多さ。気になる日は、塗ったあとに紙で軽くひと押し。","落とす時は、いつもの化粧落とし。"]},{say:"光のにじむ、やわらかな面",p:["いちばん透ける、細かな粒をたっぷり。","コップへの移り方は、つやとマットの中間。塗り直しは、上から重ねるだけ。","落とす時は、いつもの化粧落とし。残った粒は、ぬれた綿で。"]},{say:"筋まで見える、さらりとした面",p:["一回で肌が隠れる、粒なしの濃さ。","三つの中では、いちばんコップに移りにくい面。それでも、まったく移らないわけではない一本。",'落とす時は、化粧落としを<span class="nb">なじませて数秒。</span>']}];p("#edge").innerHTML=d.map((e,t)=>`<button type="button" data-color="${t}" aria-label="${e.name}"><canvas aria-hidden="true" style="background:url(assets/edge_${e.id}.webp) 0 0/100% 100%"></canvas><span aria-hidden="true">${e.name.replace("あめ",'<i style="font-style:normal">あめ</i>')}</span><small aria-hidden="true"></small></button>`).join("");p("#leaves").innerHTML=d.map((e,t)=>`<button type="button" class="leaf" data-color="${t}"><span class="pic"><canvas class="face" aria-hidden="true"></canvas></span><span class="cap"><strong>${e.name}</strong><em>${e.note.map(a=>`<span class="nb">${a}</span>`).join("")}</em><span class="on"></span></span></button>`).join("");p("#coat").innerHTML=[["一回塗り","普段の濃さ"],["二回塗り","色もつやも厚く"]].map((e,t)=>`<button type="button" data-coat="${t+1}">${e[0]}<br>${e[1]}</button>`).join("");p("#tones").innerHTML=S.map(e=>`<li><span>${e.name}</span><div class="dif"></div></li>`).join("");p("#fins").innerHTML=k.map((e,t)=>`<article class="leaf"><div class="pic"><canvas class="face" aria-hidden="true"></canvas></div><div class="cap"><strong>${e.name}</strong><p>${ue[t].say}</p>${ue[t].p.map(a=>`<p>${a}</p>`).join("")}<button class="pickf" type="button" data-fin="${t}"></button></div></article>`).join("");p("#plans").innerHTML=X.map((e,t)=>`<button class="plan" type="button" data-plan="${t}"><b>${e.n}本</b><span class="num">${V(e.price)}<small>円</small></span><span>${e.text.split("|").map(a=>`<span class="nb">${a}</span>`).join("")}</span></button>`).join("");p("#last").innerHTML=d.map((e,t)=>`<i style="--c:${e.lip};--i:var(--i${t})"></i>`).join("");var v=null,H=null,Q=new Set,q=new Map,J=new Set,Ee=new IntersectionObserver(e=>e.forEach(t=>{t.isIntersecting?(Q.add(t.target),J.delete(t.target)&&q.get(t.target)?.(1)):Q.delete(t.target)}),{rootMargin:"25% 0px"});function P(e,t){q.set(e,t),J.add(e),Ee.observe(e)}function R(e,t=1){for(let a of e)q.has(a)&&(Q.has(a)?q.get(a)(t):J.add(a))}var se=()=>R(q.keys());function A(e,t=1){let a=e.clientWidth,o=e.clientHeight,n=Math.min(2,Math.max(1.4,devicePixelRatio||1)),c=Math.min(n,Math.sqrt((t<1?15e5:34e5)/Math.max(1,a*o)));return[Math.max(2,Math.round(a*c)),Math.max(2,Math.round(o*c)),c]}function ge(e,t,a=s.tb){return a?[e/2,(1-s.cut)*t,x/_,-1/_]:[s.cut*e,t/2,1/_,-x/_]}var C=e=>T(S[e].hex),F=e=>({fin:k[e].fin,cover:k[e].cover});function le(e,t){let[a,o]=[e.clientWidth,e.clientHeight];e.width=a,e.height=o;let n=e.getContext("2d");t(n,a,o)}var y=p("#hero");function He(e){if(!v&&s.pair.join()==="0,5"&&s.cut===.5&&s.tb===innerWidth<900){y.getContext("2d").clearRect(0,0,y.width,y.height);return}if(!v){le(y,(n,c,i)=>{if(n.fillStyle=d[s.pair[0]].lip,n.fillRect(0,0,c,i),n.fillStyle=d[s.pair[1]].lip,n.beginPath(),s.tb){let f=s.cut*i;n.moveTo(0,f+c/2*x),n.lineTo(c,f-c/2*x),n.lineTo(c,i),n.lineTo(0,i)}else{let f=s.cut*c;n.moveTo(f+i/2*x,0),n.lineTo(c,0),n.lineTo(c,i),n.lineTo(f-i/2*x,i)}n.fill()});return}let[t,a,o]=A(y,e);v.shade(y,"hero",t,a,{A:z[0],B:z[1],S:[C(1)],...F(s.slots[0].f),seam:ge(t,a),lx:s.lx,bal:2.3*o,skz:1.3,skd:.34})}P(y,He);var w=p("#skins");P(w,e=>{if(!v){le(w,(c,i,f)=>{let r=f/5;S.forEach((l,m)=>{c.fillStyle=l.hex,c.fillRect(0,m*r,i,r+1);let h=s.cut*i+(f/2-(m+.5)*r)*x,L=i*(innerWidth<900?.06:.27);c.fillStyle=d[s.pair[0]].lip,c.fillRect(L,m*r+r*.42,Math.max(0,h-L),r*.4),c.fillStyle=d[s.pair[1]].lip,c.fillRect(h,m*r+r*.42,i*.95-h,r*.4)})});return}let[t,a,o]=A(w,e),n=t/a*5;v.shade(w,"one",t,a,{A:z[0],B:z[1],S:S.map(c=>T(c.hex)),skins:5,view:[0,0,n,1],...F(s.slots[0].f),coat:s.coat,seam:ge(t,a,!1),lx:s.lx,bal:2.3*o,skz:innerWidth<900?.3:.24})});P(p("#bare"),()=>{let e=p("#bare");if(!v)return;let[t,a]=A(e,.5),o=p("#arm").clientWidth/p("#arm").clientHeight*5;v.shade(e,"none",t,a,{A:z[0],S:[C(0)],...F(0),view:[0,1,o,a/t*o],skz:innerWidth<900?.3:.24})});function fe(e,t,a,o,n={}){if(!v){le(e,(b,g,u)=>{b.fillStyle=d[n.c??s.pair[0]].lip,b.fillRect(0,0,g,u),n.two&&(b.fillStyle=d[s.pair[1]].lip,b.beginPath(),b.moveTo(0,u/2+g/2*x),b.lineTo(g,u/2-g/2*x),b.lineTo(g,u),b.lineTo(0,u),b.fill())});return}let[c,i,f]=A(e,1),r=c/i,l=n.z||1;l*r>1.76&&(l=1.76/r);let m=l*r,h=Math.min(1.8-m/2,Math.max(m/2,n.x??.9)),L=Math.min(1-l/2,Math.max(l/2,n.y??.5));v.shade(e,"leaf",c,i,{A:t,B:a||t,S:[C(1)],...F(o),view:[h-m/2,L-l/2,m,l],seam:a?[c/2,i/2,x/_,-1/_]:[1e6,0,1,0],lx:n.lx||0,bal:2.3*f})}E("#leaves .face").forEach((e,t)=>P(e,()=>fe(e,T(d[t].lip),null,0,{c:t,x:.8})));E("#fins .face").forEach((e,t)=>P(e,()=>fe(e,z[0],z[1],t,{two:!0,z:.92,x:.85})));function Ie(e,t){let a=s.slots[t],o=T(d[a.c].lip);fe(e.querySelector(".face"),o,null,a.f,{c:a.c,z:.8,x:.95});let n=e.querySelector(".body");if(!H){n.style.background=`url(assets/stick_${d[a.c].id}.webp) center bottom/contain no-repeat`;return}let c=Math.min(1400,Math.round(n.clientHeight*Math.min(2,Math.max(1.25,devicePixelRatio||1))));c&&(n.style.background="",H.render(c,c,{lip:o,gnd:o,k:k[a.f].fin[0],turn:.5+t*.3,zoom:6.1,cy:1.24}),n.width=c,n.height=c,n.getContext("2d").drawImage(v.cv,0,0))}var ie=e=>(s.tb?["上","下"]:["左","右"])[e];function N(){s.pair.forEach((t,a)=>{let o=d[t],n=W(o.lip);p(a?"#sayB":"#sayA").innerHTML=`<p>${o.say.map(c=>`<span class="nb">${c}</span>`).join("")}</p><div class="vals"><span>明るさ<b>${Math.round(n[0])}</b></span><span>あざやかさ<b>${Math.round(me(n))}</b></span></div>`,U.style.setProperty(a?"--cb":"--ca",o.lip)}),E("[data-color]").forEach(t=>{let a=s.pair.indexOf(+t.dataset.color);t.setAttribute("aria-pressed",a>=0);let o=t.querySelector("small,.on");a>=0&&(o.textContent=t.classList.contains("leaf")?`${ie(a)}の色`:ie(a))}),E(".dif").forEach((t,a)=>{t.innerHTML=s.pair.map(o=>`<b><i style="--c:${d[o].lip}"></i><span class="sr">${d[o].name}と肌の差 </span>${ve(d[o].lip,S[a].hex)}</b>`).join("")});let e=d[s.pair[0]].gnd;U.style.setProperty("--gnd",e),p("meta[name=theme-color]").content=e,p("#turn").textContent=s.tb?"左右で比べる":"上下で比べる",p("#plate").classList.toggle("tb",s.tb),Te()}function I(e){let t=X[s.plan],a=p("#cards"),o=document.activeElement?.dataset,n=e&&o?.slot!==void 0?`[data-slot="${o.slot}"]${o.c!==void 0?`[data-c="${o.c}"]`:`[data-f="${o.f}"]`}`:"";for(a.style.setProperty("--n",t.n);a.children.length>t.n;){let c=a.lastChild;Ee.unobserve(c),q.delete(c),Q.delete(c),J.delete(c),c.remove()}for(;a.children.length<t.n;){let c=document.createElement("article"),i=a.children.length;c.className="card leaf",c.innerHTML='<div class="pic"><canvas class="face" aria-hidden="true"></canvas><canvas class="body" aria-hidden="true"></canvas></div><div class="cap"></div>',a.append(c),P(c,()=>Ie(c,i))}[...a.children].forEach((c,i)=>{let f=s.slots[i];c.querySelector(".cap").innerHTML=`<strong><small>${oe[i]}本目</small>${d[f.c].name}</strong><div class="sw" role="group" aria-label="${oe[i]}本目の色">${d.map((r,l)=>`<button type="button" data-slot="${i}" data-c="${l}" style="--c:${r.lip};--i:var(--i${l})" aria-label="${r.name}" aria-pressed="${f.c===l}"></button>`).join("")}</div><div class="sf" role="group" aria-label="${oe[i]}本目の仕上げ">${k.map((r,l)=>`<button type="button" data-slot="${i}" data-f="${l}" aria-pressed="${f.f===l}">${r.name}</button>`).join("")}</div>`}),n&&a.querySelector(n)?.focus({preventScroll:!0}),p("#h-order").innerHTML=`<span class="nb">選んだ${["一色","二色","三本"][s.plan]}の、</span><span class="nb">注文の札</span>`,E("[data-plan]").forEach((c,i)=>c.setAttribute("aria-pressed",i===s.plan)),E("[data-fin]").forEach((c,i)=>{let f=s.slots.slice(0,2).every(r=>r.f===i);c.setAttribute("aria-pressed",f),c.textContent=f?`二色とも${k[i].name}`:`${k[i].name}に替える`}),p("#sum").innerHTML=s.slots.slice(0,t.n).map(c=>`<div><dt>${d[c.c].name}</dt><dd>${k[c.f].name}</dd></div>`).join("")+`<div><dt>ペカリ ${t.n}本</dt><dd><span class="num">${V(t.price)}</span><small>円</small></dd></div><div><dt>送料</dt><dd>${t.ship?`<span class="num">${t.ship}</span><small>円</small>`:"無料"}</dd></div><div class="all"><dt>合計（税込）</dt><dd><span class="num">${V(t.price+t.ship)}</span><small>円</small></dd></div>`,p("#done").hidden=!0}var Ue=E(".rod"),ke=E(".rod input");function Te(){Ue.forEach((t,a)=>{let o=s.tb&&!a;t.style.left=o?"50%":`${s.cut*100}%`,t.style.top=o?`${s.cut*100}%`:"50%"});let e=Math.round(s.cut*100);ke.forEach(t=>{t.value=e,t.setAttribute("aria-valuetext",`${d[s.pair[0]].name} ${e}、${d[s.pair[1]].name} ${100-e}`)}),U.style.setProperty("--lx",s.lx.toFixed(3))}var Y=0,xe=0,be=()=>[y,w];function D(e=.5){Te(),R(be(),e),clearTimeout(xe),e<1&&(xe=setTimeout(()=>R(be(),1),140))}function Z(e){s.cut=Math.min(.94,Math.max(.06,e)),s.lx=(s.cut-.5)*.9}function pe(e,t,a){let o=++Y;if(re.matches){t(1),D(1),a?.();return}let n=0,c=i=>{if(o!==Y)return;n||(n=i);let f=Math.min(1,(i-n)/e);t(f),D(),f<1?requestAnimationFrame(c):a?.()};requestAnimationFrame(c)}var we=e=>e*e*(3-2*e);function ze(e,t=520){let a=s.cut;pe(t,o=>Z(a+(e-a)*we(o)))}var Re=!1,de=()=>{Re=!0};for(let e of[p("#plate"),p("#arm")]){let t=!1,a=o=>{let n=e.getBoundingClientRect(),c=s.tb&&e.id==="plate",i=o.clientX-n.left,f=o.clientY-n.top;Y++,Z(c?(f+(i-n.width/2)*x)/n.height:(i+(f-n.height/2)*x)/n.width),D()};e.addEventListener("pointerdown",o=>{if(o.target.closest("button")||o.button)return;t=!0,de();let n=o.target.closest("b");(n||o.pointerType==="mouse")&&(e.setPointerCapture(o.pointerId),n||a(o))}),e.addEventListener("pointermove",o=>{t&&a(o)});for(let o of["pointerup","pointercancel"])e.addEventListener(o,()=>{t=!1})}ke.forEach(e=>e.addEventListener("input",()=>{de(),Y++,Z(e.value/100),D()}));function Le(e=480){let t=z.map(n=>n.slice()),a=s.pair.map(n=>T(d[n].lip)),o=s.lx;pe(e,n=>{z.forEach((c,i)=>c.forEach((f,r)=>{c[r]=t[i][r]+(a[i][r]-t[i][r])*we(n)})),s.lx=o+Math.sin(n*Math.PI)*.35},()=>R(E("#fins .face")))}function Me(e,t){s.pair[1-e]===t&&(s.pair[1-e]=s.pair[e],s.slots[1-e].c=s.pair[e]),s.pair[e]=t,s.slots[e].c=t,s.old=1-e,s.own||(s.slots[2].c=[2,0,5,1].find(o=>!s.pair.includes(o)))}function Ne(e){let t=s.pair.indexOf(e);if(t>=0){s.old=1-t,ze(t?.24:.76);return}let a=s.old;Me(a,e),p("#live").textContent=`${ie(a)}を${d[e].name}に替えました`,N(),I(),Le(),R([...p("#cards").children])}document.addEventListener("click",e=>{let t=e.target.closest("button");if(!t)return;let a=t.dataset;if(de(),a.color!==void 0)Ne(+a.color);else if(a.step)ze(Math.min(.94,Math.max(.06,s.cut+a.step/100)),360);else if(t.id==="turn")s.tb=!s.tb,N(),D(1);else if(a.coat)s.coat=+a.coat,$e(),R([w]);else if(a.fin!==void 0)s.slots.forEach((o,n)=>{(n<2||!s.own)&&(o.f=+a.fin)}),I(),se();else if(a.plan!==void 0)s.plan=+a.plan,I(),R([...p("#cards").children]);else if(a.slot!==void 0){let o=+a.slot;o===2&&(s.own=!0),a.f!==void 0?s.slots[o].f=+a.f:o===2?s.slots[2].c=+a.c:(Me(o,+a.c),N(),Le(1)),I(!0),se()}else if(t.id==="confirm"){let o=X[s.plan],n=p("#done");n.innerHTML=`注文内容の確認済み。<br>ペカリ ${o.n}本、合計 ${V(o.price+o.ship)}円（税込）。<br>見本のため、注文の送信なし。<br><button class="again" type="button">札を選び直す</button>`,n.hidden=!1,n.focus({preventScroll:!0}),n.scrollIntoView({block:"nearest",behavior:re.matches?"auto":"smooth"})}else t.classList.contains("again")&&(p("#done").hidden=!0,p("#order").scrollIntoView(),p("#cards button").focus({preventScroll:!0}))});function $e(){E("[data-coat]").forEach(e=>e.setAttribute("aria-pressed",+e.dataset.coat===s.coat))}function G(){let e=innerWidth<900;if(v){let t=y.clientWidth/y.clientHeight,[,a]=A(y);v.relief("hero",[t,1],t>1.25?[[-.15,.28,.1,.5,-.1,t*1.5,5.3,.9],[t*.34,.98,-.34,.4,.05,t*1.2,3.7,1]]:[[-.25,.18,.16,.4,-.12,2.4,5.3,.9],[t*.16,1.02,-.62,.36,.22,2.2,3.7,.9]],Math.max(900,a),4);let o=w.clientWidth/w.clientHeight*5,n=e?[[o*.095,.29,.004,.22,.006,o*.9,2.3,1.6]]:[[o*.295,.49,0,.335,.001,o*.68,2.3,3]];v.relief("one",[o,1],n,Math.max(420,Math.round(A(w)[1]/5)),9);let c=p("#edge canvas"),i=c.clientWidth/c.clientHeight;v.relief("edge",[i*6,1],d.map((f,r)=>[i*(r+.5),1.4,-Math.PI/2,i*.505,0,1.4+.03*Math.sin(r*2.4)-.05,1.7+r*2.9,Math.min(.6,.34/i)]),420,6),E("#edge canvas").forEach((f,r)=>{let[l,m]=A(f);v.shade(f,"edge",l,m,{A:T(d[r].lip).map(h=>h*[1,.94,.86,1,1,1][r]),S:[C(1)],...F(0),clear:!0,view:[i*r,0,i,1],edge:.06,lx:-.05}),f.style.background="none"})}se()}var ne=new Set,De=new IntersectionObserver(e=>{e.forEach(t=>t.isIntersecting?ne.add(t.target):ne.delete(t.target)),p("#tag").classList.toggle("on",!ne.size)});[p(".shop"),p("#order"),p(".foot"),p("#plate")].forEach(e=>De.observe(e));N();I();$e();var ye=0,ce=innerWidth;addEventListener("resize",()=>{clearTimeout(ye),ye=setTimeout(()=>{innerWidth===ce&&innerWidth<900||(ce<900!=innerWidth<900&&(s.tb=innerWidth<900),ce=innerWidth,N(),G())},160)});(async()=>{try{let e=new j,t=new K(e.gl);await ee(Object.values(e.p)),e.begin(),e.relief("leaf",[1.8,1],[[-.2,.18,.12,.48,-.12,3,9.3,.9],[.3,1.08,-.42,.44,.1,2.6,6.7,.9]],1100,4),e.relief("none",[1,1],[],32,1),v=e,e.cv.addEventListener("webglcontextlost",a=>{a.preventDefault(),v=H=null,G()}),d.forEach((a,o)=>{e.shade(null,"leaf",240,130,{A:T(a.lip),S:[C(1)],...F(0),view:[.62,.36,.55,.3]}),U.style.setProperty(`--i${o}`,`url(${e.cv.toDataURL("image/jpeg",.86)})`)}),G(),p("#plate").style.backgroundImage="none",ee([t.p]).then(()=>{v&&(H=t,R([...p("#cards").children]))})}catch{v=H=null,U.classList.add("nogl"),G()}v&&!re.matches&&setTimeout(()=>{Re||pe(3600,e=>Z(.5+Math.sin(e*Math.PI*2)*.24*(1-e*.15)))},900)})();window.__S=s;})();

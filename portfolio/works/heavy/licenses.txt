@@ -1,12 +1,13 @@
 千貫揚重　使った物と条件
 
-書体（どちらも SIL Open Font License 1.1。商用・再配布できる。使う字だけに切り出した）
-- Dela Gothic One　見出し、数字、表紙の字の輪郭
-- BIZ UDPGothic（Regular / Bold）　本文、表
+書体（どれも SIL Open Font License 1.1。商用・再配布できる。使う字だけに切り出した）
+- Dela Gothic One　見出し、案内、表紙の字の輪郭
+- Anton　時刻、重さ、金額などの数字
+- BIZ UDPGothic（Regular / Bold）　本文
 条件の全文は assets/licenses/ の中。
 
-写真（assets/set.jpg・gap.jpg・yard.jpg と、その小さい版）
+写真（assets/set.jpg・gap.jpg・yard.jpg・tool.jpg と、その小さい版）
 - 画像生成でつくった架空の場面。実在の人、会社、場所ではない。
 
-字「重い。」、機械と道具の絵、アイコン、動きの計算
+字「重い。」、機械の絵、鉄板・溶接・ボルト・梁・石筆の質感、アイコン、動きの計算
 - このサイトのために一から作った。外部の部品は使っていない。

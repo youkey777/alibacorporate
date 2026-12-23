@@ -1388,7 +1388,7 @@ main { position: relative; }
   .out { margin-top: 64px; }
   .block { margin-top: 60px; }
   .sub h1 { font-size: min(1.75rem, 40px); }
-  .clock .tick { grid-template-columns: 62px var(--L) 1fr; gap: 14px; }
+  .clock .tick { grid-template-columns: 62px var(--L) minmax(0, 1fr); gap: 14px; }
   .clock .tick > .n { font-size: 26px; }
   .clock .tick > .n small { font-size: 16px; }
   .clock .tick > i { font-size: 17px; }

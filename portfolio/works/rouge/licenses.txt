@@ -1,13 +1,14 @@
 このページで使っている物と条件
 
 書体
-- Gasoek One（欧文の題字と値段）  SIL Open Font License 1.1  assets/licenses/OFL_gasoekone.txt
-- LINE Seed JP Regular・Bold・ExtraBold（和文の見出しと本文）  SIL Open Font License 1.1  assets/licenses/OFL_lineseedjp.txt
-  どちらも、このページで使う字だけに切り出しています。
+- Zen Kaku Gothic New Medium（和文の見出し）  SIL Open Font License 1.1  assets/licenses/OFL_zenkakugothicnew.txt
+- Bebas Neue Regular（欧文と数字）  SIL Open Font License 1.1  assets/licenses/OFL_bebasneue.txt
+- M PLUS 1p Regular（本文）  SIL Open Font License 1.1  assets/licenses/OFL_mplus1p.txt
+  どれも、このページで使う字だけに切り出しています。
 
 画像
-- つやの面、口紅の本体、肌の上のひと塗りは、すべてこのページのために書いた計算で、その場で描いています。
-- still.webp と thumb.jpg は、同じ計算で描いた絵です。写真、画像生成、他社の素材は使っていません。
+- 口紅の塗り跡、肌のきめ、銀の軸の口紅は、すべてこのページのために書いた計算で、その場で描いています。
+- still.webp、still_s.webp、edge_*.webp、stick_*.webp、thumb.jpg は、同じ計算で描いた絵です。写真、画像生成、他社の素材は使っていません。
 
 プログラム
 - 描画、計算、操作は、すべてこのページのために書いた物です。外部の部品は使っていません。

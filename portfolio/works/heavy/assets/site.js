@@ -118,9 +118,9 @@
 
   // src/words.js
   var GLYPHS = {
-    "吊": {
-      "w": 912,
-      "h": 741,
+    "職": {
+      "w": 973,
+      "h": 776,
       "lug": [
         0.2,
         0.8
@@ -129,40 +129,72 @@
         0.02,
         0.02
       ],
-      "d": "M571 361H912V587Q912 646 894 676Q876 705 830 716Q784 728 694 728Q645 728 616 727Q614 692 602 642Q590 592 576 560L640 562Q665 562 676 559Q686 556 688 548Q691 541 691 524H571V741H334V524H233V724H0V361H334V331H15V0H891V331H571ZM654 148H252V177H654Z"
+      "d": "M973 566Q973 618 967 662Q959 727 942 750Q924 773 889 773Q858 773 824 752Q790 730 758 681Q738 709 716 731Q695 753 665 774L647 749H486V759H346V377H654V579Q670 568 698 544Q672 460 658 359H332V776H184V746L23 775Q17 678 0 598L34 595V168H13V24H343V168H332V229H368L365 180H353V33H417V3H568V33H626V180H604L600 229H646Q642 169 642 83Q642 29 643 0H801Q800 17 800 49Q842 27 868 7Q887 31 908 66Q930 102 950 135L971 171Q934 182 891 209H957V359H889L905 379L895 407Q928 437 970 452Q973 527 973 566ZM800 209H840L799 142Q799 188 800 209ZM200 218V168H173V218ZM504 180H474L477 229H501ZM200 348H173V399H200ZM812 359Q811 351 819 403Q829 387 843 359ZM880 534Q880 524 876 462Q865 494 857 513Q870 545 878 548Q880 548 880 534ZM522 513V475H486V513ZM200 528H173V583L200 581ZM486 595V635H522V595Z"
     },
-    "る": {
-      "w": 948,
-      "h": 773,
+    "種": {
+      "w": 960,
+      "h": 761,
       "lug": [
-        0.3,
-        0.7
+        0.22,
+        0.8
       ],
       "top": [
-        0.03,
-        0.03
+        0.02,
+        0.02
       ],
-      "d": "M948 477Q948 580 882 646Q815 712 710 742Q606 773 487 773Q367 773 276 734Q186 694 172 617Q170 603 170 597Q170 555 200 520Q231 485 284 465Q336 445 399 445Q562 445 676 548Q696 528 696 503Q696 455 650 428Q603 400 505 400Q431 400 354 418Q278 435 208 476L35 579Q20 433 0 346Q83 311 166 278Q212 259 273 234Q334 209 413 176H109V0H822L867 141L720 202Q699 211 671 223Q643 235 607 250Q719 250 796 282Q873 315 910 366Q948 418 948 477ZM461 597H468Q452 572 430 561Q409 550 380 549Q349 549 349 567Q349 580 378 588Q408 597 461 597Z"
+      "d": "M731 625H960V754H326V625H546V608H341V535H546V518H358V276H546V259H341V393H273Q289 405 330 440Q348 455 347 454Q334 507 325 561Q316 615 305 695Q287 649 267 606V761H90V591Q64 678 27 728Q19 591 0 466Q45 444 80 393H8V224H90V203H29Q27 145 22 102Q18 59 6 21Q98 22 174 17Q250 12 335 0Q333 21 333 66Q333 118 336 171H546V153L352 154L344 19L444 18Q611 17 722 14Q833 12 945 4L947 149Q873 149 731 151V171H952V259H731V276H929V518H731V535H944V608H731ZM267 197V224H314V194ZM555 352H507V369H555ZM722 369H770V352H722ZM555 422H507V439H555ZM722 422V439H770V422Z"
     },
-    "休": {
-      "w": 1001,
-      "h": 773,
+    "給": {
+      "w": 996,
+      "h": 786,
       "lug": [
-        0.27,
-        0.68
+        0.22,
+        0.74
       ],
       "top": [
-        0.03,
-        0.03
+        0.02,
+        0.02
       ],
-      "d": "M787 307Q831 366 880 399Q930 432 1001 457Q981 509 971 564Q961 618 950 710Q842 651 767 551V773H552V543Q472 652 362 710Q352 623 342 566Q332 509 312 457Q383 432 432 399Q482 366 526 307H353V95H552V0H767V95H983V307ZM344 13Q340 123 334 194Q328 264 311 321V771H90V553Q74 561 54 566Q47 478 38 423Q28 368 0 303Q62 303 90 277Q99 268 101 263Q110 245 110 157Q110 87 104 12Z"
+      "d": "M948 420H488V329L464 338Q459 230 445 123Q403 176 380 207L424 201Q445 293 455 345Q465 397 471 446H968V784H796V774H638V784H468V460L348 475L346 453L327 456V786H148V476Q83 483 15 488Q15 398 7 341L78 339L111 305Q85 278 54 250Q22 223 0 207L67 70Q72 74 78 80Q85 85 93 91Q121 51 145 0L302 36Q230 135 193 180L207 194Q275 107 335 12L496 58L456 109Q536 105 590 68Q598 62 602 50Q606 37 606 9H820Q819 16 816 32Q814 49 810 63Q850 85 893 96Q936 106 996 110Q982 203 976 338L948 330ZM788 257Q752 233 714 201Q669 236 635 257ZM319 284 278 334Q314 332 328 332ZM448 485Q448 565 452 621Q455 677 466 743L407 749L351 755Q345 600 345 490ZM91 497 132 496Q132 585 130 638Q127 690 114 761Q108 760 77 756Q46 753 3 753Q19 687 24 634Q28 581 28 499Q47 499 91 497ZM796 625V588H638V625Z"
     },
-    "む": {
-      "w": 947,
+    "与": {
+      "w": 967,
+      "h": 767,
+      "lug": [
+        0.2,
+        0.8
+      ],
+      "top": [
+        0.1,
+        0.1
+      ],
+      "d": "M967 379V542H884Q861 619 818 665Q775 711 707 730Q634 750 517 758Q400 767 159 767Q149 711 137 675Q125 639 94 568Q189 575 301 575Q392 575 470 570Q547 566 582 560Q611 555 624 542H0V379H233L27 352Q66 185 75 0H305L302 40H940V193H288L285 214H919Q919 304 913 379ZM667 352H263L257 379H664Z"
+    },
+    "見": {
+      "w": 983,
       "h": 758,
-      "lug": [],
-      "top": [],
-      "d": "M903 357Q912 440 912 513Q912 644 840 698Q769 752 652 756Q610 758 562 758Q514 758 472 756Q428 754 372 742Q317 731 284 711Q270 731 236 744Q202 758 162 758Q118 758 81 732Q44 707 22 660Q0 614 0 553Q0 433 57 376Q114 319 202 319Q229 319 252 323V286Q90 286 31 283Q31 215 30 170Q28 124 21 78Q157 84 273 84Q281 37 292 0H536Q522 43 514 79Q566 77 590 75Q646 71 698 62Q750 52 816 36Q882 146 947 302Q862 311 756 334Q823 350 903 357ZM666 440Q666 409 662 378Q658 348 644 298Q668 308 716 324Q682 229 641 157V277L482 282Q476 354 476 416Q476 481 484 512Q493 543 527 547Q555 549 565 549Q575 549 603 547Q639 543 652 526Q666 509 666 473ZM253 522Q253 492 248 478Q243 463 236 460Q228 457 216 457Q204 457 197 476Q190 495 190 521Q190 546 196 564Q203 581 216 581Q233 581 243 569Q253 557 253 522Z"
+      "lug": [
+        0.2,
+        0.8
+      ],
+      "top": [
+        0.02,
+        0.02
+      ],
+      "d": "M983 578Q983 627 980 652Q977 677 966 696Q954 718 934 728Q913 738 893 741Q873 744 833 746Q785 748 752 748L665 747Q656 746 637 746Q575 744 548 725Q522 706 522 662V511H396L486 542Q418 619 346 672Q274 724 191 758Q145 717 103 686Q61 654 0 618Q139 576 229 512H95V0H952V512H736V573Q736 578 758 578Q777 578 777 567Q777 554 771 524Q831 533 948 537L983 539ZM725 148V127H322V148ZM322 242V263H725V242ZM725 382V361H322V382Z"
+    },
+    "学": {
+      "w": 962,
+      "h": 780,
+      "lug": [
+        0.2,
+        0.8
+      ],
+      "top": [
+        0.05,
+        0.05
+      ],
+      "d": "M962 419V587H724Q748 612 748 639Q748 679 711 711Q674 743 603 762Q532 780 434 780Q391 780 334 776Q277 771 177 760Q177 706 169 666Q161 626 144 587H0V419H505Q528 411 551 397H146V367H27V96H119L101 36L309 20L329 96H381L361 16L569 0L591 96H631L651 20L859 36L841 96H935V367H817L821 385L781 393Q751 402 697 419ZM226 257H736V239H226ZM181 587Q316 612 404 612Q491 612 504 587Z"
     },
     "千": {
       "w": 936,
@@ -190,55 +222,120 @@
       ],
       "d": "M925 264H85L91 202H47V72H103L110 0H949L942 72H983L984 202H931ZM421 104 422 90H313L312 104ZM609 104H727L728 90H610ZM417 170H304L303 184H416ZM604 170 603 184H718L719 170ZM705 621Q873 638 1014 657Q951 711 892 772Q686 725 511 692Q300 745 131 769Q76 710 0 647Q179 645 336 621H80V281H940V621ZM713 377V360H307V377ZM307 459H713V442H307ZM713 522H307V539H713ZM429 621 510 673Q557 641 595 621Z"
     },
-    "会": {
-      "w": 981,
-      "h": 774,
-      "lug": [],
-      "top": [],
-      "d": "M221 356V301Q119 334 22 338Q21 291 14 229Q8 167 0 120Q10 121 32 121Q90 121 158 112Q225 102 276 84Q321 67 342 48Q362 30 366 0H613Q605 29 593 54Q680 87 779 104Q878 121 981 120Q959 235 951 338Q855 327 755 298V356ZM564 224Q505 194 473 174Q433 204 397 224ZM921 514H779Q846 552 961 578Q957 585 951 599Q924 653 908 692Q892 730 881 774Q831 752 811 742Q362 754 64 769Q58 713 50 668Q42 624 25 568L157 570L191 514H55V377H921ZM552 536 617 514H435L401 570H584Z"
-    },
-    "う": {
-      "w": 902,
-      "h": 786,
+    "ご": {
+      "w": 882,
+      "h": 718,
       "lug": [
-        0.3,
-        0.66
+        0.45
       ],
       "top": [
-        0.02,
-        0.05
+        0.04
       ],
-      "d": "M796 226Q666 203 540 192Q413 181 271 181Q180 181 131 183L142 0H204Q374 0 524 14Q674 27 839 59ZM74 553Q305 549 423 541Q541 533 588 516Q636 500 636 469Q636 426 598 414Q561 403 492 403Q272 403 43 510L0 280Q175 240 269 226Q363 212 479 212Q686 212 794 272Q902 331 902 466Q902 616 737 695Q572 774 210 786Q182 711 154 656Q125 601 74 553Z"
+      "d": "M740 245Q611 232 481 232Q271 232 41 272Q48 194 48 113L47 33Q283 0 497 0Q691 0 864 26Q866 137 870 259L767 247Q809 315 830 384L736 408Q714 336 670 263ZM641 270Q684 339 708 415L615 438Q593 366 549 294ZM882 439Q850 521 842 575Q834 629 834 701Q647 718 450 718Q226 718 113 650Q0 581 0 441Q0 416 3 391Q119 380 245 354Q243 363 243 379Q243 437 296 458Q349 480 450 480Q541 480 640 471Q739 462 882 439Z"
     },
-    "見": {
-      "w": 983,
-      "h": 758,
-      "lug": [],
-      "top": [],
-      "d": "M983 578Q983 627 980 652Q977 677 966 696Q954 718 934 728Q913 738 893 741Q873 744 833 746Q785 748 752 748L665 747Q656 746 637 746Q575 744 548 725Q522 706 522 662V511H396L486 542Q418 619 346 672Q274 724 191 758Q145 717 103 686Q61 654 0 618Q139 576 229 512H95V0H952V512H736V573Q736 578 758 578Q777 578 777 567Q777 554 771 524Q831 533 948 537L983 539ZM725 148V127H322V148ZM322 242V263H725V242ZM725 382V361H322V382Z"
+    "安": {
+      "w": 1007,
+      "h": 780,
+      "lug": [
+        0.5
+      ],
+      "top": [
+        0
+      ],
+      "d": "M907 745 891 776Q747 722 620 678Q534 716 414 740Q293 765 125 780Q87 674 0 585Q85 589 180 589Q268 589 322 584Q199 550 117 535Q156 487 210 414H57V285H34V35H391V0H620V35H977V285H955V414H757L854 433Q814 508 796 535Q912 559 1007 581Q980 613 958 652Q935 690 907 745ZM260 259H314Q331 233 351 194H260ZM752 259V194H450L591 222L570 259ZM465 414 430 460 560 487Q584 455 597 414Z"
+    },
+    "全": {
+      "w": 981,
+      "h": 766,
+      "lug": [
+        0.5
+      ],
+      "top": [
+        0
+      ],
+      "d": "M902 390H601V416H888V566H601V589H945V766H31V589H375V566H88V416H375V390H74V314Q58 316 22 318Q21 273 14 211Q8 149 0 107L31 108Q90 108 158 100Q225 92 276 75Q322 60 342 44Q362 28 366 0H613Q605 27 594 49Q772 111 981 107Q972 151 964 211Q955 271 951 318Q916 314 902 311ZM346 237H626Q536 201 473 164Q414 206 346 237Z"
     },
     "に": {
       "w": 946,
       "h": 730,
-      "lug": [],
-      "top": [],
+      "lug": [
+        0.55
+      ],
+      "top": [
+        0.04
+      ],
       "d": "M353 39Q557 0 756 0Q816 0 891 5Q891 76 893 128Q895 179 903 231Q788 217 692 217Q538 217 365 253ZM35 730Q17 644 8 568Q0 491 0 395Q0 238 25 13H280Q250 263 250 403Q250 495 262 566Q273 638 297 709ZM315 470Q315 433 321 391Q438 381 531 332Q526 375 526 398Q526 437 536 457Q547 477 568 484Q589 491 625 491Q714 491 784 486Q853 480 946 458Q936 495 930 564Q925 634 925 708Q843 719 775 722Q707 726 625 726Q463 726 389 663Q315 600 315 470Z"
-    },
-    "来": {
-      "w": 994,
-      "h": 776,
-      "lug": [],
-      "top": [],
-      "d": "M900 775Q834 756 757 718Q680 681 616 632V776H378V633Q315 682 238 719Q161 756 94 775Q77 698 56 644Q35 589 0 543Q97 537 194 516Q292 494 370 465H26V288H145Q137 264 134 252L339 233L355 288H378V220H73V34H378V0H616V34H921V220H616V288H639L655 233L860 252Q857 264 849 288H968V465H624Q702 494 800 516Q897 537 994 543Q959 589 938 644Q917 698 900 775Z"
-    },
-    "て": {
-      "w": 887,
-      "h": 745,
-      "lug": [],
-      "top": [],
-      "d": "M710 204Q620 208 557 243Q494 278 462 330Q431 383 431 439Q431 469 444 486Q458 503 500 512Q542 521 626 521Q719 521 835 513Q809 572 802 622Q796 673 795 744Q767 745 714 745Q488 745 368 714Q247 684 206 632Q164 579 164 498Q164 411 200 340Q236 268 301 213L0 259V27Q77 27 262 22L455 17Q558 15 645 12Q732 8 884 0L887 204Z"
     }
   };
+
+  // src/hari.js
+  var IMG = {};
+  var base = document.currentScript ? document.currentScript.src.replace(/[^/]*$/, "") : "assets/";
+  var wait = [];
+  for (const k of ["beam", "bolt-w"]) {
+    IMG[k] = new Image();
+    IMG[k].onload = () => wait.forEach((f4) => f4());
+    IMG[k].src = base + k + ".webp";
+  }
+  var onBeam = (f4) => wait.push(f4);
+  function beam(cv) {
+    const c = cv.getContext("2d");
+    let W = 0;
+    let H = 0;
+    let D = 1;
+    return {
+      /** 幅と、梁の高さ。下に影とたわみの余地をとる */
+      size(w, h, room2) {
+        D = Math.min(2, devicePixelRatio || 1);
+        W = w;
+        H = h;
+        cv.width = Math.round(w * D);
+        cv.height = Math.round((h + room2) * D);
+        cv.style.width = w + "px";
+        cv.style.height = h + room2 + "px";
+      },
+      /** sag: 横の場所→下がる量  ribs: 縦の補強の場所  top: 上に空けておく量 */
+      draw(sag, ribs = []) {
+        c.setTransform(D, 0, 0, D, 0, 0);
+        c.clearRect(0, 0, W, cv.height);
+        const im = IMG.beam;
+        const step = W > 2e3 ? 10 : 6;
+        for (let x = 0; x < W; x += step) {
+          const y = sag(x + step / 2);
+          c.fillStyle = "rgba(70,6,2,.42)";
+          c.fillRect(x, y + H - 2, step, H * 0.12);
+          c.fillStyle = "rgba(70,6,2,.2)";
+          c.fillRect(x, y + H - 2, step, H * 0.24);
+        }
+        const k = im.complete && im.naturalWidth ? im.naturalHeight / H : 0;
+        for (let x = 0; x < W; x += step) {
+          const y = sag(x + step / 2);
+          if (k) {
+            const tw = im.naturalWidth;
+            const sx = x * k % (tw - step * k - 2);
+            c.drawImage(im, sx, 0, step * k, im.naturalHeight, x, y, step + 0.6, H);
+          } else {
+            c.fillStyle = "#efede7";
+            c.fillRect(x, y, step + 0.6, H);
+          }
+        }
+        const t = H * 0.108;
+        for (const x of ribs) {
+          const y = sag(x);
+          const w = Math.max(5, H * 0.07);
+          c.fillStyle = "rgba(40,30,24,.28)";
+          c.fillRect(x + w / 2, y + t, w * 0.7, H - t * 2.15);
+          c.fillStyle = "#fbfaf6";
+          c.fillRect(x - w / 2, y + t, w, H - t * 2.15);
+          c.fillStyle = "rgba(40,30,24,.35)";
+          c.fillRect(x + w / 2 - 1, y + t, 1, H - t * 2.15);
+          const b = IMG["bolt-w"];
+          const s = H * 0.17;
+          if (W > 760 && b.complete && b.naturalWidth) for (const q of [0.3, 0.7]) for (const e of [-1, 1]) c.drawImage(b, x + e * w * 2.3 - s / 2, y + H * q - s / 2, s, s);
+        }
+      }
+    };
+  }
 
   // src/hero.js
   var NS = "http://www.w3.org/2000/svg";
@@ -252,167 +349,116 @@
   var plus = (n) => n > 0 ? n : 0;
   var NEAR = -5;
   var MM = 4;
-  var MARU = 0.4;
   var SLACK = 34;
-  var SOFT = 11;
   var HAND = 80;
+  var REST = 0.2;
   var COVERS = {
-    work: [["吊", "hang"], ["る", "hang"], ["。", "hang"]],
-    terms: [["休", "rest"], ["む", "lean"], ["。", "roll"]],
-    company: [["千", "place"], ["貫", "place"], ["。", "place"]],
-    entry: [["会", "rest"], ["う", "side"], ["。", "side"]],
-    end: [["見", "rest"], ["に", "rest"], ["来", "rest"], ["て", "rest"], ["。", "place"]]
+    work: ["職", "種"],
+    terms: ["給", "与"],
+    entry: ["見", "学"],
+    company: ["千", "貫"],
+    end: ["ご", "安", "全", "に"]
   };
-  var easeOut = (t) => 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
-  function splitLine(node) {
-    const text = node.textContent.trim();
-    const read = document.createElement("span");
-    read.className = "sr";
-    read.textContent = text;
-    const hold = document.createElement("span");
-    hold.setAttribute("aria-hidden", "true");
-    for (const ch of text.match(/[\s\S][、。）]*/g)) {
-      const s = document.createElement("span");
-      s.className = "ji";
-      s.textContent = ch;
-      hold.appendChild(s);
-    }
-    node.textContent = "";
-    node.append(read, hold);
-    return [...hold.children];
-  }
   function hero(root, still2) {
     const svg = root.querySelector(".stage");
-    const head = root.querySelector(".beam");
-    const heads = [...head.querySelectorAll("[data-ride]")];
-    const ground = root.querySelector(".ground");
-    const chars = [];
-    for (const n of ground.querySelectorAll("[data-sink]")) {
-      if (n.dataset.sink === "ji") chars.push(...splitLine(n));
-      else chars.push(n);
-    }
+    const nav = root.querySelector(".beam");
+    const links = [...nav.children];
+    const hari = beam(root.querySelector(".hari"));
     const cover = COVERS[root.dataset.cover];
     const box = root.querySelector(".reading");
     const num = box && box.querySelector("b");
-    const fixedNum = box && box.dataset.fixed;
     const btns = [...root.querySelectorAll("[data-hoist]")];
     svg.textContent = "";
-    const floorP = el("path", { class: "floor" }, svg);
-    const gLoad = el("g", { class: "loads" }, svg);
-    const beamP = el("path", { class: "girder" }, svg);
+    const id = "kon-" + (root.dataset.cover || "top");
+    const defs = el("defs", {}, svg);
+    const pat = el("pattern", { id, width: 800, height: 800, patternUnits: "userSpaceOnUse" }, defs);
+    const im = el("image", { width: 800, height: 800 }, pat);
+    im.setAttribute("href", svg.dataset.kon);
+    const gShade = el("g", { class: "kage" }, svg);
+    const gSide = el("g", { class: "atsumi" }, svg);
+    const gLoad = el("g", { class: "loads", fill: `url(#${id})` }, svg);
     const gWire = el("g", { class: "wires" }, svg);
     const gLug = el("g", { class: "lugs" }, svg);
-    const gMarks = el("g", { class: "marks" }, svg);
-    let W, H, beamY, floorY, travel, loads, pos, foot, wide, tall;
+    let W, floorY, travel, loads, wide, tall, S, bh, ribs;
+    let lv = 1;
     function layout() {
       const r = root.getBoundingClientRect();
       W = r.width;
-      H = r.height;
+      const H = r.height;
       wide = W > 760;
+      S = Math.max(0.62, Math.min(1.9, W / 1440));
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-      beamY = head.offsetHeight;
-      floorY = ground.offsetTop;
-      const room2 = floorY - beamY;
-      const pad = parseFloat(getComputedStyle(ground).paddingLeft);
+      floorY = nav.offsetTop;
+      bh = nav.offsetHeight;
+      hari.size(W, bh, 90 * S);
+      ribs = links.slice(1).map((a) => a.offsetLeft);
+      const pad = parseFloat(getComputedStyle(root).getPropertyValue("--pad")) || W * 0.03;
       const old = loads;
-      [gWire, gLoad, gLug, gMarks].forEach((g) => g.textContent = "");
-      travel = wide ? Math.min(120, room2 * 0.19) : Math.min(92, room2 * 0.165);
-      tall = !wide || W / room2 < 1.35;
-      root.classList.toggle("tall", tall && wide);
-      const gh = room2 - travel - (wide ? 62 : 42);
+      [gWire, gLoad, gSide, gShade, gLug].forEach((g) => g.textContent = "");
+      travel = wide ? Math.min(118 * S, floorY * 0.17) : Math.min(78, floorY * 0.14);
+      tall = !wide || W / floorY < 1.2;
+      root.classList.toggle("tall", tall);
+      const gh = floorY - travel - (wide ? 26 * S : 20);
       const inner = W - pad * 2;
+      const wf = [0.17, 0.83];
       if (cover) loads = coverLoads(pad, inner, gh);
       else if (!tall) {
-        const gap = inner * 0.022;
-        const wo = inner * 0.47;
-        const wi = inner * 0.335;
+        const gap = inner * 0.02;
+        const wo = inner * 0.472;
+        const wi = inner * 0.33;
         const slot = inner - wo - wi - gap * 2;
-        const d = Math.min(slot, gh * 0.5);
+        const d = Math.min(slot, gh * 0.52);
         loads = [
-          { kind: "omo", x: pad, w: wo, h: gh, wires: [0.17, 0.83], sim: { stretch: 16, hz: 1.05, sink: 20 } },
-          { kind: "i", x: pad + wo + gap, w: wi, h: gh, wires: [0.185, 0.73], sim: { stretch: 11, hz: 1.3, sink: 11 } },
-          { kind: "maru", x: W - pad - slot + (slot - d) * (slot - d > 40 ? 0.15 : 1), w: d, h: d, wires: [0.5], sim: { stretch: 5, hz: 2, sink: 5 } }
+          { kind: "omo", x: pad, w: wo, h: gh, wires: wf, sim: { stretch: 16 * S, hz: 1.05, sink: 26 * S } },
+          { kind: "i", x: pad + wo + gap, w: wi, h: gh, wires: [0.185, 0.73], sim: { stretch: 11 * S, hz: 1.3, sink: 14 * S } },
+          { kind: "maru", x: W - pad - d, w: d, h: d, wires: [0.5], sim: { stretch: 5, hz: 2, sink: 5 } }
         ];
       } else {
         const gap = Math.max(8, gh * 0.02);
         const h1 = gh * 0.6;
         const h2 = gh - h1 - gap;
-        loads = [
-          { kind: "stack", x: pad, w: inner, h: gh, h1, h2, gap, wi: inner * 0.62, d: Math.min(inner * 0.33, h2 * 0.94), wires: [0.17, 0.83], sim: { stretch: 11, hz: 1.05, sink: 13 } }
-        ];
+        loads = [{ kind: "stack", x: pad, w: inner, h: gh, h1, h2, gap, wi: inner * 0.63, d: Math.min(inner * 0.33, h2 * 0.94), wires: wf, sim: { stretch: 11, hz: 1.05, sink: 17 } }];
       }
       loads.forEach((o, n) => {
-        o.dx = 0;
-        o.how = o.how || "place";
         o.body = new Load(o.sim);
         if (old && old[n]) Object.assign(o.body, { x: old[n].body.x, v: 0, tension: old[n].body.tension, floor: old[n].body.floor });
-        if (!old) start(o);
-        else if (old[n]) o.dx = old[n].dx;
-        o.path = el("path", { "fill-rule": o.kind === "maru" ? "evenodd" : "nonzero" }, gLoad);
-        if (o.kind === "stack") {
-          o.p2 = el("path", { d: i(o.wi, o.h2).d }, gLoad);
-          o.p3 = el("path", { d: maru(o.d).d, "fill-rule": "evenodd" }, gLoad);
-        } else if (o.kind === "i") o.path.setAttribute("d", i(o.w, o.h).d);
-        else if (o.kind === "ji") o.path.setAttribute("d", GLYPHS[o.c].d);
-        else if (o.kind === "maru") o.path.setAttribute("d", maru(o.w).d);
-        o.wp = o.wires.map(() => el("path", {}, gWire));
+        else start(o);
+        const rule = o.kind === "maru" ? "evenodd" : "nonzero";
+        const three = (d, fr) => [gShade, gSide, gLoad].map((g) => el("path", { "fill-rule": fr, d }, g));
+        if (o.kind === "omo") o.p = three("", rule);
+        else if (o.kind === "i") o.p = three(i(o.w, o.h).d, rule);
+        else if (o.kind === "maru") o.p = three(maru(o.w).d, rule);
+        else if (o.kind === "ji") o.p = three(GLYPHS[o.c].d, rule);
+        else {
+          o.p = three("", "nonzero");
+          o.p2 = three(i(o.wi, o.h2).d, "nonzero");
+          o.p3 = three(maru(o.d).d, "evenodd");
+        }
+        o.wp = o.wires.map(() => [el("path", {}, gWire), el("path", { class: "yori" }, gWire)]);
         o.lp = o.wires.map(() => el("path", {}, gLug));
       });
-      foot = feet();
-      marks = foot.flatMap((a) => [a[0], a[1]]).map((x) => ({ x, e: el("path", { d: "M0 4V18" }, gMarks) }));
-      const pend = root.querySelector(".pend");
-      pos = (pend && tall ? [...chars, pend] : chars).map((c) => {
-        c.style.transform = "";
-        const b = c.getBoundingClientRect();
-        return { c, x: b.left - r.left + b.width / 2, k: Math.exp(-(b.top - r.top - floorY) / 150), last: 0 };
-      });
-      heads.forEach((h) => {
-        h.style.transform = "";
-        const b = h.getBoundingClientRect();
-        h._x = b.left - r.left + b.width / 2;
-      });
     }
-    let marks = [];
     function coverLoads(pad, inner, gh) {
-      if (!wide && cover.length > 3) return twoRows(pad, inner, gh);
-      const list0 = cover.slice(0, -1);
-      const gap = inner * 0.02;
-      let d = Math.min(gh * 0.46, inner * (wide ? 0.6 / (list0.length + 0.6) : 0.17));
-      const list = cover.slice(0, -1);
-      const nat = list.map(([c]) => GLYPHS[c].w / GLYPHS[c].h);
-      const sum = nat.reduce((a, b) => a + b, 0);
-      const per = (inner - d - gap * list.length) / sum;
-      const h = Math.min(gh, per * (wide ? 1.12 : 1.55));
-      const w1 = Math.min(per, h * 1.7);
-      d = Math.min(d, h * 0.56);
-      let x = pad;
-      const out = list.map(([c, how2], n) => {
-        const w = nat[n] * w1;
-        const o = { kind: "ji", c, how: how2, x, w, h, wires: ["rest", "lean"].includes(how2) ? [] : GLYPHS[c].lug, sim: { stretch: wide ? 13 : 8, hz: 1.15 + n * 0.12, sink: (wide ? 14 : 8) - n * 2 } };
-        x += w + gap;
-        return o;
+      const two = tall && cover.length > 2;
+      const rows = two ? [cover.slice(2), cover.slice(0, 2)] : [cover];
+      const gap = inner * 0.022;
+      const h = two ? (gh - gap) / 2 : Math.min(gh, inner / cover.length * (wide ? 1 : 1.22));
+      return rows.flatMap((cs, r) => {
+        const nat = cs.map((c) => GLYPHS[c].w / GLYPHS[c].h);
+        const per = (inner - gap * (cs.length - 1)) / nat.reduce((a, b) => a + b, 0);
+        let x = pad;
+        return cs.map((c, n) => {
+          const w = nat[n] * per;
+          const lug = two ? r ? [0.5] : [] : GLYPHS[c].lug;
+          const o = { kind: "ji", c, x, w, h, up: r * (h + gap), wires: lug, sim: { stretch: 12 * S, hz: 1.15 + (two ? 0 : n * 0.08), sink: (cover.length > 2 ? 12 : 22) * S } };
+          x += w + gap;
+          return o;
+        });
       });
-      const how = cover[cover.length - 1][1];
-      out.push({ kind: "maru", how, x, w: d, h: d, wires: how === "roll" ? [] : [0.5], sim: { stretch: 5, hz: 1.9, sink: wide ? 5 : 3 } });
-      return out;
-    }
-    function twoRows(pad, inner, gh) {
-      const g = 8;
-      const h = (gh - g) / 2;
-      const d = Math.min(inner * 0.27, h);
-      const row = (cs, x, w, up) => cs.map((c, k) => ({ kind: "ji", c, how: "rest", x: x + k * ((w + g) / cs.length), w: (w + g) / cs.length - g, h, up, wires: [], sim: { stretch: 8, hz: 1.2, sink: 7 } }));
-      return [
-        ...row(["来", "て"], pad, inner - d - g, 0),
-        ...row(["見", "に"], pad, inner, h + g),
-        { kind: "maru", how: "place", x: pad + inner - d, w: d, h: d, short: true, wires: [0.5], sim: { stretch: 5, hz: 1.9, sink: 3 } }
-      ];
     }
     function start(o) {
-      if (still2 && o.how === "hang") o.body.hang(-travel * 0.55);
-      else if (still2 || o.how === "rest" || o.how === "lean" || o.how === "roll") o.body.rest();
+      if (still2) o.body.rest();
       else o.body.hang(-travel);
-      if (!still2 && o.how === "roll") o.dx = W * 0.5;
-      if (!still2 && o.how === "side") o.dx = W * 0.62;
     }
     let clock = 0;
     let mode = "auto";
@@ -423,138 +469,107 @@
       if (t < 0.2) return -travel;
       if (t < 2.2) return -travel + (travel + NEAR) * ease((t - 0.2) / 2);
       if (t < 2.75) return NEAR;
-      if (t < 3.2) return NEAR * (1 - ease((t - 2.75) / 0.45));
-      return ease((t - 3.2) / 0.9) * SLACK;
+      if (t < 3.15) return NEAR * (1 - ease((t - 2.75) / 0.4));
+      return ease((t - 3.15) / 0.7) * SLACK;
     }
+    let hold = 0;
     function step() {
       clock += STEP;
       if (mode === "hand") {
         const near = manual < 6 ? Math.min(1, Math.abs(manual) / 34) : 1;
-        let v = dir * HAND * (dir > 0 ? 0.14 + 0.86 * near : 1);
+        let v = dir * HAND * S * (dir > 0 ? 0.14 + 0.86 * near : 1);
         if (dir === 0 && manual > -7 && manual < SLACK) v = 30;
         manual = Math.max(-travel * 0.92, Math.min(SLACK, manual + v * STEP));
       }
       loads.forEach((o, n) => {
-        if (o.how === "rest" || o.how === "lean") return;
-        if (o.how === "roll") {
-          o.dx = W * 0.5 * (1 - easeOut((clock - 0.2) / 2.4));
-          return;
-        }
-        let t = clock - n * 0.14;
-        if (o.how === "side") {
-          o.dx = W * 0.62 * (1 - ease(t / 1.7));
-          t -= 1.5;
-        }
-        let p = mode === "auto" ? plan(t) : manual;
-        if (o.how === "hang") p = -travel * (1 - 0.45 * ease((t - 0.3) / 1.6));
+        const p = mode === "auto" ? plan(clock - (o.up ? 0 : n * 0.12)) : manual;
         o.body.step(p - o.body.stretch);
       });
+      const on = loads.every((o) => o.body.floor > 0.9 && Math.abs(o.body.v) < 60);
+      if (loads.every((o) => o.body.floor < 0.02)) lv = 1;
+      hold = on ? hold + STEP : 0;
+      if (hold > 0.35) lv += (REST - lv) * 2.1 * STEP;
     }
     function sagAt(x) {
       let s = 0;
-      for (const o of loads) {
-        const each = o.body.tension * o.sim.stretch * 0.66 / o.wires.length;
-        for (const w of o.wires) s += each * beamShape(x / W, Math.min(0.98, (o.x + o.dx + o.w * w) / W));
-      }
-      return s;
+      for (const o of loads) if (!o.up && o.body.x > 0) s += o.body.x * beamShape(x / W, (o.x + o.w / 2) / W);
+      return s * lv * (cover && cover.length > 2 ? 0.42 : 0.62);
     }
-    function feet() {
-      return loads.filter((o) => !o.up).flatMap((o) => {
-        const pen = plus(o.body.x);
-        if (o.kind !== "stack") return [[o.x + o.dx, o.x + o.dx + o.w, pen]];
-        return [[o.x, o.x + o.wi, pen], [o.x + o.w - o.d, o.x + o.w, pen * MARU]];
-      });
+    function seat(o) {
+      const k = o.body.x > 0 ? 1 : ease(1 + o.body.x / (28 * S));
+      const a = sagAt(o.x + 4);
+      const b = sagAt(o.x + o.w - 4);
+      const m = sagAt(o.x + o.w / 2);
+      const flat = o.kind === "stack" || o.up;
+      return { y: Math.min(0, o.body.x) + (flat ? m : (a + b) / 2 + (m - (a + b) / 2) * 0.9) * k + 1, r: flat ? 0 : (b - a) / o.w * k };
     }
-    function floorAt(x) {
-      const reach = wide ? 70 : 40;
-      const end = foot[foot.length - 1];
-      if (x <= foot[0][0]) return foot[0][2] * floorShape(x, foot[0][0], foot[0][1], reach);
-      for (let k = 0; k < foot.length; k++) {
-        const a = foot[k];
-        if (x <= a[1]) return a[2];
-        const b = foot[k + 1];
-        if (b && x < b[0]) {
-          const u = (x - a[1]) / (b[0] - a[1]);
-          return a[2] + (b[2] - a[2]) * u * u * (3 - 2 * u);
-        }
-      }
-      return end[2] * floorShape(x, end[0], end[1], reach);
+    const deg = 180 / Math.PI;
+    function put(ps, x, y, r, w, more = "") {
+      const q = Math.max(3, 6 * S) * (more ? 0.6 : 1);
+      const off = [[q * 2.6, q * 3.1], [q * 0.75, q * 0.9], [0, 0]];
+      ps.forEach((e, k) => e.setAttribute("transform", `translate(${f2(x + off[k][0])} ${f2(y + off[k][1])}) rotate(${(r * deg).toFixed(3)} ${f2(w / 2)} 0)${more}`));
     }
     function draw(t) {
-      foot = feet();
-      let d = `M0 0H${W}V${beamY}`;
-      for (let k = 48; k >= 0; k--) d += `L${f2(W * k / 48)} ${f2(beamY + sagAt(W * k / 48))}`;
-      beamP.setAttribute("d", d + "Z");
-      for (const h of heads) h.style.transform = `translateY(${sagAt(h._x).toFixed(2)}px)`;
-      d = `M0 ${H}V${f2(floorY + floorAt(0))}`;
-      const n = Math.round(W / 8);
-      for (let k = 1; k <= n; k++) d += `L${f2(W * k / n)} ${f2(floorY + floorAt(W * k / n))}`;
-      floorP.setAttribute("d", d + `V${H}Z`);
-      for (const p of pos) {
-        let y = 0;
-        for (let q = -3; q <= 3; q++) y += floorAt(p.x + q * SOFT);
-        y = Math.round(y / 7 * p.k * 20) / 20;
-        if (y !== p.last) {
-          p.c.style.transform = `translateY(${y}px)`;
-          p.last = y;
-        }
-      }
-      for (const m2 of marks) m2.e.setAttribute("transform", `translate(${f2(m2.x)} ${f2(floorY + floorAt(m2.x))})`);
+      hari.draw(sagAt, ribs);
+      links.forEach((a) => {
+        const x = a.offsetLeft + a.offsetWidth / 2;
+        const s = (sagAt(x + 20) - sagAt(x - 20)) / 40;
+        a.style.transform = `translateY(${sagAt(x).toFixed(2)}px) rotate(${(s * deg).toFixed(3)}deg)`;
+      });
       for (const o of loads) {
         const b = o.body;
-        const base = floorY + b.x;
-        const open = b.tension * o.h * 75e-4 - b.floor * o.h * 35e-4;
-        const at = (e, x, y) => e.setAttribute("transform", `translate(${f2(x)} ${f2(y)})`);
+        const at = seat(o);
+        const base2 = floorY + at.y - (o.up || 0);
+        const open = b.tension * o.h * 85e-4 - b.floor * o.h * 3e-3;
         let tops;
+        let shift = 0;
         if (o.kind === "i") {
-          at(o.path, o.x, base - o.h);
-          tops = [base - o.h * 0.99, base - o.h * 0.94];
+          put(o.p, o.x, base2 - o.h, at.r, o.w);
+          tops = [base2 - o.h * 0.99, base2 - o.h * 0.94];
         } else if (o.kind === "ji") {
           const g = GLYPHS[o.c];
-          const lean = o.how === "lean" ? `rotate(-7 ${f2(0)} ${g.h}) ` : "";
-          o.path.setAttribute("transform", `translate(${f2(o.x + o.dx)} ${f2(base - o.h - (o.up || 0))}) scale(${(o.w / g.w).toFixed(5)} ${(o.h / g.h).toFixed(5)}) ${lean}`);
-          tops = g.top.map((t2) => base - o.h * (1 - t2));
+          put(o.p, o.x, base2 - o.h, at.r, o.w, ` scale(${(o.w / g.w).toFixed(5)} ${(o.h / g.h).toFixed(5)})`);
+          tops = g.top.map((v2) => base2 - o.h * (1 - v2));
         } else if (o.kind === "maru") {
-          at(o.path, o.x + o.dx, base - o.h);
-          tops = [base - o.h];
+          put(o.p, o.x, base2 - o.h, at.r, o.w);
+          tops = [base2 - o.h];
+          shift = 0;
         } else {
-          const h = o.kind === "stack" ? o.h1 : o.h;
-          const foot0 = o.kind === "stack" ? base - o.h2 - o.gap - open * 2 : base;
+          const st = o.kind === "stack";
+          const h = st ? o.h1 : o.h;
+          const foot0 = st ? base2 - o.h2 - o.gap - open * 2 : base2;
           const g = omo(o.w, h, open);
-          o.path.setAttribute("d", g.d);
-          at(o.path, o.x, foot0 - h);
+          o.p.forEach((e) => e.setAttribute("d", g.d));
+          put(o.p, o.x, foot0 - h, at.r, o.w);
           tops = [foot0 - h + g.top + h * 0.052, foot0 - h + g.top + h * 8e-3];
-          if (o.p2) {
-            at(o.p2, o.x, base - o.h2);
-            at(o.p3, o.x + o.w - o.d, base - o.d - plus(b.x) * (1 - MARU));
+          if (st) {
+            put(o.p2, o.x, base2 - o.h2, 0, o.wi);
+            put(o.p3, o.x + o.w - o.d, base2 - o.d, 0, o.d);
           }
         }
         o.wires.forEach((w, k) => {
-          const x = o.x + o.dx + o.w * w;
-          const y0 = beamY + sagAt(x) - 2;
-          const y1 = tops[k] - 14;
+          const x = o.x + o.w * w + shift;
+          const y0 = -20;
+          const y1 = tops[k] + at.r * o.w * (w - 0.5) - 14;
           const len = y1 - y0;
           const loose = plus(1 - b.tension) ** 2 * Math.min(12, len * 0.09);
           const bow = loose + Math.sin(t * 74 + k) * Math.min(2, b.pluck);
-          o.wp[k].setAttribute("d", `M${f2(x)} ${f2(y0)}C${f2(x - bow * 0.6)} ${f2(y0 + len * 0.36)} ${f2(x + bow * 2)} ${f2(y0 + len * 0.7)} ${f2(x)} ${f2(y1)}`);
-          o.lp[k].setAttribute("d", `M${f2(x - 7)} ${f2(tops[k] + 7)}V${f2(tops[k] - 7)}a7 7 0 0 1 14 0V${f2(tops[k] + 7)}M${f2(x - 11)} ${f2(tops[k] + 7)}h22`);
+          const d = `M${f2(x)} ${f2(y0)}C${f2(x - bow * 0.6)} ${f2(y0 + len * 0.36)} ${f2(x + bow * 2)} ${f2(y0 + len * 0.7)} ${f2(x)} ${f2(y1)}`;
+          o.wp[k].forEach((e) => e.setAttribute("d", d));
+          const ty = y1 + 14;
+          o.lp[k].setAttribute("d", `M${f2(x - 8)} ${f2(ty + 8)}V${f2(ty - 6)}a8 8 0 0 1 16 0V${f2(ty + 8)}M${f2(x - 13)} ${f2(ty + 8)}h26`);
         });
       }
       if (!box) return;
       const m = loads[loads.length - 1];
       const D = m.kind === "stack" ? m.d : m.w;
-      const up = m.kind === "stack" ? plus(m.body.x) * (1 - MARU) : 0;
-      box.style.transform = `translate(${f2(m.x + m.dx + m.w - D / 2)}px,${f2(floorY + m.body.x - up - D / 2)}px) translate(-50%,-50%)`;
+      box.style.transform = `translate(${f2(m.x + m.w - D / 2)}px,${f2(floorY + seat(m).y - D / 2)}px) translate(-50%,-50%)`;
       const left = plus(-loads[0].body.x);
       const v = left < 0.6 ? 0 : left < 7.5 ? 1 : Math.round((left + NEAR) * MM);
-      if (fixedNum) {
-        box.style.fontSize = f2(D * 0.135) + "px";
-        return;
-      }
       if (num._v !== v) {
         num._v = v;
         num.textContent = v;
-        box.style.fontSize = f2(D * 0.17) + "px";
+        box.style.fontSize = f2(D * 0.235) + "px";
       }
     }
     let raf = 0;
@@ -570,7 +585,7 @@
       for (; acc >= STEP; acc -= STEP) step();
       draw(now / 1e3);
       const calm = loads.every((o) => Math.abs(o.body.v) < 0.05 && o.body.pluck < 0.02);
-      quiet = calm && dir === 0 && (mode === "hand" || clock > 5) ? quiet + dt : 0;
+      quiet = calm && dir === 0 && (mode === "hand" || clock > 6) && (hold === 0 || lv < REST + 0.01) ? quiet + dt : 0;
       if (quiet < 0.5 && seen) go();
       else prev = 0;
     }
@@ -616,34 +631,36 @@
     if (still2) {
       mode = "hand";
       manual = SLACK;
+      lv = REST;
     }
     draw(0);
+    onBeam(() => draw(0));
     new IntersectionObserver((es) => {
       seen = es[0].isIntersecting;
       if (seen) go();
     }, { threshold: root.dataset.cover === "end" ? 0.45 : 0 }).observe(root);
-    let rw = innerWidth;
-    addEventListener("resize", () => {
-      if (innerWidth === rw && matchMedia("(pointer:coarse)").matches) return;
-      rw = innerWidth;
+    const again = () => {
       if (num) num._v = -1;
       layout();
       draw(0);
       quiet = 0;
       go();
+    };
+    let rw = innerWidth;
+    addEventListener("resize", () => {
+      if (innerWidth === rw && matchMedia("(pointer:coarse)").matches) return;
+      rw = innerWidth;
+      again();
     });
-    document.fonts.ready.then(() => {
-      if (num) num._v = -1;
-      layout();
-      draw(0);
-      go();
-    });
+    document.fonts.ready.then(again);
     root._at = (s) => {
       cancelAnimationFrame(raf);
       mode = "auto";
       clock = 0;
+      lv = 1;
+      hold = 0;
       if (num) num._v = -1;
-      loads.forEach(start);
+      loads.forEach((o) => still2 ? o.body.rest() : o.body.hang(-travel));
       for (let k = 0; k < s * 240; k++) step();
       draw(s);
       raf = 1;
@@ -710,16 +727,17 @@
     mri: { id: "mri", art: "mri", name: "MRI", t: 7, size: "幅2.3m　高さ2.4m", men: "5人", time: "1日", note: "病院の壁を一枚外して入れる。中は強い磁石なので、近づく人は鉄の物を全部置いていく。" },
     press1: { id: "press1", art: "press1", name: "印刷機の胴", t: 11, size: "幅2.5m　高さ2.3m", men: "5人", time: "1胴で1日", note: "4色刷りなら、同じ胴を4つ並べる。となりとのずれは、髪の毛一本より細かく直していく。" },
     trans: { id: "trans", art: "trans", name: "変圧器", t: 32, size: "幅5.2m　高さ4.0m", men: "8人", time: "2日", note: "夜の道を、時速30キロで運ぶ。着いたら油を入れる前に、据付線へぴたりと置く。" },
-    press: { id: "press", art: "press", name: "プレス機", t: 58, size: "幅3.7m　高さ5.6m", men: "10人", time: "3日", note: "この5つの例で、いちばん重い物。床の下の基礎から測って、置く順番を1か月前に決める。" }
+    press: { id: "press", art: "press", name: "プレス機", t: 58, size: "幅3.7m　高さ5.6m", men: "10人", time: "3日", note: "この5つの例で、いちばん重い物。床の下の基礎から測って、置く順番をひと月前に決める。" }
   };
 
   // src/cargo.js
   var f3 = (n) => n.toFixed(1);
   var IDS = Object.keys(CARGO);
   var LUG_H = { mri: 0.93, trans: 0.6 };
-  var TOP = 26;
+  var TOP = 58;
   function cargo(root, still2) {
     const svg = root.querySelector(".cargo-stage");
+    const hari = beam(root.querySelector(".hari"));
     const tabs = [...root.querySelectorAll("[role=tab]")];
     const list = root.querySelector("[role=tablist]");
     const out = (n) => root.querySelector(`[data-out=${n}]`);
@@ -727,18 +745,18 @@
     const go2 = root.querySelector("[data-carry]");
     let wide, W, H, S, floorY, travel;
     let items = [];
-    let chosen = CARGO.mri;
+    let chosen = CARGO.press;
     let raf = 0;
     let prev = 0;
     let acc = 0;
     let seen = false;
     let started = still2;
-    let floorP, beamP, manG;
+    let floorP, manG;
     function make(c) {
       const k = c.t / 58;
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
-      g.innerHTML = `<g class="c-wire"><path/><path/></g><g class="c-load">${MACHINES[c.art].art}</g>`;
-      const o = { c, m: MACHINES[c.art], g, art: g.children[1], wire: g.children[0].children, t: 9, from: 0, x: 0 };
+      g.innerHTML = `<g class="c-kage">${MACHINES[c.art].art}</g><g class="c-wire"><path/><path/></g><g class="c-load">${MACHINES[c.art].art}</g>`;
+      const o = { c, m: MACHINES[c.art], g, kage: g.children[0], art: g.children[2], wire: g.children[1].children, t: 9, from: 0, x: 0 };
       o.body = new Load({ stretch: 4 + 15 * k, hz: 1.9 - 0.75 * Math.sqrt(k), sink: 3 + 13 * k });
       return o;
     }
@@ -749,10 +767,9 @@
       wide = innerWidth > 1e3;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
       if (was !== wide || !items.length) {
-        svg.innerHTML = '<path class="c-floor"/><g class="c-person"></g><g></g><path class="c-beam"/>';
+        svg.innerHTML = '<path class="c-floor"/><g class="c-person"></g><g></g>';
         floorP = svg.children[0];
         manG = svg.children[1];
-        beamP = svg.children[3];
         manG.innerHTML = PERSON;
         items = (wide ? IDS.map((i2) => CARGO[i2]) : [chosen]).map(make);
         items.forEach((o) => {
@@ -762,8 +779,10 @@
         });
         if (still2) items.forEach((o) => o.on = o.c === chosen);
       }
+      TOP = wide ? Math.max(58, W * 0.045) : 44;
+      hari.size(W, TOP, TOP * 0.5 + 60 * Math.max(1, W / 1440));
       if (wide) {
-        floorY = H - 128 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wk")) || 1);
+        floorY = H - 118 * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--wk")) || 1);
         travel = 64;
         const side = parseFloat(getComputedStyle(root).paddingLeft) + 6;
         const sum = items.reduce((a, o) => a + o.m.w, 0);
@@ -781,7 +800,7 @@
         });
         o_man = side + 30 * S;
       } else {
-        floorY = H - 40;
+        floorY = H - 16;
         travel = floorY + 40;
         S = Math.min((floorY - TOP - 74) / 560, (W - 20) / 640);
         items[0].x = W * 0.5 - S * 46;
@@ -806,12 +825,10 @@
     function draw(time) {
       const sag = (x) => {
         let s = 0;
-        for (const o of items) s += o.body.tension * o.body.stretch * (wide ? 0.62 : 1) * beamShape(x / W, o.x / W);
+        for (const o of items) s += o.body.tension * o.body.stretch * (wide ? 0.95 * Math.max(1, W / 1440) : 1) * beamShape(x / W, o.x / W);
         return s;
       };
-      let d = `M0 0H${W}V${TOP - 8}`;
-      for (let k = 48; k >= 0; k--) d += `L${f3(W * k / 48)} ${f3(TOP + sag(W * k / 48))}`;
-      beamP.setAttribute("d", d + "Z");
+      hari.draw(sag, [0.2, 0.4, 0.6, 0.8].map((q) => q * W));
       const fl = (x) => {
         let s = 0;
         for (const o of items) {
@@ -820,18 +837,19 @@
         }
         return s;
       };
-      d = `M0 ${H}V${f3(floorY + fl(0))}`;
+      let d = `M0 ${f3(floorY + fl(0))}`;
       const n = Math.round(W / 8);
       for (let k = 1; k <= n; k++) d += `L${f3(W * k / n)} ${f3(floorY + fl(W * k / n))}`;
-      floorP.setAttribute("d", d + `V${H}Z`);
+      floorP.setAttribute("d", d);
       for (const o of items) {
         const b = o.body;
-        const base = floorY + b.x;
-        o.art.setAttribute("transform", `translate(${f3(o.x)} ${f3(base)}) scale(${S.toFixed(4)})`);
+        const base2 = floorY + b.x;
+        o.kage.setAttribute("transform", `translate(${f3(o.x + 26 * S)} ${f3(base2 + 9 * S)}) scale(${S.toFixed(4)})`);
+        o.art.setAttribute("transform", `translate(${f3(o.x)} ${f3(base2)}) scale(${S.toFixed(4)})`);
         o.m.lug.forEach((l, k) => {
           const x = o.x + l * S;
           const y0 = TOP + sag(x) - 2;
-          const y1 = base - o.m.h * S * (LUG_H[o.c.art] || 0.985);
+          const y1 = base2 - o.m.h * S * (LUG_H[o.c.art] || 0.985);
           const bow = Math.max(0, 1 - b.tension) ** 2 * Math.min(9, (y1 - y0) * 0.08) + Math.sin(time * 74 + k) * Math.min(1.6, b.pluck);
           o.wire[k].setAttribute("d", `M${f3(x)} ${f3(y0)}C${f3(x - bow)} ${f3(y0 + (y1 - y0) * 0.36)} ${f3(x + bow * 2)} ${f3(y0 + (y1 - y0) * 0.7)} ${f3(x)} ${f3(y1)}`);
         });
@@ -872,12 +890,13 @@
     function text(c) {
       const n = Math.round(c.t / 0.9);
       out("t").textContent = c.t;
+      root.style.setProperty("--omosa", Math.sqrt(c.t / 58).toFixed(4));
       out("car").textContent = n;
       out("size").textContent = c.size;
       out("men").textContent = c.men;
       out("time").textContent = c.time;
       out("note").textContent = c.note;
-      out("name").textContent = c.name;
+      root.querySelectorAll("[data-out=name]").forEach((e) => e.textContent = c.name);
       cars.innerHTML = `<svg viewBox="0 0 650 164" aria-hidden="true">${[...Array(n).keys()].map((k) => `<path fill-rule="evenodd" transform="translate(${k % 13 * 50} ${(k / 13 | 0) * 34})" d="${KEI}"/>`).join("")}</svg>`;
       go2.href = go2.dataset.carry + "?m=" + c.id;
     }
@@ -927,6 +946,7 @@
     layout();
     choose(chosen);
     draw(0);
+    onBeam(() => draw(0));
     new IntersectionObserver((es) => {
       seen = es[0].isIntersecting;
       if (still2 || !seen) return;
@@ -935,7 +955,7 @@
         send();
       }
       run();
-    }, { threshold: 0.4 }).observe(svg);
+    }, { threshold: 0.2 }).observe(svg);
     addEventListener("resize", () => {
       layout();
       if (started && !still2) send();
@@ -944,118 +964,11 @@
     });
   }
 
-  // src/swing.js
-  function hang(root, still2) {
-    const items = [...root.querySelectorAll(".tool")].map((e, k) => ({
-      e,
-      g: e.querySelector(".swing"),
-      a: 0,
-      v: 0,
-      w: 2 * Math.PI * (0.62 - k * 0.03)
-    }));
-    if (still2) return;
-    let raf = 0;
-    let prev = 0;
-    let seen = false;
-    function tick(now) {
-      raf = 0;
-      const dt = Math.min(0.03, prev ? (now - prev) / 1e3 : 0.016);
-      prev = now;
-      let busy = false;
-      for (const o of items) {
-        o.v += (-o.w * o.w * o.a - 0.75 * o.v) * dt;
-        o.a += o.v * dt;
-        if (Math.abs(o.a) > 0.02 || Math.abs(o.v) > 0.05) busy = true;
-        o.g.style.transform = `rotate(${o.a.toFixed(3)}deg)`;
-      }
-      if (busy && seen) raf = requestAnimationFrame(tick);
-      else prev = 0;
-    }
-    const go = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    const push = (o, n) => {
-      o.v = Math.max(-34, Math.min(34, o.v + n));
-      go();
-    };
-    items.forEach((o) => {
-      o.e.addEventListener("pointermove", (e) => {
-        if (e.pointerType === "mouse") push(o, -e.movementX * 0.55);
-      });
-      o.e.addEventListener("pointerdown", (e) => {
-        const b = o.e.getBoundingClientRect();
-        push(o, e.clientX < b.left + b.width / 2 ? -20 : 20);
-      });
-    });
-    new IntersectionObserver((es) => {
-      seen = es[0].isIntersecting;
-      if (seen) items.forEach((o, k) => push(o, (k % 2 ? 1 : -1) * (7 + k)));
-    }, { threshold: 0.15 }).observe(root);
-  }
-  function plumb(root, still2) {
-    const svg = root.querySelector(".plumb");
-    const line = svg.querySelector("path");
-    const bob = svg.querySelector("g");
-    const rows = [...root.querySelectorAll(".hour")];
-    let raf = 0;
-    let a = 0;
-    let v = 0;
-    let y = 0;
-    let lastY = 0;
-    let prev = 0;
-    let near = null;
-    function tick(now) {
-      raf = 0;
-      const r = root.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) {
-        prev = 0;
-        return;
-      }
-      const dt = Math.min(0.03, prev ? (now - prev) / 1e3 : 0.016);
-      prev = now;
-      const goal = Math.max(60, Math.min(r.height - 90, innerHeight * 0.5 - r.top));
-      y += (goal - y) * Math.min(1, dt * 7);
-      const sp = (y - lastY) / Math.max(4e-3, dt);
-      lastY = y;
-      if (!still2) {
-        v += (-26 * a - 1.5 * v + Math.max(-900, Math.min(900, sp)) * 0.055) * dt;
-        a += v * dt;
-      }
-      const x = 40 + Math.max(-30, Math.min(30, a * 7));
-      line.setAttribute("d", `M40 0Q40 ${(y * 0.5).toFixed(1)} ${x.toFixed(2)} ${y.toFixed(1)}`);
-      bob.setAttribute("transform", `translate(${x.toFixed(2)} ${y.toFixed(1)}) rotate(${(-(x - 40) * 0.5).toFixed(2)})`);
-      let best = null;
-      let min = 1e9;
-      const at = r.top + y + 40;
-      for (const e of rows) {
-        const b = e.getBoundingClientRect();
-        const d = Math.abs(b.top + 50 - at);
-        if (d < min) {
-          min = d;
-          best = e;
-        }
-      }
-      if (best !== near) {
-        if (near) near.classList.remove("now");
-        best.classList.add("now");
-        near = best;
-      }
-      if (Math.abs(goal - y) > 0.2 || Math.abs(a) > 4e-3 || Math.abs(v) > 0.01) go();
-      else prev = 0;
-    }
-    const go = () => {
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    addEventListener("scroll", go, { passive: true });
-    addEventListener("resize", go);
-    go();
-  }
-
   // src/pay.js
   var BASE = { lifter: 24e4, crane: 29e4, planner: 28e4 };
   function pay(root) {
     const sum = root.querySelector("[data-sum]");
-    const base = root.querySelector("[data-base]");
+    const base2 = root.querySelector("[data-base]");
     const extra = root.querySelector("[data-extra]");
     const go = root.querySelector("[data-carry]");
     const yen = (n) => n.toLocaleString("ja-JP");
@@ -1063,7 +976,7 @@
       const job = root.querySelector("[name=job]:checked").value;
       const q = [...root.querySelectorAll("[name=q]:checked")];
       const add = q.reduce((a, b) => a + Number(b.dataset.yen), 0);
-      base.textContent = yen(BASE[job]);
+      base2.textContent = yen(BASE[job]);
       extra.textContent = yen(add);
       sum.textContent = yen(BASE[job] + add);
       const p = new URLSearchParams({ do: "join", job });
@@ -1258,28 +1171,18 @@
   var all = (q) => [...document.querySelectorAll(q)];
   all(".hero").forEach((h) => hero(h, still));
   if ($(".cargo")) cargo($(".cargo"), still);
-  all("[data-tool]").forEach((e) => e.innerHTML = TOOLS[e.dataset.tool]);
-  if ($(".tools")) hang($(".tools"), still);
-  if ($(".day")) plumb($(".day"), still);
   if ($(".pay")) pay($(".pay"));
   if ($(".corner")) corner($(".corner"), still);
   if ($("form.entry")) form($("form.entry"));
-  var bar = $(".bar");
-  var first = $(".hero");
-  new IntersectionObserver((es) => {
-    const past = !es[0].isIntersecting && es[0].boundingClientRect.bottom < 100;
-    bar.classList.toggle("show", past);
-    bar.inert = !past;
-  }, { rootMargin: "-90px 0px 0px" }).observe(first);
-  var menu = $(".menu");
-  var from = null;
-  function openMenu(e) {
-    from = e.currentTarget;
-    menu.showModal();
-  }
-  all("[data-menu]").forEach((b) => b.addEventListener("click", openMenu));
-  menu.querySelector(".close").addEventListener("click", () => menu.close());
-  menu.addEventListener("close", () => from && from.focus());
+  if (!still) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add("kita");
+        io.unobserve(e.target);
+      }
+    }), { threshold: 0.6 });
+    all(".ji-ni").forEach((e) => io.observe(e));
+  } else all(".ji-ni").forEach((e) => e.classList.add("kita"));
   var plate = $(".plate");
   function leave(e) {
     const a = e.currentTarget;

@@ -221,6 +221,11 @@ window.itoOri = function (cv, img, long) {
             w *= .62 + .076 * (end - 1 - i);
             al = Math.min(al, (end - 1 - i) / 2.5);
           }
+          if (i < 5) {
+            /* 糸の始まりも、切った先と同じにほぐれる */
+            w *= .62 + .076 * i;
+            al = Math.min(al, i / 2.5);
+          }
           /* 曲がりの半径（内側の向きに符号をつける）。となりとの差で乱れないよう、近くの一番きつい所に合わせる */
           var R = bend(X, Y, i, end);
           put(X[i], Y[i], -ty / l, tx / l, R, U[i] / per, al, w);
@@ -298,13 +303,16 @@ window.itoOri = function (cv, img, long) {
     }
   };
 };
-/* 一本の赤い糸。ページの一番上から一番下まで、切れずに続く。
-   ・道筋は、HTMLの中の data-ito の場所から計算する（文字を増やしても糸がついてくる）
-   ・最初の画面だけ、からまりから始まって、ほどけて家の形になる
+
+/* 一本の赤い糸。ページの始まりから終わりまで、切れずに続く。
+   ・道筋は、HTMLの中の data-ito の場所と大きさから計算する（文字を増やしても糸がついてくる）
+   ・家・封筒・袋などの形は、内側に入る文の大きさに合わせてのびちぢみする
+   ・問いの左の結び目は、答えるとほどけて、選んだ答えの下線になる
    ・触ると、はじいた糸のようにふるえる */
 window.itoStart = function () {
   'use strict';
   var cv = document.getElementById('ito');
+  var doc = document.documentElement;
   if (!cv || !cv.getContext) {
     return;
   }
@@ -314,6 +322,7 @@ window.itoStart = function () {
   if (!ori && !g) {
     return;
   }
+  doc.classList.add('ito-ok');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var DS = 4;
   var W = 0;
@@ -323,59 +332,19 @@ window.itoStart = function () {
   var top0 = 0;
   var thick = 8;
   var fine = 1;
-  var UL, WD;
-  var X, Y, T, OX, OY, VX, VY, N = 0;
+  var X, Y, T, OX, OY, VX, VY, UL, WD, N = 0;
   var head = 0;
+  var atLeast = 0;
   var heroN = 0;
   var HX, HY, HVX, HVY, TX, TY;
   var hero = { on: false, t: 0, done: false };
   var knots = [];
-  var fuzz = [];
   var dirty = true;
   var last = 0;
 
-  /* ---- 一筆の形 ---- */
-  function scribble(x0, x1, y, n, a) {
-    /* 文字を書いているような、輪のつながり */
-    var s = '';
-    var w = (x1 - x0) / n;
-    for (var i = 0; i < n; i++) {
-      var x = x0 + w * i;
-      var h = a * (0.75 + 0.5 * Math.abs(Math.sin(i * 2.3 + y)));
-      s += ' C' + (x + w * 0.9) + ',' + (y + 2) + ' ' + (x + w * 0.95) + ',' + (y - h) + ' ' + (x + w * 0.45) + ',' + (y - h);
-      s += ' C' + (x + w * 0.05) + ',' + (y - h) + ' ' + (x + w * 0.3) + ',' + (y + 2) + ' ' + (x + w) + ',' + y;
-    }
-    return s;
-  }
-  function cup(x) {
-    return ' L' + (x + 40) + ',330 L' + (x + 38) + ',314 C' + (x + 8) + ',308 ' + (x + 4) + ',262 ' + x + ',110' +
-      ' C' + (x + 4) + ',74 ' + (x + 156) + ',74 ' + (x + 160) + ',110 C' + (x + 156) + ',146 ' + (x + 4) + ',146 ' + x + ',112' +
-      ' C' + (x + 6) + ',82 ' + (x + 152) + ',80 ' + (x + 160) + ',112' +
-      ' C' + (x + 156) + ',262 ' + (x + 152) + ',308 ' + (x + 122) + ',314 L' + (x + 120) + ',330';
-  }
-  function spiral(cx, cy, r, gap) {
-    var s = 'M' + (cx + r) + ',' + (cy - r * 1.5) + ' C' + (cx + r) + ',' + (cy - r) + ' ' + (cx + r) + ',' + (cy - r * 0.4) + ' ' + (cx + r) + ',' + cy;
-    var n = Math.floor(r / gap);
-    for (var a = 0.12; a < n * Math.PI * 2; a += 0.12) {
-      var q = r - gap * a / (Math.PI * 2);
-      if (q < gap * 0.9) {
-        break;
-      }
-      s += ' L' + (cx + Math.cos(a) * q) + ',' + (cy + Math.sin(a) * q);
-    }
-    return s;
-  }
-  var FIG = {
-    house: { w: 640, d: 'M660,470 L548,470 L548,264 L598,306 C616,320 634,302 618,287 L320,38 L240,105 L240,52 L184,52 L184,152 L22,287 C6,302 24,320 42,306 L92,264 L92,470 L214,470 L214,350 C214,272 326,272 326,350 L326,470 L508,468 C526,468 526,487 508,487 L0,487' },
-    paper: { w: 560, d: 'M-20,40 C10,40 40,20 60,44 L60,430 L400,430 L400,130 L318,46 L318,130 L400,130 L318,46 L60,46 C60,46 60,120 104,190' + scribble(104, 350, 190, 6, 34) + ' C390,190 380,236 330,240 C230,248 100,232 104,268' + scribble(104, 350, 268, 6, 34) + ' C392,268 380,312 330,316 C230,324 100,310 104,346' + scribble(104, 300, 346, 5, 34) + ' C360,346 420,380 470,380 C520,380 540,420 540,470' },
-    cups: { w: 640, d: 'M-20,330' + cup(90) + ' L300,330' + cup(384) + ' L660,330' },
-    cal: { w: 460, d: 'M-20,200 C20,200 40,180 40,140 L40,70 L130,70 C130,10 166,10 166,70 C166,104 130,104 130,70 L300,70 C300,10 336,10 336,70 C336,104 300,104 300,70 L420,70 L420,150 L40,150 L40,420 L420,420 L420,150 C420,190 380,238 330,236 C262,232 262,330 326,332 C392,332 394,236 326,240 C292,244 276,280 284,306 C300,360 440,470 440,520' },
-    coil: { w: 260, d: spiral(130, 130, 118, 10.4) },
-    knot: { w: 120, d: 'M60,0 C60,46 112,52 112,98 C112,146 14,150 14,100 C14,56 104,60 82,128 C74,152 60,160 60,200' }
-  };
-
+  /* ---- 線の形を点の列にする ---- */
   function flat(d) {
-    /* 線の形（M・L・C だけ）を、自分で点の列にする。ブラウザの計測は長い線で何秒も固まるため使わない */
+    /* 使うのは M・L・C だけ。ブラウザの計測は長い線で固まるため、自分で計算する */
     var num = d.match(/[MLC]|-?[0-9.]+(?:e-?[0-9]+)?/g);
     var out = [];
     var i = 0;
@@ -409,72 +378,244 @@ window.itoStart = function () {
     }
     return out;
   }
-  function sample(d, scale, ox, oy) {
-    var p = flat(d);
-    var a = [[ox + p[0][0] * scale, oy + p[0][1] * scale]];
-    var rest = DS;
-    for (var i = 1; i < p.length; i++) {
-      var x0 = p[i - 1][0] * scale;
-      var y0 = p[i - 1][1] * scale;
-      var dx = p[i][0] * scale - x0;
-      var dy = p[i][1] * scale - y0;
-      var L = Math.hypot(dx, dy);
-      var at = rest;
-      while (at <= L) {
-        a.push([ox + x0 + dx * at / L, oy + y0 + dy * at / L]);
-        at += DS;
+  function even(p, step, n) {
+    /* 点の間かくをそろえる。n を渡すと、ちょうど n 個にする */
+    var i;
+    var L = 0;
+    if (n) {
+      for (i = 1; i < p.length; i++) {
+        L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
       }
-      rest = at - L;
+      step = L / (n - 1);
     }
-    /* 角を糸らしく丸める */
-    for (var k = 0; k < (ori ? Math.round(thick * thick * 0.075) : 5); k++) {
-      var b = a.map(function (v, j) {
+    var a = [[p[0][0], p[0][1]]];
+    var rest = step;
+    for (i = 1; i < p.length; i++) {
+      var dx = p[i][0] - p[i - 1][0];
+      var dy = p[i][1] - p[i - 1][1];
+      var l = Math.hypot(dx, dy);
+      var at = rest;
+      while (at <= l) {
+        a.push([p[i - 1][0] + dx * at / l, p[i - 1][1] + dy * at / l]);
+        at += step;
+      }
+      rest = at - l;
+    }
+    if (n) {
+      while (a.length < n) {
+        a.push(p[p.length - 1].slice());
+      }
+      a.length = n;
+      a[n - 1] = p[p.length - 1].slice();
+    }
+    return a;
+  }
+  function smooth(a, times) {
+    for (var k = 0; k < times; k++) {
+      a = a.map(function (v, j) {
         if (j === 0 || j === a.length - 1) {
           return v;
         }
         return [(a[j - 1][0] + v[0] * 2 + a[j + 1][0]) / 4, (a[j - 1][1] + v[1] * 2 + a[j + 1][1]) / 4];
       });
-      a = b;
-    }
-    if (ori) {
-      /* 手で置いた糸は、まっすぐに見えても少しうねる */
-      a = a.map(function (v, j) {
-        var m = Math.min(1, j / 12, (a.length - 1 - j) / 12);
-        return [v[0] + m * (1.3 * Math.sin(j * 0.083 + 1) + 0.7 * Math.sin(j * 0.21)), v[1] + m * (1.3 * Math.cos(j * 0.071) + 0.7 * Math.sin(j * 0.19 + 2))];
-      });
     }
     return a;
   }
-  function axisPath(el, r) {
-    /* 期限を、同じ縮尺で並べる軸。輪のある所が期限 */
-    var ms = el.getAttribute('data-months').split(',').map(Number);
-    var max = 36;
-    var tall = r.height > r.width;
-    var R = (tall ? 11 : 15) * (ori ? Math.max(1.2, thick / 10.5) : 1);
-    var a = [];
-    var len = tall ? r.height : r.width;
-    var from = -50;
-    var mk = ms.map(function (m) {
-      return m / max * len;
+  function sample(d) {
+    /* 角を糸らしく丸め、手で置いた糸のように少しうねらせる */
+    var a = smooth(even(flat(d), DS), ori ? Math.round(thick * thick * 0.075) : 5);
+    return !ori ? a : a.map(function (v, j) {
+      var m = Math.min(1, j / 12, (a.length - 1 - j) / 12);
+      return [v[0] + m * (1.3 * Math.sin(j * 0.083 + 1) + 0.7 * Math.sin(j * 0.21)), v[1] + m * (1.3 * Math.cos(j * 0.071) + 0.7 * Math.sin(j * 0.19 + 2))];
     });
-    var x = from;
-    function put(u, v) {
-      a.push(tall ? [r.left + v, r.top + u] : [r.left + u, r.top + v]);
+  }
+
+  /* ---- 形 ----  どれも、箱の左上を (0,0) とした線。q は問いの縦糸（結び目と下線がつく所） */
+  function P(r) {
+    /* 数の並びを、画面の位置に直した線の文にする */
+    return function () {
+      var s = '';
+      Array.prototype.forEach.call(arguments, function (v) {
+        if (typeof v === 'string') {
+          s += ' ' + v;
+        } else {
+          s += ' ' + (r.left + v[0]) + ',' + (r.top + v[1]);
+        }
+      });
+      return s;
+    };
+  }
+  function spiral(cx, cy, r, gap, sp) {
+    /* PCは右の下から、スマホは右の上から入って巻きはじめる */
+    var s = sp ? 'M' + (cx + r) + ',' + (cy - r * 1.5) + ' L' + (cx + r) + ',' + cy : 'M' + (cx + r * 0.9) + ',' + (cy + r) + ' L' + cx + ',' + (cy + r);
+    for (var a = 0.12; a < 400; a += 0.12) {
+      var q = r - gap * a / (Math.PI * 2);
+      if (q < gap * 0.9) {
+        break;
+      }
+      s += ' L' + (cx + (sp ? Math.cos(a) : -Math.sin(a)) * q) + ',' + (cy + (sp ? Math.sin(a) : Math.cos(a)) * q);
     }
+    return s;
+  }
+  var KATA = {
+    ie: function (r, el) {
+      var sp = W <= 760;
+      var w = r.width;
+      var h = r.height;
+      var p = P(r);
+      var wl = w * (sp ? 0.085 : 0.145);
+      var wr = w - wl;
+      var ax = w * 0.5;
+      var ay = thick * 0.6;
+      var tx = sp ? 2 : w * 0.034;
+      var ty = w * (sp ? 0.36 : 0.43);
+      var gt = thick * 2.4;
+      var yane = function (x) {
+        return ay + Math.abs(x - ax) / (ax - tx) * (ty - ay);
+      };
+      var cl = w * 0.67;
+      var cr = w * 0.755;
+      var ct = yane(cl) - w * (sp ? 0.1 : 0.075);
+      var dl = w * (sp ? 0.66 : 0.655);
+      var dr = w * (sp ? 0.835 : 0.785);
+      var dy = h - w * (sp ? 0.2 : 0.155);
+      var dt = dy - w * (sp ? 0.13 : 0.1);
+      var wt = yane(wl) + gt;
+      var e = w * 0.02;
+      return [
+        p('M', [w + (sp ? 6 : 60), h], 'L', [wr, h], 'L', [wr, wt], 'L', [w - tx - e * 1.6, ty + gt - e], 'C', [w - tx + e * 0.4, ty + gt + e * 0.5], [w - tx + e * 1.4, ty + e * 0.6], [w - tx, ty], 'L', [cr, yane(cr)], 'L', [cr, ct], 'L', [cl, ct], 'L', [cl, yane(cl)], 'L', [ax, ay], 'L', [tx, ty], 'C', [tx - e * 1.4, ty + e * 0.6], [tx - e * 0.4, ty + gt + e * 0.5], [tx + e * 1.6, ty + gt - e], 'L', [wl, wt], 'L', [wl, wt + 40]),
+        { q: el, x: r.left + wl, y0: r.top + wt + 40, y1: r.top + h - 40 },
+        p('M', [wl, h - 40], 'L', [wl, h], 'L', [dl, h], 'L', [dl, dy], 'C', [dl, dt], [dr, dt], [dr, dy], 'L', [dr, h], 'L', [wr - thick * 3.4, h - 1], 'C', [wr - thick * 2, h - 1], [wr - thick * 2, h + thick * 1.42], [wr - thick * 3.4, h + thick * 1.42], 'L', [sp ? wl : w * 0.56, h + thick * 1.42])
+      ];
+    },
+    futo: function (r, el) {
+      /* 封筒: 左上から入り、左の辺を下り、一周して、ふたの V を描いて右上から出る */
+      var w = r.width;
+      var h = r.height;
+      var p = P(r);
+      var v = Math.min(w * 0.27, 170);
+      return [
+        p('M', [0, -4], 'L', [0, 40]),
+        { q: el, x: r.left, y0: r.top + 40, y1: r.top + h - 40 },
+        p('M', [0, h - 40], 'L', [0, h], 'L', [w, h], 'L', [w, 0], 'L', [6, 0], 'L', [w / 2, v], 'L', [w - 4, 10], 'L', [w + (W <= 760 ? 8 : 26), -10])
+      ];
+    },
+    fukuro: function (r, el) {
+      /* 手さげ袋: 右の外から下りてきて、右の辺を上がり、持ち手・左の辺・底を通って右へ出る */
+      var w = r.width;
+      var h = r.height;
+      var p = P(r);
+      var t = w * 0.24;
+      /* スマホでは、外を通る糸を画面の外へ逃がす */
+      var o = W <= 760 ? W - r.left - w + thick : thick * 3.2;
+      return [
+        p('M', [w + o, h * 0.5], 'C', [w + o, h * 0.8], [w, h * 0.8], [w, h * 0.5], 'L', [w, 0], 'L', [w * 0.68, 0], 'C', [w * 0.68, -t * 1.32], [w * 0.32, -t * 1.32], [w * 0.32, 0], 'L', [0, 0], 'L', [0, 40]),
+        { q: el, x: r.left, y0: r.top + 40, y1: r.top + h - 40 },
+        p('M', [0, h - 40], 'L', [0, h], 'L', [W <= 760 ? w + o : w, h], 'L', [W <= 760 ? w + o : w, h + 40])
+      ];
+    },
+    tate: function (r, el) {
+      /* 形の無い問い: 左の縦糸だけ */
+      return [{ q: el, x: r.left, y0: r.top, y1: r.top + r.height }];
+    },
+    kagi: function (r) {
+      var k = r.width / 560;
+      var p = P(r);
+      var f = function (x, y) {
+        return [x * k, y * k];
+      };
+      return [p('M', f(552, -70), 'L', f(552, 90), 'C', f(552, 236), f(350, 236), f(350, 104), 'C', f(350, -26), f(540, -26), f(540, 104), 'C', f(540, 262), f(352, 262), f(344, 118), 'L', f(300, 110), 'L', f(188, 110), 'L', f(188, 160), 'L', f(146, 160), 'L', f(146, 110), 'L', f(104, 110), 'L', f(104, 176), 'L', f(60, 176), 'L', f(60, 110), 'L', f(-10, 110))];
+    },
+    yunomi: function (r) {
+      /* 二つの湯のみ。広い画面は右から左へ、せまい画面は左から右へ描く */
+      var sp = W <= 1240;
+      var k = r.width / 640;
+      var p = P(r);
+      var c = function (x) {
+        var f = function (a, b) {
+          return [(sp ? x + a : 640 - x - a) * k, b * k];
+        };
+        return p('L', f(40, 330), 'L', f(38, 314), 'C', f(8, 308), f(4, 262), f(0, 110), 'C', f(4, 74), f(156, 74), f(160, 110), 'C', f(156, 146), f(4, 146), f(0, 112), 'C', f(6, 82), f(152, 80), f(160, 112), 'C', f(156, 262), f(152, 308), f(122, 314), 'L', f(120, 330));
+      };
+      return [p('M', [sp ? -10 : 650 * k, 330 * k]) + c(90) + c(384) + p('L', [sp ? 650 * k : -10, 330 * k])];
+    },
+    kami: function (r) {
+      /* 角を折った紙。左の外を下りてきて、下から左の辺を上がる */
+      var w = r.width;
+      var h = r.height;
+      var p = P(r);
+      var c = Math.min(78, w * 0.16);
+      var o = W <= 760 ? r.left + thick : thick * 3.2;
+      return [p('M', [-o, h - 150], 'C', [-o, h - 60], [0, h - 60], [0, h - 150], 'L', [0, 0], 'L', [w - c, 0], 'L', [w, c], 'L', [w - c, c], 'L', [w - c, 0], 'L', [w, c], 'L', [w, h], 'L', [W <= 760 ? 14 - r.left : -o, h])];
+    },
+    saifu: function (r) {
+      /* がま口。口金から入り、丸い袋を一周する */
+      var w = r.width;
+      var h = r.height;
+      var p = P(r);
+      return [p('M', [w * 0.9, h * 0.22], 'L', [w * 0.56, h * 0.21], 'C', [w * 0.47, h * 0.14], [w * 0.47, 0], [w * 0.545, 0], 'C', [w * 0.62, 0], [w * 0.6, h * 0.13], [w * 0.5, h * 0.21], 'C', [w * 0.53, h * 0.13], [w * 0.52, 0], [w * 0.45, 0], 'C', [w * 0.38, 0], [w * 0.38, h * 0.13], [w * 0.45, h * 0.21], 'L', [w * 0.1, h * 0.22], 'C', [w * -0.12, h * 0.56], [w * 0.02, h], [w * 0.5, h], 'C', [w * 0.98, h], [w * 1.1, h * 0.6], [w * 0.92, h * 0.31], 'C', [w * 0.9, h * 0.26], [w * 0.95, h * 0.22], [w + thick * (W <= 760 ? 1 : 4), h * 0.23])];
+    },
+    heya: function (r) {
+      /* 椅子・机と湯のみ・椅子。床をつたって、右から左へ */
+      var k = r.width / 960;
+      var p = P(r);
+      var f = function (x, y) {
+        return [(960 - x) * k, y * k];
+      };
+      return [p('M', f(-10, 380), 'L', f(70, 380), 'L', f(52, 60), 'C', f(50, 40), f(78, 40), f(80, 60), 'L', f(90, 220), 'L', f(214, 220), 'L', f(224, 380), 'L', f(330, 380), 'L', f(330, 176), 'L', f(290, 176), 'L', f(290, 150), 'L', f(424, 150), 'L', f(414, 84), 'C', f(414, 62), f(500, 62), f(500, 84), 'C', f(500, 104), f(416, 104), f(414, 86), 'C', f(420, 66), f(496, 66), f(500, 86), 'L', f(490, 150), 'L', f(670, 150), 'L', f(670, 176), 'L', f(630, 176), 'L', f(630, 380), 'L', f(736, 380), 'L', f(746, 220), 'L', f(870, 220), 'L', f(880, 60), 'C', f(882, 40), f(910, 40), f(908, 60), 'L', f(890, 380), 'L', f(970, 380))];
+    },
+    sen: function (r, el) {
+      /* 大事な行き先の下線 */
+      var y = r.height + thick * 0.3;
+      if (W > 760 && el.closest('.owari')) {
+        /* 終わりの下線は、右の余白から来て、左の巻き糸へ続く */
+        return [P(r)('M', [r.width + 6, y], 'C', [r.width * 0.6, y - 3], [r.width * 0.3, y + 3], [-4, y])];
+      }
+      return [P(r)('M', [-4, y], 'C', [r.width * 0.3, y + 3], [r.width * 0.6, y - 3], [r.width + 6, y])];
+    },
+    wa: function (r) {
+      /* 期限のしるし。輪を一つ */
+      var R = thick * 1.45;
+      var p = P(r);
+      return [p('M', [0, -R * 1.6], 'L', [0, 0], 'C', [0, R * 2], [R * 2.6, R * 3.4], [R * 2.6, R * 1.7], 'C', [R * 2.6, R * 0.1], [0, R * 1.2], [0, R * 4], 'L', [0, R * 5.6])];
+    },
+    maki: function (r, el) {
+      /* 巻いた糸。答えた数だけ太る。となりの輪と触れ合う間かくで巻く */
+      var n = +(el.getAttribute('data-n') || 0);
+      var R = r.width * (0.3 + 0.036 * n);
+      return [spiral(r.left + r.width / 2, r.top + r.height / 2, R, thick * 0.9, W <= 760)];
+    }
+  };
+
+  /* ---- 期限の縦糸 ---- */
+  function jiku(el, r) {
+    var ms = el.getAttribute('data-months').split(',').map(Number);
+    var sd = el.getAttribute('data-side').split(',').map(Number);
+    var R = thick * 1.4;
+    var a = [];
+    var len = r.height;
+    var u = len / 36;
+    var yure = +(getComputedStyle(el).getPropertyValue('--yure') || 0);
     var i = 0;
-    while (x < len + 50) {
-      if (i < mk.length && x >= mk[i]) {
+    var y = -50;
+    while (y < len + 50) {
+      if (i < ms.length && y >= ms[i] * u) {
+        var s = W <= 760 ? -1 : sd[i];
         for (var t = 0; t <= Math.PI * 2 + 0.01; t += DS / R) {
-          put(mk[i] + Math.sin(t) * R, -R + Math.cos(t) * R);
+          a.push([r.left + s * (R - Math.cos(t) * R), r.top + ms[i] * u + Math.sin(t) * R]);
         }
         i++;
       }
-      put(x, 0);
-      x += DS;
+      /* 期限の無い間は、糸もゆるむ */
+      var q = (y / u - 12) / 22;
+      var z = q > 0 && q < 1 ? Math.sin(q * Math.PI) * Math.sin(q * Math.PI * 4) * yure : 0;
+      a.push([r.left + z, r.top + y]);
+      y += DS * (z ? 0.86 : 1);
     }
     return a;
   }
 
+  /* ---- 形と形をつなぐ ---- */
   function dirOf(a, end) {
     var n = a.length;
     var p = end ? a[Math.max(0, n - 6)] : a[0];
@@ -494,28 +635,180 @@ window.itoStart = function () {
     var a = [p[0] + dp[0] * k, p[1] + dp[1] * k];
     var b = [q[0] - dq[0] * j, q[1] - dq[1] * j];
     var out = [];
-    var n = Math.max(3, Math.round(d * 1.25 / DS));
-    for (var i = 1; i < n; i++) {
-      var t = i / n;
+    for (var i = 0; i <= 60; i++) {
+      var t = i / 60;
       var u = 1 - t;
       out.push([
         u * u * u * p[0] + 3 * u * u * t * a[0] + 3 * u * t * t * b[0] + t * t * t * q[0],
         u * u * u * p[1] + 3 * u * u * t * a[1] + 3 * u * t * t * b[1] + t * t * t * q[1]
       ]);
     }
-    return out;
+    out = even(out, DS);
+    return out.slice(1, -1);
   }
 
-  var DIR = { d: [0, 1], u: [0, -1], l: [-1, 0], r: [1, 0] };
+  /* ---- 問いの縦糸: 結び目と、答えの下線 ---- */
+  var KNOT = 'M0,0 C0,30 46,34 50,66 C54,104 -30,118 -46,82 C-58,48 6,26 34,54 C62,86 34,128 -4,120 C-44,110 -36,58 0,62 C34,68 0,120 0,160';
+  function qpath(k, n) {
+    /* s＝結び目の残り（1で固い）、f＝下線ののび（1で全部） */
+    var s = k.s;
+    var f = k.f;
+    var L = k.rows[k.row];
+    /* いちばん上の答えでは、下線が結び目の高さから出る。ほどけた糸は、下線より上で終わらせる */
+    var lim = L ? L[1] - thick * 2.9 : 1e9;
+    var ky = k.ky + (Math.min(k.ky, lim) - k.ky) * (1 - s);
+    var kh = Math.max(0, Math.min(k.kh, lim - ky));
+    var p = [[k.x, k.y0], [k.x, ky]];
+    k.kn.forEach(function (v, i) {
+      /* ほどけるにつれて、輪が縮み、最後はまっすぐな一本に戻る */
+      var m = i / (k.kn.length - 1) * kh;
+      p.push([k.x + v[0] * s, ky + m + (v[1] - m) * s]);
+    });
+    if (L) {
+      var c = thick * 0.95;
+      var h = thick * 1.2;
+      var y = L[1] - thick * 1.95;
+      var w = L[0] - k.x;
+      var i;
+      p.push([k.x, y - c]);
+      for (i = 0; i <= 8; i++) {
+        p.push([k.x + (c - Math.cos(i / 16 * Math.PI) * c) * f, y - c + Math.sin(i / 16 * Math.PI) * c]);
+      }
+      for (i = 0; i <= 14; i++) {
+        p.push([k.x + (w - h / 2 + Math.sin(i / 14 * Math.PI) * h / 2) * f, y + h / 2 - Math.cos(i / 14 * Math.PI) * h / 2]);
+      }
+      for (i = 8; i >= 0; i--) {
+        p.push([k.x + (c - Math.cos(i / 16 * Math.PI) * c) * f, y + h + c - Math.sin(i / 16 * Math.PI) * c]);
+      }
+    }
+    p.push([k.x, k.y1]);
+    return n ? even(p, 0, n) : p;
+  }
+  function long(p) {
+    var L = 0;
+    for (var i = 1; i < p.length; i++) {
+      L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
+    }
+    return L;
+  }
+  function putKnot(k) {
+    var a = qpath(k, k.n);
+    var ax = hero.on && k.i0 < heroN ? TX : X;
+    var ay = ax === TX ? TY : Y;
+    for (var i = 0; i < k.n; i++) {
+      var m = Math.min(1, i / 12, (k.n - 1 - i) / 12);
+      ax[k.i0 + i] = a[i][0] + (ori ? m * 1.1 * Math.sin(a[i][1] * 0.022 + a[i][0] * 0.017) : 0);
+      ay[k.i0 + i] = a[i][1] + (ori ? m * 1.1 * Math.sin(a[i][0] * 0.024 + 1) : 0);
+    }
+  }
+  function makeKnot(seg, sy, old) {
+    var fs = seg.q.matches('fieldset') ? seg.q : seg.q.querySelector('fieldset');
+    var lg = fs.querySelector('legend').getBoundingClientRect();
+    var big = (W <= 760 ? 5.4 : 6.6) * thick / 160 * 1.05;
+    var k = {
+      el: fs,
+      x: seg.x,
+      y0: seg.y0,
+      y1: seg.y1,
+      s: 1,
+      f: 0,
+      row: -1,
+      to: -1,
+      rows: Array.prototype.map.call(fs.querySelectorAll('label'), function (l) {
+        var b = l.getBoundingClientRect();
+        var t = l.querySelector('span').getBoundingClientRect();
+        return [t.right + thick * 0.7, b.bottom + sy];
+      }),
+      kn: smooth(even(flat(KNOT.replace(/-?[0-9.]+/g, function (v) {
+        return v * big;
+      })), 3), 3)
+    };
+    var kh = 160 * big;
+    k.kh = kh;
+    k.ky = Math.max(k.y0 + 4, lg.top + sy + Math.min(lg.height * 0.5, 40) - kh * 0.5);
+    k.to = fs.hasAttribute('data-kotae') ? +fs.getAttribute('data-kotae') : -1;
+    var was = old.get(fs);
+    if (was) {
+      k.s = was.s;
+      k.f = was.f;
+      k.row = was.row;
+    } else if (k.to >= 0) {
+      k.s = 0;
+      k.f = 1;
+      k.row = k.to;
+    }
+    if (still) {
+      k.row = k.to;
+      k.s = k.to >= 0 ? 0 : 1;
+      k.f = k.to >= 0 ? 1 : 0;
+    }
+    /* いちばん長くなる答えに合わせて、点の数を決める */
+    var keep = [k.s, k.f, k.row];
+    var L = 0;
+    k.s = 1;
+    k.f = 1;
+    k.rows.forEach(function (v, i) {
+      k.row = i;
+      L = Math.max(L, long(qpath(k, 0)));
+    });
+    k.s = keep[0];
+    k.f = keep[1];
+    k.row = keep[2];
+    k.n = Math.ceil(L / DS);
+    return k;
+  }
+  function stepKnot(k, dt) {
+    var a = [k.s, k.f, k.row];
+    if (k.row !== k.to) {
+      /* 選び直したら、いちど引っこめてから、新しい答えへのばす */
+      k.f = Math.max(0, k.f - dt * 3.2);
+      if (k.f === 0) {
+        k.row = k.to;
+      }
+    } else if (k.row >= 0) {
+      k.s = Math.max(0, k.s - dt * 1.9);
+      if (k.s < 0.55) {
+        k.f = Math.min(1, k.f + dt * Math.max(0.35, (1 - k.f) * 4.6));
+      }
+    } else {
+      k.s = Math.min(1, k.s + dt * 1.6);
+    }
+    return a[0] !== k.s || a[1] !== k.f || a[2] !== k.row;
+  }
+  window.itoKotae = function (fs, row) {
+    if (row < 0) {
+      fs.removeAttribute('data-kotae');
+    } else {
+      fs.setAttribute('data-kotae', row);
+    }
+    knots.forEach(function (k) {
+      if (k.el === fs) {
+        k.to = row;
+        /* まだ糸がのびてきていない所で答えたら、そこまで先に出す */
+        atLeast = Math.max(atLeast, k.i0 + k.n + 40);
+        if (still) {
+          k.row = row;
+          k.s = row >= 0 ? 0 : 1;
+          k.f = row >= 0 ? 1 : 0;
+          putKnot(k);
+        }
+      }
+    });
+    dirty = true;
+    kick();
+  };
 
+  /* ---- 道筋を組み立てる ---- */
+  var DIR = { d: [0, 1], u: [0, -1], l: [-1, 0], r: [1, 0] };
   function build() {
     var sy = window.scrollY;
-    W = document.documentElement.clientWidth;
+    var rem = parseFloat(getComputedStyle(doc).fontSize) / 10;
+    W = doc.clientWidth;
     VH = window.innerHeight;
     H = Math.round(VH * 1.7);
     D = Math.min(window.devicePixelRatio || 1, 2, 4096 / W) * fine;
     /* 本物の糸に見える太さ。画面が大きいほど太くする */
-    thick = !ori ? (W < 760 ? 6 : 8) : W < 760 ? 10 : Math.max(13, Math.min(21, 7 + W * 0.0045));
+    thick = (W <= 760 ? 10 : 13.5) * rem;
     cv.width = Math.round(W * D);
     cv.height = Math.round(H * D);
     if (ori) {
@@ -527,8 +820,11 @@ window.itoStart = function () {
     var prev = null;
     var pd = null;
     var heroEnd = -1;
-    knots.length = 0;
-    var old = {};
+    var old = new Map();
+    knots.forEach(function (k) {
+      old.set(k.el, k);
+    });
+    knots = [];
     Array.prototype.forEach.call(document.querySelectorAll('[data-ito]'), function (el) {
       if (!el.getClientRects().length) {
         return;
@@ -536,40 +832,52 @@ window.itoStart = function () {
       var name = el.getAttribute('data-ito');
       var b = el.getBoundingClientRect();
       var r = { left: b.left, top: b.top + sy, width: b.width, height: b.height };
-      var a;
-      var trig = null;
+      var segs;
       if (name === 'via') {
-        a = [[r.left + r.width / 2, r.top + r.height / 2]];
-      } else if (name === 'axis') {
-        a = axisPath(el, r);
-        trig = [r.top - 20, r.top + Math.max(260, r.height)];
+        segs = [[[r.left + r.width / 2, r.top + r.height / 2]]];
+      } else if (name === 'jiku') {
+        segs = [jiku(el, r)];
       } else {
-        var f = FIG[name];
-        if (name === 'coil' && ori) {
-          /* 巻いた糸は、となりの輪と触れ合う間かくで巻く */
-          f = { w: f.w, d: spiral(130, 130, 118, thick * 0.9 * f.w / r.width) };
-        }
-        a = sample(f.d, r.width / f.w, r.left, r.top);
-        trig = [r.top + r.height * 0.05, r.top + r.height * 0.95];
-      }
-      var ds = name === 'via' ? DIR[(W <= 760 && el.getAttribute('data-dir-sp')) || el.getAttribute('data-dir') || 'd'] : dirOf(a, false);
-      if (prev) {
-        join(prev, pd, a[0], ds).forEach(function (p) {
-          pts.push([p[0], p[1], null]);
+        segs = KATA[name](r, el).map(function (s) {
+          return typeof s === 'string' ? sample(s) : s;
         });
       }
-      var i0 = pts.length;
-      a.forEach(function (p, i) {
-        pts.push([p[0], p[1], trig ? trig[0] + (trig[1] - trig[0]) * i / a.length : null]);
+      var total = 0;
+      segs = segs.map(function (s) {
+        if (s.q) {
+          var k = makeKnot(s, sy, old);
+          k.i0 = -1;
+          knots.push(k);
+          s = qpath(k, k.n);
+          s.k = k;
+        }
+        total += s.length;
+        return s;
       });
-      if (name === 'knot') {
-        knots.push({ el: el, i0: i0, i1: pts.length - 1, a: el.getAttribute('data-open') === '1' ? 1 : 0, to: el.getAttribute('data-open') === '1' ? 1 : 0, src: a });
-      }
+      var done = 0;
+      var t0 = r.top;
+      var t1 = r.top + (name === 'jiku' ? r.height : Math.min(r.height * 0.9, VH * 0.5));
+      segs.forEach(function (a, si) {
+        var v = name === 'via' ? DIR[(W <= 760 && el.getAttribute('data-dir-sp')) || el.getAttribute('data-dir') || 'd'] : dirOf(a, false);
+        if (prev && Math.hypot(a[0][0] - prev[0], a[0][1] - prev[1]) > DS * 1.6) {
+          join(prev, pd, a[0], v).forEach(function (p) {
+            /* 形へ向かう糸は、形が見えはじめたら待たずに進む */
+            pts.push([p[0], p[1], si ? t0 + (t1 - t0) * done / total : name === 'via' ? null : Math.min(p[1], t0)]);
+          });
+        }
+        if (a.k) {
+          a.k.i0 = pts.length;
+        }
+        a.forEach(function (p, i) {
+          pts.push([p[0], p[1], name === 'via' ? null : t0 + (t1 - t0) * (done + i) / total]);
+        });
+        done += a.length;
+        prev = a[a.length - 1];
+        pd = name === 'via' ? v : dirOf(a, true);
+      });
       if (el.hasAttribute('data-hero')) {
         heroEnd = pts.length;
       }
-      prev = a[a.length - 1];
-      pd = name === 'via' ? ds : dirOf(a, true);
     });
     N = pts.length;
     X = new Float32Array(N);
@@ -579,23 +887,19 @@ window.itoStart = function () {
     OY = new Float32Array(N);
     VX = new Float32Array(N);
     VY = new Float32Array(N);
+    UL = new Float32Array(N);
+    WD = new Float32Array(N);
     var m = -1e9;
     for (var i = 0; i < N; i++) {
       X[i] = pts[i][0];
       Y[i] = pts[i][1];
       m = Math.max(m, pts[i][2] === null ? pts[i][1] : pts[i][2]);
       T[i] = m;
-    }
-    UL = new Float32Array(N);
-    WD = new Float32Array(N);
-    for (i = 0; i < N; i++) {
       /* 紡いだ糸の、太さのむら */
       WD[i] = 1 + 0.055 * Math.sin(i * 0.061) + 0.045 * Math.sin(i * 0.137 + 1) + 0.03 * Math.sin(i * 0.31 + 4);
     }
-    fuzz.length = 0;
-    for (i = 7; i < N; i += 9 + (i * 7) % 11) {
-      fuzz.push([i, ((i * 37) % 100) / 100 - 0.5, ((i * 53) % 100) / 100]);
-    }
+    hero.on = false;
+    knots.forEach(putKnot);
     /* 最初の画面の分は、送らなくても全部見える */
     heroN = 0;
     if (heroEnd > 0) {
@@ -609,7 +913,6 @@ window.itoStart = function () {
       }
       setHero();
     }
-    applyKnots();
     dirty = true;
     place(true);
   }
@@ -624,17 +927,17 @@ window.itoStart = function () {
     HVY = new Float32Array(heroN);
     var box = document.querySelector('[data-hero]').getBoundingClientRect();
     var cx = box.left + box.width * 0.5;
-    var cy = box.top + scrollY + box.height * 0.52;
-    var R = Math.min(box.width * 0.5, box.height * 0.56);
+    var cy = box.top + scrollY + box.height * 0.56;
+    var R = W <= 760 ? Math.min(box.width * 0.44, box.height * 0.42) : Math.min(box.width * 0.4, box.height * 0.5);
     for (var i = 0; i < heroN; i++) {
       var u = i / (heroN - 1);
       var a = u * Math.PI * 2 * (ori ? 10.5 : 12.6) + 1.5 * Math.sin(u * 31) + 0.9 * Math.sin(u * 73 + 1) + (ori ? 0.8 * Math.sin(u * 19 + 2) : 0);
-      var q = ori ? 0.2 + 0.78 * Math.pow(Math.abs(Math.sin(u * 37.7 + 0.9 * Math.sin(u * 11))), 0.8) : 0.24 + 0.76 * Math.abs(Math.sin(u * 23.7 + 0.8 * Math.sin(u * 11)));
-      var x = cx + R * q * Math.cos(a) * 1.08 + R * (ori ? 0.26 : 0.2) * Math.sin(u * 47);
-      var y = cy + R * q * Math.sin(a) * 0.86 + R * (ori ? 0.24 : 0.16) * Math.cos(u * 39 + 2);
-      /* 両はしは、上から来る糸と、下へ出ていく糸につながる */
-      var e = Math.min(1, u / (ori ? 0.2 : 0.1));
-      var f = Math.min(1, (1 - u) / (ori ? 0.16 : 0.1));
+      var q = 0.2 + 0.78 * Math.pow(Math.abs(Math.sin(u * 37.7 + 0.9 * Math.sin(u * 11))), 0.8);
+      var x = cx + R * q * Math.cos(a) * 1.08 + R * 0.26 * Math.sin(u * 47);
+      var y = cy + R * q * Math.sin(a) * 0.86 + R * 0.24 * Math.cos(u * 39 + 2);
+      /* 両はしは、糸の始まりと、下へ出ていく糸につながる */
+      var e = Math.max(0, Math.min(1, (u - 0.07) / 0.16));
+      var f = Math.min(1, (1 - u) / 0.16);
       e = e * e * (3 - 2 * e);
       f = f * f * (3 - 2 * f);
       var w = e * f;
@@ -650,12 +953,12 @@ window.itoStart = function () {
     if (still || hero.done || scrollY > VH) {
       hero.done = true;
       hero.on = false;
-      HX.set(TX);
-      HY.set(TY);
-    } else {
-      hero.on = true;
-      hero.t = 0;
+      doc.classList.remove('karamari');
+      return;
     }
+    hero.on = true;
+    hero.t = 0;
+    doc.classList.add('karamari');
     copyHero();
   }
   function copyHero() {
@@ -677,6 +980,10 @@ window.itoStart = function () {
     };
     var i;
     var far = 0;
+    if (e > 0.86) {
+      /* 家になりかけたら、内側の問いを出す */
+      doc.classList.remove('karamari');
+    }
     for (i = 0; i < heroN; i++) {
       if (i >= front) {
         var age = t - relT(i);
@@ -709,55 +1016,21 @@ window.itoStart = function () {
     if (e >= 1 && (far < 0.6 || t > HOLD + RUN + 3)) {
       HX.set(TX);
       HY.set(TY);
+      copyHero();
       hero.on = false;
       hero.done = true;
-      document.documentElement.classList.add('hodoketa');
+      dirty = true;
+      return;
     }
     copyHero();
     dirty = true;
   }
 
-  /* ---- 質問の結び目 ---- */
-  function applyKnots() {
-    knots.forEach(function (k) {
-      var a = k.src;
-      var n = a.length;
-      var p = a[0];
-      var q = a[n - 1];
-      var e = k.a;
-      /* はじめに少し締まってから、ほどける */
-      var s = e < 0.25 ? 1 - e * 1.1 : (1 - (e - 0.25) / 0.75) * 0.725;
-      s = Math.max(0, s);
-      for (var i = 0; i < n; i++) {
-        var u = i / (n - 1);
-        var lx = p[0] + (q[0] - p[0]) * u;
-        var ly = p[1] + (q[1] - p[1]) * u;
-        X[k.i0 + i] = lx + (a[i][0] - lx) * s;
-        Y[k.i0 + i] = ly + (a[i][1] - ly) * s;
-      }
-    });
-  }
-  window.itoKnot = function (el, open) {
-    el.setAttribute('data-open', open ? '1' : '0');
-    knots.forEach(function (k) {
-      if (k.el === el) {
-        k.to = open ? 1 : 0;
-        if (still) {
-          k.a = k.to;
-          applyKnots();
-        }
-      }
-    });
-    dirty = true;
-    kick();
-  };
-
   /* ---- 描く ---- */
   function place(force) {
     var s = scrollY;
     var want = Math.max(0, Math.round(s - (H - VH) / 2));
-    var docH = document.documentElement.scrollHeight;
-    want = Math.min(want, Math.max(0, docH - H));
+    want = Math.min(want, Math.max(0, doc.scrollHeight - H));
     if (force || s < top0 + 40 && top0 > 0 || s + VH > top0 + H - 40 && want !== top0) {
       top0 = want;
       cv.style.transform = 'translateY(' + top0 + 'px)';
@@ -765,13 +1038,18 @@ window.itoStart = function () {
     }
   }
   var GX, GY;
-  function drawOri() {
+  function draw() {
     var end = Math.min(N, Math.floor(head));
+    var i;
+    if (!ori) {
+      line(end);
+      return;
+    }
     if (!GX || GX.length !== N) {
       GX = new Float32Array(N);
       GY = new Float32Array(N);
     }
-    for (var i = 0; i < N; i++) {
+    for (i = 0; i < N; i++) {
       GX[i] = X[i] + OX[i];
       GY[i] = Y[i] + OY[i];
     }
@@ -779,121 +1057,38 @@ window.itoStart = function () {
     var z = Math.min(N - 1, heroN);
     UL[z] = 0;
     for (i = z + 1; i < N; i++) {
-      UL[i] = UL[i - 1] + DS;
+      UL[i] = UL[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1]);
     }
     for (i = z - 1; i >= 0; i--) {
       UL[i] = UL[i + 1] - Math.hypot(GX[i + 1] - GX[i], GY[i + 1] - GY[i]);
     }
     ori.draw(GX, GY, UL, WD, end, [0, top0, W, H], thick, end < N);
   }
-  function draw() {
-    if (ori) {
-      drawOri();
-      return;
-    }
+  function line(end) {
+    /* 毛糸を描けない機械のための、線の糸 */
     g.setTransform(D, 0, 0, D, 0, -top0 * D);
     g.clearRect(0, top0, W, H);
     g.lineJoin = 'round';
-    var end = Math.min(N, Math.floor(head));
-    var a = top0 - 60;
-    var b = top0 + H + 60;
-    var CH = 22;
-    var LAY = 3;
-    var i;
-    var runs = [[], [], []];
-    for (var c = 0; c * CH < end; c++) {
-      var i0 = c * CH;
-      var i1 = Math.min(end - 1, i0 + CH + 2);
-      var mid = Y[Math.min(end - 1, i0 + 11)];
-      if (mid > a - 60 && mid < b + 60 && i1 > i0) {
-        runs[(c * 7 + (c >> 2)) % LAY].push([i0, i1]);
-      }
-    }
-    function trace(list, dx, dy, cut) {
+    g.lineCap = 'round';
+    [[3, 5, thick * 0.6, 'rgba(28,78,104,.17)'], [0, 0, thick * 0.7, '#8f1024'], [0, 0, thick * 0.54, '#d8213a'], [-1, -1.5, thick * 0.14, 'rgba(255,220,214,.45)']].forEach(function (s) {
       g.beginPath();
-      for (var r = 0; r < list.length; r++) {
-        /* 継ぎ目に黒い線が出ないよう、ふちだけ1点ずつ短くする */
-        var s = list[r][0] + (cut && list[r][0] > 0 ? 1 : 0);
-        var e = list[r][1] - (cut ? 1 : 0);
-        g.moveTo(X[s] + OX[s] + dx, Y[s] + OY[s] + dy);
-        for (var j = s + 1; j <= e; j++) {
-          g.lineTo(X[j] + OX[j] + dx, Y[j] + OY[j] + dy);
+      var pen = false;
+      for (var i = 0; i < end; i++) {
+        if (Y[i] < top0 - 60 || Y[i] > top0 + H + 60) {
+          pen = false;
+          continue;
+        }
+        if (pen) {
+          g.lineTo(X[i] + OX[i] + s[0], Y[i] + OY[i] + s[1]);
+        } else {
+          g.moveTo(X[i] + OX[i] + s[0], Y[i] + OY[i] + s[1]);
+          pen = true;
         }
       }
-    }
-    g.lineCap = 'butt';
-    for (var l = 0; l < LAY; l++) {
-      trace(runs[l], 3, 5);
-      g.strokeStyle = 'rgba(28,78,104,.17)';
-      g.lineWidth = thick * 0.95;
+      g.strokeStyle = s[3];
+      g.lineWidth = s[2];
       g.stroke();
-    }
-    for (l = 0; l < LAY; l++) {
-      var R = runs[l];
-      trace(R, 0, 0, true);
-      g.strokeStyle = '#8f1024';
-      g.lineWidth = thick + 1.6;
-      g.stroke();
-      trace(R, 0, 0);
-      g.strokeStyle = '#d8213a';
-      g.lineWidth = thick - 0.6;
-      g.stroke();
-      /* 撚り目 */
-      g.beginPath();
-      var w = thick * 0.42;
-      for (var r = 0; r < R.length; r++) {
-        for (i = R[r][0] + 1; i < R[r][1]; i += 2) {
-          var tx = X[i + 1] + OX[i + 1] - X[i - 1] - OX[i - 1];
-          var ty = Y[i + 1] + OY[i + 1] - Y[i - 1] - OY[i - 1];
-          var q = Math.hypot(tx, ty) || 1;
-          tx /= q;
-          ty /= q;
-          var px = X[i] + OX[i];
-          var py = Y[i] + OY[i];
-          g.moveTo(px - ty * w - tx * 2.6, py + tx * w - ty * 2.6);
-          g.lineTo(px + ty * w + tx * 2.6, py - tx * w + ty * 2.6);
-        }
-      }
-      g.strokeStyle = 'rgba(255,150,150,.62)';
-      g.lineWidth = 1.5;
-      g.stroke();
-      trace(R, -thick * 0.14, -thick * 0.2);
-      g.strokeStyle = 'rgba(255,220,214,.3)';
-      g.lineWidth = thick * 0.24;
-      g.stroke();
-    }
-    /* 細かい毛羽 */
-    g.beginPath();
-    for (var z = 0; z < fuzz.length; z++) {
-      i = fuzz[z][0];
-      if (i >= end - 1) {
-        break;
-      }
-      var fy = Y[i] + OY[i];
-      if (fy < a || fy > b) {
-        continue;
-      }
-      var fx = X[i] + OX[i];
-      var nx = -(Y[i + 1] - Y[i]);
-      var ny = X[i + 1] - X[i];
-      var nl = Math.hypot(nx, ny) || 1;
-      var sd = fuzz[z][1] > 0 ? 1 : -1;
-      nx = nx / nl * sd;
-      ny = ny / nl * sd;
-      var hl = 3 + fuzz[z][2] * 5;
-      g.moveTo(fx + nx * thick * 0.4, fy + ny * thick * 0.4);
-      g.quadraticCurveTo(fx + nx * (thick * 0.5 + hl) - ny * 3, fy + ny * (thick * 0.5 + hl) + nx * 3, fx + nx * (thick * 0.4 + hl) - ny * hl, fy + ny * (thick * 0.4 + hl) + nx * hl);
-    }
-    g.strokeStyle = 'rgba(190,30,55,.5)';
-    g.lineWidth = 0.8;
-    g.stroke();
-    /* 糸の先 */
-    if (end > 2 && end < N) {
-      g.beginPath();
-      g.arc(X[end - 1], Y[end - 1], thick * 0.62, 0, 7);
-      g.fillStyle = '#8f1024';
-      g.fill();
-    }
+    });
   }
 
   /* ---- 触るとふるえる ---- */
@@ -965,7 +1160,7 @@ window.itoStart = function () {
   var slow = [];
   function frame(now) {
     var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-    /* 遅い機械では、描く細かさを下げる（最初のからまりの間に見きわめる） */
+    /* 遅い機械では、描く細かさを下げる */
     if (ori && now > last && now - last < 400) {
       slow.push(now - last);
       if (slow.length > 30) {
@@ -986,6 +1181,13 @@ window.itoStart = function () {
     last = now;
     var more = false;
     place(false);
+    knots.forEach(function (k) {
+      if (stepKnot(k, dt)) {
+        putKnot(k);
+        dirty = true;
+        more = true;
+      }
+    });
     if (hero.on) {
       for (var h = 0; h < 3 && hero.on; h++) {
         stepHero(dt / 3);
@@ -993,11 +1195,11 @@ window.itoStart = function () {
       more = true;
     }
     /* 送った所まで糸がのびる */
-    var line = scrollY + VH * 0.74;
-    if (scrollY + VH > document.documentElement.scrollHeight - 30) {
+    var line = scrollY + VH * 0.78;
+    if (scrollY + VH > doc.scrollHeight - 30) {
       line = 1e9;
     }
-    var goal = Math.floor(head);
+    var goal = Math.max(Math.floor(head), Math.min(N, atLeast));
     while (goal < N && T[goal] < line) {
       goal++;
     }
@@ -1016,14 +1218,6 @@ window.itoStart = function () {
       }
       dirty = true;
     }
-    knots.forEach(function (k) {
-      if (Math.abs(k.a - k.to) > 0.001) {
-        k.a += Math.sign(k.to - k.a) * Math.min(Math.abs(k.to - k.a), dt * 1.5);
-        applyKnots();
-        dirty = true;
-        more = true;
-      }
-    });
     if (shaking) {
       stepShake(dt);
       more = true;
@@ -1044,29 +1238,29 @@ window.itoStart = function () {
       requestAnimationFrame(frame);
     }
   }
+  /* 点検用: 糸の今の道筋と太さ */
+  window.itoMichi = function () {
+    return [Array.from(X), Array.from(Y), thick];
+  };
   window.itoReplay = function () {
     hero.done = false;
     X.set(TX);
     Y.set(TY);
-    document.documentElement.classList.remove('hodoketa');
+    knots.forEach(putKnot);
     setHero();
     dirty = true;
     kick();
   };
 
-  function start() {
-    head = 0;
-    build();
-    head = heroN || 0;
-    kick();
-  }
+  /* ---- 始まりと、長さが変わったとき ---- */
   var rz;
-  var lw = document.documentElement.clientWidth;
+  var lw = doc.clientWidth;
   var lh = 0;
   function again() {
-    var f = head >= N ? 1 : 0;
+    var f = head >= N;
     var y = head > 0 && head < N ? T[Math.floor(head)] : 0;
     build();
+    atLeast = 0;
     if (f) {
       head = N;
     } else {
@@ -1075,29 +1269,34 @@ window.itoStart = function () {
         head++;
       }
     }
-    lh = document.documentElement.scrollHeight;
+    lh = doc.scrollHeight;
     dirty = true;
     kick();
   }
+  window.itoAgain = function () {
+    clearTimeout(rz);
+    /* からまりがほどけている間は、終わるまで待つ */
+    rz = setTimeout(hero.on ? window.itoAgain : again, hero.on ? 250 : 30);
+  };
   addEventListener('resize', function () {
     clearTimeout(rz);
     rz = setTimeout(function () {
-      if (document.documentElement.clientWidth !== lw) {
-        lw = document.documentElement.clientWidth;
+      if (doc.clientWidth !== lw) {
+        lw = doc.clientWidth;
         again();
       }
     }, 120);
   });
   addEventListener('scroll', kick, { passive: true });
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-    start();
-    lh = document.documentElement.scrollHeight;
-    /* 答えや質問を開いて長さが変わったら、道筋を引き直す */
+    build();
+    head = heroN;
+    kick();
+    lh = doc.scrollHeight;
     if (window.ResizeObserver) {
       new ResizeObserver(function () {
-        if (Math.abs(document.documentElement.scrollHeight - lh) > 2 && !hero.on) {
-          clearTimeout(rz);
-          rz = setTimeout(again, 60);
+        if (Math.abs(doc.scrollHeight - lh) > 2 && !hero.on) {
+          window.itoAgain();
         }
       }).observe(document.body);
     }
@@ -1108,15 +1307,18 @@ window.itoStart = function () {
   });
 };
 (function () {
+  var go = window.itoStart;
   if (!window.ITO_TEX || !window.itoOri) {
-    window.itoStart();
+    go();
     return;
   }
   var m = new Image();
   m.onload = function () {
     window.ITO_IMG = m;
-    window.itoStart();
+    go();
   };
-  m.onerror = window.itoStart;
+  m.onerror = function () {
+    go();
+  };
   m.src = window.ITO_TEX;
 })();

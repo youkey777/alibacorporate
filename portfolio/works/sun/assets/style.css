@@ -568,7 +568,7 @@ input[type=checkbox]:checked { background: linear-gradient(135deg, transparent 0
   .tsuki li::before { left: 1.25rem; width: .8rem; }
   .mo { margin-bottom: 1.6rem; }
   .tsuki > li > img, .mk { margin-top: 2.25rem; }
-  .tsuki > li > img { width: calc(100% + 1.25rem + 1.125rem - .5rem); max-width: none !important; margin-left: -.4rem; }
+  .tsuki > li > img { width: calc(100% + .4rem + var(--r)); max-width: none !important; margin-left: -.4rem; }
   .fo--t { width: 100% !important; margin-left: 0 !important; }
   .zubox { margin-top: 2.5rem; padding: 0; }
   .zul { display: block; }

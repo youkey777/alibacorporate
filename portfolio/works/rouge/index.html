@@ -3,165 +3,110 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ペカリ PEKARI｜色より先に、つやが来る口紅</title>
-<meta name="description" content="ペカリは、つやが主役の口紅。新しい6色を、つや・うるみ・マットの3つの塗り心地で。1本1,980円（税込）。">
+<title>ペカリ｜つやが主役の口紅、六色の見本帳</title>
+<meta name="description" content="つやが主役の口紅、ペカリ。六色から二色を選び、同じ肌と同じ光で見比べて注文。1本1,980円（税込）。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#c90a22">
-<meta property="og:title" content="ペカリ PEKARI｜色より先に、つやが来る口紅">
-<meta property="og:description" content="新しい6色を、つや・うるみ・マットの3つの塗り心地で。">
+<meta name="theme-color" content="#b80632">
+<meta property="og:title" content="ペカリ｜つやが主役の口紅、六色の見本帳">
+<meta property="og:description" content="六色から二色を選び、同じ肌と同じ光で見比べる口紅。">
 <meta property="og:image" content="thumb.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#color">本文へ進む</a>
-<div class="under" aria-hidden="true"></div>
-<canvas id="paste" aria-hidden="true"></canvas>
-<canvas id="wipe" aria-hidden="true"></canvas>
+<a class="skip" href="#order">注文の欄へ進む</a>
+<div class="glint" aria-hidden="true"></div>
 
-<header class="top">
-  <a class="brand" href="#top" aria-label="ペカリ 最初へもどる">PEKARI</a>
-  <nav id="nav" class="nav" aria-label="ページの中の案内">
-    <a href="#color">色</a>
-    <a href="#finish">塗り心地</a>
-    <a href="#skin">肌で見比べる</a>
-    <a href="#inside">中身と使い方</a>
-    <a href="#price">価格</a>
-    <a href="#faq">質問</a>
-  </nav>
-  <button id="menu" class="menu" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
-</header>
+<!-- 画面の上の辺。六色の試し塗りが、そのまま案内になる -->
+<div class="edge" id="edge" role="group" aria-label="六色の試し塗り。見比べる二色を選ぶ"></div>
+<a class="tag" id="tag" href="#order"><i class="ca" aria-hidden="true"></i><i class="cb" aria-hidden="true"></i><span><span><span class="long">この二色を</span>注文へ</span></span></a>
 
 <main>
-  <section class="hero" id="top" aria-labelledby="h-hero">
-    <div class="pad" id="pad-hero" role="img" aria-label="練られた口紅の面。PEKARI の文字が、ふくらんで光っている。なぞると塗り跡が残る。"><span class="fallname" aria-hidden="true">PEKARI</span></div>
-    <div class="chips" id="chips" role="group" aria-label="口紅の色を選ぶ"></div>
-    <div class="slab">
-      <h1 id="h-hero"><span>色より先に、</span><span>つやが来る。</span></h1>
-      <div class="lead">
-        <p>ペカリは、つやが主役の口紅です。<br>新しい6色を、3つの塗り心地で。</p>
-        <a class="btn" href="#price">1本 1,980円（税込）で選ぶ</a>
+  <section class="open" id="top" aria-labelledby="h-top">
+    <div class="plate" id="plate">
+      <canvas id="hero" role="img" aria-label="肌の上に塗った口紅の接写。斜めの銀の軸を境に、選んだ二色を同じ光で見比べる"></canvas>
+      <div class="rod" id="rod1"><b></b><input type="range" min="6" max="94" value="50" step="1" aria-label="二色の境の位置"></div>
+      <div class="move" role="group" aria-label="二色の境を動かす">
+        <button type="button" data-step="-12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg><span class="sr">境を戻す</span></button>
+        <button type="button" data-step="12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg><span class="sr">境を進める</span></button>
+        <button type="button" class="turn" id="turn"></button>
       </div>
     </div>
-  </section>
-
-  <section class="color" id="color" aria-labelledby="h-color">
-    <div class="head">
-      <h2 id="h-color">色は6つ。<br>全部、よく光る。</h2>
-      <p>気になる色を押してください。口紅も、このページも、その色になります。</p>
+    <div class="under">
+      <div class="shop">
+        <h1 id="h-top"><span class="en">PEKARI</span><span><span class="nb">つやが主役の口紅、</span><span class="nb">ペカリ</span></span></h1>
+        <p>六色と三つの仕上げ。<span class="nb">1本 1,980円（税込）</span></p>
+        <a class="go" href="#order"><i class="ca" aria-hidden="true"></i><i class="cb" aria-hidden="true"></i><span>この二色を注文へ</span></a>
+      </div>
+      <div class="say" id="sayA"></div>
+      <div class="say" id="sayB"></div>
     </div>
-    <div class="cols" id="cols"></div>
   </section>
 
-  <section class="finish" id="finish" aria-labelledby="h-finish">
-    <div class="pad" id="pad-fin" role="img" aria-label="選んだ色と塗り心地の、口紅の面。なぞると塗り跡が残る。"></div>
-    <div class="fslab">
-      <h2 id="h-finish">塗り心地は、<br>光り方で選ぶ。</h2>
-      <div class="fins" id="fins" role="group" aria-label="塗り心地を選ぶ"></div>
-      <div class="fintext" id="fintext" aria-live="polite"></div>
+  <section class="gloss" id="gloss" aria-labelledby="h-gloss">
+    <div class="leaves" id="leaves"></div>
+    <div class="lead">
+      <h2 id="h-gloss"><span class="nb">六枚の見本と、</span><span class="nb">同じ向きの光</span></h2>
+      <p>塗り跡も光も同じ、違いは色だけ。押した色が、比べている古いほうの一色と交代。</p>
     </div>
   </section>
 
   <section class="skin" id="skin" aria-labelledby="h-skin">
-    <div class="head">
-      <h2 id="h-skin">肌の明るさで、<br>色は変わって見える。</h2>
-      <p>5つの明るさの上に、6色をひと塗りずつ。いちばん近い肌の列を見てください。</p>
+    <div class="bare"><canvas id="bare" aria-hidden="true"></canvas>
+      <div class="lead">
+        <h2 id="h-skin"><span class="nb">五つの肌に、</span><span class="nb">同じひと塗り</span></h2>
+        <p>自分に近い肌の段で、銀の境を左右へ。数字は肌との色の差。大きいほど目立つ色。</p>
+        <div class="coat" id="coat" role="group" aria-label="塗る回数"></div>
+      </div>
     </div>
-    <div class="coat" id="coat" role="group" aria-label="塗る回数"></div>
-    <div class="board">
-      <div class="tones" id="tones"></div>
-      <div class="field"><canvas id="skins" role="img" aria-label="5つの肌の明るさの上に、6色を横にひと塗りずつした見本"></canvas><div class="rows" id="rows"></div></div>
-    </div>
-    <p class="note">画面の色は、機種や明るさの設定で実物と違って見えます。肌の色は目安です。</p>
-  </section>
-
-  <section class="inside" id="inside" aria-labelledby="h-inside">
-    <div class="stage">
-      <canvas id="big" role="img" aria-label="ペカリの本体。丸みのある容器と金具、斜めに切れた口紅"></canvas>
-      <label class="turn"><span>くり出す</span><input id="out" type="range" min="0" max="100" value="100" aria-label="口紅をくり出す長さ"></label>
-    </div>
-    <div class="spec">
-      <h2 id="h-inside">手のひらで、<br>かちっと閉まる。</h2>
-      <p>容器は、口紅の色と組みになる色のつや仕上げ。ふたは最後の1ミリで音が鳴り、かばんの中で開きにくい形です。</p>
-      <dl>
-        <div><dt>内容量</dt><dd>3.4g</dd></div>
-        <div><dt>大きさ</dt><dd><span class="nb">高さ72mm　</span><span class="nb">幅22mm　</span><span class="nb">奥行22mm</span></dd></div>
-        <div><dt>重さ</dt><dd>約21g</dd></div>
-        <div><dt>香り</dt><dd>付けていません</dd></div>
-        <div><dt>使う期限</dt><dd>開けてから1年を目安に</dd></div>
-      </dl>
-      <details class="ing">
-        <summary>つやのもとと、全成分</summary>
-        <p>つやは、粘りの違う3つの油でつくります。固める蝋を少なめにして、体温でとける固さに練りました。</p>
-        <p>リンゴ酸ジイソステアリル、水添ポリイソブテン、トリイソステアリン酸ポリグリセリル-2、パルミチン酸エチルヘキシル、合成ワックス、マイクロクリスタリンワックス、キャンデリラロウ、ツバキ種子油、トコフェロール、（＋／－）マイカ、合成フルオロフロゴパイト、シリカ、酸化チタン、酸化鉄、赤202、赤218、黄4、青1</p>
-        <p>塗り心地と色によって、入っている物と量が違います。</p>
-      </details>
+    <div class="arm" id="arm">
+      <canvas id="skins" role="img" aria-label="五つの肌の明るさに、選んだ二色を同じ形でひと塗りした見本"></canvas>
+      <ul id="tones"></ul>
+      <div class="rod" id="rod2"><b></b><input type="range" min="6" max="94" value="50" step="1" aria-label="肌の見本の、二色の境の位置"></div>
     </div>
   </section>
 
-  <section class="how" aria-labelledby="h-how">
-    <h2 id="h-how">3回の動きで、<br class="sp">塗り終わる。</h2>
-    <ol>
-      <li><canvas data-step="0" aria-hidden="true"></canvas><h3>まん中に置く</h3><p>3mmだけくり出し、上下の唇のまん中に軽くのせます。</p></li>
-      <li><canvas data-step="1" aria-hidden="true"></canvas><h3>口角へ伸ばす</h3><p>斜めの面をぴったり当てて、外へ1回ずつ。これで普段の濃さです。</p></li>
-      <li><canvas data-step="2" aria-hidden="true"></canvas><h3>重ねて濃くする</h3><p>もう1回重ねると、色もつやも厚くなります。落とすときは化粧落としで。</p></li>
-    </ol>
+  <section class="finish" id="finish" aria-labelledby="h-fin">
+    <h2 class="sr" id="h-fin">光り方で選ぶ、三つの仕上げ</h2>
+    <div class="fins" id="fins"></div>
   </section>
 
-  <section class="price" id="price" aria-labelledby="h-price">
-    <div class="head">
-      <h2 id="h-price">1本から。<br>3本なら送料なし。</h2>
-      <p>セットは、色も塗り心地も1本ずつ自由に組めます。価格はすべて税込です。</p>
+  <section class="order" id="order" aria-labelledby="h-order">
+    <div class="cards" id="cards"></div>
+    <div class="sheet">
+      <div class="count">
+        <h2 id="h-order"></h2>
+        <div id="plans" role="group" aria-label="本数を選ぶ"></div>
+        <p>どの本も、色と仕上げは自由な組み合わせ。</p>
+      </div>
+      <div class="sum">
+        <dl id="sum"></dl>
+        <button class="go big" id="confirm" type="button"><span>この内容を確かめる</span></button>
+        <div class="done" id="done" tabindex="-1" hidden></div>
+        <p><span class="nb">お届けは注文から3〜5日、</span><span class="nb">郵便受けに入る箱。</span><br>支払いはカードかコンビニ。<br>未開封なら到着から8日以内の連絡で返品可、返送料はお客様負担。<span class="nb">開封後の返品は不可。</span><span class="nb">不良品は送料当社負担で交換。</span></p>
+      </div>
+      <div class="back">
+        <h3>銀の軸の中身</h3>
+        <p>内容量3.4g、重さ約21g。<br><span class="nb">ふたを閉めて高さ72mm、</span><span class="nb">幅と奥行22mm。</span><br>香りも味もなし。「あめ」は色の名前だけ。<br>使い切る目安は、開けてから一年。</p>
+        <p>粘りの違う三つの油と、少なめの蝋。すべての肌に合うとは限らない処方。合わない時は使用を中止。唇に傷やはれのある日もお休み。</p>
+        <details>
+          <summary>全成分</summary>
+          <p>リンゴ酸ジイソステアリル、水添ポリイソブテン、トリイソステアリン酸ポリグリセリル-2、パルミチン酸エチルヘキシル、合成ワックス、マイクロクリスタリンワックス、キャンデリラロウ、ツバキ種子油、トコフェロール、（＋／－）マイカ、合成フルオロフロゴパイト、シリカ、酸化チタン、酸化鉄、赤202、赤218、黄4、青1</p>
+          <p>色と仕上げで、入っている物と量に違いあり。</p>
+        </details>
+      </div>
     </div>
-    <div class="plans" id="plans" role="group" aria-label="本数を選ぶ"></div>
-    <div class="slots" id="slots"></div>
-  </section>
-
-  <section class="faq" id="faq" aria-labelledby="h-faq">
-    <h2 id="h-faq">買う前の質問</h2>
-    <div class="qa">
-      <details><summary>どの色を選べばいいか迷います。</summary><p>毎日使うなら「ももあめ」、1本で印象を変えたいなら「いちごあめ」が選びやすい色です。<a href="#skin">肌で見比べる</a>の表で、近い肌の列もご覧ください。</p></details>
-      <details><summary>つや・うるみ・マットは、何が違いますか。</summary><p>光り方と透け方です。つやは光の形がくっきり映ります。うるみは光がやわらかくにじみ、細かいラメが入ります。マットは光をほとんど返さず、1回で色がのります。</p></details>
-      <details><summary>コップに色は移りますか。</summary><p>移ります。つやは油が多いため、3つの中ではいちばん移りやすい塗り心地です。気になる日は、塗ったあとに紙で軽く押さえるか、マットをお選びください。</p></details>
-      <details><summary>肌が弱いのですが、使えますか。</summary><p>すべての方に合うとは言えません。全成分をご確認のうえ、合わないときは使うのをやめてください。唇に傷やはれがあるときは、お使いにならないでください。</p></details>
-      <details><summary>色が思ったものと違ったら、返品できますか。</summary><p>開けていない物は、届いてから8日以内にご連絡ください。返送料はお客様のご負担です。口に使う物のため、開けた後の返品はお受けできません。不良品は送料もこちらで持ち、交換します。</p></details>
-      <details><summary>名前に「あめ」とありますが、食べ物の香りや味はしますか。</summary><p>香りも味も付けていません。色の名前だけです。食べ物ではないので、小さなお子さまの手の届かない所に置いてください。</p></details>
-    </div>
-  </section>
-
-  <section class="buy" id="buy" aria-labelledby="h-buy">
-    <div class="ticket">
-      <h2 id="h-buy">購入の確認</h2>
-      <ul id="lines"></ul>
-      <dl class="sum" id="sum"></dl>
-      <button class="btn big" id="confirm" type="button">この内容で確認する</button>
-      <div class="done" id="done" tabindex="-1" hidden></div>
-    </div>
-    <canvas id="pack" role="img" aria-label="選んだ口紅を並べた様子"></canvas>
   </section>
 </main>
 
 <footer class="foot">
-  <p class="fbrand" aria-hidden="true">PEKARI</p>
-  <dl>
-    <div><dt>会社</dt><dd>株式会社ペカリ</dd></div>
-    <div><dt>所在地</dt><dd>東京都光丘区磨町2丁目<span class="nb">（架空の住所）</span></dd></div>
-    <div><dt>電話</dt><dd>000-0000-0000<span class="nb">（平日10時〜17時）</span></dd></div>
-    <div><dt>送料</dt><dd>1〜2本 280円、3本 無料</dd></div>
-    <div><dt>お届け</dt><dd>注文から3〜5日。郵便受けに入る箱で送ります</dd></div>
-    <div><dt>支払い</dt><dd>カード、コンビニ払い</dd></div>
-  </dl>
+  <p><span class="nb">株式会社ペカリ</span>　<span class="nb">東京都光丘区磨町2丁目（架空の住所）</span>　<span class="nb">電話 000-0000-0000<span class="nb">（平日10時〜17時）</span></span><br>画面の色は、機種や明るさの設定で実物と違う見え方。肌の色は目安。</p>
   <p class="demo"><a href="../../">作品一覧</a><span>架空の会社の制作見本です　合同会社aliba</span></p>
 </footer>
-
-<div class="bar" id="bar" hidden>
-  <span class="dot" aria-hidden="true"></span>
-  <p><b id="bar-name"></b><span id="bar-fin"></span></p>
-  <a class="btn" href="#price">本数を選ぶ</a>
-</div>
+<div class="last" id="last" aria-hidden="true"></div>
 <p class="sr" id="live" aria-live="polite"></p>
-<noscript><style>.cols,.plans,.slots,.buy{display:none}</style><p class="nos">色選びと購入の確認には JavaScript を使います。1本1,980円、2本3,740円、3本5,400円（税込）です。</p></noscript>
+<noscript><p class="nos">色の見比べと注文の確認には JavaScript を使用。1本1,980円、2本3,740円、3本5,400円（税込）。</p></noscript>
 <script src="assets/main.js" defer></script>
 </body>
 </html>
