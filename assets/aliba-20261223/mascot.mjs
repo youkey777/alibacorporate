@@ -34,7 +34,8 @@ export function mountMascot(hero, motion) {
   function field() {
     if(!small.matches) return [0,H];
     const v=box.getBoundingClientRect(), b=stage.getBoundingClientRect();
-    return [v.top-b.top,v.bottom-b.top];
+    const c=copy.getBoundingClientRect();   // 文字が写真に入っている幅では、文字の下から
+    return [(c.top<v.bottom-10?c.bottom:v.top)-b.top,v.bottom-b.top];
   }
   function limit(x,y) {
     const [top,end]=field();

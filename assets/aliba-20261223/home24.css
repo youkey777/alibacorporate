@@ -189,11 +189,24 @@
 .home :is(.kv, .games-card) { -webkit-tap-highlight-color:transparent; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
 .home :is(.kv, .games-card):focus:not(:focus-visible) { outline:none; }
 
-/* スマホ・タブレットは、写真を一番上に。文字はその下で短く */
+/* タブレットは、写真を一番上に。文字はその下で短く */
+.kv-short { display:none; }
 @media (max-width:1023px) {
   .home .kv-box { display:flex; flex-direction:column; }
   .home .kv-visual { order:-1; }
   .home .kv-text { padding:26px var(--gutter) 34px; }
   .home .kv-sub { margin-top:12px; }
   .home .kv-more { display:none; }
+}
+/* スマホは、縦長の写真1枚で最初の画面を埋め、上の余白に文字を入れる。写真は下にそろえ、足りない分は上の余白を切る */
+@media (max-width:599px) {
+  .home .kv { height:clamp(148vw, calc(100svh - var(--hdr)), 190vw); overflow:hidden; background:#efe8df; }
+  .home .kv-box { position:absolute; inset:0; display:block; }
+  .home .kv-visual { position:absolute; inset:auto 0 0; width:100%; aspect-ratio:1000 / 1900; }
+  .home .kv-pic img { height:100%; aspect-ratio:auto; }
+  .home .kv-phone { top:74.33%; height:18.62%; }
+  .home .kv-text { position:absolute; inset:0 0 auto; z-index:2; padding:clamp(20px, 7.4vw, 34px) var(--gutter) 0; pointer-events:none; }
+  .home .kv-sub { margin-top:10px; font-size:min(15px, 3.85vw); line-height:1.7; white-space:nowrap; }
+  .home .kv-long { display:none; }
+  .home .kv-short { display:inline; }
 }
