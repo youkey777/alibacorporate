@@ -246,34 +246,40 @@ function hajimari(){ // 開いてすぐ、線がひとりで下りて判を押�
   raf=requestAnimationFrame(f);
 }
 
-/* ── 欄外からのぞく半券 ── */
-var mieru={ran:!!ran,kippu:false}, oshita=false;
-function nozoku(v){if(v)oshita=true;var z=$('.nozoki');if(!z)return;var sp=matchMedia('(max-width:900px)').matches;
-  z.classList.toggle('deru',!mieru.kippu&&(ran?(!mieru.ran||(oshita&&!sp)):S.fure));
-  var o=$('.oyayubi');if(o)o.classList.toggle('shimau',!mieru.ran||mieru.kippu)}
+/* ── 欄外からのぞく半券 ──
+   紙面の文の上には居座らない。下の端に紙面があるあいだは引っこみ、
+   回を押したとき（下の階層では開いたとき）だけ顔を出して、送り始めると引っこむ */
+var mieru={ran:!!ran,kippu:false}, oshita=false, kao=!ran, kaoY=scrollY, kami=[];
+function nozoku(v){if(v){oshita=true;kao=true;kaoY=scrollY}var z=$('.nozoki');if(!z)return;var sp=matchMedia('(max-width:900px)').matches, yomu=kami.some(function(e){return sp||!e.classList.contains('kyou')});
+  z.classList.toggle('deru',!mieru.kippu&&(!yomu||kao)&&(ran?(!mieru.ran||(oshita&&!sp)):S.fure));
+  var o=$('.oyayubi');if(o)o.classList.toggle('shimau',!mieru.ran||mieru.kippu||yomu)}
 if('IntersectionObserver' in window){
   var io=new IntersectionObserver(function(l){l.forEach(function(e){mieru[e.target.classList.contains('kippu')?'kippu':'ran']=e.isIntersecting});nozoku()},{rootMargin:'0px 0px -12% 0px'});
   if(ran)io.observe($('.ichimen')); if($('.kippu'))io.observe($('.kippu'));
+  var ks=new IntersectionObserver(function(l){l.forEach(function(e){kami=kami.filter(function(x){return x!==e.target});if(e.isIntersecting)kami.push(e.target)});nozoku()},{rootMargin:'-90% 0px 0px 0px'});
+  $$('.shimen').forEach(function(x){ks.observe(x)});
+  addEventListener('scroll',function(){if(kao&&Math.abs(scrollY-kaoY)>120){kao=false;nozoku()}},{passive:true});
 }
 
 /* ── 言葉の切替 ── */
 function kotoba(l){S.l=l;root.setAttribute('data-l',l);root.lang=l;$$('[data-aj]').forEach(function(x){x.setAttribute('aria-label',l==='en'?x.getAttribute('data-ae'):x.getAttribute('data-aj'))});$$('img[data-ae]').forEach(function(x){x.alt=l==='en'?x.getAttribute('data-ae'):x.getAttribute('data-aj')});
   var t=root.getAttribute('data-te');if(t){if(!root._t)root._t=document.title;document.title=l==='en'?t:root._t}}
-/* 縦の段組み。空いている幅から、段の数と行数を決める */
-function dan(){
-  if(en()||matchMedia('(max-width:900px)').matches)return;
-  $$('.dan2').forEach(function(x){
-    var o=x.parentNode, w=o.clientWidth-(o.classList.contains('shita')&&getComputedStyle(o).flexDirection!=='column'?222:0)-(o.classList.contains('naka')?($('h1',o)?430:340):0)-(o.classList.contains('yakata-ue')?470:0), g=Math.floor(w/29.92), n=1, st=x.style, naka=o.classList.contains('naka')||o.classList.contains('yakata-ue'), saichou=naka?24:19, j;
-    function hairu(){return x.scrollHeight<=x.clientHeight+3}
-    st.setProperty('--gyo',g);
-    for(;n<5;n++){st.setProperty('--dan-su',n);st.setProperty('--ji-su',saichou);if(hairu())break}
-    for(j=saichou-1;j>(naka?15:9);j--){st.setProperty('--ji-su',j);if(!hairu()){st.setProperty('--ji-su',j+1);break}}
-    if(naka)for(;g>4;g--){st.setProperty('--gyo',g-1);if(!hairu()){st.setProperty('--gyo',g);break}}
+/* 活版の行そろえ。狭い段で言葉の途中では折らず、余りが少ない行だけを段の幅いっぱいに割る */
+function gyou(){
+  $$('.dan p.j').forEach(function(p){
+    if(p._h==null)p._h=p.innerHTML; else p.innerHTML=p._h;
+    if(en()||!p.getClientRects().length||getComputedStyle(p.parentNode).columnCount==='1'&&!p.closest('.kyou'))return;
+    var W=p.getClientRects()[0].width, fs=parseFloat(getComputedStyle(p).fontSize)*(parseFloat(getComputedStyle(document.body).zoom)||1), R=document.createRange(), g=[], m=null;
+    [].slice.call(p.childNodes).forEach(function(n){
+      if(n.nodeType!==3)return; R.selectNodeContents(n); var r=R.getBoundingClientRect(), y=Math.round(r.top);
+      if(!m||Math.abs(m.y-y)>4||r.left<m.r-4){m={y:y,l:r.left,r:r.right,t:''};g.push(m)} m.t+=n.data; m.r=r.right;
+    });
+    p.innerHTML=g.map(function(x,i){var a=W-(x.r-x.l)-(i?0:fs);return '<span class="gy'+(i<g.length-1&&a<fs*2.1?' wari':'')+'">'+x.t+'</span>'}).join('');
   });
 }
-function zenbu(){sakuin();kumu();kitte();sakai();okuri();dan()}
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(dan);
-var danT=0;addEventListener('resize',function(){clearTimeout(danT);danT=setTimeout(dan,150)});
+function zenbu(){sakuin();kumu();kitte();sakai();okuri();gyou()}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gyou);
+var gyT=0;addEventListener('resize',function(){clearTimeout(gyT);gyT=setTimeout(gyou,150)});
 $$('[data-kotoba]').forEach(function(b){b.addEventListener('click',function(){tomeru();kotoba(en()?'ja':'en');nokosu();zenbu();nozoku()})});
 $$('.kai[data-k]').forEach(function(b){b.addEventListener('click',function(){var k=KAI[b.getAttribute('data-k')], d=S.d;erabu(k);if(d!==k.d){sakuin();kumu()}})});
 $$('.hibetsu .kai').forEach(function(b){b.addEventListener('click',function(){hiNiSuru(+b.getAttribute('data-d'));$('.toi').scrollIntoView({behavior:ugoki?'smooth':'auto'})})});

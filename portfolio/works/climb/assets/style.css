@@ -238,34 +238,60 @@ input[type="range"]::-moz-range-thumb { width: calc(24px * var(--k)); height: ca
 .fuchi.shita.yoru { height: min(7vw, 16vh); }
 .fuchi.shita { bottom: auto; top: calc(100% - 1px); transform: scale(-1); }
 
-/* 前夜の持ち物 */
-.gear { background: var(--yoru) url(tsubu.webp); color: #fff; padding-bottom: 44vh; }
-.gear-p { position: relative; overflow: hidden; -webkit-mask-image: linear-gradient(#000 86%, transparent); mask-image: linear-gradient(#000 86%, transparent); }
-.gear-p img { height: min(68vw, 104vh); object-fit: cover; }
+/* 前夜の持ち物。岩の上の道具に、名札を細い線でつなぐ */
+.gear { background: var(--yoru) url(tsubu.webp); color: #fff; padding-bottom: 44vh; overflow-x: clip; }
+.gear-w { position: relative; max-width: 620px; margin: 0 auto; }
+.gear-f { position: relative; }
+.gear-p { position: relative; --f: linear-gradient(transparent, #000 3%, #000 95%, transparent); -webkit-mask-image: var(--f); mask-image: var(--f); }
 .gear-p svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-#holes ellipse { transition: opacity .45s; opacity: 0; }
-#holes ellipse.on { opacity: 1; }
-.gear-t { padding: calc(40px * var(--k)) var(--side) calc(14px * var(--k)); }
+.gear-p .pc { display: none; }
+.gear [data-h] { transition: opacity .5s; opacity: 0; }
+.gear [data-h].sasu { opacity: .6; }
+.gear [data-h].on { opacity: 1; }
+.gear-t { padding: calc(40px * var(--k)) var(--side) calc(8px * var(--k)); }
 .gear h2 span, .book h2 span { margin-right: calc(20px * var(--k)); font-weight: 500; letter-spacing: .06em; }
 .gear-t p { margin-top: calc(10px * var(--k)); }
-#gearList { padding: 0 var(--side); }
-#gearList button { display: grid; grid-template-columns: calc(40px * var(--k)) 1fr auto; align-items: baseline; width: 100%; min-height: calc(68px * var(--k)); padding: calc(10px * var(--k)) 0; border: 0; background: none; text-align: left; line-height: 1.6; }
-#gearList i { align-self: center; width: calc(16px * var(--k)); height: calc(16px * var(--k)); border: 1px solid #fff; border-radius: 50%; grid-row: 1; }
-#gearList small { grid-column: 2; grid-row: 2; }
-#gearList em { font-style: normal; font-weight: 500; white-space: nowrap; grid-column: 3; grid-row: 1; }
-#gearList [aria-pressed="true"] i { border: 0; background: var(--akari); box-shadow: 0 0 calc(18px * var(--k)) calc(7px * var(--k)) rgb(255 223 158 / .5); }
-#gearList [aria-pressed="true"] { color: var(--akari); }
-#gearList [disabled] { cursor: default; }
-.gear-b { display: grid; gap: calc(18px * var(--k)); padding: calc(26px * var(--k)) var(--side) 0; }
+#gearList li { position: absolute; left: var(--tsx); top: var(--tsy); width: var(--tsw); line-height: 1.6; text-shadow: 0 0 calc(10px * var(--k)) #070d22, 0 0 calc(3px * var(--k)) #070d22; pointer-events: none; isolation: isolate; }
+#gearList { position: absolute; inset: 0; pointer-events: none; }
+#gearList button { display: block; min-height: calc(48px * var(--k)); padding: 0; border: 0; background: none; text-align: left; line-height: inherit; text-shadow: inherit; pointer-events: auto; }
+/* 隣の灯りが重なっても読めるよう、名札の後ろだけ夜の色を敷く */
+#gearList li > * { position: relative; width: fit-content; }
+#gearList li > *::before { content: ""; position: absolute; z-index: -1; inset: calc(-5px * var(--k)) calc(-9px * var(--k)); background: rgb(9 14 34 / .8); filter: blur(calc(9px * var(--k))); }
+#gearList b { display: block; font-size: var(--na); font-weight: 400; letter-spacing: .06em; line-height: 1.5; }
+#gearList small { display: block; font-size: var(--b); }
+#gearList em { display: inline-block; white-space: nowrap; font-style: normal; font-weight: 500; }
+#gearList button em { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .42em; }
+#gearList button:hover em { text-decoration-thickness: 2px; }
+#gearList .on { color: var(--akari); }
+#gearList .on em { text-decoration: none; }
+/* 道具から名札までの線。l は名札の右へ、r は左へ、b は上へ伸びる */
+#gearList li::before { content: ""; position: absolute; border: 0 solid currentColor; opacity: .8; }
+#gearList .on::before { opacity: 1; }
+#gearList .s-r { padding-left: calc(32px * var(--k)); }
+#gearList .s-r::before { left: 0; top: .9em; width: calc(24px * var(--k)); border-top-width: 1px; }
+#gearList .s-l::before { right: 0; top: .9em; width: calc(14px * var(--k)); border-top-width: 1px; }
+#gearList .s-b { padding-top: calc(24px * var(--k)); }
+#gearList .s-b::before { left: calc(8px * var(--k)); top: 0; height: calc(20px * var(--k)); border-left-width: 1px; }
+.gear-b { display: grid; gap: calc(18px * var(--k)); padding: calc(20px * var(--k)) var(--side) 0; }
 .gear-sum { font-weight: 500; }
 .gear-sum b { font-size: var(--na); }
+@media (min-width: 621px) { .gear-p { -webkit-mask-image: var(--f), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: var(--f), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } }
 @media (min-width: 1100px) {
-  /* 写真の中の物を、下の6つの名札で呼ぶ */
-  #gearList { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: calc(20px * var(--k)); }
-  #gearList button { display: flex; flex-direction: column; gap: calc(4px * var(--k)); padding: calc(14px * var(--k)) 0; }
-  #gearList i { align-self: flex-start; margin: 0 0 calc(12px * var(--k)) calc(4px * var(--k)); }
-  .gear-b { grid-template-columns: 1fr auto; gap: calc(80px * var(--k)); align-items: baseline; }
+  .gear-w { max-width: 2600px; }
+  .gear-p { -webkit-mask-image: var(--f); mask-image: var(--f); }
+  .gear-p .pc { display: block; }
+  .gear-p .tate { display: none; }
+  .gear-t { position: absolute; z-index: 1; left: 0; top: 5%; width: 41%; padding: 0 0 0 var(--side); text-shadow: 0 0 calc(10px * var(--k)) #070d22; pointer-events: none; }
+  #gearList li { left: var(--tpx); top: var(--tpy); width: var(--tpw); }
+  #gearList .p-l { padding: 0; }
+  #gearList .p-l::before { left: auto; right: 0; top: .9em; width: 15%; height: 0; border-width: 1px 0 0; }
+  #gearList .p-r { padding: 0 0 0 calc(58px * var(--k)); }
+  #gearList .p-r::before { left: 0; top: .9em; width: calc(46px * var(--k)); height: 0; border-width: 1px 0 0; }
+  #gearList .p-b { padding: calc(28px * var(--k)) 0 0; }
+  #gearList .p-b::before { left: calc(8px * var(--k)); top: 0; width: 0; height: calc(24px * var(--k)); border-width: 0 0 0 1px; }
+  .gear-b { position: absolute; left: 0; bottom: 3%; width: 43%; padding: 0 0 0 var(--side); text-shadow: 0 0 calc(10px * var(--k)) #070d22; pointer-events: none; }
 }
+@media (min-width: 2601px) { .gear-p { -webkit-mask-image: var(--f), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: var(--f), linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; } }
 
 /* 人数と料金 */
 .cost { background: var(--yoru) url(tsubu.webp); color: #fff; padding-bottom: 46vh; }

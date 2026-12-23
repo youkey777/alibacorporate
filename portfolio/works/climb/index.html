@@ -172,24 +172,33 @@
 </section>
 <div class="kumo k3" aria-hidden="true"><i class="fuchi"></i><i class="fuchi shita yoru"></i></div>
 
-<!-- 持ち物 -->
+<!-- 持ち物。岩の上に頭から足の順に並べ、名札は道具のそばに書く -->
 <section class="gear" id="gear" aria-labelledby="gear-h">
-  <div class="gear-p" id="gearP">
-    <img src="assets/gear.webp" alt="岩の上に並べた持ち物。登山靴、ザック、雨具の上下、薄い上着、ヘッドライト、手袋、水筒、杖" width="1536" height="1024" loading="lazy">
-    <svg viewBox="0 0 1536 1024" aria-hidden="true" id="gearL" preserveAspectRatio="xMidYMid slice">
-      <defs><filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
-      <mask id="lit"><rect width="1536" height="1024" fill="#fff"/><g filter="url(#soft)" fill="#000" id="holes"></g></mask></defs>
-      <rect width="1536" height="1024" fill="#070d22" fill-opacity=".62" mask="url(#lit)"/>
-    </svg>
-  </div>
-  <div class="gear-t">
-    <h2 id="gear-h"><span>前夜</span>持ち物をそろえる</h2>
-    <p>山の道具を持っていなくても登れる。足りない物を押すと灯りが当たり、料金に加わる。</p>
-  </div>
-  <ul id="gearList"></ul>
-  <div class="gear-b">
-    <p>自分で用意する物は、飲み水1リットル、手袋、長ズボン、行動食。綿の肌着は汗で冷えるので避ける。</p>
-    <p class="gear-sum" aria-live="polite">借りる物の合計　<b><span id="gearSum">0</span>円</b>（1人分・税込）</p>
+  <div class="gear-w">
+    <div class="gear-t">
+      <h2 id="gear-h"><span>前夜</span>持ち物をそろえる</h2>
+      <p>頭から足の先へ、順に指さして確かめる。山の道具を持っていなくても登れる。足りない物を押すと灯りが当たり、料金に加わる。</p>
+    </div>
+    <div class="gear-f">
+    <div class="gear-p" id="gearP">
+      <picture><source media="(max-width:1099px)" srcset="assets/gear_sp.webp" width="900" height="3700"><img src="assets/gear_pc.webp" alt="夜の岩の上に、頭から足の順に並べた持ち物。ヘッドライト、薄い上着、ザック、雨具の上下、手袋、水筒、杖、登山靴" width="2000" height="2060" loading="lazy"></picture>
+      <svg class="pc" viewBox="0 0 2000 2060" aria-hidden="true">
+        <defs><filter id="softP" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+        <mask id="litP"><rect width="2000" height="2060" fill="#fff"/><g filter="url(#softP)" fill="#000" id="holesP"></g></mask></defs>
+        <rect width="2000" height="2060" fill="#070d22" fill-opacity=".7" mask="url(#litP)"/>
+      </svg>
+      <svg class="tate" viewBox="0 0 900 3700" aria-hidden="true">
+        <defs><filter id="softS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+        <mask id="litS"><rect width="900" height="3700" fill="#fff"/><g filter="url(#softS)" fill="#000" id="holesS"></g></mask></defs>
+        <rect width="900" height="3700" fill="#070d22" fill-opacity=".7" mask="url(#litS)"/>
+      </svg>
+    </div>
+    <ul id="gearList"></ul>
+    </div>
+    <div class="gear-b">
+      <p>自分で用意する物は、飲み水1リットル、手袋、長ズボン、行動食。綿の肌着は汗で冷えるので避ける。</p>
+      <p class="gear-sum" aria-live="polite">借りる物の合計　<b><span id="gearSum">0</span>円</b><span class="nb">（1人分・税込）</span></p>
+    </div>
   </div>
 </section>
 <div class="kumo k4" aria-hidden="true"><i class="fuchi"></i><i class="fuchi shita ue2"></i></div>

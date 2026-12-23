@@ -106,6 +106,8 @@
 </section>
 </div>
 
+<!-- 作業台。柄の章から研ぐ所まで、同じ1枚の面が続く -->
+<div class="sagyo">
 <section class="e" id="e" aria-labelledby="h-e">
   <div class="e-ph"><img id="woodPhoto" src="assets/wood_ho.jpg" alt="ほおの木の柄" width="1536" height="1024" loading="lazy"></div>
   <div class="bun">
@@ -120,35 +122,50 @@
     <p id="woodText" aria-live="polite"></p>
     <p class="omosa">包丁の重さは<b data-weight>約105g</b>。たまご2個より少し軽いくらいです。</p>
   </div>
+  <a class="tsuka" id="tsuka" href="#chumon" data-wood="ho"><span class="t"><span><b data-price>14,300</b>円</span><span>注文する</span></span></a>
 </section>
 
+<!-- 使った後。ステンレスの作業台の上で、洗う→立てる→ふく→ぬらす→当てる、と手順のまま続く -->
 <section class="ato" id="ato">
   <article class="arau" aria-labelledby="h-ara">
-    <img src="assets/dry.webp" alt="洗ってふいた包丁を、ふきんの上に置いたところ" width="1000" height="1499" loading="lazy">
-    <div class="bun">
-      <h2 id="h-ara">使った日は、<br>洗ってふきます。</h2>
-      <p>台所用の洗剤で洗い、かわいたふきんで水気を取ります。それだけです。</p>
-      <p>食洗機は使えません。木がやせて、柄が<span class="nb">ゆるむためです。</span></p>
-      <p>さびにくい鋼ですが、ぬれたまま一晩置くと、点のようなさびが出ることがあります。出たさびは、クレンザーで落ちます。</p>
-    </div>
+    <h2 id="h-ara">使った日は、<br class="sp">洗ってふきます。</h2>
+    <picture class="arau-ph"><source media="(max-width: 899px), (max-aspect-ratio: 1/1)" srcset="assets/arau_m.webp" width="840" height="756"><img src="assets/arau.webp" alt="ステンレスの作業台。洗ったまな板を壁に立てかけ、手前に泡のついたスポンジを置いたところ" width="1300" height="756" loading="lazy"></picture>
+    <p class="w1"><b>まな板といっしょに、台所用の洗剤で洗います。</b>まな板は、立てかけて乾かします。</p>
+    <p class="w2"><b>食洗機は使えません。</b>木がやせて、柄が<span class="nb">ゆるむためです。</span></p>
   </article>
+  <div class="fuku">
+    <div class="nuno"><img src="assets/fukin.webp" alt="洗った包丁を、かわいたふきんの上に置いたところ" width="920" height="654" loading="lazy"><img class="hocho" data-knife src="assets/knife_ho.webp" alt="" width="1493" height="242" loading="lazy"></div>
+    <p class="w3"><b>かわいたふきんで、水気を取ります。</b>それだけです。</p>
+    <p class="w4">さびにくい鋼ですが、ぬれたまま一晩置くと、点のようなさびが出ることがあります。出たさびは、クレンザーで落ちます。</p>
+  </div>
   <article class="togu" aria-labelledby="h-to">
-    <img src="assets/stone.webp" alt="ぬらした砥石の上に置いた包丁" width="1536" height="1204" loading="lazy">
-    <div class="bun">
-      <h2 id="h-to">トマトの皮で刃が<br class="sp">すべったら、<br>砥石に当てます。</h2>
-      <p>切れ味の続く長さは、使う回数とまな板で変わります。目安は、月に一度、10分です。</p>
-      <p>1000番の砥石をぬらし、包丁の背を12mm浮かせて、前後に動かします。小指の先が入るくらいのすき間です。</p>
-      <svg class="ang" viewBox="0 0 340 96" role="img" aria-label="砥石に対して刃を15度に寝かせ、背を12mm浮かせる図"><path d="M8 78H312V92H8Z" fill="#8a4f3d"/><path d="M40 78L271 14.6L274 24Z" fill="#8d979a"/><path d="M274 25V77" stroke="#2b2018" stroke-width="1.6" fill="none"/><path d="M268 25H280M268 77H280" stroke="#2b2018" stroke-width="1.6"/><path d="M130 78A90 90 0 0 0 126.900 54.700" stroke="#2b2018" stroke-width="1.6" fill="none"/><text x="140" y="71">15度</text><text x="284" y="56">12mm</text></svg>
-      <p>芯は銀三鋼、外側はやわらかいステンレスです。かたさはHRC60前後で、家の砥石でも研げます。</p>
+    <h2 id="h-to">トマトの皮で刃が<br class="sp">すべったら、<br class="sp">砥石に当てます。</h2>
+    <div class="ishi"><img src="assets/toishi.webp" alt="ぬらした砥石に、包丁の刃を当てたところ" width="1100" height="459" loading="lazy"><img class="hocho" data-knife src="assets/knife_ho.webp" alt="" width="1493" height="242" loading="lazy"></div>
+    <p class="w5"><b>1000番の砥石を、水でぬらします。</b>目安は、月に一度、10分です。切れ味の続く長さは、使う回数とまな板で変わります。</p>
+  </article>
+  <div class="yoko">
+    <div class="ataru">
+      <p class="w6"><b>包丁の背を12mm浮かせて、前後に動かします。</b>小指の先が入るくらいのすき間です。</p>
+      <svg class="ang" viewBox="0 0 520 262" role="img" aria-label="砥石を横から見た図。刃を15度に寝かせ、背を12mm浮かせる">
+        <defs><clipPath id="ic"><path d="M40 101Q40 95 46 95H419Q425 95 425 101V260H40Z"/></clipPath><linearGradient id="ig" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".07" stop-color="#2b1008" stop-opacity=".12"/><stop offset="1" stop-color="#2b1008" stop-opacity=".5"/></linearGradient><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef1f1"/><stop offset=".16" stop-color="#aab1b3"/><stop offset="1" stop-color="#737c80"/></linearGradient></defs>
+        <g clip-path="url(#ic)"><image href="assets/toishi.webp" x="-10" y="60" width="560" height="234" preserveAspectRatio="none"/><path d="M40 95H425V260H40Z" fill="url(#ig)"/></g>
+        <path d="M100 95L344 29.500L341.400 19.800Z" fill="url(#hg)"/>
+        <g stroke="#2b2018" stroke-width="1.8" fill="none"><path d="M374 29.500V95M366 29.500H382M366 95H382M350 29.500H362" /><path d="M232 95A132 132 0 0 0 227.500 60.800"/></g>
+        <text class="a1" x="244" y="88">15度</text><text class="a2" x="388" y="70">12mm</text>
+      </svg>
     </div>
+    <p class="w7">芯は銀三鋼、外側はやわらかいステンレスです。かたさはHRC60前後で、家の砥石でも研げます。</p>
     <div class="kobo">
-      <p>自分で研げなくなったら、工房で研ぎ直します。欠けや曲がりも直して、箱に入れてお返しします。</p>
+      <p>自分で研げなくなったら、工房で研ぎ直します。欠けや曲がりも直して、<span class="nb">箱に入れて</span>お返しします。</p>
       <dl><div><dt>研ぎ直し</dt><dd><b>1,650</b>円</dd></div><div><dt>柄の付けかえ</dt><dd><b>4,400</b>円から</dd></div></dl>
       <p>返すときの送料は、こちらで持ちます。</p>
     </div>
-  </article>
+  </div>
+  <a class="tsuka" href="#chumon" data-wood="ho"><span class="t"><span><b data-price>14,300</b>円</span><span>注文する</span></span></a>
+  <div class="hashi" aria-hidden="true"></div>
 </section>
 
+</div>
 <section class="chumon" id="chumon" aria-labelledby="h-chumon">
   <h2 id="h-chumon">この一本を、<br>お届けします。</h2>
   <div class="hon">
@@ -207,7 +224,6 @@
   </div>
 </footer>
 
-<a class="tsuka" id="tsuka" href="#chumon" data-wood="ho"><span class="t"><span><b data-price>14,300</b>円</span><span>注文する</span></span></a>
 <script src="assets/main.js" defer></script>
 </body>
 </html>
