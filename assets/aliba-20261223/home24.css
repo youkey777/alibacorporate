@@ -1,0 +1,158 @@
+/* トップを、しごとの詳細4ページ（opus.css）と同じ色・書体・丸みにそろえる。
+   書体: Zen Kaku Gothic New（SIL Open Font License 1.1。全文は opus-zen-OFL.txt） */
+@font-face { font-family:"Zen Kaku H"; font-weight:400 900; font-display:swap; src:url("./home-zen-500.woff2") format("woff2"); }
+
+.home {
+  --pine:#0b4a3a;
+  --ink-g:#0c3a2f;
+  --text:#35524a;
+  --leaf:#1c7f62;
+  --round:36px;
+  --ease:cubic-bezier(.22, .8, .24, 1);
+}
+.home main { color:var(--text); font-family:"Zen Kaku H", "Noto Sans JP", system-ui, sans-serif; font-weight:500; letter-spacing:.03em; }
+.home .switch { font-family:var(--f-base); letter-spacing:normal; }
+.home main :is(h1, h2, h3) { color:var(--ink-g); font-weight:500; letter-spacing:.04em; font-feature-settings:"palt"; }
+.home .kv-h { letter-spacing:.03em; }
+.home .kv-sub { color:var(--ink-g); letter-spacing:.02em; }
+.home .zone h2, .home .studio-works #works-h { font-size:clamp(28px, 3.7vw, 50px); line-height:1.4; }
+.home .zone-tag b { font-weight:500; letter-spacing:.08em; }
+.home .zone-tag span { font:500 clamp(16px, 1.7vw, 22px)/1 var(--f-en); letter-spacing:.015em; }
+.home .zone-tag i { height:4px; border-radius:4px; }
+.home main .btn { font-weight:500; }
+.home .zone .btn { min-height:54px; padding:8px 28px; border-width:1.5px; border-radius:60px; }
+
+/* ---------- くらし ---------- */
+.home .zone--kurashi { --z-bg:#f0f5fa; }
+.home .zone--kurashi .btn { --z:var(--pine); }
+.home .band-photo { border-radius:var(--round); }
+.home .band .band-name { margin:0 0 24px; line-height:1; }
+.home .band-name .band-logo { margin:0; }
+.motion-ready .home .zone--kurashi .band-photo, .home .zone--kurashi .band-photo { clip-path:inset(0 round var(--round)); }
+
+/* ---------- あそび ---------- */
+.home .zone--asobi .acct-big { border-radius:24px; font-family:var(--f-base); letter-spacing:0; }
+
+/* ---------- しごと: 詳細ページの入口を、同じ絵と地色のまま4つの窓に ---------- */
+.home .studio-works { --z-bg:#fff; padding:clamp(28px, 5.2svh, 72px) 0; }
+.home .studio-works .zone-tag { margin-bottom:12px; }
+.home .studio-works #works-h { margin-bottom:clamp(18px, 3svh, 34px); }
+.work-row { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; }
+.work-card {
+  position:relative; isolation:isolate; overflow:hidden; container-type:size;
+  height:clamp(290px, calc(100svh - 370px), 440px); border-radius:var(--round);
+  background:var(--field); color:var(--ink-g); text-decoration:none;
+}
+.home :is(.work-card, .samples):focus-visible { outline:3px solid var(--leaf); outline-offset:4px; }
+.work-web { --field:#dfebf5; }
+.work-sns { --field:#fcb4c2 url("./opus-paper-sns.webp") 0 0 / 420px auto; }
+.work-apps { --field:linear-gradient(#075f78, #0a7488 60%); color:#fff; }
+.work-ai { --field:#c7dcc8 url("./opus-paper-ai.webp") 0 0 / 460px auto; }
+.work-copy { position:absolute; z-index:2; top:clamp(18px, 6cqh, 28px); left:clamp(18px, 7.5cqw, 28px); right:18px; }
+.home .studio-works .work-copy h3 { color:inherit; font-size:clamp(20px, 1.9vw, 26px); line-height:1.4; white-space:nowrap; }
+.work-copy p { margin-top:2px; font-size:clamp(13px, 1.05vw, 15px); line-height:1.6; letter-spacing:.01em; }
+.work-arrow {
+  display:grid; place-items:center; flex:none; width:44px; height:44px; border-radius:50%;
+  background:#fff; color:var(--pine); transition:background .3s, color .3s;
+}
+.work-arrow svg { width:20px; height:20px; transition:translate .4s var(--ease); }
+.work-card .work-arrow { position:absolute; z-index:2; right:16px; bottom:16px; }
+:is(.work-card, .samples):is(:hover, :focus-visible) .work-arrow { background:var(--pine); color:#fff; }
+:is(.work-card, .samples):is(:hover, :focus-visible) .work-arrow svg { translate:3px; }
+.work-art { position:absolute; z-index:0; aspect-ratio:1; }
+.work-art img { width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--ease); }
+.motion-ready .work-card .work-art { transition:transform 1.3s calc(var(--order) * 120ms) var(--ease); }
+
+/* 扉: 弧の入口が地面に立つ */
+.work-web .work-art { left:10cqw; right:10cqw; bottom:0; top:clamp(100px, 31cqh, 136px); aspect-ratio:auto; overflow:hidden; border-radius:50cqw 50cqw 0 0; }
+.work-web img { object-position:54% 60%; transform-origin:52% 66%; }
+.motion-ready .work-web:not(.is-seen) .work-art { transform:translateY(30%); }
+.work-web:hover img { transform:scale(1.12); }
+/* 花: 茎は下の縁から伸びる */
+.work-sns .work-art { left:50%; bottom:-4px; width:min(100cqw, 74cqh); margin-left:calc(min(100cqw, 74cqh) * -.5); mask:linear-gradient(90deg, transparent, #000 1.5%, #000 95%, transparent), linear-gradient(transparent, #000 4%); mask-composite:intersect; }
+.work-sns .work-art, .work-sns img { transform-origin:36% 100%; }
+.motion-ready .work-sns:not(.is-seen) .work-art { transform:rotate(-9deg) scale(.86); }
+.work-sns:hover img { transform:rotate(3deg); }
+/* 鯨: 空が文字の後ろまで続く */
+.work-apps .work-art { left:0; bottom:0; width:100cqw; mask:linear-gradient(transparent, #000 20%); }
+@media (min-width:1024px) {
+  .work-apps .work-art { top:max(48px, 100cqh - 100cqw); bottom:auto; }
+}
+.motion-ready .work-apps:not(.is-seen) .work-art { transform:translateX(12%); }
+.work-apps:hover img { transform:translateY(-6px) scale(1.03); }
+/* 鳥 */
+.work-ai .work-art { left:50%; bottom:1cqh; width:min(102cqw, 74cqh); margin-left:calc(min(102cqw, 74cqh) * -.5); mask:linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent), linear-gradient(transparent, #000 4%, #000 96%, transparent); mask-composite:intersect; }
+.motion-ready .work-ai:not(.is-seen) .work-art { transform:translate(-22%, 12%) rotate(-6deg); }
+.work-ai:hover img { transform:translate(6px, -8px) rotate(-2deg); }
+
+/* ---------- 制作見本の入口: 4つのしごととは別の1本 ---------- */
+.samples {
+  position:relative; display:flex; align-items:center; gap:clamp(20px, 3vw, 48px);
+  height:78px; margin-top:clamp(20px, 3.6svh, 34px); padding:0 17px 0 clamp(26px, 2.6vw, 40px);
+  border-radius:60px; background:#fbe7b4; color:var(--ink-g); text-decoration:none; transition:background .3s;
+}
+.samples:hover { background:#f8dd97; }
+.samples-name { flex:none; font-size:clamp(19px, 1.7vw, 24px); line-height:1.4; }
+/* 小さな見本は帯の上へ少しはみ出し、下は帯の縁で切れる */
+.samples-wall { flex:1; min-width:0; align-self:stretch; display:flex; justify-content:space-evenly; align-items:flex-start; clip-path:inset(-30px 0 0); }
+.samples-wall svg { flex:none; overflow:visible; filter:drop-shadow(0 5px 6px #6b4d1230); transition:translate .55s var(--ease); }
+.samples-wall svg:nth-child(odd) { rotate:-4deg; }
+.samples-wall svg:nth-child(even) { rotate:3deg; }
+.samples-wall svg:nth-child(3n) { transition-delay:60ms; }
+.samples:hover .samples-wall svg { translate:0 -7px; }
+.mini-site { width:104px; height:73px; margin-top:12px; }
+.mini-lp { width:47px; height:94px; margin-top:-10px; }
+.mini-movie { width:104px; height:62px; margin-top:20px; }
+.mini-print { width:58px; height:80px; margin-top:4px; }
+
+/* ---------- インフォ ---------- */
+.home .studio-info { --z-bg:#f2f8f5; border-top:0; }
+.home .studio-info .news-title { color:var(--ink-g); font-family:inherit; font-weight:500; }
+.home .studio-info .news-list a:hover { background:#fff; }
+.home .recruit-art { border-radius:var(--round); }
+.home .about-lead { color:var(--ink-g); font-weight:500; line-height:1.6; }
+.home :is(.info-link, .contact-button) { font-weight:500; }
+.home .contact-button { padding-inline:30px; background:var(--pine); }
+.home .contact-button:hover { background:var(--leaf); }
+
+@media (min-width:768px) {
+  .home .band { padding-inline:12px; }
+}
+@media (min-width:1024px) and (max-width:1279px) {
+  .samples-wall svg:nth-child(n+7) { display:none; }
+}
+/* 狭い画面: 詳細ページと同じく絵と文字を左右に置いた横長の窓 */
+@media (max-width:1023px) {
+  .home { --round:28px; }
+  .work-row { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; }
+  .work-card { height:190px; }
+  .work-copy { top:50%; left:22px; right:auto; width:44cqw; translate:0 -50%; }
+  .home .studio-works .work-copy h3 { font-size:clamp(20px, 6.6cqw, 26px); letter-spacing:.02em; }
+  .work-copy p { margin-top:4px; font-size:14px; line-height:1.6; }
+  .work-card .work-arrow { display:none; }
+  .work-web .work-art { left:auto; right:18px; top:18px; width:44cqw; }
+  .work-sns .work-art { left:-6px; bottom:-4px; width:min(100cqh, 54cqw); margin:0; }
+  .work-sns .work-copy { left:auto; right:0; width:45cqw; }
+  .work-apps .work-art { left:auto; right:0; top:0; width:62cqw; aspect-ratio:auto; mask:linear-gradient(90deg, transparent, #000 34%); }
+  .work-apps img { object-position:50% 24%; }
+  .work-ai .work-art { left:-4px; bottom:auto; top:50%; width:min(98cqh, 54cqw); margin:0; translate:0 -50%; }
+  .work-ai .work-copy { left:auto; right:0; width:44cqw; }
+  .samples-wall svg:nth-child(n+5) { display:none; }
+}
+@media (max-width:767px) {
+  .work-row { grid-template-columns:1fr; }
+  .work-card { height:176px; }
+  .home .band-photo { border-radius:0; clip-path:inset(0) !important; }
+  .samples { height:76px; margin-top:26px; gap:12px; padding:0 15px 0 24px; }
+  .samples-wall { justify-content:center; gap:12px; }
+  .samples-wall svg:nth-child(n+3) { display:none; }
+  .mini-site { width:78px; height:55px; margin-top:26px; }
+  .mini-lp { width:40px; height:80px; }
+}
+@media (max-width:374px) {
+  .work-copy { left:18px; width:47cqw; }
+  .home .studio-works .work-copy h3 { font-size:18px; letter-spacing:0; }
+  .work-copy p { font-size:13px; }
+  .work-web .work-art { right:12px; width:40cqw; top:26px; }
+  .mini-lp { display:none; }
+}

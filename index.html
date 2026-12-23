@@ -171,6 +171,8 @@
 <link href="/assets/aliba-20261223/v3_base/css/site.css" rel="stylesheet"/>
 <link href="/assets/aliba-20261223/v3-shared.css" rel="stylesheet"/>
 <link href="/assets/aliba-20261223/mascot.css?v=23" rel="stylesheet"/>
+<link as="font" crossorigin="" href="/assets/aliba-20261223/home-zen-500.woff2" rel="preload" type="font/woff2"/>
+<link href="/assets/aliba-20261223/home24.css" rel="stylesheet"/>
 </head>
 <body class="home v3-plan1">
 <svg aria-hidden="true" focusable="false" height="0" style="position:absolute" width="0">
@@ -178,6 +180,10 @@
 <symbol id="px-heart" shape-rendering="crispEdges" viewbox="0 0 7 6"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1z"></path></symbol>
 <symbol id="px-plus" shape-rendering="crispEdges" viewbox="0 0 3 3"><path d="M1 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM2 1h1v1h-1zM1 2h1v1h-1z"></path></symbol>
 <symbol id="px-cloud" viewbox="0 0 120 56"><path d="M24 54C10 54 2 46 2 37s8-17 19-17c2-10 11-18 23-18 10 0 18 5 22 13 3-2 7-3 11-3 12 0 21 8 22 19 10 0 19 7 19 16s-8 7-18 7z"></path></symbol>
+<symbol id="mini-site" viewbox="0 0 120 84"><rect fill="#fff" height="84" rx="9" width="120"></rect><circle cx="11" cy="9" fill="#e2574c" r="2.6"></circle><circle cx="20" cy="9" fill="#f1c24b" r="2.6"></circle><circle cx="29" cy="9" fill="#5fae91" r="2.6"></circle><path d="M6 18h108v60H6z" fill="#bcd6e8"></path><circle cx="93" cy="35" fill="#f7a981" r="9"></circle><path d="M6 62q27-15 54-4t54-3v23H6z" fill="#2c5aa0"></path><path d="M26 78V49a14 14 0 0 1 28 0v29z" fill="#fdf6e6"></path><path d="M33 78V51a7 7 0 0 1 14 0v27z" fill="#f3d776"></path></symbol>
+<symbol id="mini-lp" viewbox="0 0 56 112"><rect fill="#fff" height="112" rx="7" width="56"></rect><path d="M5 5h46v45H5z" fill="#fcb4c2"></path><g fill="#ee4d4a"><circle cx="28" cy="18" r="7"></circle><circle cx="37" cy="25" r="7"></circle><circle cx="33.500" cy="35" r="7"></circle><circle cx="22.500" cy="35" r="7"></circle><circle cx="19" cy="25" r="7"></circle></g><circle cx="28" cy="27" fill="#f3d776" r="5"></circle><path d="M10 59h36M10 67h25" stroke="#0b4a3a" stroke-linecap="round" stroke-width="3"></path><rect fill="#0b4a3a" height="10" rx="5" width="30" x="13" y="77"></rect><path d="M5 94h46v18H5z" fill="#fff2f4"></path></symbol>
+<symbol id="mini-movie" viewbox="0 0 124 74"><rect fill="#0a7488" height="74" rx="9" width="124"></rect><path d="M0 52q22-14 43-3t42-5 39 1v20a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="#8a7fb4"></path><path d="M0 63q30-13 60-2t64-6v10a9 9 0 0 1-9 9H9a9 9 0 0 1-9-9z" fill="#f4a988"></path><path d="M19 11l1.800 4.200L25 17l-4.200 1.800L19 23l-1.800-4.200L13 17l4.200-1.800zM101 14l1.300 3 3 1.300-3 1.300-1.300 3-1.300-3-3-1.300 3-1.300z" fill="#ffeeb0"></path><circle cx="62" cy="36" fill="#fff" r="16"></circle><path d="M57.500 28.500v15l12-7.500z" fill="#0b4a3a" stroke="#0b4a3a" stroke-linejoin="round" stroke-width="2"></path></symbol>
+<symbol id="mini-print" viewbox="0 0 68 94"><path d="M0 0h68v94H0z" fill="#fff"></path><path d="M5 5h58v84H5z" fill="#c7dcc8"></path><circle cx="42" cy="31" fill="#f7a981" r="17"></circle><path d="M8 63Q29 60 38 25q8 20 2 32 9-2 19-1-12 4-17 14-7 13-23 16 10-11 11-23-9 4-22 0z" fill="#1f56a3"></path><path d="M12 79h15M12 84h9" stroke="#0b4a3a" stroke-linecap="round" stroke-width="2"></path></symbol>
 </svg>
 <header class="sh">
 <div class="sh-in">
@@ -251,8 +257,7 @@
 <article class="band band--l">
 <div class="band-photo"><img alt="白い台に飾られた aliba jewelry のピアス" height="1024" loading="lazy" src="/assets/aliba-20261223/v3_base/images/brand/jewelry_2.jpg" style="object-position:50% 50%" width="1024"/></div>
 <div class="band-text">
-<img alt="" class="band-logo" height="256" src="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" width="372"/>
-<h3>aliba jewelry</h3>
+<h3 class="band-name"><img alt="aliba jewelry" class="band-logo" height="256" src="/assets/aliba-20261223/v3_base/images/brand/aliba_logo.png" width="372"/></h3>
 <p>日常に溶け込むミニマルジュエリー。使うたびに気持ちが整う、控えめで美しいデザイン。</p>
 <a class="btn btn--corp-line" href="/jewelry/">aliba jewelry を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
@@ -260,8 +265,7 @@
 <article class="band band--r">
 <div class="band-photo"><img alt="木の椅子に置かれた relax heal の黒いゲルクッション" height="1149" loading="lazy" src="/assets/aliba-20261223/v3_base/images/brand/relaxheal_3.jpg" style="object-position:60% 55%" width="1400"/></div>
 <div class="band-text">
-<img alt="" class="band-logo" height="253" src="/assets/aliba-20261223/v3_base/images/brand/relaxheal_logo.png" width="996"/>
-<h3>relax heal</h3>
+<h3 class="band-name"><img alt="relax heal" class="band-logo" height="253" src="/assets/aliba-20261223/v3_base/images/brand/relaxheal_logo.png" width="996"/></h3>
 <p>姿勢や疲れに寄り添う癒しケアブランド。デスクワークや在宅時間の座り心地を支えるアイテム。</p>
 <a class="btn btn--corp-line" href="/relaxheal/">relax heal を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
@@ -269,8 +273,7 @@
 <article class="band band--l">
 <div class="band-photo"><img alt="岩場に置かれた Sauna Crown の黒いサウナハット" height="647" loading="lazy" src="/assets/aliba-20261223/v3_base/images/brand/sauna_1.jpg" style="object-position:40% 50%" width="1063"/></div>
 <div class="band-text">
-<img alt="" class="band-logo sc" height="751" src="/assets/aliba-20261223/v3_base/images/brand/saunacrown_logo.jpg" width="857"/>
-<h3>Sauna Crown</h3>
+<h3 class="band-name"><img alt="Sauna Crown" class="band-logo sc" height="751" src="/assets/aliba-20261223/v3_base/images/brand/saunacrown_logo.jpg" width="857"/></h3>
 <p>サウナ時間を豊かにするサウナハットのブランド。</p>
 <a class="btn btn--corp-line" href="/saunacrown/">Sauna Crown を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
@@ -300,8 +303,7 @@
 <img alt="aliba games のキャラクター" class="logo-full" height="556" loading="lazy" src="/assets/aliba-20261223/v3_base/images/games/chara.png" width="522"/>
 </div>
 <div class="band-text">
-<img alt="" class="band-logo ag" height="119" src="/assets/aliba-20261223/v3_base/images/games/logotype.png" width="661"/>
-<h3>aliba games</h3>
+<h3 class="band-name"><img alt="aliba games" class="band-logo ag" height="119" src="/assets/aliba-20261223/v3_base/images/games/logotype.png" width="661"/></h3>
 <p>合同会社alibaのゲームブランド。公開中のタイトルや新作の情報は、aliba games のページでご覧いただけます。</p>
 <a class="btn btn--z-line" href="/games/">aliba games を見る<svg aria-hidden="true" class="arw" fill="none" stroke="currentColor" stroke-width="2.6" viewbox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 </div>
@@ -343,38 +345,33 @@
 <div class="wrap">
 <p class="zone-tag"><i></i><b>しごと</b><span>WORKS</span></p>
 <h2 id="works-h">アイデアを、動くかたちに。</h2>
-<div class="service-row">
-<a class="service-card" data-reveal="" href="/services/ai/" style="--order:0">
-<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_ai.jpg"/></div>
-<div class="service-copy">
-<div><h3>AI活用支援</h3><p>AIの導入から活用まで支援します。</p></div>
-<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
-</div>
+<div class="work-row">
+<a class="work-card work-web" data-reveal="" href="/services/web/" style="--order:0">
+<div class="work-art"><img alt="" height="760" loading="lazy" src="/assets/aliba-20261223/art23/home-web.webp" width="760"/></div>
+<div class="work-copy"><h3>Web・LP制作</h3><p>伝わるWebサイトをつくります。</p></div>
+<span class="work-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
 </a>
-<a class="service-card" data-reveal="" href="/services/web/" style="--order:1">
-<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_web.jpg"/></div>
-<div class="service-copy">
-<div><h3>Web・LP制作</h3><p>伝わるWebサイトをつくります。</p></div>
-<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
-</div>
+<a class="work-card work-sns" data-reveal="" href="/services/sns/" style="--order:1">
+<div class="work-art"><img alt="" height="760" loading="lazy" src="/assets/aliba-20261223/art23/home-sns.webp" width="760"/></div>
+<div class="work-copy"><h3>SNS運用代行</h3><p>企画から日々の発信まで。</p></div>
+<span class="work-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
 </a>
-</div>
-<div class="service-row">
-<a class="service-card" data-reveal="" href="/services/sns/" style="--order:0">
-<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_sns.jpg"/></div>
-<div class="service-copy">
-<div><h3>SNS運用代行</h3><p>企画から日々の発信まで。</p></div>
-<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
-</div>
+<a class="work-card work-apps" data-reveal="" href="/services/apps/" style="--order:2">
+<div class="work-art"><img alt="" height="760" loading="lazy" src="/assets/aliba-20261223/art23/home-apps.webp" width="760"/></div>
+<div class="work-copy"><h3>ゲーム制作</h3><p>遊びのアイデアを形にします。</p></div>
+<span class="work-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
 </a>
-<a class="service-card" data-reveal="" href="/services/apps/" style="--order:1">
-<div class="service-art"><img alt="" decoding="async" loading="lazy" src="/assets/aliba-20261223/v3_base/images/v3_art/p1_game.jpg"/></div>
-<div class="service-copy">
-<div><h3>ゲーム制作</h3><p>遊びのアイデアを形にします。</p></div>
-<span class="service-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
-</div>
+<a class="work-card work-ai" data-reveal="" href="/services/ai/" style="--order:3">
+<div class="work-art"><img alt="" height="760" loading="lazy" src="/assets/aliba-20261223/art23/home-ai.webp" width="760"/></div>
+<div class="work-copy"><h3>AI活用支援</h3><p>AIの導入から活用まで支援します。</p></div>
+<span class="work-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
 </a>
 </div>
+<a class="samples" data-reveal="" href="/portfolio/">
+<span class="samples-name">制作見本を見る</span>
+<span aria-hidden="true" class="samples-wall"><svg class="mini-site"><use href="#mini-site"></use></svg><svg class="mini-lp"><use href="#mini-lp"></use></svg><svg class="mini-movie"><use href="#mini-movie"></use></svg><svg class="mini-print"><use href="#mini-print"></use></svg><svg class="mini-site"><use href="#mini-site"></use></svg><svg class="mini-lp"><use href="#mini-lp"></use></svg><svg class="mini-movie"><use href="#mini-movie"></use></svg><svg class="mini-print"><use href="#mini-print"></use></svg></span>
+<span class="work-arrow"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"></path></svg></span>
+</a>
 </div>
 </section>
 <section aria-labelledby="info-tag" class="zone studio-info" id="info">
