@@ -1,6 +1,0 @@
-使った書体（どれも SIL Open Font License 1.1。使う字だけに切り出しています。全文は assets/licenses/）
-- Reggae One: Copyright 2020 The Reggae Project Authors（見出し。大きな革の字は、この書体の輪郭から作った絵です）
-- Oswald: Copyright 2016 The Oswald Project Authors（数字）
-- Murecho: Copyright 2021 The Murecho Project Authors（本文）
-絵: 画像生成で作った下絵を、網点の絵に作り直した物です。タオル地、床、革は計算で作っています。
-プログラム: 外の部品は使っていません。
