@@ -1,1 +1,32 @@
-const $=(e,r=document)=>r.querySelector(e),$$=(e,r=document)=>[...r.querySelectorAll(e)];document.documentElement.classList.add("js");const hako=$("[data-hiruyoru]");if(hako){const e=$$("[role=tab]",hako),r=(n,s)=>{hako.dataset.hiruyoru=n,e.forEach(o=>{const t=o.id==="t-"+n;o.setAttribute("aria-selected",t),o.tabIndex=t?0:-1,t&&s&&o.focus()}),["hiru","yoru"].forEach(o=>{const t=$("#p-"+o);t.hidden=o!==n,t.classList.toggle("on",o===n);const a=$(`[data-e=${o}]`,hako);a.classList.toggle("on",o===n),a.toggleAttribute("aria-hidden",o!==n)})};e.forEach((n,s)=>{n.onclick=()=>r(n.id.slice(2)),n.onkeydown=o=>{["ArrowLeft","ArrowRight","Home","End"].includes(o.key)&&(o.preventDefault(),r(e[o.key==="Home"?0:o.key==="End"?1:1-s].id.slice(2),!0))}}),new IntersectionObserver((n,s)=>n.some(o=>o.isIntersecting)&&(s.disconnect(),$$("img",hako).forEach(o=>o.loading="eager")),{rootMargin:"600px"}).observe(hako)}const ji=e=>e.replace(/^(\d+):(\d+)$/,(r,n,s)=>n+"時"+(s==="00"?"":s+"分")),nin=e=>`大人${e.a}名`+(e.k?`・子ども${e.k}名`:"");$$("[data-memo]").forEach(e=>{const r=()=>({d:e.d.value,t:e.t.value,a:+e.a.value,k:+e.k.value,isu:e.isu.checked,beb:e.beb.checked,n:e.n?e.n.value.trim():""});if(e.dataset.memo==="top"){const o=()=>{const t=r(),a=[t.isu&&"子ども椅子",t.beb&&"ベビーカー横付け"].filter(Boolean);$("output",e).textContent=`${t.d}曜日の${ji(t.t)}に、${nin(t)}で夜の席をお願いしたいです。${a.length?a.join("と")+"を希望します。":""}`;const c=$("[data-okuru]",e),i=new URLSearchParams({d:t.d,t:t.t,a:t.a,k:t.k});t.isu&&i.set("isu",1),t.beb&&i.set("beb",1),c.href=c.getAttribute("href").split("?")[0]+"?"+i};e.addEventListener("change",o),e.addEventListener("submit",t=>t.preventDefault()),addEventListener("pageshow",o),o();return}const n=new URLSearchParams(location.search);["d","t","a","k"].forEach(o=>{const t=n.get(o);if(t==null)return;const a=e[o];(a.options?[...a.options].some(c=>c.value===t):[...a].some(c=>c.value===t))&&(a.value=t)}),["isu","beb"].forEach(o=>n.get(o)&&(e[o].checked=!0));const s=$(".dekita");e.onsubmit=o=>{o.preventDefault();const t=r(),a=(c,i)=>$(`[data-o=${c}]`,s).textContent=i;a("w",`${t.d}曜日 ${ji(t.t)}`),a("p",`${nin(t)}（計${t.a+t.k}名）`),a("k",[t.isu&&"子ども椅子を使いたい",t.beb&&"ベビーカーを席の横に置きたい"].filter(Boolean).join("／")||"特になし"),a("n",t.n||"電話でお伝えください"),e.hidden=!0,s.hidden=!1,s.focus({preventScroll:!0}),s.scrollIntoView({block:"center"})},$("[data-modoru]").onclick=()=>{s.hidden=!0,e.hidden=!1,e.scrollIntoView({block:"start"}),$("input:checked",e).focus({preventScroll:!0})}});
+// 皿の選び替えと、電話のメモ。通信はしない
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// ── 皿を替える: 同じ場所で、皿ごと替わる
+const kae = $('.kae');
+if (kae) {
+  const names = $$('.era input').map(i => i.value), sara = $$('img', kae);
+  const go = v => {
+    sara.forEach((s, i) => { const on = names[i] === v; s.classList.toggle('on', on); s.toggleAttribute('aria-hidden', !on); });
+    $$('.hito [data-n]').forEach(s => { s.hidden = s.dataset.n !== v; });
+  };
+  $$('.era input').forEach(i => i.addEventListener('change', () => go(i.value)));
+  addEventListener('pageshow', () => go($('.era input:checked').value));
+  // 近づいたら3皿とも先に読む（押した時に空の皿を見せない）
+  new IntersectionObserver((v, o) => v.some(x => x.isIntersecting) && (o.disconnect(), sara.forEach(i => { i.loading = 'eager'; i.decode?.().catch(() => {}); })), { rootMargin: '900px' }).observe(kae);
+}
+
+// ── 電話のメモ（どこにも送らない）
+const f = $('.memo');
+if (f) {
+  const kami = $('.dekita'), ji = t => t.replace(/^(\d+):(\d+)$/, (_, h, m) => h + '時' + (m === '00' ? '' : m + '分'));
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const a = +f.a.value, k = +f.k.value, o = (n, s) => { $(`[data-o=${n}]`, kami).textContent = s; };
+    o('w', `${f.d.value}曜日 ${ji(f.t.value)}`);
+    o('p', `大人${a}名` + (k ? `・子ども${k}名（計${a + k}名）` : ''));
+    o('k', [f.isu.checked && '子ども椅子', f.beb.checked && 'ベビーカー横付け'].filter(Boolean).join('・') || '特になし');
+    o('n', f.n.value.trim() || '電話でお伝えください');
+    f.hidden = true; kami.hidden = false; kami.focus({ preventScroll: true }); kami.scrollIntoView({ block: 'center', behavior: 'instant' });
+  });
+  $('[data-modoru]').onclick = () => { kami.hidden = true; f.hidden = false; f.scrollIntoView({ block: 'start', behavior: 'instant' }); $('input:checked', f).focus({ preventScroll: true }); };
+}

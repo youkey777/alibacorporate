@@ -1,10 +1,10 @@
 洋食キッチン こまち（架空の飲食店の制作見本）で使っている物
 
 書体（どちらも SIL Open Font License 1.1。使う字だけに切り出し。条文は assets/licenses/）
-・Zen Old Mincho Bold … 店名・見出し・品名・値段
-・Zen Kaku Gothic New Medium / Bold … 本文・ボタン
+・Kaisei Tokumin ExtraBold … 見出し・品名・値段
+・Zen Kaku Gothic Antique Medium / Bold … 店名・本文・ボタン
 
 写真
-・すべて生成AI（Google の Nano Banana）で作り、明るさと色を整えたもの。実在の店・人・料理の写真は使っていません。
-図（地図・席の図・アイコン）とプログラム
+・すべて生成AI（Google の Nano Banana）で作り、明るさを整え、皿を切り抜いたもの。皿の下の影は計算で付けています。実在の店・人・料理の写真は使っていません。
+図（席の図・地図・アイコン）とプログラム
 ・この見本のために自作

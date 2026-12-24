@@ -2,292 +2,167 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ペラタチ造形教室｜かいた絵を、紙と粘土で立たせる教室</title>
-<meta name="description" content="子どものかいた絵を、紙と粘土で立たせる造形教室です。年少から小学6年生まで。体験は1回2,000円、材料費込み。">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#17644d">
-<meta property="og:type" content="website">
-<meta property="og:title" content="ペラタチ造形教室｜かいた絵を、紙と粘土で立たせる教室">
-<meta property="og:description" content="子どものかいた絵を、紙と粘土で立たせる造形教室です。年少から小学6年生まで。">
-<meta property="og:image" content="thumb.jpg">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ペラタチ造形教室｜年少から小6まで、かいた絵を紙と粘土で立たせる教室</title>
+<meta name="description" content="クレヨンの絵を紙と粘土で立たせる年少〜小6の造形教室。体験1回2,000円。">
+<link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/style.css">
-</head>
-<body>
-<a class="skip" href="#kaku">絵をかく紙へ進む</a>
-<div class="mat" aria-hidden="true"><i class="rule"></i></div>
-
-<main>
-<section class="hero" id="kaku" aria-labelledby="h1">
-  <p class="credit"><a href="../../">作品一覧</a><span>架空の会社の制作見本です　合同会社aliba</span></p>
-
-  <div class="fuda">
-    <p class="name">ペラタチ造形教室</p>
-    <p>かいた絵を、紙と紙粘土で立たせる造形教室です。青葉野市さくら町で<span class="nb">月2回、</span><span class="nb">年少から小学6年生まで。</span></p>
-    <p class="fuda-t"><a href="#moushikomi">体験の申しこみ票へ</a><span class="nb">1回 2,000円・材料費込み</span></p>
-  </div>
-
-  <h1 id="h1" class="koe"><span>あっ、</span><span>しっぽで</span><span>立った！</span></h1>
-
-  <figure class="neta">
-    <img src="assets/d1p.webp" width="720" height="720" alt="画用紙にクレヨンでかいた、緑の恐竜。立ち上がって机の上を歩きだす">
-    <canvas width="720" height="720" aria-hidden="true" hidden></canvas>
-  </figure>
-
-  <div class="ban">
-    <canvas id="pad" width="768" height="768" role="img" aria-label="空の画用紙。指かマウスで絵がかけます"></canvas>
-    <p class="pad-hint" aria-hidden="true">ここに かいてね</p>
-  </div>
-  <div class="crayons" role="radiogroup" aria-label="クレヨンの色"></div>
-  <button type="button" class="tate" id="up"><span>立たせる</span></button>
-  <div class="dougu">
-    <button type="button" id="undo">ひとつ もどす</button>
-    <button type="button" id="sample">見本を かく</button>
-    <button type="button" id="clear">ぜんぶ けす</button>
-  </div>
-  <p class="msg" role="status" aria-live="polite"></p>
-  <img class="obj h-kuzu" src="assets/o_kuzu.webp" width="506" height="491" alt="">
-</section>
-
-<section class="s1" aria-labelledby="u1">
-  <div class="kami gayo">
-    <h2 id="u1" class="koe">まちがえたから、<br>はねにした</h2>
-    <img class="tori" src="assets/d6a.webp" width="720" height="720" alt="虹色のしっぽが生えた、赤いにわとりの絵" loading="lazy">
-    <svg class="yubi" preserveAspectRatio="none" viewBox="0 0 220 170" aria-hidden="true"><path d="M112 12C60 6 14 40 12 86c-2 44 40 72 96 70 58-2 100-34 98-78C204 36 160 8 96 16"/></svg>
-    <p class="aka">ここ、線が はみ出した所</p>
-    <div class="sensei">
-      <p class="toki"><time>15:30</time>かく</p>
-      <p>お題はありません。途中で羽になったら、羽で進みます。先生が線を足したり、形を整えたりすることはありません。</p>
-      <p>かくものが決まらない日は、今日あったことを話すところから。丸ひとつでも、ふくらませると立ちます。</p>
-    </div>
-  </div>
-  <i class="spot p-kid" data-who="d3" data-range=".03"></i>
-</section>
-
-<section class="s2" aria-labelledby="u2">
-  <div class="kami dan">
-    <h2 id="u2" class="koe">切ったら、<br>うらにもいた！</h2>
-    <div class="sensei">
-      <p class="toki"><time>15:45</time>切る</p>
-      <p>紙を2枚重ねて、線の少し外を切ります。ひらくと、同じ子がふたり。がたがたの切り口は、そのまま使います。</p>
-      <p>はさみが初めての子とは、先の丸い<span class="nb">はさみで、</span>持ち方から練習します。</p>
-    </div>
-  </div>
-  <img class="obj o-cut" src="assets/o_cut.webp" alt="表と裏の2枚に切り抜いた、緑の恐竜" loading="lazy">
-  <img class="obj o-hasami" src="assets/o_hasami.webp" alt="" loading="lazy">
-  <img class="obj o-kuzu" src="assets/o_kuzu.webp" alt="" loading="lazy">
-</section>
-
-<section class="s3" aria-labelledby="u3">
-  <div class="kami news"></div>
-  <img class="obj o-tsume" src="assets/o_tsume.webp" alt="ふちを留めた恐竜の背中から、丸めた新聞紙が見えている" loading="lazy">
-  <h2 id="u3" class="koe obi">おなか、<br class="sp">まだ入るよ</h2>
-  <div class="kami kire">
-    <p class="toki"><time>16:00</time>つめる</p>
-    <p>ふちをホチキスで留めて、丸めた新聞紙を入れます。どこまで入れるかは、さわって決めます。</p>
-    <p>入れすぎて口が開いたら、留め直せばだいじょうぶです。</p>
-  </div>
-  <img class="obj o-tama" src="assets/o_tama.webp" alt="" loading="lazy">
-  <img class="obj o-hochi" src="assets/o_hochi.webp" alt="" loading="lazy">
-</section>
-
-<section class="s4" aria-labelledby="u4">
-  <h2 id="u4" class="koe shiro">こっちの足、<br class="sp">おもくして</h2>
-  <i class="spot p-tatsu" data-who="d1" data-mine data-range=".1" data-rear></i>
-  <div class="kami dan2">
-    <p class="toki"><time>16:25</time>立たせる</p>
-    <p>足の先に小さなおもりを入れて、机に立たせます。先生が手伝うのは、立たないときだけ。どこを重くしたら立つかを、いっしょに指で押して探します。</p>
-    <p class="mine-t" hidden>歩いているのは、さっきかいた絵です。押すと、はねます。</p>
-  </div>
-</section>
-
-<section class="s5" aria-labelledby="u5">
-  <div class="kami hogan">
-    <h2 id="u5" class="koe">よこから見たら、<br>ほそかった</h2>
-    <div class="sensei">
-      <p class="toki"><b>2回目</b>ねんど</p>
-      <p>月2回のうち、1回は紙、もう1回は紙粘土です。1回目と同じ絵を、紙粘土で立体に作り直します。横から見た形は、ここで初めて考えます。</p>
-    </div>
-  </div>
-  <img class="obj o-nendo" src="assets/o_nendo.webp" alt="紙粘土で作り直した緑の恐竜。指のあとが残っている" loading="lazy">
-</section>
-
-<section class="s6" aria-labelledby="u6">
-  <h2 id="u6" class="koe shiro">ぬれるから、<br>ふくの中に<br class="sp">入れてかえる</h2>
-  <div class="retsu" aria-hidden="true">
-    <i class="spot q1" data-who="d7" data-range=".02"></i>
-    <i class="spot q2" data-who="d2" data-mine data-range=".02"></i>
-    <i class="spot q3" data-who="d4" data-range=".02"></i>
-    <i class="spot q4" data-who="d8" data-range=".02"></i>
-  </div>
-  <div class="kami kire">
-    <p>できた子は、その日に連れて帰れます。雨の日は袋をお渡しします。</p>
-    <p>おうちの置き場所に困ったら、教室の棚に3か月まで並べておけます。</p>
-  </div>
-</section>
-
-<article class="tayori" id="otayori" aria-labelledby="h-tayori">
-  <header class="t-head">
-    <h2 id="h-tayori">ペラタチだより</h2>
-    <p class="t-to">はじめての<span class="nb">保護者の方へ</span></p>
-    <p class="t-from">ペラタチ造形教室<br>折原 みのり</p>
-  </header>
-  <p class="t-aisatsu">お申しこみの前に知っておいていただきたいことを、1枚にまとめました。体験の申しこみ票は、この紙のいちばん下、切り取り線の先にあります。</p>
-
-  <div class="t-cols">
-    <section class="ran r-gaku" aria-labelledby="r1">
-      <h3 id="r1">学年に丸をつけてください</h3>
-      <div class="gaku" role="radiogroup" aria-label="お子さんの学年"></div>
-      <div class="kekka" aria-live="polite">
-        <p class="c-name"></p>
-        <p class="c-text"></p>
-      </div>
-      <dl class="hyo">
-        <div><dt>時間</dt><dd class="c-time"></dd></div>
-        <div><dt>定員</dt><dd class="c-cap"></dd></div>
-        <div><dt>曜日</dt><dd class="c-days"></dd></div>
-        <div><dt>作るもの</dt><dd class="c-make"></dd></div>
-      </dl>
-    </section>
-
-    <section class="ran r-okane" aria-labelledby="r2">
-      <h3 id="r2">お金のこと</h3>
-      <p><span class="p-name"></span>コースの場合です。月2回、すべて税込みです。</p>
-      <dl class="hyo kin">
-        <div><dt>月謝</dt><dd class="p-month"></dd></div>
-        <div><dt>材料費（毎月）</dt><dd class="p-mat"></dd></div>
-        <div><dt>入会金<br class="sp">（はじめの1回だけ）</dt><dd class="p-join"></dd></div>
-        <div class="sum"><dt>はじめの月の合計</dt><dd class="p-first"></dd></div>
-        <div class="sum2"><dt>2か月目からは毎月</dt><dd class="p-next"></dd></div>
-      </dl>
-      <p>きょうだいで通う場合、2人目から入会金はかかりません。</p>
-      <table class="hyo3">
-        <caption>3つのコースの月謝</caption>
-        <tbody>
-          <tr data-c="0"><th scope="row">ぺたんこ<small>年少・年中</small></th><td>5,500円</td></tr>
-          <tr data-c="1"><th scope="row">ぷくっ<small>年長〜小2</small></th><td>6,600円</td></tr>
-          <tr data-c="2"><th scope="row">すたすた<small>小3〜小6</small></th><td>7,700円</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="ran" aria-labelledby="r3">
-      <h3 id="r3">お休みするとき</h3>
-      <p>休んだ回は、翌月末までに別の曜日へ振り替えられます。</p>
-    </section>
-    <section class="ran" aria-labelledby="r4">
-      <h3 id="r4">持ちものと服</h3>
-      <p>持ちものはありません。はさみもクレヨンも粘土も、教室にあります。クレヨンや絵の具が付いてもよい服で来てください。スモックもお貸しします。</p>
-    </section>
-    <section class="ran" aria-labelledby="r5">
-      <h3 id="r5">見学と送り迎え</h3>
-      <p>教室の後ろのいすから、いつでも見学できます。「ぷくっ」「すたすた」は送り迎えだけでも構いません。「ぺたんこ」は保護者と2人で作ります。</p>
-    </section>
-    <section class="ran" aria-labelledby="r6">
-      <h3 id="r6">アレルギーのこと</h3>
-      <p>紙粘土と、小麦を使わないのりを用意しています。申しこみ票の「伝えておきたいこと」にお書きください。</p>
-    </section>
-    <section class="ran" aria-labelledby="r7">
-      <h3 id="r7">体験のあと</h3>
-      <p>入会するかどうかを、その場でお聞きすることはありません。入る場合は、体験から1か月以内にメールでお知らせください。</p>
-    </section>
-    <section class="ran r-basho" aria-labelledby="r8">
-      <h3 id="r8">場所と電話</h3>
-      <svg class="chizu" viewBox="0 0 360 190" role="img" aria-label="さくら町商店街の地図。駅から商店街をまっすぐ進み、いちばん奥の左側が教室">
-        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 150c30-3 58 2 86-1s62 2 96-1 78 3 166-2M6 158c40 2 60-2 92 0s70-2 110 1 90-3 146-1"/>
-          <path d="M20 145v18M40 144v19M60 145v18M80 145v18M100 144v19M282 143v18M302 143v18M322 143v18M342 143v18"/>
-          <path d="M176 146c1-34-2-66 0-122M206 146c-1-40 2-80 0-122"/>
-          <path d="M128 132h38v-18h-38zM129 106h37V88h-37zM128 80h38V62h-38zM216 132h36v-18h-36zM216 106h37V88h-37zM217 80h36V62h-36z"/>
-          <path d="M160 166h62v18h-62z"/>
-        </g>
-        <path d="M112 20h54v32h-54z" fill="#b8321f"/>
-        <g font-size="16" fill="currentColor"><text x="191" y="180" text-anchor="middle">駅</text><text x="262" y="96">商店街</text><text x="98" y="42" text-anchor="end">教室</text></g>
-      </svg>
-      <p>青葉野市さくら町（架空の住所）<br>商店街のいちばん奥、もとは文房具店だった建物です。</p>
-      <p>火・水・木・土にひらいています。<br>電話 000-0000-0000<span class="nb">（14時〜18時）</span><br>自転車は8台、車は2台まで置けます。</p>
-    </section>
-  </div>
-
-  <p class="kiri" id="moushikomi"><span>き り と り</span></p>
-
-  <section class="hyou" aria-labelledby="h-hyou">
-    <h3 id="h-hyou">体験の申しこみ票</h3>
-    <p class="h-nedan">1回 2,000円（税込み・材料費込み）</p>
-    <form novalidate>
-      <p class="f-note" role="status"></p>
-      <div class="haru">
-        <img class="t-img" src="data:," alt="" width="128" height="128">
-        <p>さっきかいた絵<a href="#kaku">絵をかきかえる</a></p>
-      </div>
-      <div class="f f-n">
-        <label for="f-name">お子さんの呼び名</label>
-        <input id="f-name" name="name" autocomplete="off" placeholder="例 はるちゃん" required>
-        <p class="err" id="e-name"></p>
-      </div>
-      <div class="f f-g">
-        <label for="f-grade">学年</label>
-        <select id="f-grade" name="grade"></select>
-        <p class="f-course"></p>
-      </div>
-      <fieldset class="f f-d">
-        <legend>体験に来る曜日</legend>
-        <div class="days"></div>
-        <p class="err" id="e-day"></p>
-      </fieldset>
-      <div class="f f-m">
-        <label for="f-mail">保護者の方のメール</label>
-        <input id="f-mail" name="mail" type="email" inputmode="email" autocomplete="off" placeholder="例 oya@example.com" required>
-        <p class="err" id="e-mail"></p>
-      </div>
-      <div class="f f-o">
-        <label for="f-memo"><span class="nb">伝えておきたいこと</span><small class="nb">なくてもかまいません</small></label>
-        <textarea id="f-memo" name="memo" rows="2" placeholder="アレルギー、好きなものなど"></textarea>
-      </div>
-      <p class="f-sample">制作見本のため、書いた内容は送信されません。</p>
-      <button class="fudab" type="submit"><span>書いた内容をたしかめる</span></button>
-    </form>
-    <div class="check" hidden tabindex="-1">
-      <h4>この内容で申しこみますか？</h4>
-      <div class="ck">
-        <img class="t-img" src="data:," alt="" width="128" height="128">
-        <dl></dl>
-      </div>
-      <p class="f-sample">制作見本のため、押しても送信されません。</p>
-      <div class="two">
-        <button class="fudab" type="button" id="send"><span>申しこむ</span></button>
-        <button class="moji" type="button" id="back">書き直す</button>
-      </div>
-    </div>
-    <div class="done" hidden tabindex="-1">
-      <img class="t-img" src="data:," alt="" width="160" height="160">
-      <div>
-        <h4></h4>
-        <p>本番のサイトでは、ここで受付のメールが届き、2日以内に教室から日にちをお知らせします。</p>
-        <p>これは制作見本なので、送信はされていません。書いた内容も残りません。</p>
-        <button class="moji" type="button" id="retry">申しこみ票に戻る</button>
-      </div>
-    </div>
-  </section>
-</article>
-
-<footer class="hashi">
-  <p class="koe shiro">のりのふた、<br class="sp">しめた？</p>
-  <i class="spot p-end" data-who="d5" data-range=".05"></i>
-  <div class="kami kire">
-    <p>ペラタチ造形教室は架空の教室です。料金、人の名前、住所は実在しません。</p>
-    <p><a href="../../">作品一覧</a>架空の会社の制作見本です　合同会社aliba</p>
-  </div>
-</footer>
-</main>
-
-<nav class="kado" aria-label="案内">
-  <a class="k-l" href="#kaku"><span>かく</span></a>
-  <a class="k-r" href="#otayori"><span>保護者の方へ</span></a>
-</nav>
-<div class="layer" aria-hidden="true"><canvas id="desk"></canvas></div>
-<noscript><style>.crayons,.tate,.dougu,.pad-hint{display:none}</style></noscript>
 <script src="assets/main.js" defer></script>
-</body>
-</html>
+</head><body>
+<main>
+<section id="desk" aria-labelledby="name">
+ <div class="view">
+  <div class="sheet"></div>
+  <div class="model" role="img" aria-label="緑のクレヨンで描いた恐竜が紙の足で立ち、しっぽをついて影を落とします。足の裏には粘土のおもり。">
+   <img id="still" alt="" src="assets/d1p.webp">
+   <canvas id="dino"></canvas>
+  </div>
+  <div class="intro">
+   <nav><span>架空の制作見本</span><a href="../../">見本一覧</a></nav>
+   <div class="brand"><h1 id="name">ペラタチ造形教室</h1><p>年少から小6まで</p></div>
+   <p class="catch">かいた絵が、<em>立った！</em></p>
+   <a href="#trial" class="go">体験の曜日を選ぶ<i aria-hidden="true"></i></a>
+  </div>
+ </div>
+</section>
+<section id="play">
+ <div class="explain">
+  <h2>画用紙に描いて、<br>その場で立たせる</h2>
+  <p>押して始めるとクレヨンで描けます。<br>見本の絵も使え、ボタンを押すと<br>同じ紙の中で立ち上がります。</p>
+ </div>
+ <div class="work">
+  <div class="board">
+   <canvas id="pad" width="768" height="768" aria-label="絵を描く画用紙"></canvas>
+   <div class="start"><button id="begin" class="go">かいてみる</button><button id="sample" class="link">見本をかく</button></div>
+  </div>
+  <div id="tools" hidden>
+   <div class="colors" role="group" aria-label="クレヨンの色"></div>
+   <div class="commands">
+    <button id="undo">ひとつもどす</button><button id="clear">ぜんぶけす</button>
+    <button id="stop">休む</button>
+   </div>
+   <button id="rise" class="go">立たせる</button>
+  </div>
+  <div id="again" hidden><button class="link" id="edit">絵をかきかえる</button></div>
+  <p id="note" role="status"></p>
+ </div>
+</section>
+
+<section id="lesson" class="chapter">
+ <div class="story">
+  <img class="bird" src="assets/d6a.webp" width="720" height="720" loading="lazy" alt="はみ出した線が、虹色の羽になったにわとり">
+  <div>
+   <h2>まちがえた線も、<br>そのまま形にします</h2>
+   <p>先生が線を描き直したり<br>形を整えたりすることはありません。</p>
+  </div>
+ </div>
+ <figure>
+  <img class="photo" src="assets/p3.webp" loading="lazy" width="1536" height="1024" alt="切り抜いた紙の恐竜の背中から、丸めた新聞紙を詰めているところ">
+  <figcaption>
+   <p>2枚の紙を切って新聞紙を詰め、<br>足におもりを入れます。</p>
+   <ol class="flow" aria-label="教室の流れの一例">
+    <li><time>15:30</time>かく</li><li><time>15:45</time>切る</li><li><time>16:00</time>つめる</li><li><time>16:25</time>立たせる</li>
+   </ol>
+   <details>
+    <summary>2回目の紙粘土と作例を見る</summary>
+    <div class="letters">
+     <article><img class="photo" src="assets/p5.webp" loading="lazy" width="1536" height="1024" alt="紙粘土で作った緑の恐竜と、色を塗る前の白い恐竜">
+      <div><h3>2回目の紙粘土</h3><p>月2回のうち1回は紙、もう1回は紙粘土です。1回目と同じ絵を紙粘土で立体に作り直します。横から見た形はここで初めて考えます。</p></div>
+     </article>
+     <article><img class="photo" src="assets/p2.webp" loading="lazy" width="1536" height="1024" alt="絵の少し外側を切り、白いふちを残した2枚の紙">
+      <div><h3>かく・切る</h3><p>お題はありません。途中で羽になったら羽で進みます。かくものが決まらない日は今日あったことを話すところから。丸ひとつでもふくらませると立ちます。</p>
+      <p>紙を2枚重ねて線の少し外を切ります。がたがたの切り口もそのまま使います。はさみが初めての子とは先の丸いはさみで持ち方から練習します。</p></div>
+     </article>
+     <article><img class="photo" src="assets/p4.webp" loading="lazy" width="1536" height="1024" alt="窓辺の机の上に立つ紙の恐竜">
+      <div><h3>つめる・立たせる</h3><p>ふちをホチキスで留めて丸めた新聞紙を入れ、足の先に小さなおもりを入れます。先生が手伝うのは立たないときだけ、どこを重くしたら立つか一緒に指で押して探します。</p>
+      <h3>持ち帰り</h3><p>できた作品はその日に連れて帰れます。雨の日は袋をお渡しします。置き場所に困ったら教室の棚に3か月まで並べておけます。</p></div>
+     </article>
+    </div>
+   </details>
+  </figcaption>
+ </figure>
+</section>
+
+<section id="course" class="chapter">
+ <div class="plan">
+  <div>
+   <h2>学年を選ぶと、<br>曜日と月謝がわかります</h2>
+   <div class="pick"><label for="grade">学年</label><select id="grade"></select></div>
+  </div>
+  <div class="fees">
+   <div aria-live="polite" aria-atomic="true">
+    <h3 id="courseName"></h3>
+    <p id="days"></p><p id="condition"></p>
+    <p id="price"></p>
+   </div>
+   <p>毎月材料費880円・入会金5,500円<br>月2回・すべて税込です。</p>
+  </div>
+ </div>
+ <details>
+  <summary>振替・持ち物・保護者欄</summary>
+  <div class="parents">
+   <div><h3>ぺたんこ（年少・年中）</h3><p>紙の生き物や紙粘土の小さな動物</p><p>初月合計11,880円<br>2か月目から毎月6,380円</p></div>
+   <div><h3>ぷくっ（年長〜小2）</h3><p>紙の生き物や紙粘土の動物</p><p>初月合計12,980円<br>2か月目から毎月7,480円</p></div>
+   <div><h3>すたすた（小3〜小6）</h3><p>針金で骨を作る紙の作品や<br>大きめの粘土作品</p><p>初月合計14,080円<br>2か月目から毎月8,580円</p></div>
+   <div><h3>きょうだい割</h3><p>きょうだいで通う場合、2人目から入会金（5,500円）はかかりません。</p></div>
+   <div><h3>お休みの振替</h3><p>休んだ回は、翌月末までに別の曜日へ振り替えられます。</p></div>
+   <div><h3>持ちものと服</h3><p>持ちものはありません。はさみ・クレヨン・粘土は教室にあります。汚れてもよい服で来てください。スモックもお貸しします。</p></div>
+   <div><h3>見学とアレルギー</h3><p>教室の後ろのいすからいつでも見学できます。紙粘土と小麦を使わないのりを用意しています。</p></div>
+   <div><h3>体験のあと</h3><p>入会するかどうかをその場でお聞きすることはありません。入る場合は体験から1か月以内にメールでお知らせください。</p></div>
+  </div>
+ </details>
+</section>
+<section id="where" class="chapter">
+ <img class="photo" src="assets/p6.webp" width="1536" height="1024" loading="lazy" alt="窓から光の入る教室。木の机と、棚に並ぶ子どもたちの作品">
+ <div class="access">
+  <div>
+   <h2>駅から商店街の奥へ、<br>青葉野市さくら町の教室</h2>
+   <p>商店街をまっすぐ進んだ一番奥。<br>もとは文房具店だった建物です。</p>
+  </div>
+  <div>
+   <svg class="map" viewBox="0 0 325 191" role="img" aria-label="駅から商店街をまっすぐ進み、いちばん奥の左側が教室">
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+     <path stroke="#94918a" stroke-width="2" d="M5 155q163 -5 314 0M6 164q160 -5 314 0M151 154l-2-133m31 132q-2-71 1-130"/>
+     <path stroke="#94918a" stroke-width="10" stroke-dasharray="2 12" d="M12 160l108 -3m86 0 104 3"/>
+     <path fill="#e6dfc9" d="M98 135l40-2-1-23-38 1zM98 101l39-1-1-22-40 2zM195 134l33 1 1-24-35-1zM194 101l38-1-2-20-37-2zM193 68l35 1-1-23-34 2zM193 34l35 1 1-23-37 2z"/>
+     <path stroke="#df671c" stroke-width="5" stroke-dasharray="3 9" d="M165 135q-4-51 0-98l-30 1"/>
+     <path fill="#11604d" d="M83 37l29-24 30 24-5 1-1 27-47-1-1-28z"/>
+     <path stroke="#fdfaf0" stroke-width="6" d="M108 61V47h9v14"/>
+     <path fill="#fffef9" stroke="#777266" stroke-width="2" d="M130 142l70-1-1 41-69 1z"/>
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-weight="700" font-size="18"><text x="165" y="168">駅</text><text x="276" y="92">商店街</text><text x="49" y="54">教室</text></g>
+   </svg>
+   <p>自転車8台・車2台まで駐車可<br>火・水・木・土にひらいています。<br>電話 000-0000-0000（14時〜18時）</p>
+  </div>
+ </div>
+</section>
+<section id="trial" class="chapter" tabindex="-1">
+ <div class="ticket">
+  <div id="choose">
+   <h2>体験1回2,000円、<br>希望曜日を選ぶ</h2>
+   <p>税込・材料費込みです。<br>体験後の勧誘なし</p>
+   <div class="pick"><label for="tGrade">学年</label><select id="tGrade"></select></div>
+   <p id="accompany"></p>
+   <fieldset><legend>希望曜日</legend><div id="options"></div></fieldset>
+   <p id="warn" role="alert"></p>
+   <div class="attachment" hidden><img width="96" height="96" alt="さっきかいた絵"><a href="#play">絵をかきかえる</a></div>
+   <p class="disclaimer">個人情報は不要です。<br>見本のため送信・予約はできません。</p>
+   <button id="confirm" class="go">申込票の内容を確かめる</button>
+  </div>
+  <div id="check" hidden>
+   <h2 tabindex="-1">体験の申しこみ票の<br>確認（見本）</h2>
+   <dl><dt>学年</dt><dd id="chosen"></dd><dt>希望曜日</dt><dd id="chosenDay"></dd><dt>体験料</dt><dd>1回2,000円<br>（税込・材料費込み）</dd></dl>
+   <div class="attachment" hidden><img width="112" height="112" alt="さっきかいた絵"><span>さっきかいた絵</span></div>
+   <p>本番では受付メールが届き、<br>2日以内に教室から<br>日にちをお知らせします。</p>
+   <p>これは架空の制作見本なので、<br>送信も予約もされていません。<br>書いた内容も残りません。</p>
+   <button id="back" class="link">申しこみ票に戻る</button>
+  </div>
+ </div>
+</section>
+</main>
+<footer>
+ <p>ペラタチ造形教室（折原 みのり）<br>青葉野市さくら町（架空の住所）</p>
+ <p>架空の会社の制作見本です　合同会社aliba</p>
+ <a href="../../">見本一覧</a>
+</footer>
+</body></html>

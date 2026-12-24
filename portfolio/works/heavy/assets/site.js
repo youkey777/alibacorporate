@@ -2,22 +2,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // スマホのメニュー
-  const mb = $('[data-menu]');
-  const set = (on) => {
-    mb.setAttribute('aria-expanded', on);
-    mb.textContent = on ? '閉じる' : 'メニュー';
-    document.body.classList.toggle('hiraku', on);
-  };
-  mb.addEventListener('click', () => set(mb.getAttribute('aria-expanded') !== 'true'));
-  addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('hiraku')) {
-      set(false);
-      mb.focus();
-    }
-  });
-  addEventListener('pageshow', (e) => e.persisted && set(false));
-
   // 選んだ物を、次のページの住所に付けて渡す（どこにも保存しない）
   const vals = (f, n) => $$(`[name=${n}]:checked`, f).map((i) => i.value);
   const go = (f, extra = {}) => {
@@ -29,11 +13,6 @@
     const s = q.toString();
     location.href = f.getAttribute('action') + (s ? '?' + s : '');
   };
-  const mini = $('[data-mini]');
-  if (mini) mini.addEventListener('submit', (e) => {
-    e.preventDefault();
-    go(mini);
-  });
 
   // 入社月の月給
   const pay = $('[data-pay]');

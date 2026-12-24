@@ -2,321 +2,152 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>お店の勤怠ノート｜シフトと打刻を自動で突き合わせる小規模店舗向け勤怠管理</title>
-<meta name="description" content="紙のタイムカード集計をなくす小さなお店向けの勤怠管理ソフトです。シフトと打刻を突き合わせ、確認が必要な日だけ拾います。10人まで月額2,200円。">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お店の勤怠ノート｜シフトと打刻を自動で照合する小規模店舗向け勤怠管理</title>
+<meta name="description" content="シフトと打刻を自動照合し、押し忘れの1件だけ拾う小規模店舗向け勤怠ソフト。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#d5ceff">
-<meta property="og:type" content="website">
-<meta property="og:title" content="お店の勤怠ノート｜シフトと打刻を自動で突き合わせる小規模店舗向け勤怠管理">
-<meta property="og:description" content="紙のタイムカード集計をなくす小さなお店向けの勤怠管理ソフトです。シフトと打刻を突き合わせ、確認が必要な日だけ拾います。10人まで月額2,200円。">
+<meta property="og:title" content="お店の勤怠ノート">
 <meta property="og:image" content="thumb.jpg">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon.svg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-state="init">
-
-<!-- 上の案内 -->
-<header class="kami">
-  <div class="haba kami-naka">
-    <a class="na" href="#top"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4934b0"/><path d="M7 11.500h18" stroke="#b9aeff" stroke-width="7"/><path d="M8.500 21.500h7.500" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="21.500" r="2.600" fill="none" stroke="#fff" stroke-width="2"/></svg><span>お店の勤怠ノート</span></a>
-    <a class="ichiran" href="../../">見本一覧</a>
-  </div>
-</header>
-
-<main id="top">
-
-<!-- ① 最初の画面 -->
-<section class="hajime">
-  <div class="haba hajime-naka">
-    <div class="hajime-dai">
-      <p class="gyoshu"><span>小さなお店の勤怠管理</span><span>お店の勤怠ノート</span></p>
-      <h1><span class="ku">シフトと打刻を</span><span class="ku">突き合わせ、</span><span class="ku">打刻もれを</span><span class="ku">自動で</span><span class="ku">見つけます</span></h1>
+<body>
+<main>
+  <section class="first">
+    <div class="mast"><header><span>架空の制作見本</span><a href="../../">見本一覧</a></header>
+    <div class="intro">
+      <h1><img src="assets/icon.svg" alt="" width="38" height="38">お店の勤怠ノート</h1>
+      <p>シフトと打刻を自動で照合。</p>
     </div>
-
-    <a class="mado hajime-mado" href="#tameshi" aria-label="お店の勤怠ノートの実際の見本画面。1週間分の勤務表の中で、水曜日の「予定17時退勤／退勤の記録なし」の行だけが濃い茶色の文字と印で強調されている。">
-      <span class="soto" aria-hidden="true">
-        <!-- 左の案内（広い画面だけ） -->
-        <span class="yoko">
-          <span class="yoko-mise"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4934b0"/><path d="M7 11.500h18" stroke="#b9aeff" stroke-width="7"/><path d="M8.500 21.500h7.500" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="21.500" r="2.600" fill="none" stroke="#fff" stroke-width="2"/></svg><b>パンと喫茶<br>ひだまり</b></span>
-          <span class="yoko-kou ima"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4.5h14M3 10h14M3 15.5h8"/></svg>勤務記録<em>1</em></span>
-          <span class="yoko-kou"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14v12H3zM3 9h14M7 2.5v4M13 2.5v4"/></svg>シフト</span>
-          <span class="yoko-kou"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 9.5a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM3.5 17c.5-3.6 3-5.2 6.500-5.200s6 1.600 6.500 5.200"/></svg>スタッフ</span>
-          <span class="yoko-kou"><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v9M6.500 8.500 10 12l3.500-3.500M3.500 13v4h13v-4"/></svg>書き出し</span>
-        </span>
-        <span class="omo">
-          <span class="omo-obi"><b>パンと喫茶 ひだまり</b><span class="su">10/12〜10/18</span></span>
-          <span class="omo-dai"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg><b>確認が必要な勤務記録<span class="ken">（未確認 <span class="su">1</span>件）</span></b><span class="hanrei"><i class="h-yotei"></i>予定<i class="h-dakoku"></i>打刻</span></span>
-
-          <!-- 広い画面: 1週間の帯 -->
-          <span class="shu">
-            <span class="shu-jiku"><span class="jiku"><span style="left:9.09%"><span class="su">9</span>時</span><span style="left:36.36%"><span class="su">12</span>時</span><span style="left:63.64%"><span class="su">15</span>時</span><span style="left:90.91%"><span class="su">18</span>時</span></span></span>
-            <span class="gyo" style="--i:0"><span class="hi"><span class="su">10/12</span>（月）</span><span class="dare">佐藤 陽菜</span><span class="bar" style="--a:9.09%;--b:81.82%;--c:8.48%;--d:82.12%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:1"><span class="hi"><span class="su">10/13</span>（火）</span><span class="dare">中村 健</span><span class="bar" style="--a:18.18%;--b:90.91%;--c:17.88%;--d:91.52%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo mi-gyo oki" style="--i:2"><span class="hi"><span class="su">10/14</span>（水）</span><span class="dare">佐藤 陽菜</span><span class="oki-naka"><span class="bar kake" style="--a:9.09%;--b:81.82%;--c:8.33%;--d:83.33%"><i class="yotei"></i><i class="hajime-ten"></i><i class="nashi"></i><i class="owari-ten"></i></span><span class="oki-ji"><span class="oki-a">出勤 <span class="su">08:55</span></span><b>退勤の記録なし</b></span></span><span class="jo"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg>要確認</span></span><span class="gyo" style="--i:3"><span class="hi"><span class="su">10/15</span>（木）</span><span class="dare">林 優衣</span><span class="bar" style="--a:36.36%;--b:81.82%;--c:36.21%;--d:81.82%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:4"><span class="hi"><span class="su">10/16</span>（金）</span><span class="dare">中村 健</span><span class="bar" style="--a:9.09%;--b:81.82%;--c:8.79%;--d:82.27%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:5"><span class="hi"><span class="su">10/17</span>（土）</span><span class="dare">林 優衣</span><span class="bar" style="--a:18.18%;--b:63.64%;--c:17.88%;--d:63.94%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:6"><span class="hi"><span class="su">10/18</span>（日）</span><span class="dare">佐藤 陽菜</span><span class="bar" style="--a:9.09%;--b:81.82%;--c:8.64%;--d:82.58%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span>
-          </span>
-
-          <!-- スマホ: 確認する1件を大きく -->
-          <span class="ikken">
-            <span class="ikken-na"><b>10月14日（水）</b><b>佐藤 陽菜</b></span>
-            <span class="ikken-yotei">予定 <span class="su">09:00〜17:00</span></span>
-            <span class="bar kake futo" style="--a:9.09%;--b:81.82%;--c:8.33%;--d:83.33%"><i class="yotei"></i><i class="hajime-ten"></i><i class="nashi"></i><i class="owari-ten"></i></span>
-            <span class="ikken-ashi"><span>出勤 <span class="su">08:55</span></span><b>退勤の記録なし</b></span>
-          </span>
-          <span class="nanoka"><span class="hi1"><span>月</span><span class="su">12</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>火</span><span class="su">13</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1 mi1"><span>水</span><span class="su">14</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>木</span><span class="su">15</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>金</span><span class="su">16</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>土</span><span class="su">17</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>日</span><span class="su">18</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span></span>
-        </span>
-      </span>
-    </a>
-
-    <div class="hajime-bun">
-      <p>月末に紙のタイムカードを1枚ずつ見直す手間をなくす勤怠管理ソフトです。お店の予定シフトとスタッフの出退勤を自動で照合し、押し忘れなど確認が必要な日だけを店長にお知らせします。</p>
-      <p class="nedan"><strong><span class="ku">1店舗10人まで</span><span class="ku">月額<span class="su">2,200</span>円（税込）で使えます。</span></strong></p>
-      <div class="osu-narabi">
-        <a class="osu" href="#tameshi">見本の1週間を試す</a>
-        <a class="sen" href="#ryokin">料金と14日間無料試用を見る</a>
-      </div>
     </div>
-  </div>
-</section>
-
-<!-- ② 自動でできること -->
-<section class="shou jidou" id="mihon">
-  <div class="haba">
-    <div class="shou-dai">
-      <h2><span class="ku">いつもの端末で</span><span class="ku">打刻するだけで、</span><span class="ku">確認がいる日だけを</span><span class="ku">拾い上げます</span></h2>
-      <p>お店に置いたタブレットやパソコンでスタッフが出退勤を押すと、あらかじめ入れたシフトと自動で照合します。予定どおりの日はそのまま集計し、打刻が欠けた日だけを店長画面の上へ出します。欠けた時刻をソフトが勝手に補うことはありません。</p>
-    </div>
-
-    <ol class="nagare">
-      <li>
-        <div class="e e-tanmatsu" aria-hidden="true"><span class="tan"><span class="tan-na">佐藤 陽菜</span><span class="tan-ji su">08:55</span><span class="tan-bo"><span class="osareta">出勤</span><span>退勤</span></span></span></div>
-        <p><b class="su">1.</b>お店の端末で出勤・退勤を押す</p>
-      </li>
-      <li>
-        <div class="e e-shogo" aria-hidden="true">
-          <span class="shogo-gyo"><em>予定</em><span class="bar" style="--a:9.09%;--b:81.82%"><i class="yotei"></i></span></span>
-          <span class="shogo-gyo"><em>打刻</em><span class="bar kake" style="--a:9.09%;--b:81.82%;--c:8.33%;--d:81.82%"><i class="hajime-ten"></i><i class="nashi"></i><i class="owari-ten"></i></span></span>
-          <span class="shogo-ji"><span>出勤 <span class="su">08:55</span></span><b>退勤の記録なし</b></span>
-        </div>
-        <p><b class="su">2.</b>シフトと自動で突き合わせる</p>
-      </li>
-      <li>
-        <div class="e e-shirase" aria-hidden="true">
-          <span class="shirase-obi">店長の画面</span>
-          <span class="shirase-ken"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg><span><b>10/14（水） 佐藤 陽菜</b>退勤の記録なし</span></span>
-          <span class="shirase-hoka"></span><span class="shirase-hoka"></span>
-        </div>
-        <p><b class="su">3.</b>押し忘れなど確認が必要な日だけを店長へ表示する</p>
-      </li>
-    </ol>
-
-    <div class="mado hyo-mado">
-      <div class="hyo-atama">
-        <h3>1週間の勤務記録（見本）</h3>
-        <p class="hyo-mise">パンと喫茶 ひだまり</p>
-        <p class="hyo-ken" data-mi>未確認：<span class="su" data-t="ken">1</span>件</p>
-      </div>
-      <table class="hyo" role="table">
-        <thead role="rowgroup"><tr role="row"><th role="columnheader">日付</th><th role="columnheader">スタッフ</th><th role="columnheader">シフト予定</th><th role="columnheader">打刻時刻</th><th role="columnheader">休憩</th><th role="columnheader">実働時間</th><th role="columnheader">状態</th></tr></thead>
-        <tbody role="rowgroup">
-<tr role="row"><td role="cell" data-na="日付"><span class="su">10/12</span>（月）</td><td role="cell" data-na="スタッフ">佐藤 陽菜</td><td role="cell" data-na="予定"><span class="su">09:00〜17:00</span></td><td role="cell" data-na="打刻"><span class="su">08:56〜17:02</span></td><td role="cell" data-na="休憩"><span class="su">60</span>分</td><td role="cell" data-na="実働"><span class="su">7</span>時間<span class="su">06</span>分</td><td role="cell" data-na="状態"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</td></tr>
-<tr role="row"><td role="cell" data-na="日付"><span class="su">10/13</span>（火）</td><td role="cell" data-na="スタッフ">中村 健</td><td role="cell" data-na="予定"><span class="su">10:00〜18:00</span></td><td role="cell" data-na="打刻"><span class="su">09:58〜18:04</span></td><td role="cell" data-na="休憩"><span class="su">60</span>分</td><td role="cell" data-na="実働"><span class="su">7</span>時間<span class="su">06</span>分</td><td role="cell" data-na="状態"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</td></tr>
-<tr role="row" class="mi-tr"><td role="cell" data-na="日付"><span class="su">10/14</span>（水）</td><td role="cell" data-na="スタッフ">佐藤 陽菜</td><td role="cell" data-na="予定"><span class="su">09:00〜17:00</span></td><td role="cell" data-na="打刻" data-t="t_dakoku"><span class="su">08:55〜</span><b>退勤の記録なし</b></td><td role="cell" data-na="休憩"><span class="su">60</span>分</td><td role="cell" data-na="実働" data-t="t_jitsu">—（未計算）</td><td role="cell" data-na="状態" data-t="t_jotai"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg><a href="#tameshi">要確認（申告あり）</a></td></tr>
-<tr role="row"><td role="cell" data-na="日付"><span class="su">10/15</span>（木）</td><td role="cell" data-na="スタッフ">林 優衣</td><td role="cell" data-na="予定"><span class="su">12:00〜17:00</span></td><td role="cell" data-na="打刻"><span class="su">11:59〜17:00</span></td><td role="cell" data-na="休憩">なし</td><td role="cell" data-na="実働"><span class="su">5</span>時間<span class="su">01</span>分</td><td role="cell" data-na="状態"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</td></tr>
-<tr role="row"><td role="cell" data-na="日付"><span class="su">10/16</span>（金）</td><td role="cell" data-na="スタッフ">中村 健</td><td role="cell" data-na="予定"><span class="su">09:00〜17:00</span></td><td role="cell" data-na="打刻"><span class="su">08:58〜17:03</span></td><td role="cell" data-na="休憩"><span class="su">60</span>分</td><td role="cell" data-na="実働"><span class="su">7</span>時間<span class="su">05</span>分</td><td role="cell" data-na="状態"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</td></tr>
-<tr role="row"><td role="cell" data-na="日付"><span class="su">10/17</span>（土）</td><td role="cell" data-na="スタッフ">林 優衣</td><td role="cell" data-na="予定"><span class="su">10:00〜15:00</span></td><td role="cell" data-na="打刻"><span class="su">09:58〜15:02</span></td><td role="cell" data-na="休憩">なし</td><td role="cell" data-na="実働"><span class="su">5</span>時間<span class="su">04</span>分</td><td role="cell" data-na="状態"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</td></tr>
-<tr role="row"><td role="cell" data-na="日付"><span class="su">10/18</span>（日）</td><td role="cell" data-na="スタッフ">佐藤 陽菜</td><td role="cell" data-na="予定"><span class="su">09:00〜17:00</span></td><td role="cell" data-na="打刻"><span class="su">08:57〜17:05</span></td><td role="cell" data-na="休憩"><span class="su">60</span>分</td><td role="cell" data-na="実働"><span class="su">7</span>時間<span class="su">08</span>分</td><td role="cell" data-na="状態"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</td></tr>
-        </tbody>
-      </table>
-      <p class="hyo-ashi">確定済みの実働合計 <b><span data-t="goukei">38時間30分</span></b><span data-t="goukei_chu">（未確認 1件のため未確定行あり）</span></p>
-    </div>
-  </div>
-</section>
-
-<!-- ③ 未確認の1件を直す -->
-<section class="shou naosu" id="tameshi">
-  <div class="haba">
-    <div class="shou-dai">
-      <h2><span class="ku">スタッフからの申告を</span><span class="ku">見て承認すると、</span><span class="ku">勤務表と履歴が</span><span class="ku">すぐ揃います</span></h2>
-      <p>打刻を忘れたスタッフが退勤時刻と理由を申告すると、店長の画面から内容を確認して承認できます。確認を後回しにしたいときは「保留」を選べ、保留の間は未確認の件数も集計時間も変わりません。</p>
-    </div>
-
-    <div class="mado soft" id="soft">
-      <!-- 件数と合計。スマホでは上にとどまり、押した時に必ず見える -->
-      <div class="kazu">
-        <p class="kazu-mi" data-mi><span>未確認</span><b><span class="su" data-t="ken">1</span>件</b></p>
-        <p><span>週の合計実働時間</span><b data-t="goukei_su"><span class="su">38</span>時間<span class="su">30</span>分</b></p>
-      </div>
-
-      <div class="shinkoku">
-        <h3>10月14日（水） 佐藤 陽菜</h3>
-        <dl class="shin">
-          <div><dt>対象の日時</dt><dd>予定 <span class="su">09:00〜17:00</span>（休憩60分）</dd></div>
-          <div><dt>現在の記録</dt><dd>出勤 <span class="su">08:55</span> ／ 退勤 <span class="taikin" data-t="taikin">記録なし</span></dd></div>
-        </dl>
-        <div class="shin-bar" aria-hidden="true"><span class="bar kake live futo" style="--a:9.09%;--b:81.82%;--c:8.33%;--d:83.33%"><i class="yotei"></i><i class="hajime-ten"></i><i class="nashi"></i><i class="owari-ten"></i><i class="dakoku"></i></span></div>
-        <div class="riyu">
-          <p class="riyu-ji">スタッフの申告 <b>退勤 <span class="su">17:10</span></b></p>
-          <p><span class="riyu-na">申告の理由</span>「レジ締めの後、片付けに気を取られて退勤ボタンを押し忘れました。」</p>
-        </div>
-        <div class="botan">
-          <button type="button" class="osu" id="shonin">申告を承認して反映する</button>
-          <button type="button" class="osu usui" id="horyu">保留のままにする</button>
-        </div>
-        <p class="kekka" id="kekka" role="status" data-t="kekka">「承認」を押すと、未確認の件数と週の合計がその場で変わり、履歴と書き出す行にも残ります。</p>
-        <button type="button" class="modosu" id="modosu">見本を初期状態に戻す</button>
-      </div>
-
-      <div class="migi">
-        <div class="shu-chi">
-          <span class="nanoka" role="img" data-alt aria-label="1週間のうち、10月14日だけが未確認です。"><span class="hi1"><span>月</span><span class="su">12</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>火</span><span class="su">13</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1 mi1"><span>水</span><span class="su">14</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>木</span><span class="su">15</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>金</span><span class="su">16</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>土</span><span class="su">17</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span><span class="hi1"><span>日</span><span class="su">18</span><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg></span></span>
-          <span class="shu" aria-hidden="true"><span class="shu-jiku"><span class="jiku"><span style="left:9.09%"><span class="su">9</span>時</span><span style="left:36.36%"><span class="su">12</span>時</span><span style="left:63.64%"><span class="su">15</span>時</span><span style="left:90.91%"><span class="su">18</span>時</span></span></span><span class="gyo" style="--i:0"><span class="hi"><span class="su">10/12</span>（月）</span><span class="dare">佐藤 陽菜</span><span class="bar" style="--a:9.09%;--b:81.82%;--c:8.48%;--d:82.12%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:1"><span class="hi"><span class="su">10/13</span>（火）</span><span class="dare">中村 健</span><span class="bar" style="--a:18.18%;--b:90.91%;--c:17.88%;--d:91.52%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo mi-gyo" style="--i:2"><span class="hi"><span class="su">10/14</span>（水）</span><span class="dare">佐藤 陽菜</span><span class="bar kake live" style="--a:9.09%;--b:81.82%;--c:8.33%;--d:83.33%"><i class="yotei"></i><i class="hajime-ten"></i><i class="nashi"></i><i class="owari-ten"></i><i class="dakoku"></i></span><span class="jo"><span class="jo-mi"><svg class="mark" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M10 4.600v6.600M10 14.200v1.400"/></svg>要確認</span><span class="jo-ok"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span></span><span class="gyo" style="--i:3"><span class="hi"><span class="su">10/15</span>（木）</span><span class="dare">林 優衣</span><span class="bar" style="--a:36.36%;--b:81.82%;--c:36.21%;--d:81.82%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:4"><span class="hi"><span class="su">10/16</span>（金）</span><span class="dare">中村 健</span><span class="bar" style="--a:9.09%;--b:81.82%;--c:8.79%;--d:82.27%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:5"><span class="hi"><span class="su">10/17</span>（土）</span><span class="dare">林 優衣</span><span class="bar" style="--a:18.18%;--b:63.64%;--c:17.88%;--d:63.94%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span><span class="gyo" style="--i:6"><span class="hi"><span class="su">10/18</span>（日）</span><span class="dare">佐藤 陽菜</span><span class="bar" style="--a:9.09%;--b:81.82%;--c:8.64%;--d:82.58%"><i class="yotei"></i><i class="dakoku"></i></span><span class="jo"><svg class="check" viewBox="0 0 20 20" aria-hidden="true"><path d="m4.500 10.500 3.700 3.700 7.500-8.200"/></svg>確認済み</span></span></span>
-        </div>
-        <div class="rireki">
-          <h4>記録の履歴</h4>
-          <ul>
-            <li class="atarashii" data-t="rireki_ok" hidden>10/14（水）佐藤 陽菜：退勤を未記録→17:10へ修正（本人申告・店長承認）</li>
-            <li>10/14（水）佐藤 陽菜：退勤 17:10 を申告</li>
-          </ul>
-        </div>
-        <div class="shutsu">
-          <h4>出力する勤務表の該当行</h4>
-          <dl class="masu"><div class="m0"><dt>日付</dt><dd>2026-10-14</dd></div><div class="m1"><dt>スタッフ名</dt><dd>佐藤 陽菜</dd></div><div class="m2"><dt>予定出勤</dt><dd>09:00</dd></div><div class="m3"><dt>予定退勤</dt><dd>17:00</dd></div><div class="m4"><dt>出勤打刻</dt><dd>08:55</dd></div><div class="m5"><dt>退勤打刻</dt><dd data-t=c_taikin></dd></div><div class="m6"><dt>休憩時間</dt><dd>60分</dd></div><div class="m7"><dt>実働時間</dt><dd data-t=c_jitsu></dd></div><div class="m8"><dt>確認状態</dt><dd data-t=c_jotai>要確認</dd></div><div class="m9"><dt>修正履歴</dt><dd data-t=c_rireki>本人申告あり</dd></div></dl>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ④ 今のお店の仕事に合うか -->
-<section class="shou au" id="au">
-  <div class="haba">
-    <div class="au-ue">
-      <div class="shou-dai">
-        <h2><span class="ku">お店にある端末と</span><span class="ku">スマホで始められ、</span><span class="ku">勤務表は表計算ファイルで</span><span class="ku">出せます</span></h2>
-        <p>専用の機械を買う必要はありません。ブラウザが動くお店のタブレットやパソコンで打刻し、店長は自分のスマホから確認できます。集計した勤務表は表計算ソフトで開けるファイル（CSV形式）で書き出せるため、税理士や給与計算ソフトへそのまま渡せます。</p>
-      </div>
-      <figure class="shashin"><img src="assets/register.jpg" width="1600" height="1067" loading="lazy" alt="小さな飲食店のレジ横に置かれたタブレット端末を斜め前から撮った写真。画面には大きく「出勤」「退勤」のボタンが並んでいる。"></figure>
-    </div>
-
-    <div class="sheet-waku">
-      <p class="sheet-dai">書き出す勤務表の列名</p>
-      <div class="mado sheet"><table class="sheet-hiro"><thead aria-hidden="true"><tr><th class="kado"></th><th class="su">A</th><th class="su">B</th><th class="su">C</th><th class="su">D</th><th class="su">E</th><th class="su">F</th><th class="su">G</th><th class="su">H</th><th class="su">I</th><th class="su">J</th></tr></thead><tbody><tr><th class="su">1</th><th scope="col" class="retsu">日付</th><th scope="col" class="retsu">スタッフ名</th><th scope="col" class="retsu">予定出勤</th><th scope="col" class="retsu">予定退勤</th><th scope="col" class="retsu">出勤打刻</th><th scope="col" class="retsu">退勤打刻</th><th scope="col" class="retsu">休憩時間</th><th scope="col" class="retsu">実働時間</th><th scope="col" class="retsu">確認状態</th><th scope="col" class="retsu">修正履歴</th></tr><tr><th class="su">2</th><td>2026-10-12</td><td>佐藤 陽菜</td><td>09:00</td><td>17:00</td><td>08:56</td><td>17:02</td><td>60分</td><td>7:06</td><td>確認済み</td><td></td></tr><tr><th class="su">3</th><td>2026-10-13</td><td>中村 健</td><td>10:00</td><td>18:00</td><td>09:58</td><td>18:04</td><td>60分</td><td>7:06</td><td>確認済み</td><td></td></tr><tr class=mi-tr><th class="su">4</th><td>2026-10-14</td><td>佐藤 陽菜</td><td>09:00</td><td>17:00</td><td>08:55</td><td data-t=c_taikin></td><td>60分</td><td data-t=c_jitsu></td><td data-t=c_jotai>要確認</td><td data-t=c_rireki>本人申告あり</td></tr><tr><th class="su">5</th><td>2026-10-15</td><td>林 優衣</td><td>12:00</td><td>17:00</td><td>11:59</td><td>17:00</td><td>0分</td><td>5:01</td><td>確認済み</td><td></td></tr><tr><th class="su">6</th><td>2026-10-16</td><td>中村 健</td><td>09:00</td><td>17:00</td><td>08:58</td><td>17:03</td><td>60分</td><td>7:05</td><td>確認済み</td><td></td></tr><tr><th class="su">7</th><td>2026-10-17</td><td>林 優衣</td><td>10:00</td><td>15:00</td><td>09:58</td><td>15:02</td><td>0分</td><td>5:04</td><td>確認済み</td><td></td></tr><tr><th class="su">8</th><td>2026-10-18</td><td>佐藤 陽菜</td><td>09:00</td><td>17:00</td><td>08:57</td><td>17:05</td><td>60分</td><td>7:08</td><td>確認済み</td><td></td></tr></tbody></table><dl class="sheet-sema"><div><i class="su" aria-hidden="true">A</i><dt>日付</dt><dd>2026-10-14</dd></div><div><i class="su" aria-hidden="true">B</i><dt>スタッフ名</dt><dd>佐藤 陽菜</dd></div><div><i class="su" aria-hidden="true">C</i><dt>予定出勤</dt><dd>09:00</dd></div><div><i class="su" aria-hidden="true">D</i><dt>予定退勤</dt><dd>17:00</dd></div><div><i class="su" aria-hidden="true">E</i><dt>出勤打刻</dt><dd>08:55</dd></div><div><i class="su" aria-hidden="true">F</i><dt>退勤打刻</dt><dd data-t=c_taikin></dd></div><div><i class="su" aria-hidden="true">G</i><dt>休憩時間</dt><dd>60分</dd></div><div><i class="su" aria-hidden="true">H</i><dt>実働時間</dt><dd data-t=c_jitsu></dd></div><div><i class="su" aria-hidden="true">I</i><dt>確認状態</dt><dd data-t=c_jotai>要確認</dd></div><div><i class="su" aria-hidden="true">J</i><dt>修正履歴</dt><dd data-t=c_rireki>本人申告あり</dd></div></dl></div>
-    </div>
-
-    <dl class="dekiru">
-      <div><dt>必要な道具</dt><dd>ブラウザが動くお店の共用端末（タブレットまたはパソコン）と、店長のスマートフォン</dd></div>
-      <div><dt>書き出せるデータ</dt><dd>表計算用ファイル（CSV形式）</dd></div>
-      <div class="taishogai"><dt>このソフトに含まれないこと（対象外）</dt><dd><b>給与計算、残業代の金額計算、銀行への振り込み、年末調整は行いません。</b>給与計算まで一つのソフトで済ませたい場合は、別の給与計算ソフトと組み合わせてお使いください。</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ⑤ 月額料金 -->
-<section class="shou ryokin" id="ryokin">
-  <div class="haba">
-    <div class="shou-dai">
-      <h2><span class="ku">1店舗10人まで</span><span class="ku">月額2,200円。</span><span class="ku">初期費用や</span><span class="ku">自動課金は</span><span class="ku">ありません</span></h2>
-      <p>料金はスタッフの人数だけで決まります。最初の14日間はすべての機能を無料で試せ、クレジットカードの登録も不要です。期間が終わっても自動で課金されることはありません。</p>
-    </div>
-
-    <div class="ryokin-naka">
-      <div class="keisan">
-        <div class="keisan-ue">
-          <label for="ninzu">スタッフ人数</label>
-          <div class="herasu-fuyasu">
-            <button type="button" id="hera" aria-label="1人減らす">−</button>
-            <input id="ninzu" class="su" type="number" inputmode="numeric" min="1" max="50" value="12">
-            <span>人</span>
-            <button type="button" id="fuya" aria-label="1人増やす">＋</button>
+    <!-- 予定と実際の時刻を照らす、一日だけの見本 -->
+    <div class="bakery">
+      <div class="scene">
+        <picture>
+          <source media="(max-aspect-ratio: 13/20) and (max-width: 600px), (max-width: 479px) and (orientation: portrait)" srcset="assets/morning-tall.webp">
+          <img class="counter" src="assets/morning-wide.webp" alt="パン屋の作業台に置いた打刻用のタブレット" fetchpriority="high">
+        </picture>
+        <div class="demo" id="demo">
+          <div class="screen">
+            <button class="punch" aria-expanded="false" aria-controls="paper">
+              <span class="part">出勤<span class="digits">08:55</span></span>
+              <span class="part">退勤<span class="digits" id="finish" hidden></span>
+                <span id="missing">打刻なし<svg aria-hidden="true" viewBox="0 0 170 80" fill="none">
+                  <path d="M145 11C114-2 43 2 15 27C-15 54 22 78 85 74C144 71 181 44 160 22C146 8 104 3 69 11" pathLength="1"/>
+                </svg></span>
+              </span>
+              <span class="line" aria-hidden="true"></span>
+            </button>
+            <div id="paper" hidden>
+              <div id="request" tabindex="-1">
+                <p class="who"><span>10/14　佐藤 陽菜</span><span id="count">未確認 1件</span></p>
+                <p class="plan">予定 09:00〜17:00　休憩60分</p>
+                <p class="claim">本人申告　退勤 17:10</p>
+                <p class="reason">「レジ締めの後、<wbr>退勤ボタンを押し忘れました。」</p>
+              </div>
+              <div id="response" tabindex="-1" role="status"></div>
+              <div class="choices">
+                <button id="hold" class="plain">保留にする</button>
+                <button id="reset" class="plain" hidden>元に戻す</button>
+                <button id="approve" class="solid">申告を承認する</button>
+              </div>
+            </div>
+            <button id="check" class="solid" aria-expanded="false" aria-controls="paper">この1件を確かめる</button>
           </div>
         </div>
-        <p class="gaku" aria-hidden="true">月額 <b class="su" id="gaku">2,640</b>円</p>
-        <div class="hitobito" id="hitobito" aria-hidden="true"></div>
-        <p class="gaku-bun" id="gakubun" role="status">スタッフ12人なら、月額 2,640円（税込・基本2,200円＋追加2人分）です。</p>
-        <div class="rei" role="group" aria-label="人数ごとの月額例">
-          <button type="button" data-n="10">10人まで<b><span class="su">2,200</span>円</b></button>
-          <button type="button" data-n="12">12人<b><span class="su">2,640</span>円</b></button>
-          <button type="button" data-n="15">15人<b><span class="su">3,300</span>円</b></button>
-          <button type="button" data-n="20">20人<b><span class="su">4,400</span>円</b></button>
+      </div>
+    </div>
+  </section>
+  <section class="how">
+    <h2>予定と申告を見て、<br>その場で承認</h2>
+    <p>欠けた時刻をソフトが<wbr>勝手に補うことはありません。<br>承認すると修正の履歴が残り、<wbr>週の合計に加わります。</p>
+  </section>
+  <!-- 承認前から承認後までを再生する。記録や書き出しは書き換えない -->
+  <section class="roll" aria-label="承認前と承認後の週の合計の見本">
+    <div class="stage">
+      <div class="timeline" role="img" aria-label="水曜の退勤を承認すると、週の合計は38時間30分から45時間45分になります。">
+        <div class="ribbons" aria-hidden="true"></div>
+        <div class="total" aria-hidden="true">
+          <span class="prior">38時間30分</span>
+          <span id="hour">38</span>時間<span id="minute">30</span>分
         </div>
       </div>
-
-      <div>
-        <h3 class="ko">料金表（すべて税込）</h3>
-        <dl class="ryokinhyo">
-          <div><dt>初期費用</dt><dd><b><span class="su">0</span>円</b><small>打刻用の端末はお店のものを使用。端末代は別</small></dd></div>
-          <div><dt>基本料金<small>1店舗・10人まで</small></dt><dd><b>月額 <span class="su">2,200</span>円</b></dd></div>
-          <div><dt>11人目以降の追加</dt><dd><b>1人につき 月額 <span class="su">220</span>円</b></dd></div>
-        </dl>
-        <h3 class="ko">14日間の無料試用が終わった後の扱い</h3>
-        <p class="ato">14日間の試用期間が終わると、画面は閲覧のみに切り替わり、新しい打刻は止まります。本契約の申し込みをしない限り課金は起きません。試用終了から30日後に試用データは自動で消去されます。</p>
+    </div>
+  </section>
+  <section class="use">
+    <img class="photo" src="assets/register.jpg" width="1600" height="1067" loading="lazy" alt="レジの横で出勤と退勤を押せるタブレット">
+    <div class="desk">
+      <h2>お店の端末で打刻。<br>1週間分を一覧に</h2>
+      <p>専用機械は不要です。<br>タブレットやパソコンで<wbr>出退勤を押し、<wbr>集計した表は<wbr>CSVで出せます。</p>
+      <p class="note">給与計算と振込は対象外です。</p>
+      <details id="week">
+        <summary>1週間分とCSV例を開く</summary>
+        <div class="inside">
+          <p id="weekTitle"></p>
+          <p class="sum" id="sum"></p>
+          <ol id="days"></ol>
+          <a id="export" download="kintai_1012-1018.csv">CSVの見本を保存</a>
+          <p class="note">ブラウザが動くお店の共用端末<wbr>（タブレット・パソコン）と<wbr>店長のスマホを使います。</p>
+          <p class="note">給与計算、残業代の金額計算、<wbr>銀行への振り込み、<wbr>年末調整は行いません。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+  <!-- 料金と試用が終わる条件 -->
+  <section class="price">
+    <h2>1店10人まで</h2>
+    <p class="amount">月額<span class="digits">2,200</span>円（税込）</p>
+    <p>11人目以降は、<wbr>1人月額税込220円。</p>
+    <details id="rates">
+      <summary>人数別の料金と利用条件</summary>
+      <div class="inside">
+        <label>スタッフ人数<select id="staff" aria-label="スタッフ人数"></select></label>
+        <output id="cost" for="staff"></output>
+        <p class="note">12人で2,640円、<wbr>15人で3,300円、<wbr>20人で4,400円。<br>打刻用端末はお店のものを使います。</p>
+        <p>試用が終わると閲覧のみになり、<wbr>新しい打刻は止まります。<wbr>本契約を申し込まない限り<wbr>課金はありません。</p>
+        <p>試用終了から30日後に<wbr>試用データは自動で消去されます。</p>
+      </div>
+    </details>
+  </section>
+  <section class="trial">
+    <h2>14日間無料試用</h2>
+    <p>初期費用は0円で、<wbr>カード登録なしで<wbr>全機能を14日間試せます。</p>
+    <p>期間が終わると閲覧のみになり、<wbr>自動課金はありません。</p>
+  </section>
+  <section class="start">
+    <div class="steps">
+      <h2>名前と予定を入れて、<br>お店の端末で打刻。</h2>
+      <details id="help">
+        <summary>相談窓口と手順の詳細</summary>
+        <div class="inside">
+          <p>スタッフの名前を登録して<wbr>お店用の打刻画面を開きます。</p>
+          <p>今週や今月のシフトを入力します。</p>
+          <p>スタッフが共用端末で<wbr>出退勤を押すと<wbr>その日から照合が始まります。</p>
+          <p>みせまちソフト<br>電話 000-0000-0000<wbr>（平日10時〜17時）</p>
+          <p>メールでの操作相談は<wbr>2営業日以内に回答します。</p>
+        </div>
+      </details>
+    </div>
+    <div class="sample">
+      <div id="choose">
+        <label>人数の目安<span class="pick"><select id="size"></select></span></label>
+        <p class="note">個人情報なしで試せます。<br>見本のため送信や登録はされません。</p>
+        <button class="solid" id="confirm">試用内容を確認する</button>
+      </div>
+      <div id="review" hidden>
+        <h2 tabindex="-1">試用内容の確認<wbr>（見本）</h2>
+        <p id="quote"></p>
+        <p>無料試用14日間・カード登録不要・<wbr>自動課金なし。</p>
+        <p class="note">架空の制作見本のため、<wbr>送信・登録・課金はされず、<wbr>入力内容も保存されません。</p>
+        <button class="solid" id="back">入力画面へ戻る</button>
+        <button class="plain" id="again">見本の1週間をもう一度試す</button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ⑥ 始め方と申し込み -->
-<section class="shou hajimekata" id="moushikomi">
-  <div class="haba moushi">
-    <div class="moushi-hidari">
-      <h2><span class="ku">スタッフ登録から</span><span class="ku">最初の打刻まで、</span><span class="ku">3つの手順で</span><span class="ku">始められます</span></h2>
-      <ol class="tejun">
-        <li><b class="su">1.</b><div><h3>スタッフ登録</h3><p>名前を登録し、お店用の打刻画面を開きます。</p></div></li>
-        <li><b class="su">2.</b><div><h3>勤務予定を入れる</h3><p>今週や今月のシフトを入力します。</p></div></li>
-        <li><b class="su">3.</b><div><h3>最初の打刻をする</h3><p>スタッフが共用端末で出退勤を押すと、その日から照合が始まります。</p></div></li>
-      </ol>
-      <dl class="unei">
-        <div><dt>運営元</dt><dd>みせまちソフト</dd></div>
-        <div><dt>操作相談窓口</dt><dd>電話 <span class="su">000-0000-0000</span><span class="ku">（平日 10時〜17時）</span><br>メールでの操作相談は2営業日以内に回答</dd></div>
-      </dl>
-    </div>
-
-    <div class="mado kami-form" id="form-waku">
-      <!-- 入力 -->
-      <form id="nyuryoku" novalidate>
-        <h3 tabindex="-1">14日間無料試用の申し込み</h3>
-        <p class="chu">制作見本のため、実名や連絡先を入れないままでも確認画面まで試せます。カード登録は不要です。</p>
-        <label class="ran">お店の名前（任意）<input name="mise" autocomplete="off" placeholder="例：パンと喫茶 ひだまり"></label>
-        <fieldset class="ran">
-          <legend>スタッフ人数の目安</legend>
-          <label><input type="radio" name="kibo" value="1〜10人" data-g="月2,200円" checked><span>1〜10人<small>月2,200円</small></span></label>
-          <label><input type="radio" name="kibo" value="11〜15人" data-g="月2,420〜3,300円"><span>11〜15人<small>月2,420〜3,300円</small></span></label>
-          <label><input type="radio" name="kibo" value="16〜20人" data-g="月3,520〜4,400円"><span>16〜20人<small>月3,520〜4,400円</small></span></label>
-          <label><input type="radio" name="kibo" value="21人以上" data-g="月4,620円から"><span>21人以上<small>月4,620円から</small></span></label>
-        </fieldset>
-        <label class="ran">お名前（任意）<input name="namae" autocomplete="off" placeholder="例：田中 誠"></label>
-        <label class="ran">メールアドレス（任意）<input name="mail" type="email" autocomplete="off" placeholder="例：info@example.com" aria-describedby="mail-e"></label>
-        <p class="machigai" id="mail-e" role="alert"></p>
-        <label class="ran">今の集計方法や聞きたいこと（任意）<textarea name="kikitai" rows="3" placeholder="例：紙のタイムカードを毎月エクセルに打ち込んでいます。"></textarea></label>
-        <button class="osu" type="submit">入力内容を確かめる</button>
-      </form>
-      <!-- 確認 -->
-      <div id="kakunin" hidden>
-        <h3 tabindex="-1">試用申し込みの内容をお確かめください</h3>
-        <dl class="naiyo" id="naiyo"></dl>
-        <p class="kotowari">架空の制作見本のため、ボタンを押しても送信・登録・課金はされません。入力した内容はどこにも保存されません。</p>
-        <button class="osu" type="button" id="oeru">確認を終える（見本）</button>
-        <button class="osu usui" type="button" data-modoru>入力画面に戻って直す</button>
-      </div>
-      <!-- 見本の終わり -->
-      <div id="owari" hidden>
-        <h3 tabindex="-1">見本でお試しいただけるのはここまでです</h3>
-        <p>実際のサービスであれば、ここで14日間の無料試用アカウントのご案内が届き、すぐにお店で試せる流れになります。今回は見本のため、データは一切送信していません。</p>
-        <a class="osu" href="#tameshi" id="mouichido">見本の1週間をもう一度試す</a>
-        <button class="osu usui" type="button" data-modoru>入力画面へ戻る</button>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 </main>
-
-<!-- 一番下の案内 -->
-<footer class="shimo">
-  <div class="haba">
-    <p class="shimo-na"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#4934b0"/><path d="M7 11.500h18" stroke="#b9aeff" stroke-width="7"/><path d="M8.500 21.500h7.500" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="23" cy="21.500" r="2.600" fill="none" stroke="#fff" stroke-width="2"/></svg><span>お店の勤怠ノート</span></p>
-    <p>みせまちソフト<br>操作相談窓口 電話 <span class="su">000-0000-0000</span><span class="ku">（平日 10時〜17時）</span><br>所在地 凪野市 本町 2丁目（架空の住所）</p>
-    <p class="shimo-chu">サービス、会社、店舗の見本データ、料金はすべて架空です。試用の申し込みや入力内容は送信されません。</p>
-    <p class="shimo-chu">架空のサービスの制作見本です　合同会社aliba　<a href="../../">見本一覧</a></p>
-  </div>
+<footer>
+  <p>みせまちソフト<br>凪野市本町2丁目（架空の住所）<br>電話 000-0000-0000<wbr>（平日10時〜17時）</p>
+  <div><p>架空の会社の制作見本です<wbr>　合同会社aliba</p><a href="../../">見本一覧</a></div>
 </footer>
 <script src="assets/main.js"></script>
 </body>

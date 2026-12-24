@@ -1,3 +1,3 @@
-書体: M PLUS 1p ExtraBold / Regular（The M+ FONTS Project Authors）。SIL Open Font License 1.1。使う字だけに切り出した。条件の全文は assets/licenses/ にある。
-写真: このページのために画像生成で作った。写っている人・店・商品は実在しない。
+書体: M PLUS 1（The M+ FONTS Project Authors）、Anton（The Anton Project Authors）。どちらも SIL Open Font License 1.1。使う字だけに切り出した。条件の全文は assets/licenses/ にある。
+写真: このページのために画像生成で作った。写っている人・店・商品は実在しない。入口の写真は天井の照明を消して上へ広げ、外観の写真は屋根のアンテナを消した。
 図・印・プログラム: このページのために作った。外部の部品は使っていない。

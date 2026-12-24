@@ -1,7 +1,7 @@
 日脚工務店（制作見本・合同会社aliba）で使った物
 
 書体（SIL Open Font License 1.1。条件の全文は assets/licenses/）
-- Shippori Mincho Medium
+- Shippori Mincho Regular
 - IBM Plex Sans JP Regular
 どちらも使う字だけに切り出し
 

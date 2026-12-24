@@ -1,9 +1,6 @@
-このページで使っている物と条件
-
-書体
-- M PLUS 1（日本語）  SIL Open Font License 1.1  assets/licenses/OFL_mplus1.txt
-- Manrope（数字）  SIL Open Font License 1.1  assets/licenses/OFL_manrope.txt
-  どちらも、このページで使う字だけに切り出しています。
-
-画面と図
-- ソフトの画面、ロゴ、印、図は、すべてこのページのために HTML、CSS、SVG で作った物です。画像や外部の部品は使っていません。
+M PLUS 1（本文）と M PLUS 1 Code（時刻・金額）。使用文字に絞って同梱。
+SIL Open Font License 1.1
+assets/licenses/OFL_mplus1.txt
+assets/licenses/OFL_mplus1code.txt
+作業台の写真2枚はこのページ用にCodex内蔵画像生成で制作。端末の章は第3版のregister.jpgを使用。
+ノートの印と手書きの丸はこのページ用のSVG。

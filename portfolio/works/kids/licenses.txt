@@ -2,16 +2,15 @@
 
 書体（使う字だけに切り出しています）
 - Yomogi Regular（子どもの一言・小見出し）  SIL Open Font License 1.1  assets/licenses/OFL_yomogi.txt
-- BIZ UDPGothic Regular（本文）  SIL Open Font License 1.1  assets/licenses/OFL_bizudpgothic.txt
-- Caveat（時刻・ものさしの数字）  SIL Open Font License 1.1  assets/licenses/OFL_caveat.txt
+- Zen Maru Gothic Medium・Bold（本文・見出し）  SIL Open Font License 1.1  assets/licenses/OFL_zenmarugothic.txt
 
 画像
-- クレヨンの絵と、机の上の道具の写真は、このページのために画像生成で作った物です。実在の子ども・教室・作品ではありません。
-- マット、段ボール、わら半紙、新聞紙の地は、このページのために計算で描いた物です。
+- クレヨンの絵と、教室と工作の写真は、このページのために画像生成で作った物です。実在の子ども・教室・作品ではありません。
+- マットと画用紙の地は、このページのために計算で描いた物です。
 
 プログラム
 - three.js  MIT License（下に全文）
-- 絵から立体を作る計算、歩き方、絵をかく紙は、このページのために書いた物です。
+- 絵から立体を作る計算、紙の折り方、絵をかく紙は、このページのために書いた物です。
 
 ----
 three.js

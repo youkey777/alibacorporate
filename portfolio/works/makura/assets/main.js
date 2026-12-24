@@ -1,1 +1,57 @@
-(()=>{var e=t=>document.querySelector(t),c=t=>[...document.querySelectorAll(t)],l=[7,8,9],b=["調整シートを2枚とも抜いた、枕本体だけの状態です。低めの枕をお好みの場合にお試しください。","調整シートを1枚抜いた状態です。中央の高さが約1センチ下がります。","調整シートを2枚とも入れた状態です。お届け時はこの状態で箱に入っています。"],v=e("#dai"),s=e("#nuku"),r=e("#modosu"),i=2;function f(t){if(t<0||t>2||t===i)return;v.dataset.muki=t<i?"nuku":"modosu",i=t,v.dataset.n=t,e("#yomiMai").textContent=t,e("#yomiCm").textContent=l[t],e("#setsu").textContent=b[t],e("#bamen").setAttribute("aria-label",`横に定規を立てて固定した真横の写真。枕の底面と定規の位置はそのままに、調整シートが${t}枚入った状態の中央の高さが${l[t]}センチの位置にそろって写っています。`),e("#yomiage").textContent=`調整シート${t}枚の状態に切り替えました。荷重をかけない中央の高さは${l[t]}センチです。`,c("input[name=mai]").forEach(n=>{n.checked=+n.value===t}),c(".dan tr[data-m]").forEach(n=>n.classList.toggle("ima",+n.dataset.m===t));let o=document.activeElement;s.disabled=t===0,r.disabled=t===2,o===s&&t===0&&r.focus({preventScroll:!0}),o===r&&t===2&&s.focus({preventScroll:!0})}s.addEventListener("click",()=>f(i-1));r.addEventListener("click",()=>f(i+1));c("input[name=mai]").forEach(t=>t.addEventListener("change",()=>f(+t.value)));var p=8800,u=e("#heru"),a=e("#fuyasu"),k=1;function E(t){if(t<1||t>4)return;k=t;let o=(p*t).toLocaleString("ja-JP");e("#kosu").textContent=`${t}個`,c("[data-kosu]").forEach(d=>{d.textContent=t}),c("[data-gokei]").forEach(d=>{d.textContent=o});let n=document.activeElement;u.disabled=t===1,a.disabled=t===4,n===u&&t===1&&a.focus({preventScroll:!0}),n===a&&t===4&&u.focus({preventScroll:!0}),e("#kosuYomi").textContent=`個数を${t}個に変更しました。送料込みの合計金額は税込${o}円です。`}u.addEventListener("click",()=>E(k-1));a.addEventListener("click",()=>E(k+1));var m=e("#form"),h=e("#kakunin");function S(t){let o=t.getBoundingClientRect().top;(o<16||o>innerHeight*.6)&&t.scrollIntoView({block:"start"})}m.addEventListener("submit",t=>{t.preventDefault(),m.hidden=!0,h.hidden=!1,e("#kakuninDai").focus({preventScroll:!0}),S(e(".nuno"))});e("#naosu").addEventListener("click",()=>{h.hidden=!0,m.hidden=!1,(a.disabled?u:a).focus({preventScroll:!0}),S(e(".nuno"))});})();
+'use strict';
+const find = selector => document.querySelector(selector);
+const stack = find('.scene .stack');
+const removePad = find('#out');
+const insertPad = find('#in');
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+function stopHint() {
+  stack.classList.remove('hint');
+}
+if (!reduced.matches && scrollY === 0) stack.classList.add('hint');
+window.addEventListener('scroll',stopHint,{once:true,passive:true});
+function changeHeight(step) {
+  const count = Number(stack.dataset.count) + step;
+  if (count < 0 || count > 2) return;
+  stopHint();
+  stack.dataset.direction = step < 0 ? 'out' : 'in';
+  stack.dataset.count = count;
+  find('#height').textContent = `シート${count}枚　高さ${7+count}センチ`;
+  const focus = document.activeElement;
+  removePad.hidden = count === 0;
+  insertPad.hidden = count === 2;
+  removePad.textContent = count === 2 ? '1枚抜いてみる' : 'もう1枚抜く';
+  if (focus === removePad && !count) insertPad.focus({preventScroll:true});
+  if (focus === insertPad && count === 2) removePad.focus({preventScroll:true});
+}
+removePad.addEventListener('click',()=>changeHeight(-1));
+insertPad.addEventListener('click',()=>changeHeight(1));
+
+// 展開時はその場で続きが見える位置まで。閉じた場合は画面を動かさない。
+document.querySelectorAll('details').forEach(panel => {
+  panel.addEventListener('toggle', () => {
+    if (panel.open && panel.getBoundingClientRect().bottom > window.innerHeight - 22) {
+      panel.scrollIntoView({block:'start'});
+    }
+  });
+});
+
+// 枕の高さの実演は見積もりに反映しない。どの個数でも1個につきシート2枚。
+const receipt = find('dialog');
+function updatePrice() {
+  const units = Number(find('input[name="units"]:checked').value);
+  find('#quantity').textContent = units;
+  const yen = (8800 * units).toLocaleString('ja-JP');
+  document.querySelectorAll('[data-yen]').forEach(field => { field.textContent = yen; });
+}
+find('.options').addEventListener('change', updatePrice);
+window.addEventListener('pageshow', updatePrice);
+find('#check').addEventListener('click', () => {
+  updatePrice();
+  receipt.showModal();
+  receipt.scrollTop = 0;
+});
+find('#edit').addEventListener('click', () => {
+  receipt.close();
+  find('input[name="units"]:checked').focus({preventScroll:true});
+  find('fieldset').scrollIntoView({block:'center'});
+});

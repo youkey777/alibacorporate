@@ -3,91 +3,53 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>相談の申し込み｜ほどきめ相談室</title>
-<meta name="description" content="ほどきめ相談室の初回無料相談（45分）の申し込み確認ページです。来室・電話・自宅出張から選び、希望の曜日と時間帯を確かめられます。見本のため送信されません。">
+<title>質問と申し込み｜ほどきめ相談室</title>
+<meta name="description" content="任意の5つの質問で、自分の相談メモを作れます。初回相談の確認もできます。見本のため送信されません。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#e4f2f7">
-<meta property="og:title" content="相談の申し込み｜ほどきめ相談室">
-<meta property="og:description" content="ほどきめ相談室の初回無料相談（45分）の申し込み確認ページです。来室・電話・自宅出張から選び、希望の曜日と時間帯を確かめられます。見本のため送信されません。">
+<meta name="theme-color" content="#fbfaf8">
+<meta property="og:title" content="質問と申し込み｜ほどきめ相談室">
+<meta property="og:description" content="任意の5つの質問で、自分の相談メモを作れます。初回相談の確認もできます。見本のため送信されません。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../thumb.jpg">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-
 <link rel="stylesheet" href="../assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body class="p-contact">
+<body class="sita p-contact">
 <a class="tobasu" href="#honbun">本文へ進む</a>
-<header class="atama">
-<p class="a-tel"><span>電話 <span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></span><span>火曜〜土曜 <span class="nb">10:00</span>〜<span class="nb">17:00</span></span></p>
-<p class="a-na"><a href="../index.html"><span class="nb">ほどきめ相談室</span></a></p>
-<p class="a-ichiran"><a href="../../../">見本一覧</a></p>
-<button class="a-btn" type="button" aria-expanded="false" aria-controls="menu">メニュー</button>
-<nav id="menu" aria-label="ページの案内"><ul><li><a href="../index.html">トップ</a></li><li><a href="../about/index.html">相談員と部屋</a></li><li><a href="../fee/index.html">費用</a></li><li><a href="../flow/index.html">相談の流れと期限</a></li><li><a href="../contact/index.html" aria-current=page>相談の申し込み</a></li></ul></nav>
-</header>
-<main id="honbun" tabindex="-1">
-<div class="ito-michi" aria-hidden="true"><canvas id="ito"></canvas></div>
+<header class="atama"><p class="mihon">架空の制作見本<a href="../../../">見本一覧</a></p><p class="na kyo"><a href="../index.html"><span>糸町の相続相談</span><span>ほどきめ相談室</span></a></p></header><main id="honbun" tabindex="-1">
 
-<section class="tobira tobira-ji">
-<div class="waku"><div class="tobira-bun"><h1><span class="ku">初回相談</span><span class="ku">（<span class="nb">45分</span>・無料）の</span><span class="ku">日程と会い方を</span><span class="ku">選べます</span></h1>
-<p>初回相談に持ち物は要りません。書類がある場合は、分けずに束のままお持ち<span class="nb">ください。</span>ご都合が変わったときは、前日までに電話でご連絡いただければ無料で変更できます。</p></div></div>
+<div class="tobira"><h1><span class="ku"><span class="nb">5つ</span>の質問と、</span><span class="ku">初回相談の確認</span></h1><p>質問はすべて任意です。答えると、すぐ下にメモが<span class="nb">1</span>行できます。</p><p class="chu">答えはこの端末の中だけに表示します。送信はされません。</p></div>
+<form id="toi-form">
+<section class="shiro ue-nashi"><div class="naka"><div class="shitsumon"><fieldset class="toi"><legend><span class="ku">いま、どのくらいの</span><span class="ku">時期ですか</span></legend><div class="erabu "><label class="era"><input type="radio" name="itsu" value="0">この<span class="nb">1</span>週間</label><label class="era"><input type="radio" name="itsu" value="1"><span class="nb">3か月以内</span></label><label class="era"><input type="radio" name="itsu" value="2"><span class="nb">3か月</span>より前</label><label class="era"><input type="radio" name="itsu" value="3">まだ先の準備</label><label class="era"><input type="radio" name="itsu" value="4">分からない</label><label class="era"><input type="radio" name="itsu" value="5">とばす</label></div><div class="kaki" aria-live="polite"><span class="ito" aria-hidden="true" hidden></span><p></p></div></fieldset><fieldset class="toi"><legend><span class="ku">遺言書は</span><span class="ku">ありますか</span></legend><div class="erabu "><label class="era"><input type="radio" name="yuigon" value="0">ある</label><label class="era"><input type="radio" name="yuigon" value="1">ない</label><label class="era"><input type="radio" name="yuigon" value="2">分からない</label><label class="era"><input type="radio" name="yuigon" value="3">とばす</label></div><div class="kaki" aria-live="polite"><span class="ito" aria-hidden="true" hidden></span><p></p></div></fieldset><fieldset class="toi"><legend><span class="ku">財産の見当は</span><span class="ku">つきますか</span></legend><div class="erabu "><label class="era"><input type="radio" name="zaisan" value="0">だいたい分かる</label><label class="era"><input type="radio" name="zaisan" value="1">書類が散らばっている</label><label class="era"><input type="radio" name="zaisan" value="2">借りたお金があるかもしれない</label><label class="era"><input type="radio" name="zaisan" value="3">分からない</label><label class="era"><input type="radio" name="zaisan" value="4">とばす</label></div><div class="kaki" aria-live="polite"><span class="ito" aria-hidden="true" hidden></span><p></p></div></fieldset><fieldset class="toi"><legend><span class="ku">家や土地は</span><span class="ku">ありますか</span></legend><div class="erabu "><label class="era"><input type="radio" name="ie" value="0">ある</label><label class="era"><input type="radio" name="ie" value="1">ない</label><label class="era"><input type="radio" name="ie" value="2">分からない</label><label class="era"><input type="radio" name="ie" value="3">とばす</label></div><div class="kaki" aria-live="polite"><span class="ito" aria-hidden="true" hidden></span><p></p></div></fieldset><fieldset class="toi"><legend><span class="ku">ご家族とは</span><span class="ku">話せていますか</span></legend><div class="erabu "><label class="era"><input type="radio" name="hanashi" value="0">話せている</label><label class="era"><input type="radio" name="hanashi" value="1">まだ話せていない</label><label class="era"><input type="radio" name="hanashi" value="2">連絡のとれない人がいる</label><label class="era"><input type="radio" name="hanashi" value="3">分からない</label><label class="era"><input type="radio" name="hanashi" value="4">とばす</label></div><div class="kaki" aria-live="polite"><span class="ito" aria-hidden="true" hidden></span><p></p></div></fieldset></div></div></section>
+<section class="tsukue jibun">
+<picture><source media="(max-width: 859px)" srcset="../assets/tsukue_sp.webp"><img src="../assets/tsukue.webp" alt="" width="2400" height="2138" loading=lazy decoding="async"></picture>
+<div class="memo"><div class="ori"><h2>あなたの相談メモ</h2><p class="kara te" id="memo-kara">上の質問に答えると、ここにまとまります</p><ol id="memo-ol"></ol>
+<p class="osu"><button class="iku" type="button" id="memo-insatsu" disabled>印刷する</button><button class="iku" type="button" id="memo-modosu" disabled>はじめから選び直す</button></p></div>
+<svg class="ito-e" id="ito-memo" aria-hidden="true"></svg></div>
 </section>
-<section class="sho sho-tsuzuki">
-<div class="waku moshikomi">
-<form id="moshikomi" novalidate>
-<fieldset><legend>希望の曜日と時間帯<small>（見本の日程例から選択）</small></legend>
-<div class="erabu itsutsu"><label class="era"><input type="radio" name="youbi" value="0" checked><span>火曜</span></label><label class="era"><input type="radio" name="youbi" value="1"><span>水曜</span></label><label class="era"><input type="radio" name="youbi" value="2"><span>木曜</span></label><label class="era"><input type="radio" name="youbi" value="3"><span>金曜</span></label><label class="era"><input type="radio" name="youbi" value="4"><span>土曜</span></label></div>
-<div class="erabu mittsu"><label class="era"><input type="radio" name="jikan" value="0" checked><span><span class="nb">10:00</span></span></label><label class="era"><input type="radio" name="jikan" value="1"><span><span class="nb">13:00</span></span></label><label class="era"><input type="radio" name="jikan" value="2"><span><span class="nb">15:00</span></span></label></div>
-<p class="chu">表示している日程は操作を試すための見本であり、実在の空き状況では<span class="nb">ありません</span>。</p></fieldset>
-<fieldset><legend>相談の会い方</legend>
-<div class="erabu tate"><label class="era"><input type="radio" name="aikata" value="0" checked><span>相談室で<small>（<span class="nb">45分</span>・<span class="nb">0円</span>）</small></span></label><label class="era"><input type="radio" name="aikata" value="1"><span>電話で<small>（<span class="nb">45分</span>・<span class="nb">0円</span> ※相談室からおかけします）</small></span></label><label class="era"><input type="radio" name="aikata" value="2"><span>ご自宅で<small>（初回相談<span class="nb">0円</span>＋出張費<span class="nb">3,300円</span>税込）</small></span></label></div></fieldset>
-<p class="ireru"><label for="namae">お名前<small>（任意・空欄でも試せます）</small></label><input type="text" id="namae" autocomplete="off" maxlength="40"></p>
-<p class="ireru"><label for="tel">昼間のご連絡先<small>（任意・空欄でも試せます）</small></label><input type="tel" id="tel" autocomplete="off" maxlength="20"></p>
-<p class="ireru"><label for="koto">先に伝えておきたいこと<small>（任意）</small></label><textarea id="koto" rows="3" maxlength="300" placeholder="例: 書類を箱ごと持ち込みたい、家族には知らせずに相談したい など"></textarea></p>
-<p class="kotowari2">これは架空の相談室の制作見本です。お名前や電話番号を入れなくても最後まで確認できます。ボタンを押してもどこにも送信されず、実際の予約や申し込みも成立しません。</p>
-<p class="osu"><button class="btn" type="submit">入力した内容を確かめる</button></p>
 </form>
-<div class="kami kakunin" id="kakunin" hidden>
-<h2 tabindex="-1"><span class="ku">申し込み内容の確認</span><span class="ku">（見本）</span></h2>
-<dl>
-<div><dt>希望日時（見本）</dt><dd id="k-hi"></dd></div>
-<div><dt>会い方と費用の目安</dt><dd id="k-ai"></dd></div>
-<div><dt>お名前・ご連絡先</dt><dd id="k-na"></dd></div>
-<div><dt>先に伝えておきたいこと</dt><dd id="k-koto"></dd></div>
-<div><dt>端末に保存された相談メモ</dt><dd id="k-memo"></dd></div>
-</dl>
-<p class="chu">制作見本のため、この内容は送信されておらず、予約も取れていません。メモの内容はURLには含めず、お使いの端末内だけで表示しています。</p>
-<p class="osu"><button class="btn-waku" type="button" id="erabinaosu">内容を選び直す</button></p>
-</div>
-<figure class="machi"><img class="" src="../assets/futari.webp" alt="落ち着いた部屋で穏やかにほほえむ2人の相談員。" width="1800" height="1128" loading="lazy" decoding="async"><figcaption>相談員の<span class="nb">森田（左）</span>と<span class="nb">長谷川（右）</span></figcaption></figure>
-</div>
-</section>
-<section class="sho">
-<div class="waku basho">
-<div class="e e-mise"><img class="" src="../assets/mise.webp" alt="糸町の商店街に面した、段差のない木の引き戸のあるほどきめ相談室の外観。" width="2000" height="1160" loading="lazy" decoding="async"></div>
-<div><h2><span class="ku">相談室の場所・</span><span class="ku">お電話</span></h2>
-<dl class="hyo">
-<div><dt>場所</dt><dd>結居市 糸町<span class="nb">（架空の住所）</span>商店街の中ほど。入口に段差は<span class="nb">ありません</span>。</dd></div>
-<div><dt>開室時間</dt><dd>火曜〜土曜 <span class="nb">10:00</span>〜<span class="nb">17:00</span><span class="nb">（日曜・月曜休み）</span></dd></div>
-<div><dt>電話</dt><dd><span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span><br>（<span class="nb">「見学だけしてみたい」</span>というお電話も歓迎しています）</dd></div>
-</dl></div>
-</div>
-</section>
+<section class="shiro sita-nashi"><div class="naka"><div class="moshi"><h2>初回相談の確認</h2><p><span class="nb">45分</span>・無料。持ち物はいりません。</p>
+<form id="moshikomi" novalidate style="margin-top:56px">
+<fieldset><legend>希望の曜日</legend><div class="erabu yoko"><label class="era"><input type="radio" name="youbi" value="0" checked>火曜</label><label class="era"><input type="radio" name="youbi" value="1">水曜</label><label class="era"><input type="radio" name="youbi" value="2">木曜</label><label class="era"><input type="radio" name="youbi" value="3">金曜</label><label class="era"><input type="radio" name="youbi" value="4">土曜</label></div></fieldset>
+<fieldset><legend>時間</legend><div class="erabu yoko"><label class="era"><input type="radio" name="jikan" value="0" checked><span class="nb">10:00</span></label><label class="era"><input type="radio" name="jikan" value="1"><span class="nb">13:00</span></label><label class="era"><input type="radio" name="jikan" value="2"><span class="nb">15:00</span></label></div><p class="chu" style="margin-top:14px">見本の枠です。実在の空き状況では<span class="nb">ありません。</span></p></fieldset>
+<fieldset><legend>会い方</legend><div class="erabu "><label class="era"><input type="radio" name="aikata" value="0" checked>相談室で<small><span class="nb">0円</span></small></label><label class="era"><input type="radio" name="aikata" value="1">電話で<small><span class="nb">0円</span></small></label><label class="era"><input type="radio" name="aikata" value="2">ご自宅で<small>初回相談<span class="nb">0円</span>＋出張費<span class="nb">3,300円</span>（税込）</small></label></div></fieldset>
+<p class="ireru"><label for="namae">お名前<small>任意</small></label><input type="text" id="namae" autocomplete="off" maxlength="40"></p>
+<p class="ireru"><label for="tel">ご連絡先<small>任意</small></label><input type="tel" id="tel" autocomplete="off" maxlength="20"></p>
+<p class="ireru"><label for="koto">先に伝えたいこと<small>任意</small></label><textarea id="koto" rows="2" maxlength="300"></textarea></p>
+<p class="osu" style="margin-top:56px"><button class="btn" type="submit">入力した内容を確かめる</button></p>
+<p class="chu" style="margin-top:22px">架空の相談室の制作見本です。お名前や電話番号なしで試せます。押しても送信や予約はされません。</p>
+</form>
+<div id="kakunin" hidden><h2 tabindex="-1"><span class="ku">申し込み内容の</span><span class="ku">確認（見本）</span></h2><dl>
+<div><dt>希望日時</dt><dd id="k-hi"></dd></div><div><dt>会い方と費用</dt><dd id="k-ai"></dd></div><div><dt>お名前・ご連絡先</dt><dd id="k-na"></dd></div><div><dt>先に伝えたいこと</dt><dd id="k-koto"></dd></div><div><dt>相談メモ</dt><dd id="k-memo"></dd></div></dl>
+<p class="chu">送信も予約もされていません。</p><p class="osu"><button class="iku" type="button" id="erabinaosu">内容を選び直す</button></p></div></div></div></section>
 
-<div class="waku owaru"><i class="maki" data-maki aria-hidden="true"></i></div>
 </main>
-<footer class="sue"><div class="waku">
-<p class="s-na"><span class="nb">ほどきめ相談室</span></p>
-<div class="s-kumi">
-<dl>
-<div><dt>所在地</dt><dd>結居市 糸町<span class="nb">（架空の住所）</span><br>商店街の中ほど（入口段差なし）</dd></div>
-<div><dt>受付時間</dt><dd>火曜〜土曜 <span class="nb">10:00</span>〜<span class="nb">17:00</span><br>（日曜・月曜休み）</dd></div>
-<div><dt>電話</dt><dd><span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></dd></div>
-</dl>
-<div class="s-annai"><h2>大切なご案内</h2>
-<p>法律の判断・相手方との交渉は弁護士、家と土地の登記申請は司法書士、相続税や所得税の計算・申告は税理士へおつなぎします。</p></div>
-</div>
-<ul class="s-menu"><li><a href="../index.html">トップ</a></li><li><a href="../about/index.html">相談員と部屋</a></li><li><a href="../fee/index.html">費用</a></li><li><a href="../flow/index.html">相談の流れと期限</a></li><li><a href="../contact/index.html" aria-current=page>相談の申し込み</a></li></ul>
-<p class="s-mihon">架空の相談室の制作見本です（合同会社aliba）　<a href="../../../">見本一覧</a></p>
+<footer class="shiro sita-nashi ue-nashi"><div class="naka">
+<div class="kaisha"><p class="kyo">ほどきめ相談室</p>
+<address>結居市 糸町<span class="nb">（架空の住所）</span><br>商店街の中ほど<br>火〜土 <span class="nb">10:00</span>〜<span class="nb">17:00</span>（日・月休）<br>電話 <span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></address></div>
+<nav aria-label="ページの案内"><ul><li><a href="../about/index.html">相談員と部屋</a></li><li><a href="../fee/index.html">費用</a></li><li><a href="../flow/index.html">相談の流れと期限</a></li><li><a href="../contact/index.html" aria-current=page>質問と申し込み</a></li></ul></nav>
+<p class="mihon">架空の会社の制作見本です　<span class="nb">合同会社aliba</span><br><a href="../../../" style="margin-left:0">見本一覧</a></p>
 </div></footer>
 <script src="../assets/ito.js" defer></script>
 <script src="../assets/site.js" defer></script>

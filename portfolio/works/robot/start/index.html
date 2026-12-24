@@ -1,110 +1,29 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>費用と導入の流れ｜倉庫ロボット ユズリ</title>
-<meta name="description" content="計測から全面稼働まで20週間の導入手順と、ロボット・棚・出荷口ごとの費用の内訳をご案内します。台数を変えて初期費用と年間費用を試算できます。">
-<meta property="og:title" content="費用と導入の流れ｜倉庫ロボット ユズリ">
-<meta property="og:description" content="計測から全面稼働まで20週間の導入手順と、ロボット・棚・出荷口ごとの費用の内訳をご案内します。台数を変えて初期費用と年間費用を試算できます。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="../thumb.jpg">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
-</head>
-<body class="p-start">
-<a class="skip" href="#main">本文へ</a>
-<header class="top">
-  <a class="logo" data-carry href="../index.html"><svg viewBox="0 0 36 30" aria-hidden="true"><path class="k" d="M4 0h28v3H4zM4 0h3v26H4zM29 0h3v26h-3zM4 13h28v3H4z"/><rect class="y" x="8.5" y="19" width="19" height="8" rx="2.2"/></svg><span>倉庫ロボット ユズリ</span></a>
-  <nav id="nav" class="nav" aria-label="ページ"><a data-carry href="../index.html">トップ</a><a data-carry href="../product/index.html">ロボットとソフト</a><a data-carry href="../start/index.html" aria-current=page>費用と導入の流れ</a><a data-carry href="../company/index.html">会社</a><a data-carry href="../contact/index.html">相談する</a></nav>
-  <a class="works" href="../../../">見本一覧</a>
-  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
-</header>
-<main id="main">
-<section class="head wrap">
-  <h1><span class="w">今の出荷を</span><span class="w">続けながら、</span><span class="w"><span class="nb">20週間</span>で</span><span class="w">段階的に</span><span class="w">切り替えます</span></h1>
-  <p class="lead">最初の<span class="nb">4週間</span>で倉庫の現状を無料で測り、割に合わなければそこで終えます。導入が決まった後も半分ずつ切り替えるため、出荷を止める日は合計2日だけです。</p>
-</section>
-<section class="wrap stage" id="stage">
-  <div class="steps" role="group" aria-label="段階を選ぶ">
-    <button type="button" data-w="0" style="--n:4" aria-pressed="false"><b><span class="nb">1〜4週目</span></b><span>現状を測る</span></button>
-    <button type="button" data-w="1" style="--n:6" aria-pressed="false"><b><span class="nb">5〜10週目</span></b><span>模型で決める</span></button>
-    <button type="button" data-w="2" style="--n:6" aria-pressed="true"><b><span class="nb">11〜16週目</span></b><span>半分で試す</span></button>
-    <button type="button" data-w="3" style="--n:4" aria-pressed="false"><b><span class="nb">17〜20週目</span></b><span>全体へ広げる</span></button>
-  </div>
-  <div class="w-tx" role="status">
-    <h2 id="w-h"><span class="nb">11〜16週目</span>　半分で試す</h2>
-    <p id="w-x">床の半分に1mごとの印を貼り、柵を立てて棚を移します。残り半分は今のやり方で出荷を続けます。現場の方への説明は少人数で3回行います。</p>
-    <dl class="rows"><div><dt>ご用意いただくもの</dt><dd id="w-need">出荷を止める日を1日</dd></div><div><dt>費用</dt><dd id="w-cost">ロボット・棚・出荷口の半額</dd></div></dl>
-  </div>
-  <figure class="w-pl">
-    <canvas id="plan" role="img" aria-label="上から見た倉庫の配置図。選んだ週の段階に合わせて、計測地点や半面稼働の範囲、全面稼働の配置が切り替わって示されている。"></canvas>
-    <ul class="key" id="w-key" aria-hidden="true"></ul>
-  </figure>
-</section>
-
-<section class="ch wrap cost" id="keisan">
-  <h2><span class="w">初期費用と</span><span class="w">毎年の保守費用、</span><span class="w">1品あたりの目安を</span><span class="w">分けて示します</span></h2>
-  <p class="lead">ロボット、棚、出荷口の台数と、1日の稼働時間を動かすと、費用の内訳と1品あたりの設備費の目安を計算します。</p>
-  <div class="est full" id="est">
-    <div class="sum" aria-live="polite">
-      <p class="big"><span>初期費用の合計</span><b data-o="first"><span class="nb">1億3,762万円</span></b></p>
-      <dl>
-        <div><dt>毎年の費用</dt><dd data-o="year"><span class="nb">810万円</span></dd></div>
-        <div><dt><span class="nb">1時間</span>に出せる数の試算</dt><dd data-o="hour"><span class="nb">1,270品</span></dd></div>
-        <div><dt data-o="day-t">1日に出せる数（<span class="nb">10時間</span>）</dt><dd data-o="day"><span class="nb">約8,900品</span></dd><dd class="warake" data-o="day-n"><span class="nb">1時間</span>の数×<span class="nb">10時間</span>の7割で見ています</dd></div>
-        <div><dt>1品あたりの設備費の目安</dt><dd data-o="one"><span class="nb">約11.9円</span></dd></div>
-      </dl>
-    </div>
-    <div class="set">
-      <div class="sl"><label for="r-robots">ロボット台数</label><output for="r-robots" data-v="robots"><span class="nb">20台</span></output><input id="r-robots" data-k="robots" type="range" min="20" max="360" step="20" value="20" style="--p:0%"></div>
-      <div class="sl"><label for="r-shelves">専用の棚</label><output for="r-shelves" data-v="shelves"><span class="nb">448台</span></output><input id="r-shelves" data-k="shelves" type="range" min="448" max="952" step="84" value="448" style="--p:0%"></div>
-      <div class="sl"><label for="r-stations">出荷口</label><output for="r-stations" data-v="stations"><span class="nb">16か所</span></output><input id="r-stations" data-k="stations" type="range" min="16" max="40" step="4" value="16" style="--p:0%"></div>
-      <div class="sl"><label for="r-hours">1日に動かす時間</label><output for="r-hours" data-v="hours"><span class="nb">10時間</span></output><input id="r-hours" data-k="hours" type="range" min="6" max="20" step="2" value="10" style="--p:28.57%"></div>
-    </div>
-    <dl class="slip">
-      <div><dt data-o="t-robot">ロボット（<span class="nb">390万円</span> × <span class="nb">20台</span>）</dt><dd data-o="p-robot"><span class="nb">7,800万円</span></dd></div>
-      <div><dt data-o="t-shelf">専用の棚（<span class="nb">4万2,000円</span> × <span class="nb">448台</span>）</dt><dd data-o="p-shelf"><span class="nb">1,882万円</span></dd></div>
-      <div><dt data-o="t-station">出荷口（<span class="nb">180万円</span> × <span class="nb">16か所</span>）</dt><dd data-o="p-station"><span class="nb">2,880万円</span></dd></div>
-      <div><dt>設計と試運転（倉庫<span class="nb">1か所</span>）</dt><dd><span class="nb">1,200万円</span></dd></div>
-      <div><dt>毎年の費用の内訳</dt><dd data-o="l-year">運行ソフト <span class="nb">月額35万円</span>×<span class="nb">12か月</span>＝<span class="nb">420万円</span>、保守 ロボット本体価格の5%＝<span class="nb">390万円</span></dd></div>
-    </dl>
-    <a class="btn" id="go" href="../contact/index.html?robots=20&amp;shelves=448&amp;stations=16">この台数条件で相談する</a>
-  </div>
-  <dl class="rows terms">
-    <div><dt>計算の前提</dt><dd><span class="nb">1ます</span>1mの移動に<span class="nb">0.8秒</span>、棚の上げ下ろし各<span class="nb">3.2秒</span>、出荷口での取り出し<span class="nb">9.6秒</span>。年間出荷数は試算値の7割 × 1日の稼働時間 × <span class="nb">年264日</span>で計算しています。1品あたりの設備費は、初期費用を7年で割った年額に毎年の費用を足し、年間出荷数で割った目安です。</dd></div>
-    <div><dt>費用に含まれないもの</dt><dd>床の傾きや段差を直す工事、電気工事、運送費、人件費、電気代。倉庫ごとに条件が違うため、現地確認後に別途お見積もりします。</dd></div>
-  </dl>
-  <p class="note">最小構成（<span class="nb">20台</span>・棚<span class="nb">448台</span>・出荷口<span class="nb">16か所</span>）の場合、初期費用の目安は<span class="nb">税別1億3,762万円</span>、毎年の費用は<span class="nb">税別810万円</span>です。</p>
-</section>
-
-<section class="ch wrap fit">
-  <h2><span class="w"><span class="nb">5年以上</span>使う</span><span class="w">予定の倉庫で、</span><span class="w">小物を多く扱う</span><span class="w">現場に適しています</span></h2>
-  <p class="lead">初期設備が大きい分、短期間で引っ越す予定の倉庫や出荷数が少ない倉庫では元が取りにくくなります。計測の結果、割に合わないと分かった場合は正直にお伝えします。</p>
-  <table class="cmp">
-    <thead><tr><td></td><th scope="col">向いている</th><th scope="col">ほかの方法がよい</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">1日の出荷数</th><td data-t="向いている"><span class="nb">5,000品から</span></td><td data-t="ほかの方法がよい"><span class="nb">2,000品未満</span></td></tr>
-      <tr><th scope="row">商品の種類</th><td data-t="向いている"><span class="nb">3,000種類以上</span>を少しずつ出荷</td><td data-t="ほかの方法がよい">同じ物を箱ごと大量に出荷</td></tr>
-      <tr><th scope="row">商品の大きさ</th><td data-t="向いている">両手で持てる大きさまで</td><td data-t="ほかの方法がよい">家具や長い材料</td></tr>
-      <tr><th scope="row">倉庫の広さと構造</th><td data-t="向いている"><span class="nb">1,400㎡以上</span>、<span class="nb">天井2.7m以上</span></td><td data-t="ほかの方法がよい">柱が3mおきにある、床の段差が多い</td></tr>
-      <tr><th scope="row">使う期間</th><td data-t="向いている">同じ場所を<span class="nb">5年以上</span>使う予定</td><td data-t="ほかの方法がよい"><span class="nb">2年以内</span>に引っ越す予定</td></tr>
-    </tbody>
-  </table>
-  <figure class="wide"><img src="../assets/shelf.jpg" width="1300" height="867" loading="lazy" alt="白い専用の棚に、たたんだ衣類や小箱、マグカップが入った樹脂の箱が段ごとに整理されて並んでいる写真。"></figure>
-</section>
-
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <p class="co"><b>株式会社ユズリ</b><span>汐ノ江市 北埠頭 3丁目（架空の住所）</span><span>電話 000-0000-0000（平日 9時〜17時）</span></p>
-    <nav class="fnav" aria-label="ページ（下）"><a data-carry href="../index.html">トップ</a><a data-carry href="../product/index.html">ロボットとソフト</a><a data-carry href="../start/index.html" aria-current=page>費用と導入の流れ</a><a data-carry href="../company/index.html">会社</a><a data-carry href="../contact/index.html">相談する</a></nav>
-    <p class="mark"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../../">見本一覧</a></p>
-    <p class="mark">会社、製品、人、価格、募集はすべて架空です。入力した内容は送信されません。</p>
-  </div>
-</footer>
-<script src="../assets/start.js"></script>
-</body>
-</html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>費用と導入の流れ｜倉庫ロボット ユズリ</title><meta name="description" content="通販倉庫の棚搬送ロボットと運行ソフト。注文履歴から試算し不要なら勧めません。架空の会社の制作見本です。"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/start.js"></script></head><body class="start"><header><a href="../index.html" data-carry>倉庫ロボット　ユズリ</a><a href="../../../">見本一覧</a></header><main><section class="lead"><h1>20週の導入手順と<br>台数別の費用試算</h1><a href="#calc" class="link">費用を試算する</a></section>
+<img class="wide" src="../assets/floor.jpg" alt="出荷口と棚の位置を決める試験場">
+<section class="read" id="weeks"><h2>20週の導入手順</h2>
+<dl class="spec jobs">
+<dt>1〜4週　無料計測</dt><dd>3か月分の注文履歴と床を調べます。棚の配置変更で足りる場合は勧めません。</dd>
+<dt>5〜10週　模型で設計</dt><dd>模型を使って台数と配置を決めます。</dd>
+<dt>11〜16週　半分で試行</dt><dd>出荷を1日止めて、倉庫の半分で試します。この段階で半額をお支払いいただきます。</dd>
+<dt>17〜20週　全面稼働</dt><dd>もう1日出荷を止め、残りを切り替えます。費用は残額のお支払いです。稼働後2週間は社員1名が立ち会います。</dd>
+</dl></section>
+<section id="calc" class="calc"><div class="read"><h2>台数別の費用試算</h2><p class="note">税別の目安です。導入実績ではありません。</p>
+<div class="adjust">
+<label>ロボット<output id="robots-v"></output><input aria-label="ロボットの台数" type="range" id="robots"></label>
+<label>専用棚<output id="shelves-v"></output><input aria-label="専用棚の台数" type="range" id="shelves"></label>
+<label>出荷口<output id="stations-v"></output><input aria-label="出荷口の数" type="range" id="stations"></label>
+<label>1日の稼働時間<output id="hours-v"></output><input aria-label="1日の稼働時間" type="range" id="hours"></label>
+</div>
+<div class="totals" aria-live="polite"><div>初期費用<strong id="first"></strong></div><div>毎年の費用<strong id="year"></strong></div></div>
+<p id="daily"></p>
+<p class="note">充電・補充・故障・休憩を含まない計算です。床改修・電気工事・運送費・人件費・電気代は別途かかります。</p>
+<a class="action" data-carry href="../contact/index.html">試算条件を相談票へ</a>
+<details><summary>費用の内訳と計算方法</summary>
+<dl class="spec jobs" id="detail"></dl>
+<p>金額は万円単位で四捨五入します。出荷数は模型で1時間に運べる数に、稼働時間を掛けた値です。</p></details>
+<button id="example" class="link">240台の構成を試す</button>
+<button id="reset" class="link">最小構成に戻す</button>
+</div></section></main><footer>
+<div><strong>株式会社ユズリ</strong><p>汐ノ江市 北埠頭 3丁目（架空の住所）</p><p>電話 000-0000-0000<wbr>（平日9時〜17時）</p></div>
+<nav aria-label="サイト内の案内"><a href="../index.html">トップ</a><a href="../product/index.html" data-carry>ロボットとソフト</a><a href="../start/index.html" data-carry>費用と導入の流れ</a><a href="../company/index.html" data-carry>会社と採用情報</a><a href="../contact/index.html" data-carry>相談票</a><a href="../../../">見本一覧</a></nav>
+<div class="credit">架空の会社の制作見本です　合同会社aliba</div></footer></body></html>

@@ -1,106 +1,27 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>ロボット Y1 と運行ソフト ミチワリ｜倉庫ロボット ユズリ</title>
-<meta name="description" content="高さ24cmで600kgまで運ぶ棚搬送ロボット Y1 の仕様と安全機能、運行ソフト ミチワリの仕組み、汐ノ江の試験場見学をご案内します。">
-<meta property="og:title" content="ロボット Y1 と運行ソフト ミチワリ｜倉庫ロボット ユズリ">
-<meta property="og:description" content="高さ24cmで600kgまで運ぶ棚搬送ロボット Y1 の仕様と安全機能、運行ソフト ミチワリの仕組み、汐ノ江の試験場見学をご案内します。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="../thumb.jpg">
-<meta name="theme-color" content="#ffffff">
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
-</head>
-<body class="p-product">
-<a class="skip" href="#main">本文へ</a>
-<header class="top">
-  <a class="logo" data-carry href="../index.html"><svg viewBox="0 0 36 30" aria-hidden="true"><path class="k" d="M4 0h28v3H4zM4 0h3v26H4zM29 0h3v26h-3zM4 13h28v3H4z"/><rect class="y" x="8.5" y="19" width="19" height="8" rx="2.2"/></svg><span>倉庫ロボット ユズリ</span></a>
-  <nav id="nav" class="nav" aria-label="ページ"><a data-carry href="../index.html">トップ</a><a data-carry href="../product/index.html" aria-current=page>ロボットとソフト</a><a data-carry href="../start/index.html">費用と導入の流れ</a><a data-carry href="../company/index.html">会社</a><a data-carry href="../contact/index.html">相談する</a></nav>
-  <a class="works" href="../../../">見本一覧</a>
-  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
-</header>
-<main id="main">
-<section class="head wrap">
-  <h1><span class="w">棚の下にもぐり、</span><span class="w"><span class="nb">600kgまで</span>運ぶ</span><span class="w">ロボットと</span><span class="w">運行ソフトです</span></h1>
-  <p class="lead">ユズリは、棚を運ぶ黄色い車体「Y1」と、通る順を決める運行ソフト「ミチワリ」をセットで提供します。どちらも自社の建物で設計し、床の上で毎日動かして確かめています。</p>
-  <figure class="wide"><img src="../assets/under.jpg" width="1248" height="832" alt="白い棚の脚の間に、高さ24cmの黄色いロボット Y1 がもぐり込み、棚を5cm持ち上げて運ぶところを低い位置から撮った写真。" fetchpriority="high"></figure>
-</section>
-
-<section class="ch wrap" id="check">
-  <h2><span class="w">3つの基本動作と、</span><span class="w">安全に止めるための</span><span class="w">6つの基準を</span><span class="w">設けています</span></h2>
-  <p class="lead">棚の脚の間を左右<span class="nb">1cm</span>のすき間でくぐり、<span class="nb">3.2秒</span>で<span class="nb">5cm</span>持ち上げて運びます。障害物や床のずれを検知すると、手前で止まる仕組みです。</p>
-  <table class="cmp chk9">
-    <thead><tr><td></td><th scope="col">基準</th><th scope="col">外れたとき</th></tr></thead>
-    <tbody>
-      <tr class="g"><th colspan="3" scope="rowgroup">3つの基本動作</th></tr>
-      <tr><th scope="row">もぐる</th><td data-t="基準">棚の脚の間<span class="nb">74cm</span>に、左右<span class="nb">1cm</span>のすき間で進入</td><td data-t="外れたとき">手前で止まり位置を読み直し</td></tr>
-      <tr><th scope="row">持ち上げる</th><td data-t="基準"><span class="nb">3.2秒</span>で床から<span class="nb">5cm</span>上昇</td><td data-t="外れたとき">棚を下ろし別の車体へ交代</td></tr>
-      <tr><th scope="row">運ぶ</th><td data-t="基準">棚あり<span class="nb">秒速1.5m</span>、<span class="nb">空車秒速1.8m</span></td><td data-t="外れたとき">速度を下げて点検待ち</td></tr>
-    </tbody>
-    <tbody>
-      <tr class="g"><th colspan="3" scope="rowgroup">安全に止めるための6つの基準</th></tr>
-      <tr><th scope="row">昇降台</th><td data-t="基準">棚込み<span class="nb">600kg</span>で沈みなし</td><td data-t="外れたとき">重い棚の割り当てを停止</td></tr>
-      <tr><th scope="row">車輪</th><td data-t="基準">最高速度から<span class="nb">0.9m以内</span>で停止</td><td data-t="外れたとき">区画外へ出し車輪を交換</td></tr>
-      <tr><th scope="row">距離計</th><td data-t="基準">前後左右2m先まで検知</td><td data-t="外れたとき">その場で停止</td></tr>
-      <tr><th scope="row">本体の下の縁</th><td data-t="基準">全周で接触を検知</td><td data-t="外れたとき">電源を切って停止し、人が確認するまで再開しない</td></tr>
-      <tr><th scope="row">床の読み取り</th><td data-t="基準">1mごとの<span class="nb">8cm</span>角の印をずれ<span class="nb">1cm以内</span>で読取</td><td data-t="外れたとき">次の印で読み直し、2回続けば停止</td></tr>
-      <tr><th scope="row">電池</th><td data-t="基準">満充電で<span class="nb">約8時間</span>稼働（10分充電で<span class="nb">約1.5時間</span>）</td><td data-t="外れたとき">空き時間に自動で充電場所へ移動</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<section class="ch wrap spec" id="size">
-  <h2><span class="w">冷凍庫を除く、</span><span class="w">乾いた屋内の</span><span class="w">コンクリート床で</span><span class="w">使えます</span></h2>
-  <figure class="dimf"><svg viewBox="8 -8 280 400" role="img" aria-label="正面から見た寸法の図。高さ24cm・幅72cmの車体が、幅80cm・高さ2.2mの棚の下に入っている。"><path d="M40 340H300" class="ground"/><rect x="96.0" y="34.8" width="4.2" height="298.2" class="post"/><rect x="203.8" y="34.8" width="4.2" height="298.2" class="post"/><rect x="96.0" y="291.0" width="112.0" height="4.2" class="post"/><rect x="96.0" y="226.6" width="112.0" height="4.2" class="post"/><rect x="96.0" y="162.2" width="112.0" height="4.2" class="post"/><rect x="96.0" y="97.8" width="112.0" height="4.2" class="post"/><rect x="96.0" y="36.2" width="112.0" height="4.2" class="post"/><rect x="103.0" y="251.8" width="30.8" height="39.2" class="bin"/><rect x="136.6" y="257.4" width="30.8" height="33.6" class="bin"/><rect x="170.2" y="249.0" width="30.8" height="42.0" class="bin"/><rect x="103.0" y="193.0" width="30.8" height="33.6" class="bin"/><rect x="136.6" y="184.6" width="30.8" height="42.0" class="bin"/><rect x="170.2" y="187.4" width="30.8" height="39.2" class="bin"/><rect x="103.0" y="120.2" width="30.8" height="42.0" class="bin"/><rect x="136.6" y="123.0" width="30.8" height="39.2" class="bin"/><rect x="170.2" y="128.6" width="30.8" height="33.6" class="bin"/><rect x="103.0" y="58.6" width="30.8" height="39.2" class="bin"/><rect x="136.6" y="64.2" width="30.8" height="33.6" class="bin"/><rect x="170.2" y="55.8" width="30.8" height="42.0" class="bin"/><rect x="101.6" y="309.2" width="100.8" height="23.8" rx="6" class="bot"/><rect x="103.0" y="330.2" width="98.0" height="7.0" class="base"/><rect x="117.0" y="302.2" width="70.0" height="7.0" class="base"/><rect x="129.6" y="318.4" width="44.8" height="4.8" class="base"/><path d="M234.0 340V32.0m-6 0h12m-12 308.0h12" class="dim"/><text x="246.0" y="190" text-anchor="start">2.2m</text><path d="M70 340V306.4m-6 0h12m-12 33.6h12" class="dim"/><text x="60" y="329" text-anchor="end">24cm</text><path d="M101.6 360H202.4m0 -6v12m-100.8 -12v12" class="dim"/><text x="152.0" y="384" text-anchor="middle">72cm</text><path d="M96 18H208.0m0 -6v12m-112.0 -12v12" class="dim"/><text x="152.0" y="10" text-anchor="middle">80cm</text></svg></figure>
-  <dl class="rows">
-    <div><dt>車体の大きさ</dt><dd><span class="nb">幅72cm</span> × 奥行<span class="nb">72cm</span> × <span class="nb">高さ24cm</span></dd></div>
-    <div><dt>車体の重さ</dt><dd><span class="nb">128kg</span></dd></div>
-    <div><dt>運べる重さ</dt><dd><span class="nb">600kgまで</span>（棚の重さを含む）</dd></div>
-    <div><dt>専用の棚</dt><dd><span class="nb">幅80cm</span> × 奥行<span class="nb">80cm</span> × <span class="nb">高さ2.2mまで</span>（段の高さは<span class="nb">5cm</span>刻みで調整）</dd></div>
-    <div><dt>必要な通路幅</dt><dd>1m</dd></div>
-    <div><dt>床の条件</dt><dd>乾いた屋内のコンクリート。<span class="nb">傾き3m</span>で<span class="nb">1cm以内</span>、<span class="nb">段差5m</span>m以内</dd></div>
-    <div><dt>使える気温</dt><dd><span class="nb">0〜40度</span>（冷凍庫では使えません）</dd></div>
-  </dl>
-  <figure class="botp"><img src="../assets/bot.jpg" width="1248" height="832" loading="lazy" alt="磨いたコンクリートの床に置かれた黄色いロボット Y1。平たい四角い車体の上に、棚を持ち上げる黒く丸い台が付いている。"></figure>
-</section>
-
-<section class="ch wrap heat" id="heat">
-  <h2><span class="w">倉庫内の</span><span class="w">パソコン1台で動き、</span><span class="w">よく出る棚を</span><span class="w">出荷口の近くへ</span><span class="w">戻します</span></h2>
-  <p class="lead">ミチワリは出発前にすべてのますと時刻を予約します。倉庫の中のパソコン1台で動くため、外の通信が切れても出荷は止まりません。在庫ソフトとは表形式のデータ書き出し（CSV）またはソフト同士の連携口（API）で注文を受け取ります。</p>
-  <div class="hm">
-    <div class="ht">
-      <p>棚<span class="nb">700台</span>・出荷口<span class="nb">32か所</span>の倉庫を8分間動かしたときの、通路ごとの通過回数の記録です。</p>
-      <div class="seg" role="group" aria-label="ロボットの台数"><button type="button" data-h="80" aria-pressed="false"><span class="nb">80台</span></button><button type="button" data-h="200" aria-pressed="true"><span class="nb">200台</span></button><button type="button" data-h="340" aria-pressed="false"><span class="nb">340台</span></button></div>
-      <p class="res" id="heat-say" role="status"><span class="nb">200台</span>では出荷口の前と中央の縦通路に流れが集まります。</p>
-    </div>
-    <figure>
-      <canvas id="heatc" role="img" aria-label="倉庫を真上から見た通路の混み具合の図。よく通る出荷口付近ほど明るい黄色で、あまり通らない通路ほど濃い紺色で示されている。"></canvas>
-      <ul class="key" aria-hidden="true"><li><i class="k-grad"></i>通る回数（左が少ない、右が多い）</li><li><i class="k-shelf"></i>棚</li><li><i class="k-gate"></i>出荷口</li></ul>
-    </figure>
-  </div>
-</section>
-
-<section class="ch wrap visit">
-  <figure><img src="../assets/bench.jpg" width="1300" height="867" loading="lazy" alt="作業机の上にロボットの車輪、電子基板、工具が整然と並べられた試験場の一角。"></figure>
-  <div>
-    <h2><span class="w"><span class="nb">10台</span>の</span><span class="w">ロボットが動く</span><span class="w">様子を、</span><span class="w">試験場で</span><span class="w">見学できます</span></h2>
-    <p class="lead">汐ノ江の自社試験場では、ロボット<span class="nb">10台</span>と棚<span class="nb">60台</span>が実際に動いています。走る音や止まり方、棚を持ち上げる動きを間近で確かめられます。</p>
-    <a class="btn" href="../contact/index.html?about=visit">試験場の見学を相談する</a>
-  </div>
-</section>
-
-</main>
-<footer class="foot">
-  <div class="wrap">
-    <p class="co"><b>株式会社ユズリ</b><span>汐ノ江市 北埠頭 3丁目（架空の住所）</span><span>電話 000-0000-0000（平日 9時〜17時）</span></p>
-    <nav class="fnav" aria-label="ページ（下）"><a data-carry href="../index.html">トップ</a><a data-carry href="../product/index.html" aria-current=page>ロボットとソフト</a><a data-carry href="../start/index.html">費用と導入の流れ</a><a data-carry href="../company/index.html">会社</a><a data-carry href="../contact/index.html">相談する</a></nav>
-    <p class="mark"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../../">見本一覧</a></p>
-    <p class="mark">会社、製品、人、価格、募集はすべて架空です。入力した内容は送信されません。</p>
-  </div>
-</footer>
-<script src="../assets/product.js"></script>
-</body>
-</html>
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ロボットとソフト｜倉庫ロボット ユズリ</title><meta name="description" content="通販倉庫の棚搬送ロボットと運行ソフト。注文履歴から試算し不要なら勧めません。架空の会社の制作見本です。"><link rel="icon" href="../assets/icon.svg"><link rel="stylesheet" href="../assets/style.css"><script defer src="../assets/product.js"></script></head><body class="product"><header><a href="../index.html" data-carry>倉庫ロボット　ユズリ</a><a href="../../../">見本一覧</a></header><main><section class="lead"><h1>ロボット Y1 と<br>運行ソフト ミチワリ</h1></section>
+<img class="wide" src="../assets/bot.jpg" alt="中央に棚を持ち上げる円形の台を備えたY1">
+<section class="read" id="spec"><h2>Y1の仕様と設置条件</h2>
+<dl class="spec">
+<dt>車体</dt><dd>幅72×奥行72×高さ24cm<br>重さ128kg</dd>
+<dt>最大搬送</dt><dd>棚を含めて600kg</dd>
+<dt>専用棚</dt><dd>幅80×奥行80×高さ2.2mまで<br>5cm刻みで調整</dd>
+<dt>通路幅</dt><dd>1m</dd>
+<dt>床</dt><dd>乾いた屋内コンクリート<br>傾きは3mで1cm以内<br>段差は5mm以内</dd>
+<dt>気温</dt><dd>0〜40度（冷凍庫は不可）</dd>
+<dt>電池</dt><dd>満充電で約8時間稼働<br>10分充電で約1.5時間稼働</dd></dl>
+<details><summary>向かない倉庫の条件</summary><p>1日2,000品未満の倉庫や、同じ商品を箱ごと大量に出荷する倉庫には向きません。2,000品以上5,000品未満は個別に試算します。</p><p>大型家具や長い資材を扱う場合、柱が3mおきにある場合、傾きが3mで1cmを超えたり、5mmを超える段差が多かったりする床も対象外です。</p><p>5年以上使う現場向けです。2年以内に移転予定の倉庫には勧めません。</p></details></section>
+<section class="pair" id="safety"><div class="copy"><h2>安全点検の基準</h2>
+<p>脚の間隔が74cmの棚に、左右1cmのすき間を残して入ります。3.2秒かけて棚を5cm持ち上げます。</p>
+<p>棚を載せたときは秒速1.5m、空車は秒速1.8mです。</p>
+<p>前後左右2mを検知し、0.9m以内で停止します。接触を検知した場合は電源を切ります。</p></div>
+<img src="../assets/under.jpg" alt="棚を持ち上げるロボットと脚のすき間"></section>
+<section class="read"><h2>運行ソフト ミチワリ</h2>
+<p>倉庫内のパソコン1台で動き、外との通信が切れても稼働を続けます。在庫ソフトと表形式のデータ（CSV）をやり取りするか、ソフト同士をつなぐ仕組み（API）で連携します。</p></section>
+<section class="read"><h2>台数と通路の混み具合</h2>
+<p>棚700台、出荷口32か所の模型で、8分間の通過回数を計算しました。よく通る場所ほど黄色くなります。</p>
+<div class="seg" role="group" aria-label="台数を選ぶ"><button data-h="80" aria-pressed="false">80台</button><button data-h="200" aria-pressed="true">200台</button><button data-h="340" aria-pressed="false">340台</button></div>
+<canvas id="heatc" role="img" aria-label="通過回数の多い通路は黄色、少ない通路は紺色、棚は白、出荷口は青"></canvas><p id="heat-say" role="status">200台では出荷口の前と中央の縦通路に流れが集まります。</p></section>
+<section class="read"><h2>汐ノ江の試験場見学</h2><p>ロボット10台と棚60台が稼働する試験場を見学できます。</p><a class="link" href="../contact/index.html?about=visit">試験場の見学を相談する</a></section></main><footer>
+<div><strong>株式会社ユズリ</strong><p>汐ノ江市 北埠頭 3丁目（架空の住所）</p><p>電話 000-0000-0000<wbr>（平日9時〜17時）</p></div>
+<nav aria-label="サイト内の案内"><a href="../index.html">トップ</a><a href="../product/index.html" data-carry>ロボットとソフト</a><a href="../start/index.html" data-carry>費用と導入の流れ</a><a href="../company/index.html" data-carry>会社と採用情報</a><a href="../contact/index.html" data-carry>相談票</a><a href="../../../">見本一覧</a></nav>
+<div class="credit">架空の会社の制作見本です　合同会社aliba</div></footer></body></html>

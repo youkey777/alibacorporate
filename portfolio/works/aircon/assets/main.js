@@ -1,1 +1,141 @@
-(()=>{var k={t:{na:"通常タイプ",en:11e3,fun:90},s:{na:"自動フィルター掃除機能付き",mijika:"掃除機能付き",en:18700,fun:150}},a=(e,t=document)=>t.querySelector(e),m=(e,t=document)=>[...t.querySelectorAll(e)],i={t:1,s:0},d=!1,g=e=>e.toLocaleString("ja-JP")+"円",p=e=>{let t=Math.floor(e/60),n=e%60;return(t?`${t}時間`:"")+(n?`${n}分`:"")||"0分"},S=()=>({dai:i.t+i.s,en:i.t*k.t.en+i.s*k.s.en,fun:i.t*k.t.fun+i.s*k.s.fun}),u=(e,...t)=>e.replaceChildren(...t),r=(e,t,n)=>{let s=document.createElement(e);return t!=null&&(s.textContent=t),n&&(s.className=n),s},A=(e,t,n)=>u(e,(n?"約":"")+p(t),t?r("small",`（${t}分）`):""),E=e=>{e.classList.remove("kawatta"),e.offsetWidth,e.classList.add("kawatta")},j="洗いたいエアコンを1台以上選んでください。種類が分からない場合は、下の型番確認へお進みください。",D="種類が分からない台数分は、型番を確認してから総額と時間をお伝えします。",N="8時間を超えるため、日を分けてお伺いします。日程は見積もりのお返事でご相談します。";function x(e){let t=S();for(let o of["t","s"])a(`[data-dai=${o}]`).textContent=`${i[o]}台`,a(`[data-en=${o}]`).textContent=g(i[o]*k[o].en),A(a(`[data-ji=${o}]`),i[o]*k[o].fun),m(`[data-k=${o}]`).forEach(l=>l.setAttribute("aria-disabled",i[o]+ +l.dataset.d<0||i[o]+ +l.dataset.d>5));let n=a("#go-en"),s=t.dai===0;a("#go-dai").textContent=d&&s?"種類不明":`${t.dai}台`+(d?"＋種類不明":""),n.classList.toggle("moji",d&&s),s?(u(n,...d?[r("span","型番確認後に","ku"),r("span","ご案内","ku")]:["0円"]),u(a("#go-ji"),d?"":"0分")):(n.textContent=g(t.en),A(a("#go-ji"),t.fun,!0));let f=a("#hosoku"),c=[d?D:s?j:"",t.fun>480?N:""].filter(Boolean);f.hidden=!c.length,u(f,c.join("")),a("#hiki").textContent=M("自動フィルター掃除機能付き","種類不明・型番で確認希望"),u(a("#hiki-ne"),...w("合計 ").split(/(?=約)/).map(o=>r("span",o,"ku"))),e&&(e.forEach(o=>E(a(`[data-gyo=${o}]`))),E(a(".meisai tfoot tr")),a("#yomiage").textContent=s?d?D:j:`合計${t.dai}台、税込${g(t.en)}、作業時間の目安は${p(t.fun)}に更新しました。`)}function M(e,t){let n=[];return i.t&&n.push(`通常タイプ ${i.t}台`),i.s&&n.push(`${e} ${i.s}台`),(d||!n.length)&&n.push(t),n.join("／")}function w(e=""){let t=S();return!t.dai||d?"型番確認後にご案内":`${e}${g(t.en)}（税込）・約${p(t.fun)}`}m(".kazu button").forEach(e=>e.addEventListener("click",()=>{if(e.getAttribute("aria-disabled")==="true")return;let t=e.dataset.k;i[t]=Math.min(5,Math.max(0,i[t]+ +e.dataset.d)),x([t])}));m("[name=kata]").forEach(e=>e.addEventListener("change",()=>{let t=e.value,n=a("#kotae"),s=e.closest(".kata"),f=s.getBoundingClientRect().top;if(d=t==="f",d){i.t=i.s=0;let c=r("a","型番の入力欄へ","sen");c.href="#kataban",u(n,r("p","種類が分からない場合は、そのまま下の「型番の入力欄」へお進みください。本体シールの英数字（例：ABC-〇〇）を教えていただければ、訪問前に正確な種類と総額をご連絡します。"),c)}else{let c=t==="t"?"s":"t";i[t]=Math.max(1,i[t]),i[c]=0;let o=r("p",null,"hikaku");u(o,r("span",`${k[t].na} ${i[t]}台`),r("span")),u(o.lastChild,r("b",g(i[t]*k[t].en)),`（税込）・約${p(i[t]*k[t].fun)}`);let l=r("a","台数を変える","sen");l.href="#ryokin",u(n,o,l)}n.hidden=!1,s.after(n),scrollBy({top:s.getBoundingClientRect().top-f,behavior:"instant"}),E(n),x(),a("#yomiage").textContent=n.textContent}));var h=a("#i-hi"),$=a("#hako"),K=e=>`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,"0")}-${String(e.getDate()).padStart(2,"0")}`,B=e=>{let t=new Date;return t.setDate(t.getDate()+e),K(t)};h.min=B(3);h.max=B(90);var I=e=>{let[t,n,s]=e.split("-").map(Number);return new Date(t,n-1,s)};function F(){let e=h.value,t="";h.validity.badInput?t="日付を最後まで入れてください。空欄のままでも進めます。":e&&I(e).getDay()===3?t="水曜は定休日です。別の日を選んでください。":e&&(e<h.min||e>h.max)&&(t="型番の確認があるため、3日後から90日後までの日を選んでください。");let n=a("#e-hi");return n.textContent=t,n.hidden=!t,h.setAttribute("aria-invalid",!!t),!t}h.addEventListener("change",F);m("[name=chiiki]").forEach(e=>e.addEventListener("change",()=>{a("#e-chiiki").hidden=!0}));$.addEventListener("submit",e=>{e.preventDefault();let t=new FormData($),n=t.get("chiiki");a("#e-chiiki").hidden=!!n;let s=F();if(!n){a("[name=chiiki]").focus();return}if(!s){h.focus();return}let f=t.get("hi"),c=f&&I(f),o=c?`${c.getFullYear()}年${c.getMonth()+1}月${c.getDate()}日（${"日月火水木金土"[c.getDay()]}）`:"日付は未選択",l=[["地域",n],["対象エアコン",M("掃除機能付き","種類不明（型番確認）").replace("通常タイプ","通常")],["型番",t.get("kataban").trim()||"未入力（当日前に写真等で確認）"],["希望日時",c||t.get("tai")?`${o} ${t.get("tai")||"時間帯は未選択"}`:"未選択"],["概算総額・目安時間",w(),"oki"],["次の手順","当店から総額をご連絡し、ご承諾いただいた後に訪問日時が確定します。"]],y=t.get("ki").trim();y&&l.splice(4,0,["年式や気になる点",y]),u(a("#naiyo"),...l.map(([z,R,q])=>{let L=r("div",null,q);return L.append(r("dt",z),r("dd",R)),L})),$.hidden=!0,a("#kakunin").hidden=!1,a("#kaku-dai").focus({preventScroll:!0}),a("#kakunin").scrollIntoView({block:"start"})});a("#modoru").addEventListener("click",()=>{a("#kakunin").hidden=!0,$.hidden=!1,a("[name=chiiki]:checked").focus({preventScroll:!0}),$.scrollIntoView({block:"start"})});var V=m(".mado figure"),Y=m("[data-mado]"),v="hajime",b=()=>{let e=innerHeight/2,t=Y.find(n=>{let s=n.getBoundingClientRect();return s.top<=e&&s.bottom>e});!t||t.dataset.mado===v||(v=t.dataset.mado,V.forEach(n=>n.classList.toggle("ima",n.dataset.ma===v)))},C=0;addEventListener("scroll",()=>{C||(C=requestAnimationFrame(()=>{C=0,b()}))},{passive:!0});addEventListener("resize",b);x();b();})();
+// 計算、入力欄、確認結果には必ず同じ見積もりを使う。
+const select = selector => document.querySelector(selector);
+const counters = [...document.querySelectorAll('.stepper')];
+const counts = [1, 0];
+const unknown = select('#unknown');
+const form = select('#quote');
+const review = select('#review');
+const date = select('#date');
+const areaError = select('#areaError');
+const dateError = select('#dateError');
+
+function estimate() {
+  if (unknown.checked) {
+    return {
+      items: '種類不明・型番確認',
+      total: '総額と作業時間は',
+      time: '型番確認後に回答',
+      summary: '型番確認後に回答'
+    };
+  }
+  const [normal, automatic] = counts;
+  const count = normal + automatic;
+  if (!count) {
+    return {
+      items: '台数が選ばれていません',
+      total: '1台以上選んでください',
+      time: '',
+      summary: '',
+      empty: true
+    };
+  }
+  const minutes = normal * 90 + automatic * 150;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  const time = '約' + (hours ? hours + '時間' : '') + (rest ? rest + '分' : '');
+  const price = '税込' + (normal * 11000 + automatic * 18700).toLocaleString('ja-JP') + '円';
+  return {
+    items: [normal && '通常' + normal + '台', automatic && '掃除付き' + automatic + '台'].filter(Boolean).join('・'),
+    total: count + '台で' + price,
+    time,
+    summary: price + '・' + time,
+    extended: minutes > 480
+  };
+}
+
+function display() {
+  const bill = estimate();
+  select('#known').hidden = unknown.checked;
+  select('#guide').hidden = !unknown.checked;
+  counters.forEach((row, i) => {
+    row.querySelector('output').textContent = counts[i] + '台';
+    row.querySelectorAll('button').forEach(button => {
+      const next = counts[i] + Number(button.dataset.delta);
+      button.setAttribute('aria-disabled', String(next < 0 || next > 5));
+    });
+  });
+  select('#total').textContent = bill.total;
+  select('#duration').textContent = bill.time;
+  select('#extended').hidden = !bill.extended;
+  select('#selected').textContent = bill.items;
+  select('#subtotal').textContent = bill.summary;
+  select('#next').href = unknown.checked ? '#code' : '#estimate';
+  select('#next').hidden = !!bill.empty;
+  select('#next').firstChild.textContent = unknown.checked ? '型番の入力欄へ' : '見積もりへ進む';
+  // 上で台数を変えたら、確認済みの古い控えは表示しない。
+  form.hidden = false;
+  review.hidden = true;
+}
+counters.forEach((row, i) => {
+  row.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.getAttribute('aria-disabled') === 'true') return;
+    counts[i] += Number(button.dataset.delta);
+    display();
+  });
+});
+unknown.addEventListener('change', display);
+display();
+
+// 以前の見本と同じく希望日は任意。定休日と日付の範囲を現地日付で照合する。
+function daysAhead(days) {
+  const value = new Date();
+  value.setDate(value.getDate() + days);
+  const pad = n => String(n).padStart(2, '0');
+  return [value.getFullYear(), pad(value.getMonth() + 1), pad(value.getDate())].join('-');
+}
+date.min = daysAhead(3);
+date.max = daysAhead(90);
+function checkDate() {
+  let message = '';
+  if (date.validity.badInput) message = '日付を最後まで入れてください。';
+  else if (date.validity.rangeUnderflow || date.validity.rangeOverflow) message = '3日後から90日後までの日を選んでください。';
+  else if (date.valueAsDate?.getUTCDay() === 3) message = '水曜は定休日です。別の日を選んでください。';
+  dateError.textContent = message;
+  date.setAttribute('aria-invalid', String(!!message));
+  return !message;
+}
+date.addEventListener('change', checkDate);
+form.querySelectorAll('[name=area]').forEach(input => {
+  input.setAttribute('aria-describedby', 'areaError');
+  input.addEventListener('change', () => { areaError.textContent = ''; });
+});
+
+function show(section) {
+  form.hidden = section === review;
+  review.hidden = section !== review;
+  section.querySelector('h2').focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+}
+
+// 送信は行わない。入力文字はすべてテキストで差し込む。
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const bill = estimate();
+  if (bill.empty) {
+    unknown.focus({preventScroll:true});
+    select('#calculator').scrollIntoView();
+    return;
+  }
+  if (!form.elements.area.value) {
+    areaError.textContent = '地域を選んでください。';
+    form.elements.area[0].focus();
+    return;
+  }
+  if (!checkDate()) {
+    date.focus();
+    return;
+  }
+  const values = [
+    form.elements.area.value,
+    bill.items,
+    select('#code').value.trim() || '未入力',
+    (date.value || '日付は未選択') + '　' + form.elements.slot.value,
+    bill.summary + (bill.extended ? '（複数日に分けて訪問）' : '')
+  ];
+  review.querySelectorAll('dd').forEach((field, i) => {
+    field.textContent = values[i];
+  });
+  show(review);
+});
+select('#edit').addEventListener('click', () => show(form));

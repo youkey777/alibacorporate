@@ -1,9 +1,8 @@
 すずなり機械搬入（制作見本・合同会社aliba）で使った物
 
 書体（SIL Open Font License 1.1。条件の全文は assets/licenses/）
-- Noto Sans JP
-- Barlow Condensed SemiBold（数字）
-どちらも使う字だけに切り出し
+- LINE Seed JP Regular・Bold（使う字だけに切り出し）
+- 見出し「SuzunariMidashi」: LINE Seed JP ExtraBold を使う字だけに切り出し、横幅を86%に縮めた物。同じ条件で配布
 
 写真は、すべて生成AIで作りました。写っている人・会社・場所は実在しません。
-機械の絵、配置図、暦、プログラムは自作です。外部の部品は使っていません。
+入口の戸と光の計算、機械の絵、配置図、暦、プログラムは自作です。外部の部品は使っていません。

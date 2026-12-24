@@ -1,4 +1,4 @@
-/* 朝窓通り眼科 v3 */
+/* 朝窓通り眼科 v4 */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -7,39 +7,19 @@
   function save(box, k, v) { try { window[box].setItem(k, v); } catch (e) { /* 保存できない設定でも使える */ } }
   function load(box, k) { try { return window[box].getItem(k); } catch (e) { return null; } }
 
-  /* ---- 文字の大きさ ---- */
+  /* ---- 文字の大きさ（押した所で開き、選ぶとその場で変わる） ---- */
+  var moji = $('.moji'), box = $('#moji');
   function size(v) {
     root.dataset.size = v;
     save('localStorage', 'asamado-size', v);
-    $$('.size button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === v)); });
+    $$('button', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === v)); });
   }
-  $$('.size button').forEach(function (b) { b.addEventListener('click', function () { size(b.value); }); });
+  function open(on) { box.hidden = !on; moji.setAttribute('aria-expanded', String(on)); }
+  moji.addEventListener('click', function () { open(box.hidden); });
+  $$('button', box).forEach(function (b) { b.addEventListener('click', function () { size(b.value); }); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { open(false); moji.focus(); } });
+  document.addEventListener('click', function (e) { if (!e.target.closest('.size')) open(false); });
   size(/^[123]$/.test(root.dataset.size) ? root.dataset.size : '1');
-
-  /* ---- メニュー ---- */
-  var op = $('.open'), menu = $('#menu');
-  function flip(on) {
-    menu.classList.toggle('on', on);
-    op.setAttribute('aria-expanded', String(on));
-    $('span', op).textContent = on ? '閉じる' : 'メニュー';
-  }
-  op.addEventListener('click', function () { flip(!menu.classList.contains('on')); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('on')) { flip(false); op.focus(); } });
-
-  /* ---- 今日の受付時間（日本の日付で見る） ---- */
-  var HOLI = ('2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 ' +
-    '2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23 ' +
-    '2028-01-10 2028-02-11 2028-02-23 2028-03-20 2028-04-29 2028-05-03 2028-05-04 2028-05-05 ' +
-    '2028-07-17 2028-08-11 2028-09-18 2028-09-22 2028-10-09 2028-11-03 2028-11-23').split(' ');
-  var TIME = { 1: ['9:00〜12:30', '14:30〜18:00'], 2: ['9:00〜12:30', '14:30〜18:00'], 3: ['9:00〜12:30'], 4: ['9:00〜12:30', '14:30〜18:00'], 5: ['9:00〜12:30', '14:30〜19:00'], 6: ['9:00〜13:00'], 0: [] };
-  $$('.hours').forEach(function (h) {
-    var d = new Date(Date.now() + 9 * 3600e3), w = d.getUTCDay(), m = d.getUTCMonth() + 1, a = d.getUTCDate();
-    var nenmatsu = (m === 12 && a >= 30) || (m === 1 && a <= 3), holi = HOLI.indexOf(d.toISOString().slice(0, 10)) >= 0;
-    var t = nenmatsu || holi ? [] : TIME[w], day = '今日は' + '日月火水木金土'[w] + '曜日';
-    var say = nenmatsu ? '今日は年末年始の休診日です。' : holi ? '今日は祝日のため休診です。' : t.length ? day + '。受付は' + t.join('と') + 'です。' : day + '。休診です。';
-    $('.today', h).innerHTML = say.replace(/\d+:\d+〜\d+:\d+/g, '<span class="nb">$&</span>');
-    $$('tbody tr', h).forEach(function (r) { r.classList.toggle('now', r.dataset.day.split(' ').indexOf(String(t.length ? w : (nenmatsu || holi ? 0 : w))) >= 0); });
-  });
 
   /* ---- 検査を選ぶと、合計の時間が変わる ---- */
   var exam = $('.exam');
@@ -48,9 +28,7 @@
       var t = 35, drive = false;
       $$('input', exam).forEach(function (i) { if (i.checked) { t += +i.dataset.min; if ('drive' in i.dataset) drive = true; } });
       $('output', exam).textContent = t;
-      $('.drive', exam).innerHTML = drive
-        ? '<b>この日は車・バイク・自転車の運転をお控えください。</b> 終わってから<span class="nb">4〜5時間</span>ほど、まぶしくぼやけて見えます。電車・バスか、ほかの方の運転でお越しください。'
-        : 'この組み合わせでは、瞳を広げる目薬は使いません。';
+      $('.drive', exam).hidden = !drive;
     };
     exam.addEventListener('change', sumUp);
     sumUp();
@@ -58,9 +36,9 @@
 
   /* ---- 院内の道順（数字は建物のメートル） ---- */
   var WAY = {
-    eki: { p: [[3.4, 0], [3.4, 6.4], [11, 6.4], [11, 7.5]], h: '受付まで約14メートル', s: '（曲がる所1つ・段差なし）', t: '自動ドアを入ってまっすぐ6メートル進み、左へ曲がって8メートル進むと右手が受付です。', on: ['uke'] },
-    isu: { p: [[11, 0], [11, 7.5]], h: '受付まで約7メートル', s: '（曲がる所なし・段差なし）', t: 'ゆるい坂の先に幅2.1メートルの自動ドアがあり、まっすぐ7メートル進むと正面が受付です。高さ74センチの低い窓口へお寄りください。', on: ['uke'] },
-    kuruma: { p: [[17.2, 0], [17.2, 6.4], [11, 6.4], [11, 7.5]], h: '受付まで約12メートル', s: '（曲がる所1つ・段差なし）', t: '自動ドアを入ってまっすぐ6メートル進み、右へ曲がって6メートル進むと左手が受付です。', on: ['uke'] },
+    eki: { p: [[3.4, 0], [3.4, 6.4], [11, 6.4], [11, 7.5]], h: '受付まで約14メートル', t: '自動ドアを入ってまっすぐ6メートル進み、左へ曲がって8メートル進むと右手が受付です。', on: ['uke'] },
+    isu: { p: [[11, 0], [11, 7.5]], h: '受付まで約7メートル', t: 'ゆるい坂の先に幅2.1メートルの自動ドアがあり、まっすぐ7メートル進むと正面が受付です。高さ74センチの低い窓口へお寄りください。', on: ['uke'] },
+    kuruma: { p: [[17.2, 0], [17.2, 6.4], [11, 6.4], [11, 7.5]], h: '受付まで約12メートル', t: '自動ドアを入ってまっすぐ6メートル進み、右へ曲がって6メートル進むと左手が受付です。', on: ['uke'] },
     kensa: { p: [[11, 6.6], [4, 6.6], [4, 11.1]], h: '受付から約12メートル', t: '受付を背にして左へ7メートル進み、左へ曲がります。', on: ['kensa'] },
     shin: { p: [[11, 6.6], [18, 6.6], [18, 11.1]], h: '受付から約12メートル', t: '受付を背にして右へ7メートル進み、右へ曲がります。', on: ['shin'] },
     kai: { p: [[18, 11.1], [18, 6.6], [11, 6.6], [11, 7.5]], h: '診察室から約12メートル', t: '診察室を出て左へ曲がり、7メートル進むと左手の中央が台の低い会計窓口です。', on: ['kai'] },
@@ -80,7 +58,7 @@
       $('.tip', svg).setAttribute('transform', 'translate(' + e.join(' ') + ') rotate(' + (Math.atan2(e[1] - b[1], e[0] - b[0]) * 180 / Math.PI - 90) + ')');
       $$('[data-room]', svg).forEach(function (r) { r.classList.toggle('on', w.on.indexOf(r.dataset.room) >= 0); });
       $$('[data-door]', svg).forEach(function (r) { r.classList.toggle('on', r.dataset.door === v); });
-      ans.innerHTML = '<b>' + w.h + (w.s ? '<small>' + w.s + '</small>' : '') + '</b><p>' + w.t + '</p>';
+      ans.innerHTML = '<b>' + w.h + '</b><p>' + w.t + '</p>';
       if (!first && box.dataset.set === 'door') save('sessionStorage', 'asamado-door', v);
     }
     box.addEventListener('change', function () { show(false); });
@@ -129,9 +107,10 @@
       slip.hidden = on;
       ticket.hidden = !on;
       var k = $('#kami');
-      window.scrollTo({ top: k.getBoundingClientRect().top + window.pageYOffset - 16, behavior: 'instant' });
+      window.scrollTo({ top: k.getBoundingClientRect().top + window.pageYOffset - 32, behavior: 'instant' });
       (on ? $('h3', ticket) : $('input[name=kind]:checked', slip)).focus({ preventScroll: true });
     };
+    if (location.hash === '#hyo') $('#d-hyo').open = true;
     slip.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = got('day'), ap = got('ap'), k = KIND[got('kind')], g = DOOR[got('door')];

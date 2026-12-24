@@ -1,336 +1,726 @@
-/* 色: 地＝若い緑の壁／字＝濃い青緑／差し色＝深い緑。紅は椿の印だけ */
-@font-face { font-family: BIZ; src: url(biz.woff2) format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: Noto; src: url(noto.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+/* 地は白、青磁色は費用のまとまり、深緑は屋号と操作、赤は椿だけ。
+   見出しの下24、操作前40、章間112。囲みは使わない。 */
+@font-face {
+  font-family: Tsubaki;
+  src: url(noto.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
 :root {
-  --ji: #15373c;
-  --ji2: #3d5b5e;
-  --kabe: #dcf2ea;
-  --fuka: #00685f;
-  --usu: #eef8f4;
-  --kei: #b5d3ca;
-  --kami: #fff;
-  --aka: #a8261d;
-  --yoko: 1rem;
-  --ue: 2.75rem;
+  --ink: #193b37;
+  --green: #005f50;
+  --quiet: #405e5a;
+  --water: #eaf7f5;
+  --note: 14px;
+  --body: 16px;
+  --title: clamp(23px, 6.85vw, 34px);
+  --figure: clamp(60px, 17vw, 90px);
+  --rail: clamp(54px, 15vw, 90px);
+  --edge: clamp(24px, 7.18vw, 36px);
+  --breath: clamp(104px, 28vw, 152px);
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 100%; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 body {
-  background: var(--kabe);
-  color: var(--ji);
-  font: 400 1.0625rem/1.82 Noto, "Hiragino Sans", "Yu Gothic", sans-serif;
-  word-break: auto-phrase;
+  background: #fff;
+  color: var(--ink);
+  font: 400 var(--body)/1.85 Tsubaki, sans-serif;
+  letter-spacing: .045em;
+  word-break: keep-all;
   overflow-wrap: anywhere;
-  text-wrap: pretty;
-  -webkit-tap-highlight-color: transparent;
 }
-h1, h2, h3, b, strong, legend, .osu, .yago, .gyoshu { font-family: BIZ, "Hiragino Sans", sans-serif; font-weight: 700; }
-img, svg { display: block; }
-img { width: 100%; height: 100%; object-fit: cover; }
-ol, ul { list-style: none; }
-i { font-style: normal; }
-small { font-size: 0.9375rem; font-weight: 400; font-family: Noto, sans-serif; }
-fieldset { border: 0; min-width: 0; }
-a { color: inherit; }
-.ku { display: inline-block; }
-.yomi { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-:focus-visible, input[type=date]:focus-within { outline: 3px solid var(--ji); outline-offset: 3px; }
-.ryokin :focus-visible { outline-color: #fff; }
-.ryokin .kami :focus-visible { outline-color: var(--ji); }
-[id] { scroll-margin-top: 0; }
-
-.naka { width: 100%; max-width: 35rem; margin: 0 auto; padding: 0 var(--yoko); }
-.naka p + p { margin-top: 0.75rem; }
-.kami { background: var(--kami); border-radius: 3px; }
-h2 { font-size: 1.4375rem; line-height: 1.55; margin-bottom: 0.875rem; }
-h3 { font-size: 1.25rem; line-height: 1.6; }
-.sen { display: inline-flex; align-items: center; min-height: 2.75rem; text-underline-offset: 0.3125rem; }
-
-.ichiran {
-  position: absolute; z-index: 5; top: 0; right: 0;
-  display: flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem;
-  background: var(--kabe); font-size: 0.875rem; text-underline-offset: 0.25rem;
+a, button, summary {
+  color: var(--green);
+  cursor: pointer;
+  text-underline-offset: .33em;
 }
-.osu {
-  display: flex; align-items: center; justify-content: center; gap: 0.75rem;
-  width: 100%; min-height: 3.625rem; padding: 0.625rem 1rem;
-  border: 0; border-radius: 0.375rem; background: var(--fuka); color: #fff;
-  font-size: 1.1875rem; line-height: 1.5; text-align: center; text-decoration: none; cursor: pointer;
-  transition: background-color .15s;
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
-.osu svg { width: 1.125rem; height: 1.125rem; flex: none; }
-.osu.shiro { background: var(--kabe); color: var(--ji); margin-top: 1.25rem; }
-.osu.waku-osu { background: #fff; color: var(--fuka); box-shadow: inset 0 0 0 2px var(--fuka); }
-
-/* ① */
-.mado { display: none; }
-.kanban { display: grid; grid-template-columns: 63% 1fr; }
-.kanban-e { height: 22.875rem; overflow: hidden; }
-.yago { align-self: end; display: grid; padding: 0 0 0.375rem 0.875rem; color: var(--fuka); font-size: 1.25rem; line-height: 1.45; }
-.yago .logo { width: 2.75rem; height: 2.75rem; margin-bottom: 0.625rem; }
-.hajime .naka { padding-top: 1rem; }
-.gyoshu { font-size: 1.03125rem; line-height: 1.5; color: var(--fuka); }
-h1 { font-size: 1.625rem; line-height: 1.46; margin: 0.25rem 0 0.75rem; }
-.nedan { padding: 2px 0.875rem 0.5rem; }
-.nedan dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; padding: 0.4375rem 0; border-bottom: 1px solid var(--kei); }
-.nedan dt { min-width: 0; font-size: 0.9375rem; line-height: 1.5; }
-.nedan dt small { font-size: 0.875rem; }
-.nedan dd { flex: none; white-space: nowrap; font-size: 0.9375rem; line-height: 1.4; }
-.nedan dd b { font-size: 1.4375rem; }
-.nedan dd small { font-size: 0.875rem; margin-right: -.5em; }
-.nedan .komi { padding-top: 0.4375rem; font-size: 0.9375rem; line-height: 1.5; text-align: right; }
-.hajime .osu { margin-top: 0.75rem; }
-.hajime-bun { margin-top: 1.5rem; }
-
-/* ② */
-.shurui { padding-top: calc(var(--ue) + 1.75rem); }
-.naka-e { position: relative; overflow: hidden; }
-.label-e { aspect-ratio: 1; margin-top: 1.5rem; }
-.label-naka { position: relative; aspect-ratio: 2 / 3; transform: translateY(-15%); }
-.kakomi { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--fuka); stroke-width: 8; stroke-linejoin: round; }
-.fuda {
-  position: absolute; left: 45%; top: 57%; width: 12.25rem;
-  background: #fff; border-radius: 3px; padding: 0.625rem 0.75rem 0.75rem; font-size: 0.875rem; line-height: 1.5;
+a:hover, button:hover, summary:hover {
+  color: #003630;
+  text-decoration-thickness: 2px;
 }
-.fuda-dai { color: var(--ji2); }
-.fuda-kata { display: block; margin-top: 0.25rem; padding: 3px 0.5rem; background: var(--fuka); color: #fff; font-size: 1.125rem; }
-.fuda-sen { display: block; height: 0.4375rem; margin-top: 0.5rem; background: #e3ebe8; }
-.fuda-sen + .fuda-sen { width: 62%; }
-.chui { margin-top: 1rem; font-size: 1rem; }
-.taisho { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
-.taisho p { margin: 0 !important; display: grid; grid-template-columns: 7.75rem 1fr; gap: 1rem; align-items: center; line-height: 1.7; }
-.taisho svg { width: 100%; height: auto; }
-.iie { color: var(--aka); }
-.erabu { margin-top: 2rem; }
-.erabu legend, .hako legend, .ran > label, .ran-na { font-family: BIZ, sans-serif; font-weight: 700; font-size: 1.125rem; line-height: 1.6; margin-bottom: 0.625rem; }
-.kata {
-  position: relative; display: grid; grid-template-columns: 3.125rem 1fr; gap: 0.875rem;
-  padding: 1.125rem 0.875rem; background: #fff; cursor: pointer; line-height: 1.75;
-  border-bottom: 1px solid var(--kei);
+:focus-visible {
+  outline: 3px solid #147e94;
+  outline-offset: 4px;
 }
-.kata:first-of-type { border-radius: 3px 3px 0 0; }
-.kata:last-of-type { border-bottom: 0; }
-.kata input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.kata-e svg { width: 3.125rem; height: auto; }
-.kata-ji > * { display: block; }
-.kata-ji { font-size: 1rem; }
-.kata-ji b { font-size: 1.125rem; line-height: 1.55; margin-bottom: 0.25rem; padding-right: 2.125rem; }
-.kata-ji b small { display: block; }
-.kata-ne strong { font-size: 1.25rem; margin: 0 2px 0 0.375rem; }
-.kata::after { content: ""; position: absolute; right: 0.875rem; top: 1.25rem; width: 1.5rem; height: 1.5rem; border: 2px solid var(--fuka); border-radius: 50%; }
-.kata:has(:checked) { background: var(--fuka); color: #fff; }
-.kata:has(:checked)::after { border: 0.5rem solid #fff; }
-.kata:has(:focus-visible) { outline: 3px solid var(--ji); outline-offset: 2px; z-index: 1; }
-.kotae { background: #fff; border-bottom: 1px solid var(--kei); padding: 0.875rem; font-size: 1rem; }
-.kotae:last-child { border-bottom: 0; }
-.kotae p + p { margin-top: 0.375rem; }
-.kotae .hikaku { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; line-height: 1.6; }
-.kotae .hikaku b { font-size: 1.375rem; }
-
-/* ③ */
-.ryokin { margin-top: calc(var(--ue) + 1.75rem); padding: 3.5rem 0 3.75rem; background: var(--fuka); color: #fff; }
-.meisai { margin-top: 1.5rem; color: var(--ji); overflow: hidden; }
-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-.meisai thead th:last-child { width: 50%; }
-.meisai th, .meisai td { padding: 0.75rem 0.875rem; text-align: left; vertical-align: top; font-weight: 400; line-height: 1.55; }
-.meisai td { text-align: right; white-space: nowrap; padding-left: 0; }
-.meisai thead th { padding-top: 0.625rem; padding-bottom: 0.5rem; font-size: 0.875rem; color: var(--ji2); border-bottom: 1px solid var(--kei); vertical-align: bottom; }
-.meisai thead th:last-child { text-align: right; padding-left: 0; white-space: normal; }
-.meisai tbody tr { border-bottom: 1px solid var(--kei); }
-.meisai tbody b { font-size: 1.0625rem; }
-.meisai tbody th small { display: block; }
-.kazu { display: flex; align-items: center; margin-top: 0.5rem; }
-.kazu button { width: 3rem; height: 3rem; border: 0; border-radius: 0.375rem; background: var(--fuka); color: #fff; display: grid; place-items: center; cursor: pointer; touch-action: manipulation; }
-.kazu button[aria-disabled=true] { background: #e3ebe8; color: #5c7476; cursor: default; }
-.kazu svg { width: 1.25rem; height: 1.25rem; }
-.dai { min-width: 3.625rem; text-align: center; font: 700 1.25rem/1 BIZ, sans-serif; }
-.en { display: block; font: 700 1.375rem/1.5 BIZ, sans-serif; }
-.jikan { display: block; font-size: 1rem; }
-.jikan small { display: block; line-height: 1.5; }
-.komi-gyo th, .komi-gyo td { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-.meisai tfoot tr { background: var(--usu); border-top: 3px double var(--fuka); }
-.meisai tfoot b { font-size: 1.1875rem; }
-.go-dai { font: 700 1.1875rem/1.5 BIZ, sans-serif; margin-left: 0.75rem; white-space: nowrap; }
-.go-en { display: block; font: 700 2rem/1.3 BIZ, sans-serif; color: var(--fuka); }
-.go-en.moji { font-size: 1.25rem; line-height: 1.5; }
-.meisai tfoot .jikan { font-size: 1.125rem; font-weight: 700; }
-.meisai tfoot .jikan small { display: inline; }
-.hosoku { padding: 0.75rem 0.875rem 0; font-size: 1rem; }
-.taigai { padding: 0.75rem 0.875rem 1rem; font-size: 1rem; line-height: 1.75; margin: 0 !important; }
-.kawatta { animation: kawaru .9s ease-out; }
-@keyframes kawaru { from { background-color: #ffe9a8; } }
-
-/* ④ */
-.hito { padding-top: 0; }
-.kao-e { height: 27.5rem; }
-.kao-e img { object-position: 50% 20%; }
-.hito .naka { padding-top: 2rem; }
-.nafuda { line-height: 1.6; margin-bottom: 0.5rem; }
-.nafuda b { font-size: 1.375rem; margin-left: 0.75rem; }
-.junban { padding-top: 2.5rem; }
-.junban .naka-e { aspect-ratio: 3 / 4; }
-.junban li:nth-child(2) .naka-e { aspect-ratio: 1; }
-.e-yojo { object-position: 50% 40%; }
-.e-hazusu { object-position: 50% 14%; }
-.e-arau { object-position: 50% 78%; }
-.e-kakunin { object-position: 50% 60%; }
-.junban .naka { padding-top: 1rem; padding-bottom: 2.5rem; }
-.junban h3 { display: flex; align-items: baseline; gap: 0.75rem; margin-bottom: 0.25rem; }
-.junban i { font-size: 1.875rem; line-height: 1; color: var(--fuka); }
-.youi { padding-top: 0.5rem; }
-.youi h3 { margin-bottom: 0.875rem; }
-.hyo { padding: 0 1rem; }
-.hyo > div { padding: 1rem 0; border-bottom: 1px solid var(--kei); }
-.hyo > div:last-child { border: 0; }
-.hyo dt { font-family: BIZ, sans-serif; font-weight: 700; }
-
-/* ⑤ */
-.irai { padding: calc(var(--ue) + 1.75rem) 0 4rem; }
-.nagare { margin: 1.5rem 0 2rem; counter-reset: n; }
-.nagare li { position: relative; padding: 0 0 1.125rem 2.625rem; counter-increment: n; }
-.nagare li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 1.75rem; text-align: center; font: 700 1.375rem/1.9375rem BIZ, sans-serif; color: var(--fuka); }
-.nagare li:not(:last-child)::after { content: ""; position: absolute; left: 0.8125rem; top: 2.25rem; bottom: 0.25rem; width: 2px; background: var(--fuka); opacity: .35; }
-.hako { padding: 1.5rem 1rem; }
-.ran { margin-top: 1.875rem; }
-.ran > label, .ran-na { display: block; margin-bottom: 0.5rem; }
-.ran .ran-na { margin-bottom: 0.25rem; }
-.futatsu { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
-.maru { position: relative; cursor: pointer; }
-.maru input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
-.maru span { display: grid; place-content: center; min-height: 3.5rem; padding: 0.375rem; border: 2px solid var(--fuka); border-radius: 0.375rem; text-align: center; font: 700 1.0625rem/1.5 BIZ, sans-serif; color: var(--fuka); }
-.maru small { display: block; line-height: 1.4; }
-.maru :checked + span { background: var(--fuka); color: #fff; }
-.maru :focus-visible + span { outline: 3px solid var(--ji); outline-offset: 3px; }
-.hoso { font-size: 1rem; line-height: 1.7; margin-top: 0.375rem !important; }
-input[type=text], input[type=date], textarea {
-  width: 100%; min-height: 3.375rem; padding: 0.75rem; border: 2px solid #6d8f8a; border-radius: 0.375rem; background: #fff;
-  color: var(--ji); font: 400 1.0625rem/1.6 Noto, sans-serif; -webkit-appearance: none; appearance: none;
+img, picture {
+  display: block;
+  width: 100%;
 }
-input[type=date] { display: block; text-align: left; }
-input::-webkit-date-and-time-value { text-align: left; }
-::placeholder { color: #5c7476; opacity: 1; }
-.hikitsugi { padding: 0.875rem; background: var(--usu); border-radius: 3px; }
-.hiki-ne { font: 700 1.125rem/1.6 BIZ, sans-serif; margin-top: 0.25rem !important; }
-.jikantai { margin-top: 0.75rem; }
-.machigai { color: var(--aka); font-weight: 700; font-size: 1rem; margin-top: 0.5rem !important; }
-.kimari { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--kei); }
-.kimari h3 { font-size: 1.125rem; }
-.kotowari { margin: 1.25rem 0 0.875rem; font-size: 1rem; line-height: 1.75; }
-.kakunin { padding: 1.5rem 1rem; }
-.kakunin h3 { outline: none; }
-.kakunin h3 span { font-size: 1rem; }
-.kakunin dl { margin-top: 0.75rem; border-top: 3px double var(--fuka); }
-.kakunin dl > div { padding: 0.75rem 0; border-bottom: 1px solid var(--kei); }
-.kakunin dt { font-size: 0.9375rem; color: var(--ji2); }
-.kakunin dd { overflow-wrap: anywhere; }
-.kakunin .oki dd { font: 700 1.375rem/1.6 BIZ, sans-serif; color: var(--fuka); }
-
-.sue { background: var(--ji); color: #fff; padding: 2.5rem 0 2.75rem; font-size: 1rem; }
-.sue-na { display: flex; align-items: center; gap: 0.625rem; font: 700 1.25rem/1.5 BIZ, sans-serif; }
-.sue .logo { width: 2rem; height: 2rem; }
-.sue .mihon { margin-top: 1.5rem; }
-.sue p + p { margin-top: 0.5rem; }
-.sue :focus-visible { outline-color: #fff; }
-
-@media (hover: hover) {
-  .osu:hover { background: #004f48; }
-  .osu.shiro:hover { background: #fff; }
-  .osu.waku-osu:hover { background: var(--usu); }
-  .kazu button:hover { background: #004f48; }
+img {
+  object-fit: cover;
 }
-
-/* とても狭い画面 */
-@media (max-width: 375px) {
-  .yago { font-size: 1.125rem; padding-left: 0.75rem; }
-  h1 { font-size: 1.5rem; }
-  .nedan dt { font-size: 0.875rem; }
-  .nedan dd b { font-size: 1.3125rem; }
-  .dai { min-width: 2.875rem; font-size: 1.125rem; }
-  .meisai th, .meisai td { padding-left: 0.625rem; padding-right: 0.625rem; }
-  .meisai td { padding-left: 0; }
-  .kazu button { width: 2.75rem; }
-  .go-en { font-size: 1.75rem; }
-  .go-dai { display: block; margin-left: 0; }
+h1, h2, .heading {
+  font-size: var(--title);
+  font-weight: 530;
+  letter-spacing: .065em;
+  line-height: 1.62;
 }
-@media (max-height: 760px) and (max-width: 599px) {
-  .kanban-e { height: 17.75rem; }
-  .kanban { grid-template-columns: 58% 1fr; }
+.aside, .sample {
+  font-size: var(--note);
+  color: var(--quiet);
 }
-/* 中くらいの画面 */
-@media (min-width: 600px) and (max-width: 1023px) {
-  :root { --yoko: 2rem; }
-  .naka { max-width: 40rem; }
-  .kanban-e { height: 35.625rem; }
-  .yago { font-size: 2.125rem; padding-left: 2rem; }
-  .yago .logo { width: 3.5rem; height: 3.5rem; }
-  h1 { font-size: 2.125rem; }
-  h2 { font-size: 1.75rem; }
-  .label-e, .junban .naka-e { width: 100%; max-width: 36rem; margin-left: auto; margin-right: auto; }
-  .kao-e { height: 38.75rem; }
-  .nedan dt { font-size: 1.0625rem; }
+/* 壁の上の文字と布の描画は分離。画像と網目の座標を同じ面に重ねる。 */
+.entry {
+  position: relative;
+  height: 100svh;
+  min-height: 512px;
+  overflow: hidden;
+  background: #ecf0f3;
+  isolation: isolate;
 }
-/* 広い画面: 左半分は写真、右半分に読む列 */
-@media (min-width: 1024px) {
-  .waku { display: grid; grid-template-columns: 1fr 1fr; }
-  .mado { display: block; position: sticky; top: 0; height: 100vh; overflow: hidden; background: #cfe5dc; }
-  .mado figure { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s .7s; }
-  .mado figure.ima { opacity: 1; visibility: visible; transition: opacity .7s ease; }
-  .mado img { transform: scale(1.04); transition: transform 5s ease-out; }
-  .mado .ima img { transform: none; }
-  .mado .label-naka { --h: max(75vw, 100vh); position: absolute; height: var(--h); width: calc(var(--h) / 1.5); transform: none; left: calc(25vw - var(--h) / 3); top: clamp(100vh - var(--h), 42vh - .454 * var(--h), 0px); }
-  .mado .label-naka img { transform: none; }
-  .mado .fuda { width: 15.625rem; font-size: 1rem; padding: 0.875rem 1rem 1.125rem; }
-  .mado .fuda-kata { font-size: 1.5rem; }
-  main { min-width: 0; }
-  main .naka-e, .kanban-e { display: none; }
-  .naka { max-width: 38rem; padding: 0 1.5rem; }
-  .ichiran { position: absolute; right: 1rem; top: 0.5rem; }
-  .hajime { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 3rem 0; }
-  .kanban { display: block; width: 100%; max-width: 38rem; margin: 0 auto; padding: 0 1.5rem; }
-  .yago { display: flex; align-items: center; padding: 0; font-size: 1.625rem; }
-  .yago .logo { width: 2.875rem; height: 2.875rem; margin: 0 0.875rem 0 0; }
-  .hajime .naka { padding-top: 1.5rem; }
-  .gyoshu { font-size: 1.1875rem; }
-  h1 { font-size: 2.4375rem; margin: 0.375rem 0 1.375rem; }
-  .nedan { padding: 0.375rem 1.375rem 0.75rem; }
-  .nedan dl > div { padding: 0.75rem 0; }
-  .nedan dt { font-size: 1.0625rem; }
-  .nedan dd b { font-size: 1.75rem; }
-  .hajime .osu { margin-top: 1.125rem; }
-  h2 { font-size: 1.8125rem; margin-bottom: 1.125rem; }
-  .shurui { padding: 7.5rem 0; }
-  .ryokin { margin: 0; padding: 4rem 0 5.5rem; }
-  .meisai th, .meisai td { padding: 0.875rem 1.375rem; }
-  .hosoku, .taigai { padding-left: 1.375rem; padding-right: 1.375rem; }
-  .meisai tbody b { font-size: 1.1875rem; }
-  .go-en { font-size: 2.375rem; }
-  .hito { min-height: 70vh; display: flex; align-items: center; }
-  .junban { padding: 0; }
-  .junban li { min-height: 40vh; display: flex; align-items: center; }
-  .junban .naka { padding-top: 0; padding-bottom: 0; }
-  .junban h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-  .junban i { font-size: 3rem; }
-  .youi { padding: 5rem 0 0; }
-  .hyo { padding: 0.25rem 1.5rem; }
-  .hyo > div { display: grid; grid-template-columns: 9.25rem 1fr; gap: 0.75rem; }
-  .irai { padding: 7.5rem 0; }
-  .hako, .kakunin { padding: 2rem 1.75rem; }
-  .kakunin dl > div { display: grid; grid-template-columns: 9.25rem 1fr; gap: 0.75rem; }
+.room {
+  position: absolute;
+  z-index: -1;
+  width: clamp(100%, 51svh, 114vw);
+  height: max(100%, 163vw);
+  left: 33%;
+  top: 19%;
+  transform: translate(-33%, -19%);
+  pointer-events: none;
 }
-/* 横に広い画面: 縦長の写真は、エアコンの上が切れない位置で見せる */
-@media (min-width: 1024px) and (min-aspect-ratio: 2/1) {
-  .mado .e-hero_tate { object-position: 62% 50%; }
-  .mado .e-yojo { object-position: 50% 22%; }
-  .mado .e-arau { object-position: 50% 36%; }
-  .mado .e-kakunin { object-position: 50% 30%; }
-  .mado .e-kao { object-position: 50% 16%; }
+.room img, .room picture {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
-/* とても広い画面: 全体を同じ比で大きく */
-@media (min-width: 1700px) {
-  html { font-size: clamp(16px, min(.93vw, 1.85vh), 26px); }
+.room canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sample {
+  position: absolute;
+  top: max(10px, 2.4svh);
+  left: var(--edge);
+  color: var(--ink);
+}
+.sample a {
+  color: inherit;
+}
+h1 {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  top: 5.5%;
+  left: 71.5%;
+  transform: translateX(-50%);
+  gap: .65em;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  color: var(--green);
+  letter-spacing: .11em;
+  font-size: clamp(16px, 2.65svh, var(--title));
+}
+h1 img {
+  width: 1.18em;
+  height: 1.18em;
+}
+.promise {
+  position: absolute;
+  left: var(--edge);
+  top: 42%;
+}
+.promise .heading {
+  margin-top: 16px;
+}
+.entry .go {
+  margin: clamp(28px, 5.8svh, 78px) 0 0;
+  gap: 18px;
+  color: #004c41;
+}
+@media (max-height: 680px) {
+  .entry .go {
+    margin-top: 20px;
+  }
+  .promise .heading {
+    margin-top: 10px;
+  }
+  .promise {
+    top: 42%;
+  }
+}
+@media (min-aspect-ratio: 1/1) {
+  .room {
+    width: max(100%, 135svh);
+    height: max(100%, 55vw);
+    top: 16%;
+    left: 74%;
+    transform: translate(-74%, -16%);
+  }
+  h1 {
+    top: 15%;
+    left: 40%;
+    font-size: min(var(--title), 3.8svh);
+  }
+  .promise {
+    left: 9%;
+    top: 43%;
+  }
+  .promise .heading {
+    margin-top: 20px;
+  }
+  .sample {
+    left: 9%;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5) {
+  h1 {
+    left: 25%;
+    top: 11%;
+    font-size: min(2.7vw, 3svh);
+  }
+  .promise {
+    top: 52%;
+  }
+}
+.go {
+  display: flex;
+  width: fit-content;
+  gap: 26px;
+  margin: 38px 0 0 auto;
+  font-weight: 530;
+  text-decoration: none;
+  letter-spacing: .09em;
+  border-bottom: 1px solid;
+}
+.arrow {
+  position: relative;
+  display: inline-block;
+  height: 21px;
+  width: 1px;
+  margin: 0 8px;
+  background: currentColor;
+}
+.arrow::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+/* 写真そのものの白い壁に小さな位置の目印。 */
+.model {
+  margin: var(--breath) auto;
+  max-width: 1240px;
+}
+.model figure {
+  position: relative;
+  margin-left: var(--rail);
+  aspect-ratio: 1 / 1.1;
+}
+.model img {
+  position: absolute;
+  height: 100%;
+  object-position: center 35%;
+}
+.model figure::after {
+  content: "";
+  position: absolute;
+  top: 54%;
+  left: 55%;
+  width: 1px;
+  height: 10%;
+  background: var(--green);
+}
+.words {
+  margin: 60px var(--edge) 0;
+}
+.words h2 {
+  margin-bottom: 24px;
+}
+.words .aside {
+  margin-top: 32px;
+}
+.rates {
+  background: var(--water);
+  padding: var(--breath) var(--edge);
+  text-align: center;
+}
+.prices {
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+.prices h2 {
+  font-size: var(--body);
+}
+.amount {
+  font-size: var(--figure);
+  color: var(--green);
+  font-weight: 360;
+  font-variant-numeric: lining-nums;
+  line-height: 1.3;
+  margin: 10px 0;
+  letter-spacing: .01em;
+}
+.amount span {
+  font-size: var(--title);
+  margin-left: .3em;
+}
+.included {
+  margin-top: 76px;
+}
+@media (max-height: 700px) and (max-width: 899px) {
+  .calculator .go {
+    margin-top: 22px;
+  }
+}
+@media (min-width: 580px) and (max-width: 899px) {
+  .model {
+    max-width: 560px;
+  }
+}
+@media (min-width: 900px) {
+  :root {
+    --body: clamp(16px, 1.3vw, 18px);
+    --title: clamp(25px, 2.45vw, 43px);
+    --rail: clamp(88px, 7.5vw, 138px);
+    --edge: min(5vw, 108px);
+  }
+  .calculator .go {
+    margin: 52px 0 0;
+  }
+  .model {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    width: 88%;
+  }
+  .model figure {
+    margin: 0;
+  }
+  .words {
+    margin: 0 0 0 min(8vw, 110px);
+  }
+  .prices {
+    flex-direction: row;
+    justify-content: center;
+    gap: min(16vw, 340px);
+  }
+}
+/* 台数と金額を一つの視野に収める。 */
+[hidden] {
+  display: none !important;
+}
+button, input {
+  font: inherit;
+  color: inherit;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+input {
+  accent-color: var(--green);
+}
+button, summary, label {
+  min-height: 46px;
+}
+button, summary, .check a {
+  color: var(--green);
+  font-weight: 530;
+}
+button {
+  min-width: 46px;
+  letter-spacing: inherit;
+}
+.calculator, #review, form {
+  max-width: 550px;
+  margin-inline: auto;
+  scroll-margin-top: 40px;
+}
+.calculator {
+  padding: var(--breath) var(--edge);
+  max-width: 640px;
+  scroll-margin-top: 0;
+}
+.unknown, .choices label {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.unknown {
+  margin: 38px 0 24px;
+  color: var(--green);
+}
+input[type=checkbox], input[type=radio] {
+  flex: none;
+  width: 19px;
+  height: 19px;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 78px;
+  gap: 8px;
+}
+.stepper div {
+  display: flex;
+  align-items: center;
+}
+.stepper output {
+  min-width: 48px;
+  text-align: center;
+}
+.stepper button {
+  position: relative;
+  background: var(--water);
+}
+.stepper button:hover {
+  background: #d1eeeb;
+}
+.stepper button[aria-disabled=true] {
+  opacity: .42;
+  cursor: default;
+}
+.stepper button::before, .stepper button[data-delta="1"]::after,
+summary::before, summary::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  top: calc(50% - 1px);
+  right: calc(50% - 8px);
+}
+.stepper button::after, summary::after {
+  transform: rotate(90deg);
+}
+.sum {
+  margin-top: 44px;
+}
+#total {
+  font-size: var(--title);
+  color: var(--green);
+}
+#guide, #duration {
+  margin-top: 12px;
+}
+#guide p, details p, #review p {
+  margin-top: 24px;
+}
+.service {
+  max-width: 1350px;
+  margin-inline: auto;
+}
+.sheets {
+  aspect-ratio: 5/7;
+  object-position: center 15%;
+}
+.wash {
+  width: calc(100% - var(--rail));
+  aspect-ratio: 1/1;
+  margin: 76px 0 0 auto;
+  object-position: 50% 15%;
+}
+.prep {
+  padding-bottom: var(--breath);
+}
+details {
+  margin-top: 40px;
+}
+summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  list-style: none;
+  padding-right: 32px;
+  border-bottom: 1px solid #719591;
+}
+details:not([open]) > :not(summary),
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::before, summary::after {
+  right: 4px;
+}
+details[open] summary::after {
+  display: none;
+}
+.remote {
+  width: 100%;
+  max-width: 1160px;
+  margin: var(--breath) auto 0;
+  aspect-ratio: 1.1;
+  object-position: 97% 84%;
+}
+.change {
+  margin-top: 24px;
+}
+#code {
+  scroll-margin-top: min(44svh, 340px);
+}
+@media (min-width: 680px) {
+  .remote {
+    width: 72%;
+    aspect-ratio: 1.65;
+    object-position: 50% 98%;
+  }
+}
+@media (max-width: 899px) {
+  .check {
+    padding-top: 28px;
+  }
+  .estimate .check .aside {
+    margin-top: 64px;
+  }
+  .estimate .field, .estimate fieldset {
+    margin-top: 52px;
+  }
+}
+/* 地域と希望を入力し、見本の確認まで。 */
+.estimate {
+  padding: var(--breath) var(--edge);
+  background: var(--water);
+}
+fieldset {
+  min-width: 0;
+  border: none;
+}
+fieldset, .field, .terms, .check .aside {
+  margin-top: 40px;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin-top: 8px;
+}
+.field {
+  display: block;
+}
+.field input {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 6px 12px;
+  background: #fff;
+  border-bottom: 1px solid #668883;
+  appearance: none;
+}
+#dateHint {
+  margin-top: 8px;
+}
+.error {
+  color: #862d18;
+}
+.check {
+  margin-top: 68px;
+}
+.check a {
+  font-size: var(--note);
+}
+.primary {
+  display: block;
+  width: 100%;
+  padding: 16px 10px;
+  margin-top: 20px;
+  background: var(--green);
+  color: white;
+}
+.primary:hover {
+  background: #004639;
+  color: white;
+}
+#review dl {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px 20px;
+  margin-block: 42px;
+}
+#review dt {
+  color: var(--quiet);
+}
+#review dd {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+footer {
+  padding: var(--breath) var(--edge) 60px;
+  font-size: var(--note);
+  text-align: center;
+  line-height: 2;
+  letter-spacing: .01em;
+}
+footer p:first-child {
+  font-size: var(--body);
+  margin-bottom: 18px;
+}
+footer a {
+  margin: 48px 0 20px;
+}
+@media (max-width: 359px) {
+  :root {
+    --title: 21px;
+  }
+  .promise p:first-child {
+    font-size: var(--note);
+  }
+  .choices {
+    gap: 0 12px;
+  }
+  .stepper {
+    letter-spacing: normal;
+  }
+  .stepper output {
+    min-width: 40px;
+  }
+}
+@media (min-width: 580px) and (max-width: 899px) {
+  .service {
+    max-width: 560px;
+  }
+}
+@media (min-width: 900px) {
+  .calculator {
+    padding-inline: 40px;
+  }
+  .service {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--breath) 0;
+    align-items: center;
+    width: 90%;
+    padding-bottom: var(--breath);
+  }
+  .sheets {
+    aspect-ratio: 4/5;
+    object-position: center 52%;
+  }
+  .service .words {
+    margin-left: min(5vw, 80px);
+  }
+  .wash {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+    aspect-ratio: 4/5;
+    margin: 0;
+  }
+  .service .prep {
+    padding: 0;
+    margin: 0 6vw 0 0;
+  }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: min(10vw, 150px);
+    max-width: 1060px;
+    align-items: center;
+  }
+  .check {
+    margin: 0;
+  }
+}
+@media (min-width: 480px) {
+  .stepper br {
+    display: none;
+  }
+}
+@media (min-aspect-ratio: 1/1) and (max-width: 899px) {
+  .entry {
+    --title: clamp(20px, 3.1vw, 27px);
+  }
+  .promise {
+    left: 6%;
+  }
+  .promise p:first-child {
+    font-size: var(--note);
+  }
+}
+@media (max-height: 519px) and (min-aspect-ratio: 1/1) {
+  .entry {
+    min-height: 330px;
+  }
+  h1 {
+    font-size: 16px;
+    top: 6%;
+    left: 41%;
+  }
+  .promise {
+    top: 31%;
+    left: 5%;
+  }
+  .sample {
+    left: 5%;
+    top: 3px;
+  }
+  .promise .heading {
+    margin-top: 4px;
+  }
+  .entry .go {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 649px) and (min-aspect-ratio: 1/1) {
+  .entry {
+    min-height: 320px;
+  }
+  h1 {
+    left: 39%;
+    top: 17%;
+    font-size: 15px;
+  }
+  .promise {
+    top: max(118px, 40%);
+    left: 5%;
+  }
+  .promise .heading {
+    font-size: 20px;
+    margin-top: 4px;
+  }
+  .entry .go {
+    margin-top: 10px;
+  }
+  .promise p:first-child {
+    max-width: 9em;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 590px) and (min-aspect-ratio: 1/1) {
+  h1 {
+    left: 45%;
+    top: 23%;
+  }
+  .promise {
+    left: 4%;
+  }
+  .promise .heading {
+    font-size: 18px;
+  }
+}
+@media (max-width: 480px) and (min-aspect-ratio: 1/1) {
+  h1 {
+    top: 35%;
+    left: 58%;
+    font-size: 14px;
+  }
+  .promise .heading {
+    font-size: 16px;
+  }
+  .entry .go {
+    font-size: 14px;
+    gap: 6px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .mado img { transform: none; }
+  .room canvas {
+    display: none;
+  }
 }

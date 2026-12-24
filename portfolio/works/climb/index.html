@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>ミメイ山案内｜夜に登り、山頂で日の出を待つ日帰りの案内登山</title>
+<title>ミメイ山案内｜山頂で日の出を待つ日帰り登山（1人税込16,800円）</title>
 <meta name="description" content="日の出の3時間前に登山口を出て、山頂で朝を迎える日帰りのガイドツアー。ガイド1人に参加者は6人まで。1人16,800円（税込）。架空の会社の制作見本です。">
 <meta name="theme-color" content="#0b1530">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ミメイ山案内">
-<meta property="og:description" content="夜に登り、山頂で日の出を待つ日帰りの案内登山">
+<meta property="og:description" content="山頂で日の出を待つ日帰り登山">
 <meta property="og:image" content="thumb.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
@@ -26,19 +26,6 @@
   <canvas id="gl"></canvas>
 </div>
 
-<!-- 空の下の辺に置く時刻。押すと、行き先が上へ開く -->
-<div class="tokei off" id="tokei">
-  <nav id="saki" aria-label="時刻から移動する" hidden>
-    <a href="#days"><span>登る日を選ぶ</span><b data-t="0">05:10</b></a>
-    <a href="#route"><span>登りの行程</span><b data-t="-220">01:30</b></a>
-    <a href="#gear"><span>持ち物</span><b>前夜</b></a>
-    <a href="#cost"><span>人数と料金</span><b><i data-total></i>円</b></a>
-    <a href="#stop"><span>中止と取り消し</span><b>前日 15:00</b></a>
-    <a href="#book"><span>予約</span><b>今日</b></a>
-  </nav>
-  <button type="button" id="tBtn" aria-expanded="false" aria-controls="saki"><span data-date="md">8月21日</span><b data-t="0">05:10</b><span id="tWord">日の出</span></button>
-</div>
-
 <main id="main">
 
 <!-- 夜の稜線から、雲を抜けて、日の出まで -->
@@ -47,25 +34,21 @@
 
     <div class="beat b-hero" data-beat="hero">
       <picture class="alt"><source media="(max-aspect-ratio:4/5)" srcset="assets/still_hero_sp.webp"><img src="assets/still_hero_pc.webp" alt="夜明け前の稜線。山頂へ向かう7つの灯りが見える" width="1440" height="900"></picture>
-      <div class="peak">
-        <p class="toki"><time data-t="0">05:10</time></p>
-        <p class="peak-d"><span data-date="mdw">8月21日（土）</span>　日の出予定<span class="shu">（集合 <time data-t="-220">01:30</time>）</span></p>
-      </div>
+      <p class="mihon"><span>架空の制作見本</span><a href="../../">見本一覧</a></p>
       <div class="what">
         <h1>ミメイ山案内</h1>
-        <p>夜に登り、山頂で日の出を待つ<br>日帰りの案内登山　1人16,800円<br>ガイド1人と参加者6人まで、<span class="nb">標高差900m</span>を登ります。</p>
-        <p class="what-go"><a class="saki" href="#days">登る日を選ぶ</a><a href="#route">行程</a><a href="#cost">料金</a></p>
+        <p>山頂で日の出を待つ<span class="nb">日帰り登山</span></p>
       </div>
-      <p class="mihon"><a href="../../">作品一覧</a><span>架空の会社の制作見本です　合同会社aliba</span></p>
+      <p class="peak"><span class="peak-d"><span data-date="md">8月21日</span>　集合<time data-t="-220">01:30</time></span><span class="peak-d">日の出予定</span><time class="toki" data-t="0">05:10</time></p>
+      <a class="saki" href="#days">登る日を選ぶ</a>
     </div>
 
     <div class="beat b-forest" data-beat="forest">
       <picture class="alt"><source media="(max-aspect-ratio:4/5)" srcset="assets/still_forest_sp.webp"><img src="assets/still_forest_pc.webp" alt="真っ暗な針葉樹の森。前を歩く人の灯りが木の間に見える" width="1440" height="900" loading="lazy"></picture>
-      <p class="kiroku"><span data-k="-190">午前二時</span>　登山口を出る</p>
-      <p>足もとと、前を歩く人の灯りだけが見える。</p>
+      <p class="kiroku"><time data-t="-190">02:00</time>登山口を出る</p>
     </div>
 
-    <div class="beat b-cloud" data-beat="cloud"><p class="kiroku"><span data-k="-128">午前三時二分</span>　雲の中</p></div>
+    <div class="beat b-cloud" data-beat="cloud"><p class="kiroku"><time data-t="-128">03:02</time>雲の中</p></div>
 
     <!-- 日の出が開ける所は、文字も数字も置かない -->
     <div class="beat b-dawn" data-beat="dawn">
@@ -75,130 +58,98 @@
   </div>
 </section>
 
-<!-- 日が出てから解散まで。写真と写真の間は雲だけ -->
-<section class="asa" aria-label="日が出てから解散まで">
-  <div class="kumo k1"><i class="fuchi" aria-hidden="true"></i>
-    <p class="kiroku"><span data-k="0">午前五時十分</span>　山頂で朝を迎える</p>
-  </div>
-  <div class="wan">
+<!-- 日が出てから。雲だけの間と、椀が1つ -->
+<section class="asa" aria-label="日が出てから">
+  <div class="kumo k1" aria-hidden="true"><i class="fuchi"></i></div>
+  <figure class="wan">
     <img src="assets/soup.webp" alt="山頂の岩の上で、湯気の立つ鍋から木の椀に豚汁をよそう。奥は朝日と雲の海" width="1122" height="1402" loading="lazy">
-    <div class="shirusu">
-      <h3><time data-t="10">05:20</time><span>朝ごはん</span></h3>
-      <p>冷えた手に、豚汁の椀を渡す。具はその朝に山頂で温める。おにぎりは梅と昆布を1つずつ。このあと<span class="nb">1時間ほど</span>、好きに過ごす。</p>
-    </div>
-  </div>
-  <div class="kumo k2" aria-hidden="true"></div>
-  <figure class="michi">
-    <i class="fuchi ue" aria-hidden="true"></i>
-    <picture><source media="(max-width:767px)" srcset="assets/down_sp.webp"><img src="assets/down.webp" alt="朝の青空の下、ハイマツの間の細い道を3人が下りていく" width="1536" height="1024" loading="lazy"></picture>
-    <i class="fuchi" aria-hidden="true"></i>
+    <figcaption><time data-t="10">05:20</time>山頂の朝ごはん</figcaption>
   </figure>
-  <div class="futatsu">
-    <div class="shirusu">
-      <h3><time data-t="70">06:20</time><span>下り道</span></h3>
-      <p>夜は見えなかった道を、<span class="nb">2時間30分</span>かけて下りる。登りで聞こえた水の音が、沢だったと分かる。</p>
-    </div>
-    <div class="shirusu">
-      <h3><time data-t="220">08:50</time><span>上ノ沢登山口で解散</span></h3>
-      <p>町の朝ごはんにも、まだ間に合う。</p>
-    </div>
-  </div>
 </section>
 
 <!-- 登る日を選ぶ。日の出の時刻が、そのまま稜線になる -->
 <section class="days" id="days" aria-labelledby="days-h">
   <div class="days-h">
     <h2 id="days-h">登る土曜を選ぶ</h2>
-    <p>下の稜線は、日の出の時刻をつないだ線。<br>右へ行くほど、朝が遅くなる。</p>
+    <p>日を替えると、集合と日の出の<span class="nb">時刻が</span><span class="nb">一緒に変わる。</span></p>
   </div>
   <div class="mine" id="mine">
     <div class="mine-in" id="mineIn">
       <svg id="mineSvg" aria-hidden="true"><defs>
         <linearGradient id="yoru" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16244d"/><stop offset=".5" stop-color="#0b1530"/></linearGradient>
-        <pattern id="tsubu" width="220" height="220" patternUnits="userSpaceOnUse"><image href="assets/tsubu.webp" width="220" height="220"/></pattern>
         <filter id="boke" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
         <filter id="boke2" x="-5%" y="-60%" width="110%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
-      </defs><path id="mA" fill="none" stroke="#ef8a5b" stroke-width="58" opacity=".62" filter="url(#boke)"/><path id="mB" fill="none" stroke="#c9371f" stroke-width="13" opacity=".8" filter="url(#boke2)"/><path id="mC" fill="url(#yoru)"/><path id="mD" fill="url(#tsubu)"/></svg>
+      </defs><path id="mA" fill="none" stroke="#ef8a5b" stroke-width="58" opacity=".62" filter="url(#boke)"/><path id="mB" fill="none" stroke="#c9371f" stroke-width="13" opacity=".8" filter="url(#boke2)"/><path id="mC" fill="url(#yoru)"/></svg>
       <div id="hi" role="radiogroup" aria-label="登る日"></div>
       <div class="erabi" id="erabi" aria-live="polite">
         <p class="toki"><time data-t="0">05:10</time></p>
-        <p class="peak-d"><span data-date="mdw"></span>　日の出予定<span class="shu">（集合 <time data-t="-220">01:30</time>）</span></p>
+        <p class="peak-d"><span data-date="mdw"></span>　日の出予定</p>
       </div>
     </div>
   </div>
   <div class="days-b">
     <p class="okuri"><button type="button" data-step="-1">前の土曜</button><button type="button" data-step="1">次の土曜</button><span id="dSeat"></span></p>
     <p class="yotsu"><span><time data-t="-220">01:30</time>集合</span><span><time data-t="-190">02:00</time>登り始め</span><span><time data-t="-15">04:55</time>山頂</span><span><time data-t="220">08:50</time>解散</span></p>
-    <div class="days-n">
-      <p>登り<span class="nb">2時間55分</span>、山頂で<span class="nb">1時間25分</span>、下り<span class="nb">2時間30分</span>。日を変えると、<span class="nb">この先</span>の時刻も全部変わる。</p>
-      <p>雲の海は、必ず見られるものではない。雲が高い朝は、山頂も霧の中になる。夜と朝の気温の差が大きい<span class="nb">9月から10月</span>に出やすい。</p>
-      <p>2027年6月から10月までの毎週土曜。<span class="nb">日の出</span>は<span class="nb">北緯36度・</span><span class="nb">東経138度・</span><span class="nb">標高0m</span>で計算した時刻で、山頂では数分早く見える。日程と空きの数は、操作を試すための見本。</p>
+    <div class="nedan">
+      <p class="na">1人税込16,800円</p>
+      <p>ガイド1人と参加者6人まで。<br>標高差900mを登る。</p>
     </div>
+    <details class="hiraku">
+      <summary>日程と雲海の補足を見る</summary>
+      <div class="naka">
+        <p>2027年6月から10月までの毎週土曜。<span class="nb">日程と空きの数は、</span>操作を試すための見本。</p>
+        <p>日の出は北緯36度・東経138度・標高0mで計算した時刻で、山頂では数分早く見える。</p>
+        <p>雲の海は、必ず見られるものではない。雲が高い朝は、山頂も霧の中になる。夜と朝の気温差が大きい9月から10月に出やすい。</p>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- 行程。日の出から集合へ、さかのぼる -->
+<!-- 集合。写真と時刻だけ -->
+<section class="shugo" aria-label="集合">
+  <img class="kutsu" src="assets/boots.webp" alt="登山口で、ヘッドライトの灯りを頼りに登山靴のひもを結ぶ" width="1536" height="1024" loading="lazy">
+  <p class="kiroku"><time data-t="-220">01:30</time>上ノ沢登山口に集合</p>
+</section>
+
+<!-- 行程。集合から日の出まで、一度に1区間 -->
 <section class="route" id="route" data-scene="route" aria-labelledby="route-h">
   <div class="r-stick">
     <picture class="alt"><source media="(max-aspect-ratio:4/5)" srcset="assets/still_route_red_sp.webp"><img src="assets/still_route_red_pc.webp" alt="" width="1440" height="900" loading="lazy"></picture>
     <svg class="trail" id="trail" aria-hidden="true"><polyline class="t-all"/><polyline class="t-done"/></svg>
     <div class="here" id="here" aria-hidden="true"><i></i></div>
     <div class="r-text">
-      <h2 id="route-h">登りの行程（日の出から集合へ）<small>山も道も架空</small></h2>
+      <h2 id="route-h">集合から山頂への行程</h2>
       <ol id="rList"></ol>
-      <div class="r-ctl"><label class="vh" for="rTime">時刻を動かす</label><input type="range" id="rTime" min="-190" max="0" step="1" value="0"></div>
+      <div class="r-ctl"><label class="vh" for="rTime">時刻を動かす</label><input type="range" id="rTime" min="-190" max="0" step="1" value="-190"></div>
     </div>
   </div>
 </section>
-
-<!-- 集合と前の晩 -->
-<section class="shugo" aria-label="集合と前の晩">
-  <img class="kutsu" src="assets/boots.webp" alt="登山口で、ヘッドライトの灯りを頼りに登山靴のひもを結ぶ" width="1536" height="1024" loading="lazy">
-  <div class="shugo-t">
-    <div class="shirusu">
-      <h3><time data-t="-220">01:30</time><span>集合　上ノ沢登山口 1,480m</span></h3>
-      <p><span class="nb">30分</span>で支度をして、ヘッドライトを確かめる。登山口にもトイレがある。</p>
-    </div>
-    <div class="shirusu">
-      <h4>どのくらい歩ければよいか</h4>
-      <p>標高差<span class="nb">900m</span>を、休みを入れて<span class="nb">2時間55分</span>かけて登る。1時間に<span class="nb">300mほど</span>、隣の人と話しながら歩ける速さ。</p>
-      <p>ふだん運動をしていない方は、前の月に標高差<span class="nb">500mくらい</span>の山を1度歩いておくと、当日が楽になる。</p>
-    </div>
-    <div class="shirusu">
-      <h3><time>21:00</time><span>前日　登山口の駐車場が開く</span></h3>
-      <p>車の中で休んでから集合できる。近くに泊まる方には、夜中の送迎がある宿を案内する。</p>
-    </div>
+<div class="route-b">
+  <div>
+    <p class="na">登り2時間55分</p>
+    <p>標高差900mを、1時間に300mほど。<br><span class="nb">隣の人と話しながら</span><span class="nb">歩ける速さで登る。</span></p>
+    <details class="hiraku">
+      <summary>全行程と前夜駐車場を見る</summary>
+      <div class="naka">
+        <dl class="zen" id="zen"></dl>
+        <p>登り2時間55分、山頂で1時間25分、下り2時間30分。</p>
+        <p>ふだん運動をしていない方は、前の月に標高差500mくらいの山を1度歩いておくと、当日が楽になる。</p>
+        <p>山も道も架空のもの。</p>
+      </div>
+    </details>
   </div>
-</section>
-<div class="kumo k3" aria-hidden="true"><i class="fuchi"></i><i class="fuchi shita yoru"></i></div>
+</div>
 
-<!-- 持ち物。岩の上に頭から足の順に並べ、名札は道具のそばに書く -->
+<!-- 持ち物。無地の夜に、1品ずつ -->
 <section class="gear" id="gear" aria-labelledby="gear-h">
-  <div class="gear-w">
-    <div class="gear-t">
-      <h2 id="gear-h"><span>前夜</span>持ち物をそろえる</h2>
-      <p>頭から足の先へ、順に指さして確かめる。山の道具を持っていなくても登れる。足りない物を押すと灯りが当たり、料金に加わる。</p>
-    </div>
-    <div class="gear-f">
-    <div class="gear-p" id="gearP">
-      <picture><source media="(max-width:1099px)" srcset="assets/gear_sp.webp" width="900" height="3700"><img src="assets/gear_pc.webp" alt="夜の岩の上に、頭から足の順に並べた持ち物。ヘッドライト、薄い上着、ザック、雨具の上下、手袋、水筒、杖、登山靴" width="2000" height="2060" loading="lazy"></picture>
-      <svg class="pc" viewBox="0 0 2000 2060" aria-hidden="true">
-        <defs><filter id="softP" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
-        <mask id="litP"><rect width="2000" height="2060" fill="#fff"/><g filter="url(#softP)" fill="#000" id="holesP"></g></mask></defs>
-        <rect width="2000" height="2060" fill="#070d22" fill-opacity=".7" mask="url(#litP)"/>
-      </svg>
-      <svg class="tate" viewBox="0 0 900 3700" aria-hidden="true">
-        <defs><filter id="softS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
-        <mask id="litS"><rect width="900" height="3700" fill="#fff"/><g filter="url(#softS)" fill="#000" id="holesS"></g></mask></defs>
-        <rect width="900" height="3700" fill="#070d22" fill-opacity=".7" mask="url(#litS)"/>
-      </svg>
-    </div>
-    <ul id="gearList"></ul>
-    </div>
-    <div class="gear-b">
-      <p>自分で用意する物は、飲み水1リットル、手袋、長ズボン、行動食。綿の肌着は汗で冷えるので避ける。</p>
-      <p class="gear-sum" aria-live="polite">借りる物の合計　<b><span id="gearSum">0</span>円</b><span class="nb">（1人分・税込）</span></p>
-    </div>
+  <div class="gear-t">
+    <h2 id="gear-h">前夜、持ち物をそろえる</h2>
+    <p>道具がなくても、借りて登れる。</p>
+  </div>
+  <ul id="gearList"></ul>
+  <div class="gear-b">
+    <p>ほかに、長ズボンと行動食を用意する。<span class="nb">綿の肌着は</span><span class="nb">冷えるので避ける。</span></p>
+    <p class="gear-sum" id="gearSumW" aria-live="polite" hidden>借りる物　1人 <span id="gearSum">0</span>円（税込）</p>
   </div>
 </section>
 <div class="kumo k4" aria-hidden="true"><i class="fuchi"></i><i class="fuchi shita ue2"></i></div>
@@ -209,81 +160,104 @@
   <div class="cost-b">
     <div class="cost-l">
       <h2 id="cost-h">人数と料金</h2>
-      <p>ガイド1人に、参加者は6人まで<br>1人 <b>16,800円</b>（税込）</p>
-      <p>1人から申し込める。参加者が1人だけの日も、中止にせず登る。</p>
-      <p>子どもは小学4年生から、保護者の方と一緒に参加できる。料金は大人と同じ。靴は<span class="nb">20cmから</span>貸し出す。</p>
+      <p>ガイド1人に参加者6人まで、<span class="nb">1人税込16,800円。</span><span class="nb">1人でも出発する。</span></p>
     </div>
     <div class="cost-r">
-      <p class="cost-d"><span data-date="mdw"></span>の朝</p>
       <div class="cost-n"><span id="nL">人数</span><div class="step"><button type="button" data-n="-1" aria-label="1人減らす">−</button><output id="n" aria-labelledby="nL">2</output><button type="button" data-n="1" aria-label="1人増やす">＋</button></div></div>
-      <label class="check"><input type="checkbox" id="pri"><span>貸し切りにする<br>6人まで1組 96,000円</span></label>
+      <label class="check"><input type="checkbox" id="pri"><span>貸し切り　<span class="nb">6人まで1組96,000円</span></span></label>
       <p class="cost-w" id="priW" hidden></p>
-      <dl class="cost-dl" id="costDl"></dl>
       <p class="cost-t" aria-live="polite"><span>合計（税込）</span><b><span id="total"></span>円</b></p>
-      <p>料金に含む物は、ガイド、ヘッドライト、朝の豚汁とおにぎり、山岳保険。</p>
-      <p>含まない物は、登山口までの交通費、駐車場代<span class="nb">（1台500円）</span>。</p>
     </div>
+    <dl class="cost-i">
+      <div><dt>含む物</dt><dd><span class="nb">ガイド、</span><span class="nb">ヘッドライト、</span><span class="nb">山岳保険、</span><span class="nb">朝の豚汁とおにぎり</span></dd></div>
+      <div><dt>含まない物</dt><dd>交通費、駐車場代1台500円</dd></div>
+      <div><dt>子ども</dt><dd><span class="nb">小学4年生から、</span><span class="nb">保護者と一緒に。</span><span class="nb">料金は大人と同じ。</span><span class="nb">靴は20cmから貸し出す</span></dd></div>
+    </dl>
   </div>
 </section>
 <div class="kumo k5" aria-hidden="true"><i class="fuchi"></i></div>
 
-<!-- 中止と取り消し。写真には字を重ねない -->
+<!-- 中止と取り消し。写真には字を重ねず、3つに分けて読む -->
 <section class="stop" id="stop" aria-labelledby="stop-h">
   <figure class="kaze"><picture><source media="(max-width:767px)" srcset="assets/wind_sp.webp"><img src="assets/wind.webp" alt="灰色の霧が風で流れ、ハイマツの枝がなびく。人のいない登山道" width="1672" height="941" loading="lazy"></picture></figure>
   <div class="stop-b">
-    <h2 id="stop-h">中止と取り消し</h2>
-    <p class="stop-i">行くかどうかは、前日の15時、集合のとき、稜線の手前の3回、ガイドが決める。</p>
+    <div class="s-1">
+      <h2 id="stop-h">中止判断、返金、<span class="nb">取り消し条件</span></h2>
+      <p><span class="nb">行くかどうかは、次の3回、</span><span class="nb">ガイドが決める。</span></p>
+      <ol class="sankai"><li>前日15:00</li><li>集合<time data-t="-220">01:30</time></li><li>稜線の手前</li></ol>
+    </div>
 
-    <h3>中止になる条件</h3>
-    <table class="hyo jouken">
-      <thead><tr><th scope="col">こうなったら</th><th scope="col">決める時刻</th><th scope="col">返すお金</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">山頂の風の予報が秒速15m以上</th><td>前日 15:00</td><td>全額</td></tr>
-        <tr><th scope="row">雷注意報が出ている</th><td>集合 <time data-t="-220">01:30</time></td><td>全額</td></tr>
-        <tr><th scope="row">雨が1時間に3mm以上</th><td>集合 <time data-t="-220">01:30</time></td><td>全額</td></tr>
-        <tr><th scope="row">登り始めた後に引き返す</th><td>稜線の手前</td><td>半額</td></tr>
-        <tr><th scope="row">雲や霧で日の出が見えない</th><td>中止にしない</td><td>なし</td></tr>
-      </tbody>
-    </table>
+    <div class="s-2">
+      <h3>中止、全額返金</h3>
+      <ul>
+        <li>山頂の風予報が<span class="nb">秒速15m以上</span><small>前日15:00に判断</small></li>
+        <li>雷注意報が出ている<small>集合<time data-t="-220">01:30</time>に判断</small></li>
+        <li>雨が1時間に3mm以上<small>集合<time data-t="-220">01:30</time>に判断</small></li>
+      </ul>
+      <h3>半額返金</h3>
+      <ul><li>登り始めた後に引き返す<small>稜線の手前で判断</small></li></ul>
+      <h3>返金なし</h3>
+      <ul><li>雲や霧で日の出が見えない<small>中止にしない</small></li></ul>
+      <details class="hiraku">
+        <summary>予報ごとの当日の動きを見る</summary>
+        <div class="naka">
+          <div id="skyPick" role="group" aria-label="予報"></div>
+          <ol class="gates" id="gates" aria-live="polite"></ol>
+        </div>
+      </details>
+    </div>
 
-    <fieldset class="sky-pick"><legend>予報ごとの、当日の動き</legend><div id="skyPick"></div></fieldset>
-    <ol class="gates" id="gates" aria-live="polite"></ol>
-
-    <h3>お客さまが取り消すとき</h3>
-    <p class="stop-i"><span data-date="mdw"></span>　<span data-n2></span>人　合計<span data-total></span>円の場合</p>
-    <table class="hyo">
-      <thead><tr><th scope="col">取り消す日</th><th scope="col">割合</th><th scope="col">取り消し料</th></tr></thead>
-      <tbody id="kesu"></tbody>
-    </table>
+    <div class="s-3">
+      <h3>お客さまの都合で取り消すとき</h3>
+      <dl class="kesu"><div><dt>8日前まで</dt><dd>0%</dd></div><div><dt>7日前〜2日前</dt><dd>30%</dd></div><div><dt>前日</dt><dd>50%</dd></div><div><dt>当日・連絡なし</dt><dd>100%</dd></div></dl>
+      <details class="hiraku">
+        <summary>選んだ日の金額で見る</summary>
+        <div class="naka">
+          <p><span data-date="mdw"></span>　<span data-n2></span>人　<span class="nb">合計<span data-total></span>円の場合</span></p>
+          <dl class="kesu kin" id="kesu"></dl>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
-<!-- 予約 -->
+<!-- 予約の見本。個人情報は聞かない -->
 <section class="book" id="book" aria-labelledby="book-h">
-  <div class="one" id="one" aria-hidden="true"><svg id="oneSvg"><path id="oA" fill="none" stroke="#ef8a5b" stroke-width="40" opacity=".55" filter="url(#boke)"/><path id="oB" fill="none" stroke="#c9371f" stroke-width="9" opacity=".75" filter="url(#boke2)"/><path id="oC" fill="#0b1530"/><path id="oD" fill="url(#tsubu)"/></svg><i id="oneL"></i></div>
+  <div class="one" id="one" aria-hidden="true"><svg id="oneSvg"><path id="oA" fill="none" stroke="#ef8a5b" stroke-width="40" opacity=".55" filter="url(#boke)"/><path id="oB" fill="none" stroke="#c9371f" stroke-width="9" opacity=".75" filter="url(#boke2)"/><path id="oC" fill="#0b1530"/></svg><i id="oneL"></i></div>
   <form id="form" novalidate>
     <div class="b-top">
-      <h2 id="book-h" tabindex="-1"><span>今日</span>この日の登山を予約する</h2>
-      <div id="bSum"></div>
+      <h2 id="book-h" tabindex="-1">選んだ日と合計を確かめる</h2>
+      <p id="kawatta" role="status" hidden></p>
+      <dl id="bSum"></dl>
+      <p class="b-ln"><a href="#days">日を変える</a><a href="#cost">人数を変える</a></p>
     </div>
     <div class="b-in">
-      <p id="kawatta" role="status" hidden></p>
-      <p class="f"><label for="fName">代表の方のお名前</label><input id="fName" name="name" autocomplete="name" required aria-describedby="eName"><span class="err" id="eName"></span></p>
-      <p class="f"><label for="fMail">メールアドレス</label><input id="fMail" name="mail" type="email" autocomplete="email" inputmode="email" required aria-describedby="eMail"><span class="err" id="eMail"></span></p>
-      <p class="f"><label for="fTel">当日つながる電話番号</label><input id="fTel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="eTel"><span class="err" id="eTel"></span></p>
-      <p class="f"><label for="fExp">山を歩いた経験</label><select id="fExp" name="exp"><option>はじめて</option><option>年に1〜2回</option><option>年に3回以上</option></select></p>
-      <p class="f"><label for="fMemo">備考（靴の大きさ、聞いておきたいこと）</label><textarea id="fMemo" name="memo" rows="3" aria-describedby="jibyo"></textarea></p>
-      <p id="jibyo">通院中の方、妊娠中の方は、参加してよいかを先に主治医へ確認してください。予約の前に電話で話していただければ、歩く速さと休む場所を一緒に決めます。</p>
-      <label class="check"><input type="checkbox" id="fOk" aria-describedby="eOk"><span><a href="#stop">中止と取り消しの決まり</a>を読みました</span></label><span class="err" id="eOk"></span>
-      <button class="osu" type="submit">内容を確かめる</button>
-      <p>制作見本のため、予約は送信されません。</p>
+      <p id="jibyo">通院中・妊娠中の方は主治医へ確認を。<span class="nb">不安なことは、予約前に</span><span class="nb">電話で相談できる。</span></p>
+      <label class="check"><input type="checkbox" id="fOk" aria-describedby="eOk"><span>中止と取り消しの決まりを確認した</span></label>
+      <p class="err" id="eOk" role="alert"></p>
+      <button class="osu" type="submit">予約内容を確かめる</button>
+      <p class="usui">見本のため、送信や予約はされない。</p>
+      <details class="hiraku">
+        <summary>予約前の条件全文を見る</summary>
+        <div class="naka zenbun">
+          <h3>料金</h3>
+          <p>1人16,800円（税込）。貸し切りは6人まで1組96,000円（税込）。含む物は、ガイド、ヘッドライト、朝の豚汁とおにぎり、山岳保険。含まない物は、登山口までの交通費、駐車場代（1台500円）、借りる道具の代金。</p>
+          <h3>中止と返金</h3>
+          <p>前日15:00、集合<time data-t="-220">01:30</time>、稜線の手前の3回、ガイドが決める。山頂の風予報が秒速15m以上、雷注意報、1時間に3mm以上の雨は、中止にして全額を返す。登り始めた後に引き返したときは半額を返す。雲や霧で<span class="nb">日の出が</span>見えない日は、中止にせず返金はない。</p>
+          <h3>お客さまの取り消し</h3>
+          <p>取り消し料は、8日前まで0%、7日前から2日前まで30%、前日50%、当日と連絡なしは100%。</p>
+          <h3>体のこと</h3>
+          <p>通院中の方、妊娠中の方は、参加してよいかを先に主治医へ確認する。不安なことは、予約の前に電話で相談できる。</p>
+          <p>電話 000-0000-0000<br>10時〜17時　水曜休み</p>
+        </div>
+      </details>
     </div>
   </form>
-  <div class="keikaku-w" id="ticketW" hidden>
-    <h2 tabindex="-1" id="ticketH">この予約内容でよろしいですか</h2>
-    <div class="keikaku" id="ticket"></div>
-    <div class="keikaku-go">
-      <button class="osu" type="button" id="send">予約する</button>
+  <div class="hikae" id="ticketW" hidden>
+    <h2 tabindex="-1" id="ticketH">予約控え（見本）</h2>
+    <dl id="ticket"></dl>
+    <div class="hikae-go">
+      <button class="osu" type="button" id="send">予約する（見本）</button>
       <button class="lnk" type="button" id="back">書き直す</button>
     </div>
     <p class="sent" id="sent" role="status"></p>
@@ -297,7 +271,7 @@
   <picture class="alt"><source media="(max-aspect-ratio:4/5)" srcset="assets/still_dawn_sp.webp"><img src="assets/still_dawn_pc.webp" alt="" width="1440" height="900" loading="lazy"></picture>
   <div class="foot">
     <p>ミメイ山案内　ミメイ岳 2,380m（架空の山）<br>集合は月見根村 上ノ沢登山口（架空の住所）<br>電話 000-0000-0000　10時〜17時　水曜休み</p>
-    <p><a href="../../">作品一覧</a>　架空の会社の制作見本です　予約はできません　合同会社aliba</p>
+    <p>架空の会社の制作見本です　予約はできません<br>合同会社aliba　<a href="../../">見本一覧</a></p>
   </div>
 </footer>
 

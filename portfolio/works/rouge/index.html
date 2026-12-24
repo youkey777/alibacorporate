@@ -3,175 +3,116 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PEKARI ペカリ｜6色×3つの仕上げを比べられる口紅（税込1,980円）</title>
-<meta name="description" content="6つの色それぞれに「つや・うるみ・マット」の3仕上げを用意した口紅、ペカリ。好きな2本を同じ光や肌の上で見比べて選べます。1本税込1,980円。">
+<title>PEKARI ペカリ｜同じ色の口紅、つやとマットを比べる通販ページ</title>
+<meta name="description" content="6色×3仕上げの口紅を同じ光で見比べ、好みの組み合わせと総額を確かめるページ。1本税込1,980円。架空の制作見本です。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#ae0738">
-<meta property="og:title" content="PEKARI ペカリ｜6色×3つの仕上げを比べられる口紅（税込1,980円）">
-<meta property="og:description" content="6つの色それぞれに「つや・うるみ・マット」の3仕上げを用意した口紅、ペカリ。好きな2本を同じ光や肌の上で見比べて選べます。1本税込1,980円。">
+<meta name="theme-color" content="#b30727">
+<meta property="og:title" content="PEKARI ペカリ｜同じ色の口紅、つやとマットを比べる通販ページ">
+<meta property="og:description" content="6色×3仕上げの口紅を同じ光で見比べ、好みの組み合わせと総額を確かめるページ。">
 <meta property="og:image" content="thumb.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/still.webp">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<a class="skip" href="#order">注文の欄へ進む</a>
-
-<!-- 広い画面だけ。左にブランド、右に目次 -->
-<div class="side sideL" aria-hidden="true"><p class="en">PEKARI</p><p>ペカリ</p></div>
-<nav class="side sideR" aria-label="目次">
-  <a href="#stage">2本を見比べる</a>
-  <a href="#skin">肌の上で見る</a>
-  <a href="#finish">仕上げの違い</a>
-  <a href="#order">本数を選ぶ</a>
-  <a href="#check">注文内容を見る</a>
-</nav>
-
-<div class="page">
-<header class="head">
-  <p class="brand"><span class="en">PEKARI</span> <span>ペカリ</span></p>
-  <a class="list" href="../../">見本一覧</a>
-  <p class="what"><span class="nb">口紅6色・仕上げ3種</span>　<span class="nb">1本 <span class="num">1,980</span>円（税込）</span></p>
-</header>
-
 <main>
-  <!-- ① 見比べる -->
-  <section class="top" aria-labelledby="h-top">
-    <h1 id="h-top"><span class="nb">同じ色でも、</span><span class="nb">光り方で印象が変わります</span></h1>
-    <p class="lead">6つの色それぞれに、つや・うるみ・マットの3つの仕上げを用意した口紅です。<span class="nb">気になる2本を</span>同じ光の下で並べて、画面の上でじっくり見比べられます。</p>
 
-    <div class="stage" id="stage">
-      <div class="view">
-        <div class="plate" id="plate">
-          <canvas id="hero" role="img"></canvas>
-          <img class="lip lipL" id="lipL" src="assets/stick_ichigo_0.webp" alt="" width="560" height="560">
-          <img class="lip lipR" id="lipR" src="assets/stick_ichigo_2.webp" alt="" width="560" height="560">
-          <div class="rod" id="rod">
-            <span class="bar"></span>
-            <button type="button" class="nud" data-step="-12" aria-label="右を広げる" title="右を広げる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4 6 12l10 8z"/></svg></button>
-            <span class="grip"></span>
-            <button type="button" class="nud" data-step="12" aria-label="左を広げる" title="左を広げる"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 10 8-10 8z"/></svg></button>
-            <input type="range" id="bar" min="20" max="80" value="50" step="1" aria-label="左右の口紅の境目を動かすつまみ">
-          </div>
-          <p class="toast" id="toast" aria-hidden="true"></p>
-        </div>
-        <fieldset class="tabs" id="tabs"><legend class="sr">左と右のどちらを変えるか</legend></fieldset>
-      </div>
-      <div class="ctrl">
-        <fieldset class="colors" id="colors"><legend>色を選ぶ</legend></fieldset>
-        <fieldset class="row" id="fins"><legend>仕上げを選ぶ</legend></fieldset>
-        <fieldset class="row coat" id="coats"><legend><span class="nb">塗り回数</span><span class="nb">（見え方の確認用）</span></legend></fieldset>
-        <a class="go" href="#order">選んだ色で注文へ</a>
-      </div>
-    </div>
-    <div class="notes">
-      <p>真ん中の銀のつまみを左右に動かすと、選んだ2本の境目が動きます。</p>
-      <p>同じ色を選んで、仕上げだけを左右で見比べることもできます。</p>
-      <p class="sm">※画面の色は目安です。お使いの端末や明るさの設定によって実物と違って見えます。</p>
-    </div>
-  </section>
+<!-- 1 入口。塗り面は画面に留まり、選ぶ所が下から上がってくる -->
+<section class="kura" id="kura" aria-labelledby="h1">
+  <div class="men" id="men">
+    <div class="gawa" data-s="0"><picture><source media="(min-aspect-ratio:7/10)" srcset="assets/e/pc_ichigo_0.webp"><img src="assets/e/sp_ichigo_0.webp" alt="" draggable="false"></picture></div>
+    <div class="gawa" data-s="1"><picture><source media="(min-aspect-ratio:7/10)" srcset="assets/e/pc_ichigo_2.webp"><img src="assets/e/sp_ichigo_2.webp" alt="" draggable="false"></picture></div>
+    <div class="hon" id="hon" role="slider" tabindex="0" aria-label="つやとマットの境目を動かす口紅" aria-valuemin="12" aria-valuemax="88" aria-valuenow="50"><img src="assets/e/bon_ichigo_0.webp" alt="" width="330" height="1232" draggable="false"><img src="assets/e/bon_ichigo_2.webp" alt="" width="330" height="1232" draggable="false"></div>
+  </div>
+  <div class="iri" id="iri">
+    <p class="mihon">架空の制作見本<a href="../../">見本一覧</a></p>
+    <p class="yago"><b>PEKARI</b>　<span>ペカリ</span></p>
+    <h1 id="h1"><span>同じ色の口紅、</span><span>つやとマット。</span></h1>
+    <div class="na iriNa"><button type="button" data-go="0"></button><button type="button" data-go="1"></button></div>
+  </div>
+  <div class="ban" id="ban">
+    <div class="na" id="na" role="group" aria-label="左と右のどちらを変えるか"><button type="button" data-side="0"></button><button type="button" data-side="1"></button></div>
+    <h2 class="hitokoto"><span>6つの色を、</span><span>つや・うるみ・マットで比べられます</span></h2>
+    <div class="toi" id="toi"></div>
+  </div>
+</section>
 
-  <!-- ② 肌 -->
-  <section class="sec" id="skin" aria-labelledby="h-skin">
-    <h2 id="h-skin"><span class="nb">5つの肌の色の上で、</span><span class="nb">今の2本を並べて確認できます</span></h2>
-    <p class="lead">口紅は、のせる肌の色によって明るさやなじみ方が変わります。<br>ご自身に近い肌を選ぶと、上の画面で選んだ2本がその肌の上にならんで表示されます。</p>
-    <div class="armbox">
-      <fieldset class="tones" id="tones"><legend>肌の明るさを選ぶ</legend></fieldset>
-      <div class="arm" id="armbox"><canvas id="arm" role="img"></canvas></div>
-      <div class="now" id="now"></div>
-    </div>
-    <p class="notes sm">ここでの見え方は、実物を選ぶときの<span class="nb">目安として</span>ご覧ください。2回塗りにすると下の肌が透けにくくなり、色が濃く見えます。</p>
-  </section>
+<!-- 2 塗り回数 -->
+<section class="nuri" id="nuri" aria-labelledby="h-nuri">
+  <div class="kotoba">
+    <h2 id="h-nuri"><span>1回塗りと2回塗りで、</span><span>濃さを確かめる</span></h2>
+    <p>画面の色は端末や明るさで<br>実物と違って見えるため、<br>目安としてご覧ください。</p>
+  </div>
+  <div class="hada" id="hada" role="img"><div class="suji"></div><div class="suji"></div></div>
+  <div class="kai" role="group" aria-label="塗り回数"><button type="button" data-coat="1">1回塗り</button><button type="button" data-coat="2">2回塗り</button></div>
+  <div class="moto"><button type="button" class="ao" aria-expanded="false" aria-controls="shiage">つや・うるみ・マットの違い</button>
+    <div class="aki" id="shiage" hidden>
+      <h3>つや</h3><p>窓の<wbr>光まで<wbr>映るぬれたような<wbr>光沢です。<wbr>細かい<wbr>光の<wbr>粒が<wbr>少し<wbr>入り、<wbr>下の<wbr>肌がわずかに<wbr>透けます。<wbr>油分が<wbr>多く<wbr>3つの<wbr>中で<wbr>一番コップに<wbr>移りやすいため、<wbr>気になる<wbr>日は<wbr>塗ったあとに<wbr>紙で<wbr>軽く<wbr>押さえてください。<wbr>いつもの<wbr>化粧落としで<wbr>落とせます。</p>
+      <h3>うるみ</h3><p>細かい<wbr>光の<wbr>粒がたっぷり<wbr>入り、<wbr>光がやわらかくにじむ<wbr>仕上げです。<wbr>3つの<wbr>中で<wbr>一番下の<wbr>肌が<wbr>透けます。<wbr>コップへの<wbr><span class="nb">移り方は</span>つやと<wbr>マットの<wbr>中間で、<wbr>上から<wbr>塗り直せます。<wbr>粒が<wbr>残るときはぬれた<wbr>綿でふき<wbr>取ってください。</p>
+      <h3>マット</h3><p>光の<wbr>粒を<wbr>入れず、<wbr>1回塗りで<wbr>下の<wbr>肌が<wbr>隠れるさらりとした<wbr>濃い<wbr>発色です。<wbr>3つの<wbr>中で<wbr>一番コップに<wbr>移りにくい<wbr>仕上げですが、<wbr>まったく<wbr>移らないわけではありません。<wbr>落とすときは<wbr>化粧落としを<wbr>数秒なじませてください。</p>
+    </div></div>
+</section>
 
-  <!-- ③ 仕上げ（説明だけ） -->
-  <section class="sec" id="finish" aria-labelledby="h-fin">
-    <h2 id="h-fin"><span class="nb">つや・うるみ・マットの違いを</span><span class="nb">同じ光でまとめました</span></h2>
-    <p class="lead">ペカリの口紅は、どの色でも3つの光り方から選べます。<br>横から光を当てたときの反射や、下の肌の透け方、コップへの移りやすさの違いをまとめました。</p>
-    <article class="fin">
-      <img src="assets/fin_0.webp" width="1200" height="600" loading="lazy" alt="横から光を当てて撮った「つや」仕上げの塗り跡。表面に強い白い反射の筋が出ています。">
-      <h3>つや</h3>
-      <dl>
-        <dt>見た目と反射</dt><dd>窓の光までくっきり映る、ぬれたような光沢です。ごく細かい光の粒が少し入っており、わずかに下の肌が透けます。</dd>
-        <dt>コップへの移り方と落とし方</dt><dd>3つの中では油分が多く一番コップに<span class="nb">移りやすいため、</span>気になる日は塗ったあとに紙で軽く押さえてください。いつもの化粧落としで落とせます。</dd>
-      </dl>
-    </article>
-    <article class="fin">
-      <img src="assets/fin_1.webp" width="1200" height="600" loading="lazy" alt="横から光を当てて撮った「うるみ」仕上げの塗り跡。細かな光の粒がやわらかくにじんで見えます。">
-      <h3>うるみ</h3>
-      <dl>
-        <dt>見た目と反射</dt><dd>光がやわらかくにじむ仕上げです。細かい光の粒がたっぷり入っていて、3つの中で一番下の肌が透けます。</dd>
-        <dt>コップへの移り方と落とし方</dt><dd>コップへの移り方はつやとマットの中間です。塗り直すときは上から重ねられます。いつもの化粧落としで落とし、粒が残るときはぬれた綿でふき取ってください。</dd>
-      </dl>
-    </article>
-    <article class="fin">
-      <img src="assets/fin_2.webp" width="1200" height="600" loading="lazy" alt="横から光を当てて撮った「マット」仕上げの塗り跡。光沢がおさえられ、均一で濃い色に見えます。">
-      <h3>マット</h3>
-      <dl>
-        <dt>見た目と反射</dt><dd>光の粒を入れず、塗り筋まで見えるさらりとした面になります。1回塗りで下の肌が隠れる濃い発色です。</dd>
-        <dt>コップへの移り方と落とし方</dt><dd>3つの中で一番コップに移りにくい仕上げですが、まったく移らないわけではありません。落とすときは化粧落としをなじませて数秒おいてください。</dd>
-      </dl>
-    </article>
-    <a class="line" href="#stage">比較に戻る</a>
-  </section>
+<!-- 3 肌の上で。写真が主役 -->
+<section class="ude" id="ude" aria-labelledby="h-ude">
+  <div class="udeE" id="udeE" role="img"><img class="chi" alt="" src="assets/e/hada_1.webp" width="1236" height="951"><div class="fu"></div><div class="fu"></div></div>
+  <div class="udeK">
+    <div class="iro" id="iro" role="group" aria-label="肌の色"></div>
+    <p class="chu" id="iroN"></p>
+    <h2 id="h-ude"><span>決めた2本を、</span><span>近い肌の色の上で</span></h2>
+  </div>
+</section>
 
-  <!-- ④ 本数と組み合わせ -->
-  <section class="sec" id="order" aria-labelledby="h-order">
-    <h2 id="h-order"><span class="nb">買う本数と、</span><span class="nb">1本ずつの色・仕上げを決めます</span></h2>
-    <p class="lead">見比べた2本から片方だけ選ぶことも、両方まとめて買うこともできます。<br>2本目・3本目を追加すると、1本あたりの金額がお得になります。</p>
-    <div class="panel">
-      <div class="ways" role="group" aria-labelledby="l-ways"><p class="lb" id="l-ways">どの組み合わせで買うか選ぶ</p><div id="ways"></div></div>
-      <table class="price" id="price">
-        <thead><tr><th scope="col">本数</th><th scope="col">本体価格<span class="nb">（税込）</span></th><th scope="col">送料<span class="nb">（税込）</span></th><th scope="col">合計<span class="nb">（税込）</span></th><th scope="col" class="sr">備考</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <div id="cards"></div>
-      <button type="button" class="line dark" id="add"></button>
-      <p class="small">色と仕上げは、1本ずつ自由に組み合わせられます。</p>
-    </div>
-  </section>
+<!-- 4 買う本数。上の口紅と下の選ぶ所は同じ画面 -->
+<section class="kau" id="kau" aria-labelledby="h-kau">
+  <div class="dai">
+    <h2 id="h-kau"><span>残した2本、</span><span>片方でも両方でも</span></h2>
+    <div class="tatsu" id="tatsu" role="img"></div>
+  </div>
+  <div class="erabu">
+    <p class="gokei" id="gokei"></p>
+    <div id="hako"></div>
+  </div>
+</section>
 
-  <!-- ⑤ 注文内容 -->
-  <section class="sec" id="check" aria-labelledby="h-check">
-    <h2 id="h-check"><span class="nb">ご注文の内容と、</span><span class="nb">配送・返品の決まりを</span><span class="nb">ご確認ください</span></h2>
-    <p class="lead">選んだ口紅の本数、色、仕上げ、送料込みの合計金額をまとめています。<br>塗り回数や肌の色は見比べ用の設定なので、ここには含まれません。</p>
-    <div class="panel">
-      <div class="set" id="set" role="img"></div>
-      <dl class="sum" id="sum"></dl>
-      <p class="small">※これは架空の制作見本です。ボタンを押しても送信・予約・購入はされません。</p>
-      <button class="go" id="confirm" type="button">この内容を確認する</button>
-      <div class="done" id="done" tabindex="-1" hidden></div>
-    </div>
-  </section>
+<!-- 5 値段だけ -->
+<section class="nedan" id="nedan" aria-labelledby="h-nedan">
+  <h2 id="h-nedan">本数ごとの価格と送料</h2>
+  <ol id="hyo"></ol>
+  <p class="chu">価格はすべて税込です。</p>
+</section>
 
-  <section class="facts" aria-label="配送と商品の決まり">
-    <h3>配送・お支払い・返品について</h3>
-    <dl class="rule">
-      <div><dt>お届け目安</dt><dd>ご注文から3〜5日でお届けします。郵便受けに入る箱で発送します。</dd></div>
-      <div><dt>お支払い方法</dt><dd>クレジットカード、またはコンビニ払い</dd></div>
-      <div><dt>返品・交換</dt><dd>未開封に限り、到着から8日以内のご連絡で返品できます（返送料はお客様負担）。開封後の返品はお受けできません。不良品は送料当社負担で交換します。</dd></div>
-    </dl>
-    <h3>商品の仕様とご注意</h3>
-    <dl class="rule">
-      <div><dt>サイズと重さ</dt><dd>内容量3.4g、重さ約21g。ふたを閉めた状態で高さ72mm、幅と奥行22mmです。</dd></div>
-      <div><dt>香りと使用目安</dt><dd>香料も味もつけていません。開けてから1年を目安に使い切ってください。</dd></div>
-      <div><dt>肌へのご注意</dt><dd>すべての肌に合うとは限りません。お肌に合わないときは使うのをやめてください。唇に傷やはれがある日もお控えください。</dd></div>
-    </dl>
-    <details>
-      <summary>全成分を見る</summary>
-      <p>リンゴ酸ジイソステアリル、水添ポリイソブテン、トリイソステアリン酸ポリグリセリル-2、パルミチン酸エチルヘキシル、合成ワックス、マイクロクリスタリンワックス、キャンデリラロウ、ツバキ種子油、トコフェロール、（＋／－）マイカ、合成フルオロフロゴパイト、シリカ、酸化チタン、酸化鉄、赤202、赤218、黄4、青1</p>
-      <p>色と仕上げによって、入っている成分と量に違いがあります。</p>
-    </details>
-  </section>
+<!-- 6 注文の見本 -->
+<section class="chumon" id="chumon" aria-labelledby="h-chu">
+  <div class="uchi" id="uchi">
+    <h2 id="h-chu"><span>選んだ内容と、</span><span>送料込みの合計</span></h2>
+    <ul id="mei"></ul>
+    <p class="kin" id="kin"></p>
+    <button type="button" class="kaku" id="kaku">この内容で確認する</button>
+    <p class="chu">見本のため、実際の購入や<br>送信はされません。</p>
+  </div>
+  <div class="uchi" id="kekka" tabindex="-1" hidden>
+    <h2><span>ご注文内容の確認</span><span>（見本）</span></h2>
+    <p id="kekkaT"></p>
+    <button type="button" class="kaku" id="naoshi">内容を選び直す</button>
+  </div>
+  <div class="moto"><button type="button" class="ao" aria-expanded="false" aria-controls="kimari">配送・返品と全成分を見る</button>
+    <div class="aki" id="kimari" hidden>
+      <h3>お届け目安</h3><p>ご注文から<wbr>3〜5日でお<wbr>届けします。<wbr>郵便受けに<wbr>入る<wbr>箱で<wbr>発送します。</p>
+      <h3>お支払い方法</h3><p>クレジットカード、<wbr>または<wbr>コンビニ払い。</p>
+      <h3>返品・交換</h3><p>未開封に<wbr>限り、<wbr>到着から<wbr>8日以内のご連絡で<wbr>返品できます。<wbr>返送料はお客さま<wbr>負担です。<wbr>開封後の<wbr>返品はお受けできません。<wbr>不良品は<wbr>送料当社負担で<wbr>交換します。</p>
+      <h3>サイズと使用目安</h3><p>内容量3.4g、<wbr>重さ<wbr>約21g。<wbr>ふたを<wbr>閉めて<wbr>高さ<wbr>72mm、<wbr>幅と<wbr>奥行22mmです。<wbr>香料も<wbr>味もつけていません。<wbr>開けてから<wbr>1年を<wbr>目安に<wbr>使い切ってください。</p>
+      <h3>肌へのご注意</h3><p>すべての<wbr>肌に<wbr>合うとは<wbr>限りません。<wbr>お肌に<wbr>合わないときや、<wbr>唇に<wbr>傷・はれがある<wbr>日は<wbr>使うのを<wbr>控えてください。</p>
+      <h3>全成分</h3><p>リンゴ酸ジイソステアリル、<wbr>水添ポリイソブテン、<wbr>トリイソステアリン酸ポリグリセリル-2、<wbr>パルミチン酸エチルヘキシル、<wbr>合成ワックス、<wbr>マイクロクリスタリンワックス、<wbr>キャンデリラロウ、<wbr>ツバキ種子油、<wbr>トコフェロール、<wbr>（＋／－）<wbr>マイカ、<wbr>合成フルオロフロゴパイト、<wbr>シリカ、<wbr>酸化チタン、<wbr>酸化鉄、<wbr>赤202、<wbr>赤218、<wbr>黄4、<wbr>青1</p><p>色と<wbr>仕上げによって、<wbr>入っている<wbr>成分と<wbr>量に<wbr>違いがあります。</p>
+    </div></div>
+</section>
 </main>
-
-<footer class="foot">
-  <p><span class="nb">株式会社ペカリ</span><br><span class="nb">東京都光丘区磨町2丁目（架空の住所）</span><br><span class="nb">電話 000-0000-0000</span><span class="nb">（平日10時〜17時）</span></p>
-  <p>画面の色や光沢は目安です。お使いの機種や画面の<span class="nb">明るさによって</span>実物と違って見えます。</p>
-  <p class="demo"><span class="nb">架空の会社の制作見本です　合同会社aliba</span><a href="../../">見本一覧</a></p>
-  <noscript><p>色の見比べと金額の自動計算には JavaScript を使います。価格は1本税込1,980円（送料280円）、2本税込3,740円（送料280円）、3本税込5,400円（送料無料）です。</p></noscript>
+<footer class="ashi">
+  <p>株式会社ペカリ</p>
+  <p class="chu">東京都光丘区磨町2丁目（架空の住所）<br>電話 000-0000-0000（平日10時〜17時）</p>
+  <p class="chu"><span class="nb">架空の会社の制作見本です　合同会社aliba</span><br><a href="../../">見本一覧</a></p>
+  <noscript><p class="chu">色の見比べには JavaScript を使います。1本税込1,980円（送料280円）、2本税込3,740円（送料280円）、3本税込5,400円（送料無料）です。</p></noscript>
 </footer>
-</div>
 <p class="sr" id="live" aria-live="polite"></p>
 <script src="assets/main.js" defer></script>
 </body>

@@ -1,12 +1,6 @@
-このページで使っている物と条件
+書体はページで使う字を切り出して同梱しています。
+Kiwi Maru Medium ／ SIL Open Font License 1.1 ／ assets/licenses/OFL_kiwimaru.txt
+Noto Sans JP ／ SIL Open Font License 1.1 ／ assets/licenses/OFL_notosansjp.txt
 
-書体
-- Kiwi Maru（見出し・数字）  SIL Open Font License 1.1  assets/licenses/OFL_kiwimaru.txt
-- Noto Sans JP（本文）  SIL Open Font License 1.1  assets/licenses/OFL_notosansjp.txt
-  どちらも、このページで使う字だけに切り出しています。
-
-写真
-- 枕、シート、ベッド、箱の写真は、このページのために画像生成で作った物です。実在の商品ではありません。
-
-図
-- ロゴ、定規、印は、このページのために SVG で作った物です。
+枕、調整シート、寝室、手元、箱の写真は、この制作見本用に画像生成したものです。
+実在する商品の写真ではありません。アイコンもこの見本のために作成しています。
