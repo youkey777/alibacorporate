@@ -19,8 +19,23 @@ Noto Sans JP・Noto Serif JP（SIL Open Font License, Version 1.1）
   Jost　SIL Open Font License 1.1
   Zen Kaku Gothic New　SIL Open Font License 1.1
 写真: 画像生成AI（OpenAI）で、この動画のために作成。写っている人・部屋・飲み物は架空のものです。缶の図柄は自作で、あとから写真に合成しています。
-音: この動画のための自作（計算で作成）。外の映像・録音・既存の曲は使っていません。
-道具: Python（缶の図柄の合成・動き・字・曲と効果音）、Depth Anything V2 Small（Apache License 2.0。写真の奥行きの推定に使用。ファイルは配っていません）、FFmpeg。
+音: 効果音は録音された音、曲は公開されている既存の曲です（どれも 商用・改変・再配布が自由で、名前の表示も不要。切り出し・音量・つなぎ・雑音を減らす加工をして使用）。条件は 2026年12月24日に各ページで確認。
+  - 氷: 「Ice Cubes In Cup」 作者: SoundBible 投稿者（ページの表示: chocoholic）
+    ページ: https://soundbible.com/1545-Ice-Cubes-In-Cup.html
+    条件: Public Domain（公有。ページの表示）
+  - 窓の外の夏: 「Summer, Amaemi Cicada (Meimuna opalifera), Apartment Park」（題の前半は韓国語の地名） 作者: pyha.bamseom
+    ページ: https://archive.org/details/aporee_46799_53145
+    条件: Public Domain Mark 1.0（公有。https://creativecommons.org/publicdomain/mark/1.0/）
+  - 缶を開ける: 「FOODDrnk_Opening a can of beer or soda with opener（SSE Library: FOOD & DRINK）」 作者: 作者名の表示なし（USC Cinema ／ Sunset Editorial Collection の効果音）
+    ページ: https://archive.org/details/SSE_Library_FOOD_DRINK
+    条件: CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+  - グラスに注ぐ: 「R17-57-Water Bottle Pouring（Red Library: Water 1）」 作者: 作者名の表示なし（USC Cinema ／ Sunset Editorial Collection の効果音）
+    ページ: https://archive.org/details/Red_Library_Water_1
+    条件: CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+  - 曲: 「Happy to live this adventure with you !（アルバム Animal Summer Music Camp）」 作者: Komiku
+    ページ: https://archive.org/details/komiku-animal-summer-music-camp
+    条件: CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+道具: Python（缶の図柄の合成・動き・字・音の切り貼り）、Depth Anything V2 Small（Apache License 2.0。写真の奥行きの推定に使用。ファイルは配っていません）、FFmpeg。
 --- Dela Gothic One の許諾文（原文） ---
 Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -858,8 +873,26 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 書体（動画に焼き込んで使用。書体のファイルそのものは配っていません）:
   LINE Seed JP　SIL Open Font License 1.1
 写真: 画像生成AI（OpenAI）で、この動画のために作成。写っている人・街・大会は架空のものです。ゼッケンとゲートの字は、あとから写真に合成しています。
-音: この動画のための自作（計算で作成）。外の映像・録音・既存の曲は使っていません。
-道具: Python（字の合成・動き・曲と効果音）、Depth Anything V2 Small（Apache License 2.0。写真の奥行きの推定に使用。ファイルは配っていません）、FFmpeg。
+音: 効果音は録音された音、曲は公開されている既存の曲です（どれも 商用・改変・再配布が自由で、名前の表示も不要。切り出し・音量・つなぎ・雑音を減らす加工をして使用）。条件は 2026年12月24日に各ページで確認。
+  - 朝の鳥: 「The Broad Walk, Regent's Park, London - Early runners and birds on Regent's Park, London.」 作者: marknicholsonuk
+    ページ: https://archive.org/details/aporee_55471_63411
+    条件: Public Domain Mark 1.0（公有。https://creativecommons.org/publicdomain/mark/1.0/）
+  - 沿道のざわめき・ゴールの歓声と拍手: 「Düsseldorf. Theodor Körner Street, City Marathon」 作者: Frank Schulte
+    ページ: https://archive.org/details/aporee_17831_20721
+    条件: Public Domain Mark 1.0（公有。https://creativecommons.org/publicdomain/mark/1.0/）
+  - 号砲: 「R12-23-Sharp Pistol File with Reverb（Red Library: Guns Misc）」 作者: 作者名の表示なし（USC Cinema ／ Sunset Editorial Collection の効果音）
+    ページ: https://archive.org/details/Red_Library_Guns_Misc
+    条件: CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+  - 走り出しの歓声: 「Frankrijklei, 2000 Antwerpen, Belgium - Antwerp Night Marathon」 作者: timocarlier.music
+    ページ: https://archive.org/details/aporee_54419_62244
+    条件: Public Domain Mark 1.0（公有。https://creativecommons.org/publicdomain/mark/1.0/）
+  - 走る足音: 「R10-47-Running In from Distance（Red Library: Footsteps 2）」 作者: 作者名の表示なし（USC Cinema ／ Sunset Editorial Collection の効果音）
+    ページ: https://archive.org/details/Red_Library_Footsteps_2
+    条件: CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+  - 曲: 「A happy mandolin is a happy mandolin !（アルバム Animal Summer Music Camp）」 作者: Komiku
+    ページ: https://archive.org/details/komiku-animal-summer-music-camp
+    条件: CC0 1.0（https://creativecommons.org/publicdomain/zero/1.0/）
+道具: Python（字の合成・動き・音の切り貼り）、Depth Anything V2 Small（Apache License 2.0。写真の奥行きの推定に使用。ファイルは配っていません）、FFmpeg。
 --- LINE Seed JP の許諾文（原文） ---
 © LY Corporation
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
