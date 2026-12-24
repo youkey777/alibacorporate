@@ -29,8 +29,8 @@
 <!-- 空の下の辺に置く時刻。押すと、行き先が上へ開く -->
 <div class="tokei off" id="tokei">
   <nav id="saki" aria-label="時刻から移動する" hidden>
-    <a href="#days"><span>朝を選ぶ</span><b data-t="0">05:10</b></a>
-    <a href="#route"><span>行程をさかのぼる</span><b data-t="-220">01:30</b></a>
+    <a href="#days"><span>登る日を選ぶ</span><b data-t="0">05:10</b></a>
+    <a href="#route"><span>登りの行程</span><b data-t="-220">01:30</b></a>
     <a href="#gear"><span>持ち物</span><b>前夜</b></a>
     <a href="#cost"><span>人数と料金</span><b><i data-total></i>円</b></a>
     <a href="#stop"><span>中止と取り消し</span><b>前日 15:00</b></a>
@@ -49,11 +49,11 @@
       <picture class="alt"><source media="(max-aspect-ratio:4/5)" srcset="assets/still_hero_sp.webp"><img src="assets/still_hero_pc.webp" alt="夜明け前の稜線。山頂へ向かう7つの灯りが見える" width="1440" height="900"></picture>
       <div class="peak">
         <p class="toki"><time data-t="0">05:10</time></p>
-        <p class="peak-d"><span data-date="mdw">8月21日（土）</span>　日の出予定</p>
+        <p class="peak-d"><span data-date="mdw">8月21日（土）</span>　日の出予定<span class="shu">（集合 <time data-t="-220">01:30</time>）</span></p>
       </div>
       <div class="what">
         <h1>ミメイ山案内</h1>
-        <p>夜に登り、山頂で日の出を待つ<br>日帰りの案内登山　1人16,800円</p>
+        <p>夜に登り、山頂で日の出を待つ<br>日帰りの案内登山　1人16,800円<br>ガイド1人と参加者6人まで、<span class="nb">標高差900m</span>を登ります。</p>
         <p class="what-go"><a class="saki" href="#days">登る日を選ぶ</a><a href="#route">行程</a><a href="#cost">料金</a></p>
       </div>
       <p class="mihon"><a href="../../">作品一覧</a><span>架空の会社の制作見本です　合同会社aliba</span></p>
@@ -122,7 +122,7 @@
       <div id="hi" role="radiogroup" aria-label="登る日"></div>
       <div class="erabi" id="erabi" aria-live="polite">
         <p class="toki"><time data-t="0">05:10</time></p>
-        <p class="peak-d"><span data-date="mdw"></span>　日の出予定</p>
+        <p class="peak-d"><span data-date="mdw"></span>　日の出予定<span class="shu">（集合 <time data-t="-220">01:30</time>）</span></p>
       </div>
     </div>
   </div>
@@ -144,7 +144,7 @@
     <svg class="trail" id="trail" aria-hidden="true"><polyline class="t-all"/><polyline class="t-done"/></svg>
     <div class="here" id="here" aria-hidden="true"><i></i></div>
     <div class="r-text">
-      <h2 id="route-h">日の出から集合へ、さかのぼる<small>山も道も架空</small></h2>
+      <h2 id="route-h">登りの行程（日の出から集合へ）<small>山も道も架空</small></h2>
       <ol id="rList"></ol>
       <div class="r-ctl"><label class="vh" for="rTime">時刻を動かす</label><input type="range" id="rTime" min="-190" max="0" step="1" value="0"></div>
     </div>
@@ -157,7 +157,7 @@
   <div class="shugo-t">
     <div class="shirusu">
       <h3><time data-t="-220">01:30</time><span>集合　上ノ沢登山口 1,480m</span></h3>
-      <p><span class="nb">30分</span>で支度をして、灯りを確かめる。トイレはここにもある。</p>
+      <p><span class="nb">30分</span>で支度をして、ヘッドライトを確かめる。登山口にもトイレがある。</p>
     </div>
     <div class="shirusu">
       <h4>どのくらい歩ければよいか</h4>
@@ -263,7 +263,7 @@
   <div class="one" id="one" aria-hidden="true"><svg id="oneSvg"><path id="oA" fill="none" stroke="#ef8a5b" stroke-width="40" opacity=".55" filter="url(#boke)"/><path id="oB" fill="none" stroke="#c9371f" stroke-width="9" opacity=".75" filter="url(#boke2)"/><path id="oC" fill="#0b1530"/><path id="oD" fill="url(#tsubu)"/></svg><i id="oneL"></i></div>
   <form id="form" novalidate>
     <div class="b-top">
-      <h2 id="book-h" tabindex="-1"><span>今日</span>この朝を予約する</h2>
+      <h2 id="book-h" tabindex="-1"><span>今日</span>この日の登山を予約する</h2>
       <div id="bSum"></div>
     </div>
     <div class="b-in">
@@ -280,7 +280,7 @@
     </div>
   </form>
   <div class="keikaku-w" id="ticketW" hidden>
-    <h2 tabindex="-1" id="ticketH">この山行でよろしいですか</h2>
+    <h2 tabindex="-1" id="ticketH">この予約内容でよろしいですか</h2>
     <div class="keikaku" id="ticket"></div>
     <div class="keikaku-go">
       <button class="osu" type="button" id="send">予約する</button>

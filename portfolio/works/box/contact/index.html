@@ -4,97 +4,101 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>寸法を入れて相談する｜折帆紙器工業</title>
-<meta name="description" content="箱の形と内側の寸法を入れると、展開寸法と大きな紙から取れる数が出る。そのまま相談票へ写す。">
-<meta property="og:title" content="寸法を入れて相談する｜折帆紙器工業">
-<meta property="og:description" content="箱の形と内側の寸法を入れると、展開寸法と大きな紙から取れる数が出る。そのまま相談票へ写す。">
+<title>試作・見積もりの相談｜折帆紙器工業（おりほしきこうぎょう）</title>
+<meta name="description" content="紙箱・段ボール箱の試作や見積もりの相談ページです。図面や寸法が未定のままでも相談でき、図面を引く担当者から2営業日以内に返事します。">
+<meta property="og:title" content="試作・見積もりの相談｜折帆紙器工業（おりほしきこうぎょう）">
+<meta property="og:description" content="紙箱・段ボール箱の試作や見積もりの相談ページです。図面や寸法が未定のままでも相談でき、図面を引く担当者から2営業日以内に返事します。">
 <meta property="og:image" content="../thumb.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#2143a2">
+<meta name="theme-color" content="#2143a1">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="p-contact">
 <a class="tobu" href="#hon">本文へ進む</a>
-<nav class="hen-nav" id="nav" aria-label="ページの案内">
-  <p class="hen-naka"><a href="../index.html"><b>折帆紙器工業</b><span>最初の紙へ戻る</span></a></p>
-  <ul><li class="hen hen-t"><a href="../boxes/index.html"><span>用途</span></a></li><li class="hen hen-r"><a href="../index.html#sunpo"><span>寸法</span></a></li><li class="hen hen-l"><a href="../making/index.html"><span>納期</span></a></li><li class="hen hen-b"><a href="../contact/index.html" aria-current="page"><span>相談</span></a></li></ul>
-  <p class="hen-kai"><a href="../company/index.html">会社</a><a href="../../../" data-out>作品一覧</a></p>
-</nav>
-<button class="menu-b" type="button" aria-expanded="false" aria-controls="nav"><span>メニュー</span></button>
+<header class="atama">
+  <a class="rogo" href="../index.html"><svg class="shirushi" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33V9l15 8v24z" transform="translate(0 -4)"/><path class="b" d="M21 37V13L36 5v24z"/></svg><span><b>折帆紙器工業</b><small>（おりほしきこうぎょう）</small></span></a>
+  <nav class="nav" id="nav" aria-label="ページの案内"><ul><li><a href="../index.html">トップ</a></li><li><a href="../boxes/index.html">作れる箱</a></li><li><a href="../making/index.html">作り方と費用・日数</a></li><li><a href="../company/index.html">会社</a></li><li><a href="../contact/index.html" aria-current=page>相談する</a></li></ul></nav>
+  <a class="ichiran" href="../../../">見本一覧</a>
+  <button class="menu-b" type="button" aria-expanded="false" aria-controls="nav">メニュー</button>
+</header>
 <main id="hon">
-<div class="kami-dai so-dai">
-<section class="sunpo" id="sunpo" aria-labelledby="h-h">
-  <div class="sunpo-l">
-    <p class="fuda">平らな紙</p>
-    <div class="hiraku"><canvas aria-hidden="true"></canvas><svg class="zusen" aria-hidden="true"></svg></div>
-    <div class="toru"></div>
+<section class="haka haba" aria-labelledby="h-h">
+  <div class="haka-t">
+    <h1 id="h-h">寸法が<wbr>分かる方は<wbr>入力できます。<wbr>未定の<wbr>ままでも<wbr>次へ<wbr>進めます</h1>
+    <p>入れる<wbr>物の<wbr>外寸に<wbr>左右2ミリずつ<wbr>足した<wbr>数字が<wbr>内寸の<wbr>目安です。<wbr>入力すると<wbr>平らな紙の<wbr>寸法と<wbr>折った<wbr>箱の<wbr>図が<wbr>変わり、<wbr>そのまま<wbr>下の<wbr>相談票へ<wbr>引き継がれます。</p>
+    <p><a class="sen" href="#soudan">寸法は<wbr>未定の<wbr>まま、<wbr>相談票へ<wbr>進む</a></p>
   </div>
-  <div class="men sunpo-men">
-    <h1 id="h-h">寸法を入れて相談する</h1>
+  <div class="haka-r">
+    <canvas aria-hidden="true"></canvas>
+    <svg class="haka-draw" aria-hidden="true"></svg>
+    <div class="haka-zu"></div>
+    <p class="haka-o" role="group" aria-label="図の見え方"><button class="futa" type="button" data-k="0" aria-pressed="false">平らな<wbr>紙</button><button class="futa" type="button" data-k="1" aria-pressed="true">折った<wbr>箱</button></p>
+  </div>
+  <div class="haka-l kami">
     <fieldset class="katachi">
-      <legend>箱の形</legend>
-      <div><label><input type="radio" name="katachi" value="caramel" checked><span><i data-net="caramel" aria-hidden="true"></i>キャラメル箱</span></label><label><input type="radio" name="katachi" value="mikan"><span><i data-net="mikan" aria-hidden="true"></i>みかん箱</span></label><label><input type="radio" name="katachi" value="yusou"><span><i data-net="yusou" aria-hidden="true"></i>郵送箱</span></label><label><input type="radio" name="katachi" value="futa"><span><i data-net="futa" aria-hidden="true"></i>身とふた</span></label><label><input type="radio" name="katachi" value="hikidashi"><span><i data-net="hikidashi" aria-hidden="true"></i>引き出し</span></label><label><input type="radio" name="katachi" value="rokkaku"><span><i data-net="rokkaku" aria-hidden="true"></i>六角</span></label></div>
+      <legend>箱の<wbr>形</legend>
+      <div>
+        <label><input type="radio" name="katachi" value="caramel" checked><span>キャラメル箱</span></label>
+        <label><input type="radio" name="katachi" value="mikan"><span>みかん箱</span></label>
+        <label><input type="radio" name="katachi" value="yusou"><span>郵送箱</span></label>
+        <label><input type="radio" name="katachi" value="futa"><span>身とふた</span></label>
+        <label><input type="radio" name="katachi" value="hikidashi"><span>引き出し</span></label>
+        <label><input type="radio" name="katachi" value="rokkaku"><span>六角</span></label>
+      </div>
     </fieldset>
-    <div class="sun" data-dim="W"><label for="d-w">横</label><span class="su"><input id="d-w" type="number" inputmode="numeric" step="1" aria-describedby="l-w e-w"><i>mm</i></span><div class="sun-s"><input type="range" aria-label="横の寸法を動かす"></div><p class="lim" id="l-w"></p><p class="sun-ng" id="e-w" role="alert"></p></div>
-    <div class="sun" data-dim="D"><label for="d-d">奥行き</label><span class="su"><input id="d-d" type="number" inputmode="numeric" step="1" aria-describedby="l-d e-d"><i>mm</i></span><div class="sun-s"><input type="range" aria-label="奥行きの寸法を動かす"></div><p class="lim" id="l-d"></p><p class="sun-ng" id="e-d" role="alert"></p></div>
-    <div class="sun" data-dim="H"><label for="d-h">高さ</label><span class="su"><input id="d-h" type="number" inputmode="numeric" step="1" aria-describedby="l-h e-h"><i>mm</i></span><div class="sun-s"><input type="range" aria-label="高さの寸法を動かす"></div><p class="lim" id="l-h"></p><p class="sun-ng" id="e-h" role="alert"></p></div>
-    <p class="sun-me">入れる物の外側に、左右2mmずつ足した数字を目安にする</p>
-    <label class="mitei"><input type="checkbox" checked><span>寸法は未定のまま進む<small><span class="ku">上は例の数字</span><span class="ku">動かすと決めた寸法になる</span></small></span></label>
-    <p><a class="saki saki-k haka-go" href="#soudan">相談票へ進む</a></p>
-  </div>
-  <div class="sunpo-r">
-    <p class="fuda">折った箱</p>
-    <div class="tateru"><canvas class="gl" aria-hidden="true"></canvas><svg class="zusen" aria-hidden="true"></svg></div>
+    <label class="tome"><input type="checkbox" id="mitei" checked><span>寸法は<wbr>未定の<wbr>まま<wbr>相談する</span></label>
+    <div class="sun" data-dim="W"><label for="d-w"><span class="nm">横</span></label><span class="su"><input id="d-w" type="text" inputmode="numeric" autocomplete="off" aria-describedby="l-w e-w">ミリ</span><input type="range" aria-label="横の寸法を動かす"><small class="lim" id="l-w"></small><p class="ng" id="e-w" role="alert"></p></div>
+    <div class="sun" data-dim="D"><label for="d-d"><span class="nm">奥行き</span></label><span class="su"><input id="d-d" type="text" inputmode="numeric" autocomplete="off" aria-describedby="l-d e-d">ミリ</span><input type="range" aria-label="奥行きの寸法を動かす"><small class="lim" id="l-d"></small><p class="ng" id="e-d" role="alert"></p></div>
+    <div class="sun" data-dim="H"><label for="d-h"><span class="nm">高さ</span></label><span class="su"><input id="d-h" type="text" inputmode="numeric" autocomplete="off" aria-describedby="l-h e-h">ミリ</span><input type="range" aria-label="高さの寸法を動かす"><small class="lim" id="l-h"></small><p class="ng" id="e-h" role="alert"></p></div>
     <div class="haka-out" aria-live="polite"></div>
   </div>
 </section>
-
-<section class="sodan" id="soudan" aria-label="相談票">
-  <div data-step="1" class="so-1">
-    <div class="hen-ori so-l"><h3>写した寸法</h3><p class="sodan-hako"></p><p><a href="#h-h">上で直す</a></p></div>
-    <form novalidate class="men">
-      <h2 tabindex="-1">入れる物と<wbr>数を書く</h2>
-      <div class="ran"><label for="f4">入れる物<em>必須</em></label><input id="f4" data-nm="入れる物" required aria-describedby="n4"><p class="soe" id="n4"><span class="ku">例</span><span class="ku">200mLのびん 1本</span></p><p class="ng" role="alert"></p></div><div class="ran"><label for="f5">つくる数<em>必須</em></label><select id="f5" data-nm="つくる数" required><option value="">選ぶ</option><option>試作だけ</option><option>500〜999個</option><option>1,000〜2,999個</option><option>3,000〜9,999個</option><option>10,000個以上</option><option>まだ決めていない</option></select><p class="ng" role="alert"></p></div><div class="ran"><label for="f6">使い始める日</label><input id="f6" type="date" data-nm="使い始める日"><p class="ng" role="alert"></p></div><div class="ran"><label for="f1">会社名</label><input id="f1" data-nm="会社名" autocomplete="organization"><p class="ng" role="alert"></p></div><div class="ran"><label for="f2">お名前<em>必須</em></label><input id="f2" data-nm="お名前" autocomplete="name" required><p class="ng" role="alert"></p></div><div class="ran"><label for="f3">メールアドレス<em>必須</em></label><input id="f3" type="email" data-nm="メールアドレス" autocomplete="email" required><p class="ng" role="alert"></p></div><div class="ran hiro"><label for="f7">伝えておくこと</label><textarea id="f7" rows="4" data-nm="伝えておくこと"></textarea><p class="ng" role="alert"></p></div>
-      <p class="sodan-news hiro" role="alert"></p>
-      <p class="hiro">制作見本のため、入力しても送信も保存もしない</p>
-      <p class="hiro"><button class="saki saki-k" type="submit">内容を確かめる</button></p>
+<section class="sodan haba" id="soudan">
+  <div data-step="1">
+    <div class="sodan-t">
+      <h2 tabindex="-1">入れる<wbr>物と<wbr>個数を<wbr>教えてください。<wbr>2営業日以内に<wbr>返事します</h2>
+      <p>図面を<wbr>引く<wbr>設計担当者が<wbr>直接お返事します。<wbr>寸法や<wbr>形が<wbr>決まっていない<wbr>場合も、<wbr>入れる<wbr>物が<wbr>分かれば<wbr>ご提案できます。</p>
+      <p class="chu">制作見本の<wbr>ため、<wbr>実名や<wbr>連絡先を<wbr>入れないままでも<wbr>確認画面まで<wbr>試せます。</p>
+      <p class="denwa">電話での<wbr>ご相談　<b>000-0000-0000</b><span class="nb">（平日 8時30分〜⁠17時）</span></p>
+    </div>
+    <form class="kami" novalidate>
+      <div class="hikitsugi"><p class="sodan-hako" aria-live="polite"></p><a class="sen" href="#h-h">上で<wbr>直す</a></div>
+      <div class="ran hiro"><label for="f4">入れる<wbr>物<wbr>（任意）</label><input id="f4" type="text" data-nm="入れる物" placeholder="200mLのびん 1本、焼き菓子6個入り"></div>
+      <div class="ran"><label for="f5">作る<wbr>数の<wbr>目安<wbr>（任意）</label><select id="f5" data-nm="作る数の目安"><option>まだ決めていない</option><option>試作だけ</option><option>500〜999個</option><option>1,000〜2,999個</option><option>3,000〜9,999個</option><option>10,000個以上</option></select></div>
+      <div class="ran"><label for="f6">使い<wbr>始めたい<wbr>日<wbr>（任意）</label><input id="f6" type="date" data-nm="使い始めたい日" aria-describedby="e6"><p class="ng" id="e6" role="alert"></p></div>
+      <div class="ran"><label for="f1">会社名・<wbr>お店の<wbr>名前<wbr>（任意）</label><input id="f1" type="text" data-nm="会社名・お店の名前" autocomplete="organization" placeholder="こもれび菓子店"></div>
+      <div class="ran"><label for="f2">お名前<wbr>（任意）</label><input id="f2" type="text" data-nm="お名前" autocomplete="name" placeholder="佐藤 花子"></div>
+      <div class="ran hiro"><label for="f3">メールアドレス<wbr>（任意）</label><input id="f3" type="email" data-nm="メールアドレス" autocomplete="email" placeholder="info@example.com" aria-describedby="e3"><p class="ng" id="e3" role="alert"></p></div>
+      <div class="ran hiro"><label for="f7">伝えて<wbr>おきたい<wbr>こと<wbr>（任意）</label><textarea id="f7" rows="4" data-nm="伝えておきたいこと" placeholder="初めて箱を作ります。商品を郵送してお見せしてもよいでしょうか。"></textarea></div>
+      <p class="ng sodan-news hiro" role="alert"></p>
+      <p class="hiro"><button class="futa ao" type="submit">入力内容を<wbr>確かめる</button></p>
     </form>
-    <div class="hen-ori so-r"><h3>返事は2営業日のうち</h3><p>図面を引く担当が、直接返す</p><p>寸法が決まっていなくても、入れる物が分かれば始める</p></div>
   </div>
   <div data-step="2" hidden>
-    <div class="men kakunin">
-      <h2 tabindex="-1">書いた内容を<wbr>確かめる</h2>
-      <div class="kakunin-zu"></div>
-      <dl></dl>
-      <p><span class="ku">見本のため送信しない</span><span class="ku">次を押すと、送った後の画面だけを見られる</span></p>
-      <p class="kakunin-b"><button class="modoru" type="button">戻って直す</button><button class="saki saki-k okuru" type="button">この内容で送る</button></p>
+    <div class="kami kakunin">
+      <h2 tabindex="-1">図と<wbr>入力内容を<wbr>お確かめください</h2>
+      <div class="kakunin-n"><div class="kakunin-zu"></div><dl></dl></div>
+      <p class="kotowari">架空の<wbr>制作見本の<wbr>ため、<wbr>ボタンを<wbr>押しても<wbr>送信・予約・注文は<wbr>されません。<wbr>入力した<wbr>内容は<wbr>どこにも<wbr>保存されません。</p>
+      <p class="kakunin-b"><button class="futa ao okuru" type="button">確認を<wbr>終える<wbr>（見本）</button><button class="sen modoru" type="button">入力画面に<wbr>戻って<wbr>直す</button></p>
     </div>
   </div>
   <div data-step="3" hidden>
-    <div class="men kakunin">
-      <h2 tabindex="-1">見本のため<wbr>送信しない</h2>
-      <p><span class="ku">相談の流れはここまで</span><span class="ku">本番では、今の図面と寸法が担当者へそのまま届く</span></p>
-      <p><a href="../index.html">最初の紙へ戻る</a></p>
+    <div class="kami kakunin">
+      <h2 tabindex="-1">見本で<wbr>お試しいただけるのは<wbr>ここまでです</h2>
+      <p>実際の<wbr>会社サイトであれば、<wbr>ここで<wbr>今の<wbr>図面と<wbr>条件が<wbr>設計担当者へ<wbr>届き、<wbr>2営業日以内に<wbr>お返事する<wbr>流れに<wbr>なります。<wbr>今回は<wbr>見本の<wbr>ため、<wbr>データは<wbr>一切送信していません。</p>
+      <p class="kakunin-b"><a class="futa ao" href="../index.html">トップページへ<wbr>戻る</a><button class="sen mouichido" type="button">もう<wbr>一度<wbr>試す</button></p>
     </div>
   </div>
 </section>
-<footer class="nori">
-  <div class="nori-in">
-    <p class="nori-n">折帆紙器工業株式会社</p>
-    <address>帆ノ浦市 折町<span class="nw">（架空の住所）</span><br>電話 <b>000-0000-0000</b><br>平日 <b>8:30</b>から<b>17:00</b>まで</address>
-    <ul>
-      <li><a href="../boxes/index.html">箱の形</a></li>
-      <li><a href="../making/index.html">日取りと設備</a></li>
-      <li><a href="../company/index.html">会社</a></li>
-      <li><a href="../contact/index.html">相談</a></li>
-    </ul>
-    <p class="mihon"><span class="ku">架空の会社の制作見本です</span><span class="ku">合同会社aliba</span><br><a href="../../../" data-out>作品一覧</a></p>
+</main>
+<footer class="soko">
+  <div class="haba">
+    <p class="soko-na"><svg class="shirushi" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 33V9l15 8v24z" transform="translate(0 -4)"/><path class="b" d="M21 37V13L36 5v24z"/></svg><span>折帆紙器工業株式会社<small>帆ノ浦市 折町（架空の住所）</small><small>電話 000-0000-0000<span class="nb">（平日 8時30分〜17時）</span></small></span></p>
+    <ul><li><a href="../index.html">トップ</a></li><li><a href="../boxes/index.html">作れる箱</a></li><li><a href="../making/index.html">作り方と費用・日数</a></li><li><a href="../company/index.html">会社</a></li><li><a href="../contact/index.html">相談する</a></li></ul>
+    <p class="soko-kotowari">架空の会社の制作見本です　合同会社aliba　<a href="../../../">見本一覧</a><br>会社、商品、人物、価格はすべて架空です。入力した内容は送信されません。</p>
   </div>
 </footer>
-
-</div>
-</main>
 <script src="../assets/site.js" defer></script>
 </body>
 </html>

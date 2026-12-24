@@ -3,58 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>来る日を決める｜ほどきめ相談室</title>
-<meta name="description" content="来る日と会い方を選ぶ予約のページ。見本のため送信されません。">
+<title>相談の申し込み｜ほどきめ相談室</title>
+<meta name="description" content="ほどきめ相談室の初回無料相談（45分）の申し込み確認ページです。来室・電話・自宅出張から選び、希望の曜日と時間帯を確かめられます。見本のため送信されません。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#dceef4">
-<meta property="og:title" content="来る日を決める｜ほどきめ相談室">
-<meta property="og:description" content="来る日と会い方を選ぶ予約のページ。見本のため送信されません。">
+<meta name="theme-color" content="#e4f2f7">
+<meta property="og:title" content="相談の申し込み｜ほどきめ相談室">
+<meta property="og:description" content="ほどきめ相談室の初回無料相談（45分）の申し込み確認ページです。来室・電話・自宅出張から選び、希望の曜日と時間帯を確かめられます。見本のため送信されません。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../thumb.jpg">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="p-contact">
-<canvas id="ito" aria-hidden="true"></canvas>
-<header class="waku atama">
-<div class="annai"><p class="namae"><a class="na" href="../index.html">ほどきめ相談室</a>に来ていただく日を決めるページです。</p>
-<nav aria-label="ページの行き先"><p><a href="../index.html">五つの問い</a>は、最初のページにあります。期限が気になる方は<a href="../flow/index.html">手続きと期限</a>、費用から知りたい方は<a href="../fee/index.html">費用のこと</a>、どんな人が聞くのか知りたい方は<a href="../about/index.html">部屋と人</a>へお進みください。</p></nav></div>
-
+<a class="tobasu" href="#honbun">本文へ進む</a>
+<header class="atama">
+<p class="a-tel"><span>電話 <span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></span><span>火曜〜土曜 <span class="nb">10:00</span>〜<span class="nb">17:00</span></span></p>
+<p class="a-na"><a href="../index.html"><span class="nb">ほどきめ相談室</span></a></p>
+<p class="a-ichiran"><a href="../../../">見本一覧</a></p>
+<button class="a-btn" type="button" aria-expanded="false" aria-controls="menu">メニュー</button>
+<nav id="menu" aria-label="ページの案内"><ul><li><a href="../index.html">トップ</a></li><li><a href="../about/index.html">相談員と部屋</a></li><li><a href="../fee/index.html">費用</a></li><li><a href="../flow/index.html">相談の流れと期限</a></li><li><a href="../contact/index.html" aria-current=page>相談の申し込み</a></li></ul></nav>
 </header>
-<main>
-<section class="tobira"><i class="via v32" data-ito="via" data-dir="d" data-dir-sp="d" aria-hidden="true"></i><div class="waku"><div class="bun"><h1>空いている日から、選んでください。</h1>
-<p>はじめの相談は<span class="nb">45分</span>で、<span class="nb">0円</span>です。持ち物は要りません。日にちは、前の日まで変えられます。</p></div>
-<div class="kami yoyaku" data-ito="kami"><form id="yoyaku" novalidate autocomplete="off">
-<div class="yo-hi"><table class="koyomi"><caption><span class="nb">2027年</span>1月の空いている日</caption><thead><tr><th scope="col">月</th><th scope="col">火</th><th scope="col">水</th><th scope="col">木</th><th scope="col">金</th><th scope="col">土</th><th scope="col">日</th></tr></thead><tbody><tr><td></td><td></td><td></td><td></td><td>1</td><td>2</td><td>3</td></tr><tr><td>4</td><td>5</td><td><button type="button" data-hi="1月6日（水）" aria-label="1月6日 水曜日">6</button></td><td>7</td><td><button type="button" data-hi="1月8日（金）" aria-label="1月8日 金曜日">8</button></td><td><button type="button" data-hi="1月9日（土）" aria-label="1月9日 土曜日">9</button></td><td>10</td></tr><tr><td>11</td><td>12</td><td><button type="button" data-hi="1月13日（水）" aria-label="1月13日 水曜日">13</button></td><td><button type="button" data-hi="1月14日（木）" aria-label="1月14日 木曜日">14</button></td><td>15</td><td><button type="button" data-hi="1月16日（土）" aria-label="1月16日 土曜日">16</button></td><td>17</td></tr><tr><td>18</td><td><button type="button" data-hi="1月19日（火）" aria-label="1月19日 火曜日">19</button></td><td>20</td><td><button type="button" data-hi="1月21日（木）" aria-label="1月21日 木曜日">21</button></td><td><button type="button" data-hi="1月22日（金）" aria-label="1月22日 金曜日">22</button></td><td><button type="button" data-hi="1月23日（土）" aria-label="1月23日 土曜日">23</button></td><td>24</td></tr><tr><td>25</td><td>26</td><td><button type="button" data-hi="1月27日（水）" aria-label="1月27日 水曜日">27</button></td><td><button type="button" data-hi="1月28日（木）" aria-label="1月28日 木曜日">28</button></td><td>29</td><td><button type="button" data-hi="1月30日（土）" aria-label="1月30日 土曜日">30</button></td><td>31</td></tr></tbody></table><p class="chu">下線のある日が空いています（見本の空き状況です）。</p></div>
-<div class="yo-bun"><p class="ana"><output class="hi" id="hi-erabi">暦で選んだ日</output>の<span class="ra" role="radiogroup" aria-label="時間"><label><input type="radio" name="jikan" value="10時" checked><span>10時</span></label><label><input type="radio" name="jikan" value="13時"><span>13時</span></label><label><input type="radio" name="jikan" value="15時"><span>15時</span></label></span>に、<span class="ra" role="radiogroup" aria-label="会い方"><label><input type="radio" name="basho" value="相談室で" checked><span>相談室で</span></label><label><input type="radio" name="basho" value="電話で"><span>電話で</span></label><label><input type="radio" name="basho" value="自宅で（出張3,300円）"><span>自宅で（出張<span class="nb">3,300円</span>）</span></label></span><span class="nb">相談します。</span></p>
-<p class="ayamari" id="a-hi" role="alert" hidden>日にちを一つ選んでください。</p>
-<p class="ana ume"><label for="namae">名前は</label><input type="text" id="namae" name="namae" autocomplete="off" aria-describedby="a-na"><span class="nb">です。</span></p>
-<p class="ayamari" id="a-na" role="alert" hidden>お名前を入れてください。</p>
-<p class="ana ume"><label for="tel">昼間の電話は</label><input type="tel" id="tel" name="tel" autocomplete="off" aria-describedby="a-tel"><span class="nb">です。</span></p>
-<p class="ayamari" id="a-tel" role="alert" hidden>電話番号を、市外局番から入れてください。</p>
-<p class="ana tate-ana"><label for="hitokoto">先に伝えておきたいことがあれば、書いてください。なくてもかまいません。</label><textarea id="hitokoto" name="hitokoto" rows="3"></textarea></p>
-<p class="okuri"><button class="btn" type="submit">書いた内容を確かめる</button></p>
-<p class="chu">制作見本のため、このページから予約は送信されません。</p></div></form>
-<div class="kakunin" id="kakunin" hidden><h2 tabindex="-1">この内容で、お受けしてよいですか。</h2><div id="yomi"></div><p class="okuri"><button class="btn" id="okuru" type="button">予約を送る</button><button class="moji-btn" id="naosu" type="button">書き直す</button></p><p class="ayamari" id="okutta" role="status" hidden>制作見本のため、送信されません。予約は取れていません。</p></div></div></div></section>
-<section class="ma-hiki"><i class="via v33" data-ito="via" data-dir="d" data-dir-sp="d" aria-hidden="true"></i><div class="waku"><div class="bun hiki"><h2>持っていく相談メモです。</h2>
-<p id="hiki-kara">まだ書いていません。その日に、一緒に作れます。先に作るなら、<a href="../index.html">五つの問い</a>へどうぞ。</p><ol class="memo" id="hiki-list" hidden></ol></div></div></section>
-<section class="owari"><i class="via v34" data-ito="via" data-dir="d" data-dir-sp="d" aria-hidden="true"></i><i class="via v35" data-ito="via" data-dir="d" data-dir-sp="d" aria-hidden="true"></i><div class="waku"><div class="bun"><p>お待ちしています。書類は、束のままで大丈夫です。都合が変わったら、前の日までに電話をください。</p>
-<p class="tsugi"><a class="ookii" data-ito="sen" href="../index.html">最初のページへ戻る</a></p></div>
-<div class="maki" data-ito="maki" data-n="5" aria-hidden="true"></div></div></section>
-</main>
-<footer class="waku owari-bun">
-<p>ほどきめ相談室は、結居市 糸町<span class="nb">（架空の住所）</span>の商店街の中ほどにあります。火曜から土曜の10時から17時まで開いています。電話は<span class="nb">000-0000-0000</span>です。</p>
-<p>はじめに戻る方は<a href="../index.html">五つの問い</a>へ、ほかのことを知りたい方は<a href="../flow/index.html">手続きと期限</a>、<a href="../fee/index.html">費用のこと</a>、<a href="../about/index.html">部屋と人</a>へどうぞ。</p>
-<p class="chu">架空の会社の制作見本です　合同会社aliba　<a href="../../../">作品一覧</a></p>
-</footer>
-<aside class="suso" aria-label="いつもお伝えしていること">
-<div class="waku">
-<p class="s-dekinai"><span class="pc">法律の判断、登記と申告の書類づくり、相手方との交渉は、<a href="../about/index.html#wakeru">専門家に頼みます</a>。</span><span class="sp">法律の判断・登記・申告・交渉は<a href="../about/index.html#wakeru">専門家へ</a></span></p>
-<p class="s-hiyo"><a href="../fee/index.html">費用</a>は、はじめの<span class="nb">45分</span>が<b class="su">0</b>円<span class="pc">、そのあとは<span class="nb">1回</span><b class="su">8,800</b>円です。</span></p>
-<p class="s-memo" data-kensu hidden><a href="../index.html#memo" data-modoru>相談メモ</a>が<b class="su">0</b>件</p>
+<main id="honbun" tabindex="-1">
+<div class="ito-michi" aria-hidden="true"><canvas id="ito"></canvas></div>
+
+<section class="tobira tobira-ji">
+<div class="waku"><div class="tobira-bun"><h1><span class="ku">初回相談</span><span class="ku">（<span class="nb">45分</span>・無料）の</span><span class="ku">日程と会い方を</span><span class="ku">選べます</span></h1>
+<p>初回相談に持ち物は要りません。書類がある場合は、分けずに束のままお持ち<span class="nb">ください。</span>ご都合が変わったときは、前日までに電話でご連絡いただければ無料で変更できます。</p></div></div>
+</section>
+<section class="sho sho-tsuzuki">
+<div class="waku moshikomi">
+<form id="moshikomi" novalidate>
+<fieldset><legend>希望の曜日と時間帯<small>（見本の日程例から選択）</small></legend>
+<div class="erabu itsutsu"><label class="era"><input type="radio" name="youbi" value="0" checked><span>火曜</span></label><label class="era"><input type="radio" name="youbi" value="1"><span>水曜</span></label><label class="era"><input type="radio" name="youbi" value="2"><span>木曜</span></label><label class="era"><input type="radio" name="youbi" value="3"><span>金曜</span></label><label class="era"><input type="radio" name="youbi" value="4"><span>土曜</span></label></div>
+<div class="erabu mittsu"><label class="era"><input type="radio" name="jikan" value="0" checked><span><span class="nb">10:00</span></span></label><label class="era"><input type="radio" name="jikan" value="1"><span><span class="nb">13:00</span></span></label><label class="era"><input type="radio" name="jikan" value="2"><span><span class="nb">15:00</span></span></label></div>
+<p class="chu">表示している日程は操作を試すための見本であり、実在の空き状況では<span class="nb">ありません</span>。</p></fieldset>
+<fieldset><legend>相談の会い方</legend>
+<div class="erabu tate"><label class="era"><input type="radio" name="aikata" value="0" checked><span>相談室で<small>（<span class="nb">45分</span>・<span class="nb">0円</span>）</small></span></label><label class="era"><input type="radio" name="aikata" value="1"><span>電話で<small>（<span class="nb">45分</span>・<span class="nb">0円</span> ※相談室からおかけします）</small></span></label><label class="era"><input type="radio" name="aikata" value="2"><span>ご自宅で<small>（初回相談<span class="nb">0円</span>＋出張費<span class="nb">3,300円</span>税込）</small></span></label></div></fieldset>
+<p class="ireru"><label for="namae">お名前<small>（任意・空欄でも試せます）</small></label><input type="text" id="namae" autocomplete="off" maxlength="40"></p>
+<p class="ireru"><label for="tel">昼間のご連絡先<small>（任意・空欄でも試せます）</small></label><input type="tel" id="tel" autocomplete="off" maxlength="20"></p>
+<p class="ireru"><label for="koto">先に伝えておきたいこと<small>（任意）</small></label><textarea id="koto" rows="3" maxlength="300" placeholder="例: 書類を箱ごと持ち込みたい、家族には知らせずに相談したい など"></textarea></p>
+<p class="kotowari2">これは架空の相談室の制作見本です。お名前や電話番号を入れなくても最後まで確認できます。ボタンを押してもどこにも送信されず、実際の予約や申し込みも成立しません。</p>
+<p class="osu"><button class="btn" type="submit">入力した内容を確かめる</button></p>
+</form>
+<div class="kami kakunin" id="kakunin" hidden>
+<h2 tabindex="-1"><span class="ku">申し込み内容の確認</span><span class="ku">（見本）</span></h2>
+<dl>
+<div><dt>希望日時（見本）</dt><dd id="k-hi"></dd></div>
+<div><dt>会い方と費用の目安</dt><dd id="k-ai"></dd></div>
+<div><dt>お名前・ご連絡先</dt><dd id="k-na"></dd></div>
+<div><dt>先に伝えておきたいこと</dt><dd id="k-koto"></dd></div>
+<div><dt>端末に保存された相談メモ</dt><dd id="k-memo"></dd></div>
+</dl>
+<p class="chu">制作見本のため、この内容は送信されておらず、予約も取れていません。メモの内容はURLには含めず、お使いの端末内だけで表示しています。</p>
+<p class="osu"><button class="btn-waku" type="button" id="erabinaosu">内容を選び直す</button></p>
 </div>
-</aside>
-<script src="../assets/site.js"></script>
-<script src="../assets/ito.js"></script>
+<figure class="machi"><img class="" src="../assets/futari.webp" alt="落ち着いた部屋で穏やかにほほえむ2人の相談員。" width="1800" height="1128" loading="lazy" decoding="async"><figcaption>相談員の<span class="nb">森田（左）</span>と<span class="nb">長谷川（右）</span></figcaption></figure>
+</div>
+</section>
+<section class="sho">
+<div class="waku basho">
+<div class="e e-mise"><img class="" src="../assets/mise.webp" alt="糸町の商店街に面した、段差のない木の引き戸のあるほどきめ相談室の外観。" width="2000" height="1160" loading="lazy" decoding="async"></div>
+<div><h2><span class="ku">相談室の場所・</span><span class="ku">お電話</span></h2>
+<dl class="hyo">
+<div><dt>場所</dt><dd>結居市 糸町<span class="nb">（架空の住所）</span>商店街の中ほど。入口に段差は<span class="nb">ありません</span>。</dd></div>
+<div><dt>開室時間</dt><dd>火曜〜土曜 <span class="nb">10:00</span>〜<span class="nb">17:00</span><span class="nb">（日曜・月曜休み）</span></dd></div>
+<div><dt>電話</dt><dd><span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span><br>（<span class="nb">「見学だけしてみたい」</span>というお電話も歓迎しています）</dd></div>
+</dl></div>
+</div>
+</section>
+
+<div class="waku owaru"><i class="maki" data-maki aria-hidden="true"></i></div>
+</main>
+<footer class="sue"><div class="waku">
+<p class="s-na"><span class="nb">ほどきめ相談室</span></p>
+<div class="s-kumi">
+<dl>
+<div><dt>所在地</dt><dd>結居市 糸町<span class="nb">（架空の住所）</span><br>商店街の中ほど（入口段差なし）</dd></div>
+<div><dt>受付時間</dt><dd>火曜〜土曜 <span class="nb">10:00</span>〜<span class="nb">17:00</span><br>（日曜・月曜休み）</dd></div>
+<div><dt>電話</dt><dd><span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></dd></div>
+</dl>
+<div class="s-annai"><h2>大切なご案内</h2>
+<p>法律の判断・相手方との交渉は弁護士、家と土地の登記申請は司法書士、相続税や所得税の計算・申告は税理士へおつなぎします。</p></div>
+</div>
+<ul class="s-menu"><li><a href="../index.html">トップ</a></li><li><a href="../about/index.html">相談員と部屋</a></li><li><a href="../fee/index.html">費用</a></li><li><a href="../flow/index.html">相談の流れと期限</a></li><li><a href="../contact/index.html" aria-current=page>相談の申し込み</a></li></ul>
+<p class="s-mihon">架空の相談室の制作見本です（合同会社aliba）　<a href="../../../">見本一覧</a></p>
+</div></footer>
+<script src="../assets/ito.js" defer></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

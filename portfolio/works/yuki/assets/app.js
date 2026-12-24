@@ -174,7 +174,7 @@
     <div class="dan">
       <h2 class="dai">取り置きの札</h2>
       ${ids.length ? `<div class="erabi">${ids.map(k => `<div class="hin"><a href="${NE}kashi/${k}/index.html" style="--c:${K[k].c}">${K[k].m}</a><span class="kazu" aria-live="polite">${kazu(S.f[k])}</span><button class="tasu" data-n="${k},1" data-fk="p${k}" aria-label="${K[k].m}を一つ増やす"></button><button class="heru" data-n="${k},-1" data-fk="m${k}" aria-label="${K[k].m}を一つ減らす"></button><span class="nedan">${kan(K[k].n * S.f[k])}円</span><img src="${NE}assets/k/${k}_b.webp" alt="" width="84" height="84"></div>`).join('')}</div>`
-        : `<p class="kara">まだ何も書いてありません。<br>${$('.shina') ? '上の品書きから、' : ''}菓子を一つお選びください。</p>`}
+        : `<p class="kara">まだ菓子を選んでいません。<br>${$('.shina') ? '上の品書きから、' : ''}菓子を一つお選びください。</p>`}
       ${shirase ? `<p class="shirase odayaka" role="status">${shirase.ji}　<button data-modosu data-fk="modosu"><i class="t">元に戻す</i></button></p>` : ''}
       ${!ids.length && !$('.shina') ? `<div class="tegaru">${Object.keys(K).filter(k => K[k].t === KON || !K[k].t).map(k => `<button data-ireru="${k}" aria-label="${K[k].m}を札に書く"><i class="t">${K[k].m}<small>${kan(K[k].n)}円</small></i></button>`).join('')}</div>` : ''}
     </div>

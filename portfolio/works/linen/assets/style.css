@@ -1805,3 +1805,5 @@ figcaption {
     margin-bottom: 14vw;
   }
 }
+.step h3 .kakko { display: inline-block; white-space: nowrap; font-size: .72em; }
+@media (max-width: 420px) { .oru h2 { font-size: 9.4vw; } }

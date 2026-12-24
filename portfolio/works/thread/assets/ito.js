@@ -304,1021 +304,277 @@ window.itoOri = function (cv, img, long) {
   };
 };
 
-/* 一本の赤い糸。ページの始まりから終わりまで、切れずに続く。
-   ・道筋は、HTMLの中の data-ito の場所と大きさから計算する（文字を増やしても糸がついてくる）
-   ・家・封筒・袋などの形は、内側に入る文の大きさに合わせてのびちぢみする
-   ・問いの左の結び目は、答えるとほどけて、選んだ答えの下線になる
-   ・触ると、はじいた糸のようにふるえる */
+/* 紙の余白を走る、一本の赤い糸。
+   ・本文の左の余白を、上から下までまっすぐ通る。手で置いた糸のように、ほんの少しゆれている
+   ・[data-musubi] の所にはいつも結び目がある
+   ・質問に答えてメモが入った所（.hitokoto.kaita）では、糸が一度だけ結ばれる
+   ・終わりの [data-maki] で、小さく巻いて終わる */
 window.itoStart = function () {
   'use strict';
   var cv = document.getElementById('ito');
   var doc = document.documentElement;
-  if (!cv || !cv.getContext) {
+  if (!cv || !window.ITO_IMG || !window.itoOri) {
     return;
   }
-  /* 毛糸の帯が用意できていれば本物の糸で、だめな機械では線で描く */
-  var ori = window.ITO_IMG && window.itoOri ? window.itoOri(cv, window.ITO_IMG, window.ITO_LONG) : null;
-  var g = ori ? null : cv.getContext('2d');
-  if (!ori && !g) {
+  var ori = window.itoOri(cv, window.ITO_IMG, window.ITO_LONG);
+  if (!ori) {
     return;
   }
   doc.classList.add('ito-ok');
+  var main = document.querySelector('main');
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DS = 4;
+  var DS = 3;
+  var X, Y, U, WD;
+  var N = 0;
   var W = 0;
   var H = 0;
-  var VH = 0;
   var D = 1;
-  var top0 = 0;
+  var off = 0;
   var thick = 8;
-  var fine = 1;
-  var X, Y, T, OX, OY, VX, VY, UL, WD, N = 0;
   var head = 0;
-  var atLeast = 0;
-  var heroN = 0;
-  var HX, HY, HVX, HVY, TX, TY;
-  var hero = { on: false, t: 0, done: false };
+  var top0 = 0;
   var knots = [];
   var dirty = true;
+  var raf = 0;
   var last = 0;
 
-  /* ---- 線の形を点の列にする ---- */
-  function flat(d) {
-    /* 使うのは M・L・C だけ。ブラウザの計測は長い線で固まるため、自分で計算する */
-    var num = d.match(/[MLC]|-?[0-9.]+(?:e-?[0-9]+)?/g);
-    var out = [];
-    var i = 0;
-    var c = 'M';
-    var x = 0;
-    var y = 0;
-    while (i < num.length) {
-      if (/[MLC]/.test(num[i])) {
-        c = num[i];
-        i++;
-      }
-      if (c === 'C') {
-        var v = num.slice(i, i + 6).map(Number);
-        for (var k = 1; k <= 26; k++) {
-          var t = k / 26;
-          var u = 1 - t;
-          out.push([
-            u * u * u * x + 3 * u * u * t * v[0] + 3 * u * t * t * v[2] + t * t * t * v[4],
-            u * u * u * y + 3 * u * u * t * v[1] + 3 * u * t * t * v[3] + t * t * t * v[5]
-          ]);
-        }
-        x = v[4];
-        y = v[5];
-        i += 6;
-      } else {
-        x = +num[i];
-        y = +num[i + 1];
-        out.push([x, y]);
-        i += 2;
-      }
-    }
-    return out;
-  }
-  function even(p, step, n) {
-    /* 点の間かくをそろえる。n を渡すと、ちょうど n 個にする */
-    var i;
-    var L = 0;
-    if (n) {
-      for (i = 1; i < p.length; i++) {
-        L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
-      }
-      step = L / (n - 1);
-    }
-    var a = [[p[0][0], p[0][1]]];
-    var rest = step;
-    for (i = 1; i < p.length; i++) {
-      var dx = p[i][0] - p[i - 1][0];
-      var dy = p[i][1] - p[i - 1][1];
-      var l = Math.hypot(dx, dy);
-      var at = rest;
-      while (at <= l) {
-        a.push([p[i - 1][0] + dx * at / l, p[i - 1][1] + dy * at / l]);
-        at += step;
-      }
-      rest = at - l;
-    }
-    if (n) {
-      while (a.length < n) {
-        a.push(p[p.length - 1].slice());
-      }
-      a.length = n;
-      a[n - 1] = p[p.length - 1].slice();
-    }
-    return a;
-  }
-  function smooth(a, times) {
-    for (var k = 0; k < times; k++) {
-      a = a.map(function (v, j) {
-        if (j === 0 || j === a.length - 1) {
-          return v;
-        }
-        return [(a[j - 1][0] + v[0] * 2 + a[j + 1][0]) / 4, (a[j - 1][1] + v[1] * 2 + a[j + 1][1]) / 4];
-      });
-    }
-    return a;
-  }
-  function sample(d) {
-    /* 角を糸らしく丸め、手で置いた糸のように少しうねらせる */
-    var a = smooth(even(flat(d), DS), ori ? Math.round(thick * thick * 0.075) : 5);
-    return !ori ? a : a.map(function (v, j) {
-      var m = Math.min(1, j / 12, (a.length - 1 - j) / 12);
-      return [v[0] + m * (1.3 * Math.sin(j * 0.083 + 1) + 0.7 * Math.sin(j * 0.21)), v[1] + m * (1.3 * Math.cos(j * 0.071) + 0.7 * Math.sin(j * 0.19 + 2))];
+  /* 結び目の形。まっすぐな線から、この形へ寄せていく */
+  var KATA = [];
+  (function () {
+    var v = '0,0 0,30 46,34 50,66 54,104 -30,118 -46,82 -58,48 6,26 34,54 62,86 34,128 -4,120 -44,110 -36,58 0,62 34,68 0,120 0,160'.split(' ').map(function (s) {
+      return s.split(',').map(Number);
     });
-  }
+    for (var i = 0; i + 3 < v.length; i += 3) {
+      for (var k = i ? 1 : 0; k <= 20; k++) {
+        var t = k / 20;
+        var u = 1 - t;
+        KATA.push([0, 1].map(function (c) {
+          return u * u * u * v[i][c] + 3 * u * u * t * v[i + 1][c] + 3 * u * t * t * v[i + 2][c] + t * t * t * v[i + 3][c];
+        }));
+      }
+    }
+  })();
 
-  /* ---- 形 ----  どれも、箱の左上を (0,0) とした線。q は問いの縦糸（結び目と下線がつく所） */
-  function P(r) {
-    /* 数の並びを、画面の位置に直した線の文にする */
-    return function () {
-      var s = '';
-      Array.prototype.forEach.call(arguments, function (v) {
-        if (typeof v === 'string') {
-          s += ' ' + v;
-        } else {
-          s += ' ' + (r.left + v[0]) + ',' + (r.top + v[1]);
-        }
-      });
-      return s;
-    };
+  function yure(y) {
+    return 1.5 * Math.sin(y * 0.021 + 1) + 0.9 * Math.sin(y * 0.053);
   }
-  function spiral(cx, cy, r, gap, sp) {
-    /* PCは右の下から、スマホは右の上から入って巻きはじめる */
-    var s = sp ? 'M' + (cx + r) + ',' + (cy - r * 1.5) + ' L' + (cx + r) + ',' + cy : 'M' + (cx + r * 0.9) + ',' + (cy + r) + ' L' + cx + ',' + (cy + r);
-    for (var a = 0.12; a < 400; a += 0.12) {
-      var q = r - gap * a / (Math.PI * 2);
-      if (q < gap * 0.9) {
-        break;
-      }
-      s += ' L' + (cx + (sp ? Math.cos(a) : -Math.sin(a)) * q) + ',' + (cy + (sp ? Math.sin(a) : Math.cos(a)) * q);
-    }
-    return s;
-  }
-  var KATA = {
-    ie: function (r, el) {
-      var sp = W <= 760;
-      var w = r.width;
-      var h = r.height;
-      var p = P(r);
-      var wl = w * (sp ? 0.085 : 0.145);
-      var wr = w - wl;
-      var ax = w * 0.5;
-      var ay = thick * 0.6;
-      var tx = sp ? 2 : w * 0.034;
-      var ty = w * (sp ? 0.36 : 0.43);
-      var gt = thick * 2.4;
-      var yane = function (x) {
-        return ay + Math.abs(x - ax) / (ax - tx) * (ty - ay);
-      };
-      var cl = w * 0.67;
-      var cr = w * 0.755;
-      var ct = yane(cl) - w * (sp ? 0.1 : 0.075);
-      var dl = w * (sp ? 0.66 : 0.655);
-      var dr = w * (sp ? 0.835 : 0.785);
-      var dy = h - w * (sp ? 0.2 : 0.155);
-      var dt = dy - w * (sp ? 0.13 : 0.1);
-      var wt = yane(wl) + gt;
-      var e = w * 0.02;
-      return [
-        p('M', [w + (sp ? 6 : 60), h], 'L', [wr, h], 'L', [wr, wt], 'L', [w - tx - e * 1.6, ty + gt - e], 'C', [w - tx + e * 0.4, ty + gt + e * 0.5], [w - tx + e * 1.4, ty + e * 0.6], [w - tx, ty], 'L', [cr, yane(cr)], 'L', [cr, ct], 'L', [cl, ct], 'L', [cl, yane(cl)], 'L', [ax, ay], 'L', [tx, ty], 'C', [tx - e * 1.4, ty + e * 0.6], [tx - e * 0.4, ty + gt + e * 0.5], [tx + e * 1.6, ty + gt - e], 'L', [wl, wt], 'L', [wl, wt + 40]),
-        { q: el, x: r.left + wl, y0: r.top + wt + 40, y1: r.top + h - 40 },
-        p('M', [wl, h - 40], 'L', [wl, h], 'L', [dl, h], 'L', [dl, dy], 'C', [dl, dt], [dr, dt], [dr, dy], 'L', [dr, h], 'L', [wr - thick * 3.4, h - 1], 'C', [wr - thick * 2, h - 1], [wr - thick * 2, h + thick * 1.42], [wr - thick * 3.4, h + thick * 1.42], 'L', [sp ? wl : w * 0.56, h + thick * 1.42])
-      ];
-    },
-    futo: function (r, el) {
-      /* 封筒: 左上から入り、左の辺を下り、一周して、ふたの V を描いて右上から出る */
-      var w = r.width;
-      var h = r.height;
-      var p = P(r);
-      var v = Math.min(w * 0.27, 170);
-      return [
-        p('M', [0, -4], 'L', [0, 40]),
-        { q: el, x: r.left, y0: r.top + 40, y1: r.top + h - 40 },
-        p('M', [0, h - 40], 'L', [0, h], 'L', [w, h], 'L', [w, 0], 'L', [6, 0], 'L', [w / 2, v], 'L', [w - 4, 10], 'L', [w + (W <= 760 ? 8 : 26), -10])
-      ];
-    },
-    fukuro: function (r, el) {
-      /* 手さげ袋: 右の外から下りてきて、右の辺を上がり、持ち手・左の辺・底を通って右へ出る */
-      var w = r.width;
-      var h = r.height;
-      var p = P(r);
-      var t = w * 0.24;
-      /* スマホでは、外を通る糸を画面の外へ逃がす */
-      var o = W <= 760 ? W - r.left - w + thick : thick * 3.2;
-      return [
-        p('M', [w + o, h * 0.5], 'C', [w + o, h * 0.8], [w, h * 0.8], [w, h * 0.5], 'L', [w, 0], 'L', [w * 0.68, 0], 'C', [w * 0.68, -t * 1.32], [w * 0.32, -t * 1.32], [w * 0.32, 0], 'L', [0, 0], 'L', [0, 40]),
-        { q: el, x: r.left, y0: r.top + 40, y1: r.top + h - 40 },
-        p('M', [0, h - 40], 'L', [0, h], 'L', [W <= 760 ? w + o : w, h], 'L', [W <= 760 ? w + o : w, h + 40])
-      ];
-    },
-    tate: function (r, el) {
-      /* 形の無い問い: 左の縦糸だけ */
-      return [{ q: el, x: r.left, y0: r.top, y1: r.top + r.height }];
-    },
-    kagi: function (r) {
-      var k = r.width / 560;
-      var p = P(r);
-      var f = function (x, y) {
-        return [x * k, y * k];
-      };
-      return [p('M', f(552, -70), 'L', f(552, 90), 'C', f(552, 236), f(350, 236), f(350, 104), 'C', f(350, -26), f(540, -26), f(540, 104), 'C', f(540, 262), f(352, 262), f(344, 118), 'L', f(300, 110), 'L', f(188, 110), 'L', f(188, 160), 'L', f(146, 160), 'L', f(146, 110), 'L', f(104, 110), 'L', f(104, 176), 'L', f(60, 176), 'L', f(60, 110), 'L', f(-10, 110))];
-    },
-    yunomi: function (r) {
-      /* 二つの湯のみ。広い画面は右から左へ、せまい画面は左から右へ描く */
-      var sp = W <= 1240;
-      var k = r.width / 640;
-      var p = P(r);
-      var c = function (x) {
-        var f = function (a, b) {
-          return [(sp ? x + a : 640 - x - a) * k, b * k];
-        };
-        return p('L', f(40, 330), 'L', f(38, 314), 'C', f(8, 308), f(4, 262), f(0, 110), 'C', f(4, 74), f(156, 74), f(160, 110), 'C', f(156, 146), f(4, 146), f(0, 112), 'C', f(6, 82), f(152, 80), f(160, 112), 'C', f(156, 262), f(152, 308), f(122, 314), 'L', f(120, 330));
-      };
-      return [p('M', [sp ? -10 : 650 * k, 330 * k]) + c(90) + c(384) + p('L', [sp ? 650 * k : -10, 330 * k])];
-    },
-    kami: function (r) {
-      /* 角を折った紙。左の外を下りてきて、下から左の辺を上がる */
-      var w = r.width;
-      var h = r.height;
-      var p = P(r);
-      var c = Math.min(78, w * 0.16);
-      var o = W <= 760 ? r.left + thick : thick * 3.2;
-      return [p('M', [-o, h - 150], 'C', [-o, h - 60], [0, h - 60], [0, h - 150], 'L', [0, 0], 'L', [w - c, 0], 'L', [w, c], 'L', [w - c, c], 'L', [w - c, 0], 'L', [w, c], 'L', [w, h], 'L', [W <= 760 ? 14 - r.left : -o, h])];
-    },
-    saifu: function (r) {
-      /* がま口。口金から入り、丸い袋を一周する */
-      var w = r.width;
-      var h = r.height;
-      var p = P(r);
-      return [p('M', [w * 0.9, h * 0.22], 'L', [w * 0.56, h * 0.21], 'C', [w * 0.47, h * 0.14], [w * 0.47, 0], [w * 0.545, 0], 'C', [w * 0.62, 0], [w * 0.6, h * 0.13], [w * 0.5, h * 0.21], 'C', [w * 0.53, h * 0.13], [w * 0.52, 0], [w * 0.45, 0], 'C', [w * 0.38, 0], [w * 0.38, h * 0.13], [w * 0.45, h * 0.21], 'L', [w * 0.1, h * 0.22], 'C', [w * -0.12, h * 0.56], [w * 0.02, h], [w * 0.5, h], 'C', [w * 0.98, h], [w * 1.1, h * 0.6], [w * 0.92, h * 0.31], 'C', [w * 0.9, h * 0.26], [w * 0.95, h * 0.22], [w + thick * (W <= 760 ? 1 : 4), h * 0.23])];
-    },
-    heya: function (r) {
-      /* 椅子・机と湯のみ・椅子。床をつたって、右から左へ */
-      var k = r.width / 960;
-      var p = P(r);
-      var f = function (x, y) {
-        return [(960 - x) * k, y * k];
-      };
-      return [p('M', f(-10, 380), 'L', f(70, 380), 'L', f(52, 60), 'C', f(50, 40), f(78, 40), f(80, 60), 'L', f(90, 220), 'L', f(214, 220), 'L', f(224, 380), 'L', f(330, 380), 'L', f(330, 176), 'L', f(290, 176), 'L', f(290, 150), 'L', f(424, 150), 'L', f(414, 84), 'C', f(414, 62), f(500, 62), f(500, 84), 'C', f(500, 104), f(416, 104), f(414, 86), 'C', f(420, 66), f(496, 66), f(500, 86), 'L', f(490, 150), 'L', f(670, 150), 'L', f(670, 176), 'L', f(630, 176), 'L', f(630, 380), 'L', f(736, 380), 'L', f(746, 220), 'L', f(870, 220), 'L', f(880, 60), 'C', f(882, 40), f(910, 40), f(908, 60), 'L', f(890, 380), 'L', f(970, 380))];
-    },
-    sen: function (r, el) {
-      /* 大事な行き先の下線 */
-      var y = r.height + thick * 0.3;
-      if (W > 760 && el.closest('.owari')) {
-        /* 終わりの下線は、右の余白から来て、左の巻き糸へ続く */
-        return [P(r)('M', [r.width + 6, y], 'C', [r.width * 0.6, y - 3], [r.width * 0.3, y + 3], [-4, y])];
-      }
-      return [P(r)('M', [-4, y], 'C', [r.width * 0.3, y + 3], [r.width * 0.6, y - 3], [r.width + 6, y])];
-    },
-    wa: function (r) {
-      /* 期限のしるし。輪を一つ */
-      var R = thick * 1.45;
-      var p = P(r);
-      return [p('M', [0, -R * 1.6], 'L', [0, 0], 'C', [0, R * 2], [R * 2.6, R * 3.4], [R * 2.6, R * 1.7], 'C', [R * 2.6, R * 0.1], [0, R * 1.2], [0, R * 4], 'L', [0, R * 5.6])];
-    },
-    maki: function (r, el) {
-      /* 巻いた糸。答えた数だけ太る。となりの輪と触れ合う間かくで巻く */
-      var n = +(el.getAttribute('data-n') || 0);
-      var R = r.width * (0.3 + 0.036 * n);
-      return [spiral(r.left + r.width / 2, r.top + r.height / 2, R, thick * 0.9, W <= 760)];
-    }
-  };
-
-  /* ---- 期限の縦糸 ---- */
-  function jiku(el, r) {
-    var ms = el.getAttribute('data-months').split(',').map(Number);
-    var sd = el.getAttribute('data-side').split(',').map(Number);
-    var R = thick * 1.4;
-    var a = [];
-    var len = r.height;
-    var u = len / 36;
-    var yure = +(getComputedStyle(el).getPropertyValue('--yure') || 0);
-    var i = 0;
-    var y = -50;
-    while (y < len + 50) {
-      if (i < ms.length && y >= ms[i] * u) {
-        var s = W <= 760 ? -1 : sd[i];
-        for (var t = 0; t <= Math.PI * 2 + 0.01; t += DS / R) {
-          a.push([r.left + s * (R - Math.cos(t) * R), r.top + ms[i] * u + Math.sin(t) * R]);
-        }
-        i++;
-      }
-      /* 期限の無い間は、糸もゆるむ */
-      var q = (y / u - 12) / 22;
-      var z = q > 0 && q < 1 ? Math.sin(q * Math.PI) * Math.sin(q * Math.PI * 4) * yure : 0;
-      a.push([r.left + z, r.top + y]);
-      y += DS * (z ? 0.86 : 1);
-    }
-    return a;
-  }
-
-  /* ---- 形と形をつなぐ ---- */
-  function dirOf(a, end) {
-    var n = a.length;
-    var p = end ? a[Math.max(0, n - 6)] : a[0];
-    var q = end ? a[n - 1] : a[Math.min(n - 1, 5)];
-    var l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-    return [(q[0] - p[0]) / l, (q[1] - p[1]) / l];
-  }
-  function join(p, dp, q, dq) {
-    var d = Math.hypot(q[0] - p[0], q[1] - p[1]);
-    /* 曲がりが行きすぎて文字にかからないよう、進む向きの距離で強さを抑える */
-    var kk = function (v) {
-      var m = (q[0] - p[0]) * v[0] + (q[1] - p[1]) * v[1];
-      return Math.max(24, Math.min(d * 0.42, m > 0 ? Math.max(36, m * 0.85) : 80));
-    };
-    var k = kk(dp);
-    var j = kk(dq);
-    var a = [p[0] + dp[0] * k, p[1] + dp[1] * k];
-    var b = [q[0] - dq[0] * j, q[1] - dq[1] * j];
-    var out = [];
-    for (var i = 0; i <= 60; i++) {
-      var t = i / 60;
-      var u = 1 - t;
-      out.push([
-        u * u * u * p[0] + 3 * u * u * t * a[0] + 3 * u * t * t * b[0] + t * t * t * q[0],
-        u * u * u * p[1] + 3 * u * u * t * a[1] + 3 * u * t * t * b[1] + t * t * t * q[1]
-      ]);
-    }
-    out = even(out, DS);
-    return out.slice(1, -1);
-  }
-
-  /* ---- 問いの縦糸: 結び目と、答えの下線 ---- */
-  var KNOT = 'M0,0 C0,30 46,34 50,66 C54,104 -30,118 -46,82 C-58,48 6,26 34,54 C62,86 34,128 -4,120 C-44,110 -36,58 0,62 C34,68 0,120 0,160';
-  function qpath(k, n) {
-    /* s＝結び目の残り（1で固い）、f＝下線ののび（1で全部） */
-    var s = k.s;
-    var f = k.f;
-    var L = k.rows[k.row];
-    /* いちばん上の答えでは、下線が結び目の高さから出る。ほどけた糸は、下線より上で終わらせる */
-    var lim = L ? L[1] - thick * 2.9 : 1e9;
-    var ky = k.ky + (Math.min(k.ky, lim) - k.ky) * (1 - s);
-    var kh = Math.max(0, Math.min(k.kh, lim - ky));
-    var p = [[k.x, k.y0], [k.x, ky]];
-    k.kn.forEach(function (v, i) {
-      /* ほどけるにつれて、輪が縮み、最後はまっすぐな一本に戻る */
-      var m = i / (k.kn.length - 1) * kh;
-      p.push([k.x + v[0] * s, ky + m + (v[1] - m) * s]);
-    });
-    if (L) {
-      var c = thick * 0.95;
-      var h = thick * 1.2;
-      var y = L[1] - thick * 1.95;
-      var w = L[0] - k.x;
-      var i;
-      p.push([k.x, y - c]);
-      for (i = 0; i <= 8; i++) {
-        p.push([k.x + (c - Math.cos(i / 16 * Math.PI) * c) * f, y - c + Math.sin(i / 16 * Math.PI) * c]);
-      }
-      for (i = 0; i <= 14; i++) {
-        p.push([k.x + (w - h / 2 + Math.sin(i / 14 * Math.PI) * h / 2) * f, y + h / 2 - Math.cos(i / 14 * Math.PI) * h / 2]);
-      }
-      for (i = 8; i >= 0; i--) {
-        p.push([k.x + (c - Math.cos(i / 16 * Math.PI) * c) * f, y + h + c - Math.sin(i / 16 * Math.PI) * c]);
-      }
-    }
-    p.push([k.x, k.y1]);
-    return n ? even(p, 0, n) : p;
-  }
-  function long(p) {
-    var L = 0;
-    for (var i = 1; i < p.length; i++) {
-      L += Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]);
-    }
-    return L;
-  }
-  function putKnot(k) {
-    var a = qpath(k, k.n);
-    var ax = hero.on && k.i0 < heroN ? TX : X;
-    var ay = ax === TX ? TY : Y;
-    for (var i = 0; i < k.n; i++) {
-      var m = Math.min(1, i / 12, (k.n - 1 - i) / 12);
-      ax[k.i0 + i] = a[i][0] + (ori ? m * 1.1 * Math.sin(a[i][1] * 0.022 + a[i][0] * 0.017) : 0);
-      ay[k.i0 + i] = a[i][1] + (ori ? m * 1.1 * Math.sin(a[i][0] * 0.024 + 1) : 0);
-    }
-  }
-  function makeKnot(seg, sy, old) {
-    var fs = seg.q.matches('fieldset') ? seg.q : seg.q.querySelector('fieldset');
-    var lg = fs.querySelector('legend').getBoundingClientRect();
-    var big = (W <= 760 ? 5.4 : 6.6) * thick / 160 * 1.05;
-    var k = {
-      el: fs,
-      x: seg.x,
-      y0: seg.y0,
-      y1: seg.y1,
-      s: 1,
-      f: 0,
-      row: -1,
-      to: -1,
-      rows: Array.prototype.map.call(fs.querySelectorAll('label'), function (l) {
-        var b = l.getBoundingClientRect();
-        var t = l.querySelector('span').getBoundingClientRect();
-        return [t.right + thick * 0.7, b.bottom + sy];
-      }),
-      kn: smooth(even(flat(KNOT.replace(/-?[0-9.]+/g, function (v) {
-        return v * big;
-      })), 3), 3)
-    };
-    var kh = 160 * big;
-    k.kh = kh;
-    k.ky = Math.max(k.y0 + 4, lg.top + sy + Math.min(lg.height * 0.5, 40) - kh * 0.5);
-    k.to = fs.hasAttribute('data-kotae') ? +fs.getAttribute('data-kotae') : -1;
-    var was = old.get(fs);
-    if (was) {
-      k.s = was.s;
-      k.f = was.f;
-      k.row = was.row;
-    } else if (k.to >= 0) {
-      k.s = 0;
-      k.f = 1;
-      k.row = k.to;
-    }
-    if (still) {
-      k.row = k.to;
-      k.s = k.to >= 0 ? 0 : 1;
-      k.f = k.to >= 0 ? 1 : 0;
-    }
-    /* いちばん長くなる答えに合わせて、点の数を決める */
-    var keep = [k.s, k.f, k.row];
-    var L = 0;
-    k.s = 1;
-    k.f = 1;
-    k.rows.forEach(function (v, i) {
-      k.row = i;
-      L = Math.max(L, long(qpath(k, 0)));
-    });
-    k.s = keep[0];
-    k.f = keep[1];
-    k.row = keep[2];
-    k.n = Math.ceil(L / DS);
-    return k;
-  }
-  function stepKnot(k, dt) {
-    var a = [k.s, k.f, k.row];
-    if (k.row !== k.to) {
-      /* 選び直したら、いちど引っこめてから、新しい答えへのばす */
-      k.f = Math.max(0, k.f - dt * 3.2);
-      if (k.f === 0) {
-        k.row = k.to;
-      }
-    } else if (k.row >= 0) {
-      k.s = Math.max(0, k.s - dt * 1.9);
-      if (k.s < 0.55) {
-        k.f = Math.min(1, k.f + dt * Math.max(0.35, (1 - k.f) * 4.6));
-      }
-    } else {
-      k.s = Math.min(1, k.s + dt * 1.6);
-    }
-    return a[0] !== k.s || a[1] !== k.f || a[2] !== k.row;
-  }
-  window.itoKotae = function (fs, row) {
-    if (row < 0) {
-      fs.removeAttribute('data-kotae');
-    } else {
-      fs.setAttribute('data-kotae', row);
-    }
-    knots.forEach(function (k) {
-      if (k.el === fs) {
-        k.to = row;
-        /* まだ糸がのびてきていない所で答えたら、そこまで先に出す */
-        atLeast = Math.max(atLeast, k.i0 + k.n + 40);
-        if (still) {
-          k.row = row;
-          k.s = row >= 0 ? 0 : 1;
-          k.f = row >= 0 ? 1 : 0;
-          putKnot(k);
-        }
-      }
-    });
-    dirty = true;
-    kick();
-  };
-
-  /* ---- 道筋を組み立てる ---- */
-  var DIR = { d: [0, 1], u: [0, -1], l: [-1, 0], r: [1, 0] };
   function build() {
-    var sy = window.scrollY;
-    var rem = parseFloat(getComputedStyle(doc).fontSize) / 10;
-    W = doc.clientWidth;
-    VH = window.innerHeight;
-    H = Math.round(VH * 1.7);
-    D = Math.min(window.devicePixelRatio || 1, 2, 4096 / W) * fine;
-    /* 本物の糸に見える太さ。画面が大きいほど太くする */
-    thick = (W <= 760 ? 10 : 13.5) * rem;
-    cv.width = Math.round(W * D);
-    cv.height = Math.round(H * D);
-    if (ori) {
-      ori.size(cv.width, cv.height);
-    }
-    cv.style.width = W + 'px';
-    cv.style.height = H + 'px';
-    var pts = [];
-    var prev = null;
-    var pd = null;
-    var heroEnd = -1;
     var old = new Map();
     knots.forEach(function (k) {
-      old.set(k.el, k);
+      old.set(k.el, k.s);
     });
-    knots = [];
-    Array.prototype.forEach.call(document.querySelectorAll('[data-ito]'), function (el) {
-      if (!el.getClientRects().length) {
-        return;
-      }
-      var name = el.getAttribute('data-ito');
-      var b = el.getBoundingClientRect();
-      var r = { left: b.left, top: b.top + sy, width: b.width, height: b.height };
-      var segs;
-      if (name === 'via') {
-        segs = [[[r.left + r.width / 2, r.top + r.height / 2]]];
-      } else if (name === 'jiku') {
-        segs = [jiku(el, r)];
-      } else {
-        segs = KATA[name](r, el).map(function (s) {
-          return typeof s === 'string' ? sample(s) : s;
-        });
-      }
-      var total = 0;
-      segs = segs.map(function (s) {
-        if (s.q) {
-          var k = makeKnot(s, sy, old);
-          k.i0 = -1;
-          knots.push(k);
-          s = qpath(k, k.n);
-          s.k = k;
-        }
-        total += s.length;
-        return s;
-      });
-      var done = 0;
-      var t0 = r.top;
-      var t1 = r.top + (name === 'jiku' ? r.height : Math.min(r.height * 0.9, VH * 0.5));
-      segs.forEach(function (a, si) {
-        var v = name === 'via' ? DIR[(W <= 760 && el.getAttribute('data-dir-sp')) || el.getAttribute('data-dir') || 'd'] : dirOf(a, false);
-        if (prev && Math.hypot(a[0][0] - prev[0], a[0][1] - prev[1]) > DS * 1.6) {
-          join(prev, pd, a[0], v).forEach(function (p) {
-            /* 形へ向かう糸は、形が見えはじめたら待たずに進む */
-            pts.push([p[0], p[1], si ? t0 + (t1 - t0) * done / total : name === 'via' ? null : Math.min(p[1], t0)]);
-          });
-        }
-        if (a.k) {
-          a.k.i0 = pts.length;
-        }
-        a.forEach(function (p, i) {
-          pts.push([p[0], p[1], name === 'via' ? null : t0 + (t1 - t0) * (done + i) / total]);
-        });
-        done += a.length;
-        prev = a[a.length - 1];
-        pd = name === 'via' ? v : dirOf(a, true);
-      });
-      if (el.hasAttribute('data-hero')) {
-        heroEnd = pts.length;
-      }
+    var r = main.getBoundingClientRect();
+    var rem = parseFloat(getComputedStyle(doc).fontSize) / 10;
+    var sp = doc.clientWidth <= 760;
+    thick = (sp ? 5.4 : 12.5) * rem;
+    var ax = parseFloat(getComputedStyle(cv.parentNode).left);
+    var maki = document.querySelector('[data-maki]').getBoundingClientRect();
+    var R = maki.height * 0.42;
+    W = Math.ceil(Math.max(ax + R * 2 + thick * 2.5, ax + 60 * rem));
+    W = Math.min(W, doc.clientWidth);
+    H = Math.min(Math.round(innerHeight * 1.7), Math.ceil(r.height));
+    D = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * D);
+    cv.height = Math.round(H * D);
+    cv.style.width = W + 'px';
+    cv.style.height = H + 'px';
+    cv.style.left = -ax + 'px';
+    ori.size(cv.width, cv.height);
+    off = ax;
+    var kh = (sp ? 4.9 : 6.2) * thick * 1.05;
+    knots = Array.prototype.map.call(document.querySelectorAll('[data-musubi], .hitokoto'), function (e) {
+      var b = e.getBoundingClientRect();
+      var on = e.hasAttribute('data-musubi') || e.classList.contains('kaita');
+      var y = b.top - r.top + (e.hasAttribute('data-musubi') ? 0 : Math.min(b.height / 2, 34 * rem)) - kh / 2;
+      return { el: e, y: y, to: on ? 1 : 0, s: old.has(e) ? old.get(e) : on ? 1 : 0, i0: 0 };
+    }).sort(function (a, b) {
+      return a.y - b.y;
     });
-    N = pts.length;
-    X = new Float32Array(N);
-    Y = new Float32Array(N);
-    T = new Float32Array(N);
-    OX = new Float32Array(N);
-    OY = new Float32Array(N);
-    VX = new Float32Array(N);
-    VY = new Float32Array(N);
-    UL = new Float32Array(N);
-    WD = new Float32Array(N);
-    var m = -1e9;
-    for (var i = 0; i < N; i++) {
-      X[i] = pts[i][0];
-      Y[i] = pts[i][1];
-      m = Math.max(m, pts[i][2] === null ? pts[i][1] : pts[i][2]);
-      T[i] = m;
-      /* 紡いだ糸の、太さのむら */
-      WD[i] = 1 + 0.055 * Math.sin(i * 0.061) + 0.045 * Math.sin(i * 0.137 + 1) + 0.03 * Math.sin(i * 0.31 + 4);
-    }
-    hero.on = false;
-    knots.forEach(putKnot);
-    /* 最初の画面の分は、送らなくても全部見える */
-    heroN = 0;
-    if (heroEnd > 0) {
-      var fold = Math.max(VH, Y[heroEnd - 1] + 40);
-      heroN = heroEnd;
-      while (heroN < N && Y[heroN] < fold && T[heroN] < fold) {
-        heroN++;
+    var start = parseFloat(getComputedStyle(cv.parentNode).top);
+    var cy = maki.top - r.top + maki.height / 2;
+    var px = [];
+    var py = [];
+    var y = start;
+    var to = function (e) {
+      for (; y < e; y += DS) {
+        px.push(ax + yure(y));
+        py.push(y);
       }
-      for (i = 0; i < heroN; i++) {
-        T[i] = -1e9;
-      }
-      setHero();
-    }
-    dirty = true;
-    place(true);
-  }
-
-  /* ---- 最初のからまり ---- */
-  function setHero() {
-    TX = X.slice(0, heroN);
-    TY = Y.slice(0, heroN);
-    HX = new Float32Array(heroN);
-    HY = new Float32Array(heroN);
-    HVX = new Float32Array(heroN);
-    HVY = new Float32Array(heroN);
-    var box = document.querySelector('[data-hero]').getBoundingClientRect();
-    var cx = box.left + box.width * 0.5;
-    var cy = box.top + scrollY + box.height * 0.56;
-    var R = W <= 760 ? Math.min(box.width * 0.44, box.height * 0.42) : Math.min(box.width * 0.4, box.height * 0.5);
-    for (var i = 0; i < heroN; i++) {
-      var u = i / (heroN - 1);
-      var a = u * Math.PI * 2 * (ori ? 10.5 : 12.6) + 1.5 * Math.sin(u * 31) + 0.9 * Math.sin(u * 73 + 1) + (ori ? 0.8 * Math.sin(u * 19 + 2) : 0);
-      var q = 0.2 + 0.78 * Math.pow(Math.abs(Math.sin(u * 37.7 + 0.9 * Math.sin(u * 11))), 0.8);
-      var x = cx + R * q * Math.cos(a) * 1.08 + R * 0.26 * Math.sin(u * 47);
-      var y = cy + R * q * Math.sin(a) * 0.86 + R * 0.24 * Math.cos(u * 39 + 2);
-      /* 両はしは、糸の始まりと、下へ出ていく糸につながる */
-      var e = Math.max(0, Math.min(1, (u - 0.07) / 0.16));
-      var f = Math.min(1, (1 - u) / 0.16);
-      e = e * e * (3 - 2 * e);
-      f = f * f * (3 - 2 * f);
-      var w = e * f;
-      HX[i] = TX[i] + (x - TX[i]) * w;
-      HY[i] = TY[i] + (y - TY[i]) * w;
-    }
-    for (var k = 0; k < (ori ? 22 : 6); k++) {
-      for (i = 1; i < heroN - 1; i++) {
-        HX[i] = (HX[i - 1] + 2 * HX[i] + HX[i + 1]) / 4;
-        HY[i] = (HY[i - 1] + 2 * HY[i] + HY[i + 1]) / 4;
-      }
-    }
-    if (still || hero.done || scrollY > VH) {
-      hero.done = true;
-      hero.on = false;
-      doc.classList.remove('karamari');
-      return;
-    }
-    hero.on = true;
-    hero.t = 0;
-    doc.classList.add('karamari');
-    copyHero();
-  }
-  function copyHero() {
-    for (var i = 0; i < heroN; i++) {
-      X[i] = HX[i];
-      Y[i] = HY[i];
-    }
-  }
-  function stepHero(dt) {
-    hero.t += dt;
-    var t = hero.t;
-    var HOLD = 0.6;
-    var RUN = 1.9;
-    var e = Math.max(0, Math.min(1, (t - HOLD) / RUN));
-    /* ゆっくり始まり、途中から、すっと */
-    var front = heroN * (1 - Math.pow(e, 2.3));
-    var relT = function (i) {
-      return HOLD + RUN * Math.pow(1 - i / heroN, 1 / 2.3);
     };
-    var i;
-    var far = 0;
-    if (e > 0.86) {
-      /* 家になりかけたら、内側の問いを出す */
-      doc.classList.remove('karamari');
-    }
-    for (i = 0; i < heroN; i++) {
-      if (i >= front) {
-        var age = t - relT(i);
-        var k = 26 + 60 * Math.min(1, age);
-        var c = 2 * Math.sqrt(k) * 0.86;
-        HVX[i] += ((TX[i] - HX[i]) * k - HVX[i] * c) * dt;
-        HVY[i] += ((TY[i] - HY[i]) * k - HVY[i] * c) * dt;
-        HX[i] += HVX[i] * dt;
-        HY[i] += HVY[i] * dt;
-      }
-      far = Math.max(far, Math.abs(TX[i] - HX[i]) + Math.abs(TY[i] - HY[i]));
-    }
-    /* 引かれた輪は、縮みながら消える */
-    if (e > 0) {
-      for (var pass = 0; pass < 7; pass++) {
-        for (i = 1; i < heroN - 1; i++) {
-          var m;
-          if (i >= front) {
-            m = Math.max(0, 1 - (t - relT(i)) / 0.75);
-          } else {
-            m = Math.max(0, 1 - (front - i) / 150) * 0.8 + 0.05 * e;
-          }
-          if (m > 0) {
-            HX[i] += ((HX[i - 1] + HX[i + 1]) / 2 - HX[i]) * m * 0.7;
-            HY[i] += ((HY[i - 1] + HY[i + 1]) / 2 - HY[i]) * m * 0.7;
-          }
-        }
-      }
-    }
-    if (e >= 1 && (far < 0.6 || t > HOLD + RUN + 3)) {
-      HX.set(TX);
-      HY.set(TY);
-      copyHero();
-      hero.on = false;
-      hero.done = true;
-      dirty = true;
-      return;
-    }
-    copyHero();
-    dirty = true;
-  }
-
-  /* ---- 描く ---- */
-  function place(force) {
-    var s = scrollY;
-    var want = Math.max(0, Math.round(s - (H - VH) / 2));
-    want = Math.min(want, Math.max(0, doc.scrollHeight - H));
-    if (force || s < top0 + 40 && top0 > 0 || s + VH > top0 + H - 40 && want !== top0) {
-      top0 = want;
-      cv.style.transform = 'translateY(' + top0 + 'px)';
-      dirty = true;
-    }
-  }
-  var GX, GY;
-  function draw() {
-    var end = Math.min(N, Math.floor(head));
-    var i;
-    if (!ori) {
-      line(end);
-      return;
-    }
-    if (!GX || GX.length !== N) {
-      GX = new Float32Array(N);
-      GY = new Float32Array(N);
-    }
-    for (i = 0; i < N; i++) {
-      GX[i] = X[i] + OX[i];
-      GY[i] = Y[i] + OY[i];
-    }
-    /* より目が糸からずれないよう、ほどけた先を0として長さを測る */
-    var z = Math.min(N - 1, heroN);
-    UL[z] = 0;
-    for (i = z + 1; i < N; i++) {
-      UL[i] = UL[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1]);
-    }
-    for (i = z - 1; i >= 0; i--) {
-      UL[i] = UL[i + 1] - Math.hypot(GX[i + 1] - GX[i], GY[i + 1] - GY[i]);
-    }
-    ori.draw(GX, GY, UL, WD, end, [0, top0, W, H], thick, end < N);
-  }
-  function line(end) {
-    /* 毛糸を描けない機械のための、線の糸 */
-    g.setTransform(D, 0, 0, D, 0, -top0 * D);
-    g.clearRect(0, top0, W, H);
-    g.lineJoin = 'round';
-    g.lineCap = 'round';
-    [[3, 5, thick * 0.6, 'rgba(28,78,104,.17)'], [0, 0, thick * 0.7, '#8f1024'], [0, 0, thick * 0.54, '#d8213a'], [-1, -1.5, thick * 0.14, 'rgba(255,220,214,.45)']].forEach(function (s) {
-      g.beginPath();
-      var pen = false;
-      for (var i = 0; i < end; i++) {
-        if (Y[i] < top0 - 60 || Y[i] > top0 + H + 60) {
-          pen = false;
-          continue;
-        }
-        if (pen) {
-          g.lineTo(X[i] + OX[i] + s[0], Y[i] + OY[i] + s[1]);
-        } else {
-          g.moveTo(X[i] + OX[i] + s[0], Y[i] + OY[i] + s[1]);
-          pen = true;
-        }
-      }
-      g.strokeStyle = s[3];
-      g.lineWidth = s[2];
-      g.stroke();
+    knots.forEach(function (k) {
+      to(k.y);
+      k.i0 = px.length;
+      k.kh = kh;
+      KATA.forEach(function () {
+        px.push(0);
+        py.push(0);
+      });
+      y = k.y + kh + DS;
     });
+    to(cy);
+    var x0 = ax + yure(cy);
+    /* おわりの巻き。となりの輪と触れ合う間かくで、内へ巻く */
+    var a = 0;
+    var q = R;
+    while (q > thick * 0.75) {
+      q = R - thick * 0.94 * a / (Math.PI * 2);
+      px.push(x0 + R - Math.cos(a) * q);
+      py.push(cy + Math.sin(a) * q);
+      a += DS / Math.max(q, 4);
+    }
+    N = px.length;
+    X = Float32Array.from(px);
+    Y = Float32Array.from(py);
+    U = new Float32Array(N);
+    WD = new Float32Array(N);
+    for (var i = 0; i < N; i++) {
+      /* 紡いだ糸の、太さのむら */
+      WD[i] = 1 + 0.05 * Math.sin(i * 0.061) + 0.04 * Math.sin(i * 0.137 + 1);
+    }
+    knots.forEach(oku);
+    place(true);
+    dirty = true;
   }
-
-  /* ---- 触るとふるえる ---- */
-  var shaking = false;
-  var pm = null;
-  addEventListener('pointermove', function (ev) {
-    if (still || hero.on || !N) {
-      return;
-    }
-    var p = [ev.pageX, ev.pageY];
-    if (pm) {
-      var dx = p[0] - pm[0];
-      var dy = p[1] - pm[1];
-      var v = Math.hypot(dx, dy);
-      if (v > 1 && v < 400) {
-        for (var i = 1; i < Math.min(N, head) - 1; i += 1) {
-          var ax = X[i] - p[0];
-          var ay = Y[i] - p[1];
-          var d2 = ax * ax + ay * ay;
-          if (d2 < 1300) {
-            var f = (1 - d2 / 1300) * 9;
-            VX[i] += Math.max(-26, Math.min(26, dx)) * f;
-            VY[i] += Math.max(-26, Math.min(26, dy)) * f;
-            shaking = true;
-          }
-        }
-        if (shaking) {
-          kick();
-        }
-      }
-    }
-    pm = p;
-  }, { passive: true });
-  function stepShake(dt) {
-    var a = top0 - 60;
-    var b = top0 + H + 60;
-    var en = 0;
-    var h = dt / 3;
-    for (var k = 0; k < 3; k++) {
-      for (var i = 1; i < Math.min(N, head) - 1; i++) {
-        if (Y[i] < a || Y[i] > b) {
-          continue;
-        }
-        var lx = OX[i - 1] + OX[i + 1] - 2 * OX[i];
-        var ly = OY[i - 1] + OY[i + 1] - 2 * OY[i];
-        VX[i] += (lx * 9000 - OX[i] * 260 - VX[i] * 5.5) * h;
-        VY[i] += (ly * 9000 - OY[i] * 260 - VY[i] * 5.5) * h;
-      }
-      for (i = 1; i < N - 1; i++) {
-        if (VX[i] || VY[i] || OX[i] || OY[i]) {
-          OX[i] += VX[i] * h;
-          OY[i] += VY[i] * h;
-          en = Math.max(en, Math.abs(OX[i]), Math.abs(OY[i]), Math.abs(VX[i]) * 0.02);
-        }
-      }
-    }
-    if (en < 0.08 || !(en < 900)) {
-      OX.fill(0);
-      OY.fill(0);
-      VX.fill(0);
-      VY.fill(0);
-      shaking = false;
+  function oku(k) {
+    var n = KATA.length;
+    var g = k.kh / 160;
+    /* 結ぶときは、輪がふくらんでから締まる */
+    var s = k.s;
+    var e = s * s * (3 - 2 * s);
+    var f = 1 + 0.55 * Math.sin(Math.PI * Math.min(1, s)) * (1 - s);
+    for (var i = 0; i < n; i++) {
+      var u = i / (n - 1);
+      var ly = k.y + u * k.kh;
+      var lx = off + yure(ly);
+      X[k.i0 + i] = lx + KATA[i][0] * g * e * f;
+      Y[k.i0 + i] = ly + (KATA[i][1] * g - u * k.kh) * e;
     }
     dirty = true;
   }
 
-  /* ---- 毎コマ ---- */
-  var busy = false;
-  var slow = [];
-  function frame(now) {
-    var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
-    /* 遅い機械では、描く細かさを下げる */
-    if (ori && now > last && now - last < 400) {
-      slow.push(now - last);
-      if (slow.length > 30) {
-        slow.shift();
-        if (fine > 0.5 && slow.reduce(function (p, q) {
-          return p + q;
-        }) / 30 > 24) {
-          fine *= 0.75;
-          D *= 0.75;
-          cv.width = Math.round(W * D);
-          cv.height = Math.round(H * D);
-          ori.size(cv.width, cv.height);
-          dirty = true;
-          slow.length = 0;
-        }
-      }
+  function place(force) {
+    var r = main.getBoundingClientRect();
+    var want = Math.round(-r.top - (H - innerHeight) / 2);
+    want = Math.max(0, Math.min(want, Math.floor(r.height) - H));
+    var see = -r.top;
+    if (force || see < top0 + 30 && top0 > 0 || see + innerHeight > top0 + H - 30 && want !== top0) {
+      top0 = want;
+      cv.style.top = top0 - parseFloat(getComputedStyle(cv.parentNode).top) + 'px';
+      dirty = true;
     }
+  }
+  function draw() {
+    U[0] = 0;
+    for (var i = 1; i < N; i++) {
+      U[i] = U[i - 1] + Math.hypot(X[i] - X[i - 1], Y[i] - Y[i - 1]);
+    }
+    var end = Math.min(N, Math.max(12, Math.floor(head)));
+    ori.draw(X, Y, U, WD, end, [0, top0, W, H], thick, true);
+  }
+  function frame(now) {
+    raf = 0;
+    var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
     last = now;
     var more = false;
     place(false);
     knots.forEach(function (k) {
-      if (stepKnot(k, dt)) {
-        putKnot(k);
-        dirty = true;
+      if (k.s !== k.to) {
+        k.s = still ? k.to : k.to > k.s ? Math.min(1, k.s + dt * 1.25) : Math.max(0, k.s - dt * 2.4);
+        oku(k);
         more = true;
       }
     });
-    if (hero.on) {
-      for (var h = 0; h < 3 && hero.on; h++) {
-        stepHero(dt / 3);
+    /* 読んでいる所の少し先まで、糸がのびる */
+    var goal = N;
+    if (!still) {
+      var line = -main.getBoundingClientRect().top + innerHeight * 0.9;
+      if (scrollY + innerHeight > doc.scrollHeight - 40) {
+        line = 1e9;
       }
-      more = true;
-    }
-    /* 送った所まで糸がのびる */
-    var line = scrollY + VH * 0.78;
-    if (scrollY + VH > doc.scrollHeight - 30) {
-      line = 1e9;
-    }
-    var goal = Math.max(Math.floor(head), Math.min(N, atLeast));
-    while (goal < N && T[goal] < line) {
-      goal++;
+      var g = Math.floor(head);
+      while (g < N && Y[g] < line) {
+        g++;
+      }
+      goal = g;
     }
     if (goal > head) {
       if (still) {
         head = N;
       } else {
-        /* 飛んで来たときは、画面の上の分まで先に出しておく */
+        /* 一気に送ったときは、画面より上の分を先に出しておく */
         var j = Math.floor(head);
-        while (j < goal && T[j] < scrollY - 80) {
+        var up = -main.getBoundingClientRect().top;
+        while (j < goal && Y[j] < up) {
           j++;
         }
-        head = Math.max(head, j);
-        head = Math.min(goal, head + Math.max(3, Math.min(1400 * dt, (goal - head) * 5.5 * dt)));
+        head = Math.min(goal, Math.max(head, j) + Math.max(2, (goal - Math.max(head, j)) * 4.5 * dt));
         more = more || head < goal;
       }
       dirty = true;
     }
-    if (shaking) {
-      stepShake(dt);
-      more = true;
-    }
     if (dirty) {
-      draw();
       dirty = false;
+      draw();
     }
-    busy = more;
     if (more) {
-      requestAnimationFrame(frame);
+      kick();
     }
   }
   function kick() {
-    if (!busy) {
-      busy = true;
-      last = performance.now();
-      requestAnimationFrame(frame);
+    /* 道筋を組む前に画面を送られても、まだ描かない */
+    if (!raf && N) {
+      if (performance.now() - last > 100) {
+        last = performance.now();
+      }
+      raf = requestAnimationFrame(frame);
     }
   }
-  /* 点検用: 糸の今の道筋と太さ */
-  window.itoMichi = function () {
-    return [Array.from(X), Array.from(Y), thick];
-  };
-  window.itoReplay = function () {
-    hero.done = false;
-    X.set(TX);
-    Y.set(TY);
-    knots.forEach(putKnot);
-    setHero();
-    dirty = true;
-    kick();
-  };
-
-  /* ---- 始まりと、長さが変わったとき ---- */
-  var rz;
-  var lw = doc.clientWidth;
-  var lh = 0;
   function again() {
-    var f = head >= N;
-    var y = head > 0 && head < N ? T[Math.floor(head)] : 0;
+    /* 長さが変わっても、のびた所までは残す */
+    var y = N ? Y[Math.min(N - 1, Math.floor(head))] : -1;
+    var all = N && head >= N;
     build();
-    atLeast = 0;
-    if (f) {
+    head = 0;
+    if (all) {
       head = N;
     } else {
-      head = heroN;
-      while (head < N && T[head] <= y) {
+      while (head < N && Y[head] < y) {
         head++;
       }
     }
-    lh = doc.scrollHeight;
-    dirty = true;
     kick();
   }
-  window.itoAgain = function () {
-    clearTimeout(rz);
-    /* からまりがほどけている間は、終わるまで待つ */
-    rz = setTimeout(hero.on ? window.itoAgain : again, hero.on ? 250 : 30);
+  window.itoMusubu = again;
+  /* 点検用 */
+  window.itoIma = function () {
+    return { n: N, head: head, w: W, h: H, musubi: knots.map(function (k) {
+      return +k.s.toFixed(2);
+    }) };
   };
-  addEventListener('resize', function () {
-    clearTimeout(rz);
-    rz = setTimeout(function () {
-      if (doc.clientWidth !== lw) {
-        lw = doc.clientWidth;
-        again();
-      }
-    }, 120);
-  });
   addEventListener('scroll', kick, { passive: true });
-  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
-    build();
-    head = heroN;
-    kick();
-    lh = doc.scrollHeight;
-    if (window.ResizeObserver) {
-      new ResizeObserver(function () {
-        if (Math.abs(doc.scrollHeight - lh) > 2 && !hero.on) {
-          window.itoAgain();
-        }
-      }).observe(document.body);
-    }
-  });
   addEventListener('ito-again', function () {
     dirty = true;
     kick();
   });
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(function () {
+    build();
+    kick();
+    var h = main.offsetHeight;
+    var w = doc.clientWidth;
+    new ResizeObserver(function () {
+      if (Math.abs(main.offsetHeight - h) > 1 || doc.clientWidth !== w) {
+        h = main.offsetHeight;
+        w = doc.clientWidth;
+        again();
+      }
+    }).observe(main);
+  });
 };
 (function () {
-  var go = window.itoStart;
-  if (!window.ITO_TEX || !window.itoOri) {
-    go();
-    return;
-  }
   var m = new Image();
   m.onload = function () {
     window.ITO_IMG = m;
-    go();
-  };
-  m.onerror = function () {
-    go();
+    window.itoStart();
   };
   m.src = window.ITO_TEX;
 })();

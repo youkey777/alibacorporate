@@ -1,11 +1,9 @@
-使った物と、その条件
+日脚工務店（制作見本・合同会社aliba）で使った物
 
-書体
-- IBM Plex Sans JP ExtraLight・Light / Zen Kaku Gothic New Regular / Manrope
-  SIL Open Font License 1.1（商用・再配布可）。使う字だけに切り出しています。条件の全文は assets/licenses/ にあります。
+書体（SIL Open Font License 1.1。条件の全文は assets/licenses/）
+- Shippori Mincho Medium
+- IBM Plex Sans JP Regular
+どちらも使う字だけに切り出し
 
-写真
-- この見本のために画像生成で作りました。実在の家・人・会社ではありません。
-
-断面の模型・猫・木・人・日脚図・木目・プログラム
-- この見本のために新しく作りました。外から取り寄せた部品は使っていません。
+写真は、すべて生成AIで作りました。写っている人・家・店は実在しません。
+断面の図と模型、床の図、プログラムは自作です。外部の部品は使っていません。

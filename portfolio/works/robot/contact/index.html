@@ -4,81 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>相談票｜倉庫ロボット ユズリ</title>
-<meta name="description" content="選んだ台数を付けたまま相談できます。床の広さと1日に出す数が分かれば、最初の模型をお見せします。見学と採用の相談もこちらから。">
-<meta property="og:title" content="相談票｜倉庫ロボット ユズリ">
-<meta property="og:description" content="選んだ台数を付けたまま相談できます。床の広さと1日に出す数が分かれば、最初の模型をお見せします。見学と採用の相談もこちらから。">
+<title>導入・見学・採用の相談｜倉庫ロボット ユズリ</title>
+<meta name="description" content="倉庫へのロボット導入、汐ノ江の試験場見学、採用のご相談を受け付けています。広さと1日の出荷数だけで始められ、2営業日以内に返事します。">
+<meta property="og:title" content="導入・見学・採用の相談｜倉庫ロボット ユズリ">
+<meta property="og:description" content="倉庫へのロボット導入、汐ノ江の試験場見学、採用のご相談を受け付けています。広さと1日の出荷数だけで始められ、2営業日以内に返事します。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="../thumb.jpg">
-<meta name="theme-color" content="#0a2427">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="p-contact">
 <a class="skip" href="#main">本文へ</a>
-<div class="state" role="group" aria-label="今の状態">
-<p>ロボット<b data-c="robots">240</b>台</p>
-  <p class="w">棚<b data-c="shelves">700</b>台</p>
-  <p class="w">出荷口<b data-c="stations">32</b>か所</p>
-  <p class="now" id="now" role="status">相談票　記入中</p>
-</div>
+<header class="top">
+  <a class="logo" data-carry href="../index.html"><svg viewBox="0 0 36 30" aria-hidden="true"><path class="k" d="M4 0h28v3H4zM4 0h3v26H4zM29 0h3v26h-3zM4 13h28v3H4z"/><rect class="y" x="8.5" y="19" width="19" height="8" rx="2.2"/></svg><span>倉庫ロボット ユズリ</span></a>
+  <nav id="nav" class="nav" aria-label="ページ"><a data-carry href="../index.html">トップ</a><a data-carry href="../product/index.html">ロボットとソフト</a><a data-carry href="../start/index.html">費用と導入の流れ</a><a data-carry href="../company/index.html">会社</a><a data-carry href="../contact/index.html" aria-current=page>相談する</a></nav>
+  <a class="works" href="../../../">見本一覧</a>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+</header>
 <main id="main">
-<section class="ch c-form">
-  <div class="pl sheet">
-    <div class="hd"><h1>相談票</h1><p>倉庫ロボット ユズリ　2営業日のうちに返事</p></div>
-    <form id="form" novalidate>
-      <fieldset><legend>相談の中身</legend><div class="pick">
+<div class="wrap con">
+<form id="form" novalidate>
+  <div class="ch0">
+    <h1><span class="w">導入の相談、</span><span class="w">試験場の見学、</span><span class="w">採用の</span><span class="w">お問い合わせは</span><span class="w">こちらから</span></h1>
+    <p class="lead">分からない欄は空けたままでかまいません。いただいた内容を確認し、技術者または保守担当から<span class="nb">2営業日以内</span>にお返事します。</p>
+    <p class="note">制作見本のため、実名や連絡先を入れないままでも確認画面まで試せます。</p>
+  </div>
+  <div class="cols">
+    <div class="fields">
+      <fieldset class="kinds"><legend>相談の種類</legend>
         <label><input type="radio" name="about" value="倉庫への導入" checked><span>倉庫への導入</span></label>
         <label><input type="radio" name="about" value="試験場の見学"><span>試験場の見学</span></label>
         <label><input type="radio" name="about" value="採用"><span>採用</span></label>
-      </div></fieldset>
-      <p id="jobline" class="jobline" hidden></p>
-      <div class="in2">
-        <p><label for="f-name">お名前（必須）</label><input id="f-name" name="お名前" autocomplete="name" required aria-describedby="e-name"><span class="er" id="e-name"></span></p>
-        <p><label for="f-com">会社名</label><input id="f-com" name="会社名" autocomplete="organization"></p>
+      </fieldset>
+      <p class="jobline" id="jobline" hidden></p>
+      <div class="two ware">
+        <p class="f"><label for="f-area">倉庫の広さ<small>㎡・任意</small></label><input id="f-area" data-n="倉庫の広さ" inputmode="numeric" autocomplete="off" placeholder="例　2400"></p>
+        <p class="f"><label for="f-day">1日の出荷数<small>品・任意</small></label><input id="f-day" data-n="1日の出荷数" inputmode="numeric" autocomplete="off" placeholder="例　12000" aria-describedby="h-day"></p>
+        <p class="hint" id="h-day" role="status"></p>
       </div>
-      <p><label for="f-mail">メールアドレス（必須）</label><input id="f-mail" name="メール" type="email" autocomplete="email" required inputmode="email" aria-describedby="e-mail"><span class="er" id="e-mail"></span></p>
-      <div class="in2 ware">
-        <p><label for="f-area">倉庫の広さ（㎡）</label><input id="f-area" name="倉庫の広さ" inputmode="numeric" placeholder="例 2400"></p>
-        <p><label for="f-day">1日に出す数（品）</label><input id="f-day" name="1日に出す数" inputmode="numeric" placeholder="例 12000"><span class="ht" id="h-day"></span></p>
-      </div>
-      <p><label for="f-msg">困っていること、聞きたいこと</label><textarea id="f-msg" name="内容" rows="4"></textarea></p>
-      <p class="fine">分からない欄は、空けたままでかまいません。</p>
-      <button class="btn" type="submit">内容を確かめる</button>
-    </form>
-    <div id="check" hidden tabindex="-1">
-      <h2>この内容でよろしいですか</h2>
-      <dl id="list" class="rows"></dl>
-      <p class="warn">見本のため、送信されません。入れた内容はどこにも残りません。</p>
-      <div class="bt"><button type="button" class="btn" id="send">送る</button><button type="button" class="btn sub" id="back">書き直す</button></div>
+      <p class="f"><label for="f-text">困っていること、聞きたいこと<small>任意</small></label><textarea id="f-text" data-n="困っていること、聞きたいこと" rows="4" placeholder="例　出荷のピーク時に人が足りず、歩く時間を減らしたいです。"></textarea></p>
+      <p class="f"><label for="f-name">お名前<small>任意</small></label><input id="f-name" data-n="お名前" autocomplete="name" placeholder="例　山田 太郎"></p>
+      <p class="f"><label for="f-co">会社名<small>任意</small></label><input id="f-co" data-n="会社名" autocomplete="organization" placeholder="例　株式会社〇〇物流"></p>
+      <p class="f"><label for="f-mail">メールアドレス<small>任意</small></label><input id="f-mail" data-n="メールアドレス" type="email" autocomplete="email" placeholder="例　info@example.com" aria-describedby="e-mail"><span class="err" id="e-mail" role="alert"></span></p>
     </div>
-    <div id="done" hidden tabindex="-1">
-      <h2>見本の受付はここまで</h2>
-      <p>本物のページなら、ここで受付の番号が出て、確認のメールが届きます。今回は何も送っていません。</p>
-      <a class="btn" data-carry="" href="../index.html">倉庫へ戻る</a>
+    <aside class="att off" id="att" aria-label="相談票に付ける試算条件">
+      <h2><span class="w">相談票に付ける</span><span class="w">試算条件</span></h2>
+      <dl class="rows">
+        <div><dt>ロボット</dt><dd id="a-robots"><span class="nb">20台</span></dd></div>
+        <div><dt>棚</dt><dd id="a-shelves"><span class="nb">448台</span></dd></div>
+        <div><dt>出荷口</dt><dd id="a-stations"><span class="nb">16か所</span></dd></div>
+        <div><dt>初期費用の目安</dt><dd id="a-first"><span class="nb">1億3,762万円</span>（税別）</dd></div>
+      </dl>
+      <p id="a-say" role="status">台数条件は付けずに相談します。</p>
+      <button type="button" class="sub" id="a-btn">やはり付ける</button>
+      <a class="link" id="a-back" href="../start/index.html#keisan">台数を選び直す</a>
+    </aside>
+    <div class="send">
+      <button class="btn">入力内容を確かめる</button>
+      <p class="tel"><span>電話でのご相談　</span><b><span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></b><span>（平日 9時〜17時）</span></p>
     </div>
   </div>
-  <div class="mine" id="mine">
-    <div class="hd"><h2>付ける倉庫</h2><p id="m-st">トップか費用で選んだ台数</p></div>
-    <canvas id="plan" role="img" aria-label="選んだ台数の倉庫を上から見た図"></canvas>
-    <dl class="cfg">
-      <div><dt>ロボット</dt><dd><b data-c="robots">240</b>台</dd></div>
-      <div><dt>棚</dt><dd><b data-c="shelves">700</b>台</dd></div>
-      <div><dt>出荷口</dt><dd><b data-c="stations">32</b>か所</dd></div>
-      <div><dt>はじめの費用</dt><dd><b id="m-cost"></b></dd></div>
-    </dl>
-    <div class="bt"><a class="btn sub" data-carry="#keisan" href="../start/index.html">台数を選び直す</a><button type="button" class="btn sub" id="drop" aria-pressed="false">付けずに相談する</button></div>
-  </div>
-  <p class="pl telp">電話でも受付　<b>000-0000-0000</b>　平日 9時〜17時</p>
+</form>
+<section id="check" class="after" tabindex="-1" hidden>
+  <h1><span class="w">入力した内容を</span><span class="w">お確かめください</span></h1>
+  <dl class="rows" id="list"></dl>
+  <p class="warn">架空の制作見本のため、ボタンを押しても送信・予約・申し込みはされません。入力した内容はどこにも保存されません。</p>
+  <div class="acts"><button type="button" class="btn" id="end">確認を終える（見本）</button><button type="button" class="sub" id="back">入力画面に戻って直す</button></div>
 </section>
+<section id="done" class="after" tabindex="-1" hidden>
+  <h1><span class="w">見本でお試し</span><span class="w">いただけるのは</span><span class="w">ここまでです</span></h1>
+  <p class="lead">実際の会社サイトであれば、ここで内容が担当者に届き、<span class="nb">2営業日以内</span>にお返事する流れになります。今回は見本のため、データは一切送信していません。</p>
+  <div class="acts"><a class="btn" href="../index.html">トップページへ戻る</a><button type="button" class="sub" id="again">もう一度試す</button></div>
+</section>
+</div>
 
 </main>
 <footer class="foot">
-  <p><span>株式会社ユズリ　</span><span>汐ノ江市 北埠頭 3丁目（架空の住所）　</span><span>電話 000-0000-0000</span></p>
-  <p><span>架空の会社の制作見本です　</span><span>合同会社aliba　</span><a href="../../../">作品一覧</a></p>
-  <p>会社、製品、人、価格、募集は架空。相談票の中身は送信されません。</p>
+  <div class="wrap">
+    <p class="co"><b>株式会社ユズリ</b><span>汐ノ江市 北埠頭 3丁目（架空の住所）</span><span>電話 000-0000-0000（平日 9時〜17時）</span></p>
+    <nav class="fnav" aria-label="ページ（下）"><a data-carry href="../index.html">トップ</a><a data-carry href="../product/index.html">ロボットとソフト</a><a data-carry href="../start/index.html">費用と導入の流れ</a><a data-carry href="../company/index.html">会社</a><a data-carry href="../contact/index.html" aria-current=page>相談する</a></nav>
+    <p class="mark"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../../">見本一覧</a></p>
+    <p class="mark">会社、製品、人、価格、募集はすべて架空です。入力した内容は送信されません。</p>
+  </div>
 </footer>
-<nav class="keys" aria-label="区画"><a data-carry="" href="../index.html" aria-label="倉庫"><span class="l">倉庫</span><span class="s">倉庫</span></a><a data-carry="" href="../product/index.html" aria-label="車体の点検表"><span class="l">車体の点検表</span><span class="s">車体</span></a><a data-carry="" href="../start/index.html" aria-label="配置図と費用"><span class="l">配置図と費用</span><span class="s">費用</span></a><a data-carry="" href="../company/index.html" aria-label="会社と募集"><span class="l">会社と募集</span><span class="s">会社</span></a><a class="ask" data-carry="" href="../contact/index.html" aria-current="page" aria-label="相談する"><span class="l">相談する</span><span class="s">相談</span></a></nav>
 <script src="../assets/contact.js"></script>
 </body>
 </html>

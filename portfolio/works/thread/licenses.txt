@@ -2,8 +2,10 @@
 
 書体（SIL Open Font License 1.1。条件の全文は assets/licenses/）
 - Zen Antique Soft
-- Zen Maru Gothic（Medium）
+- Zen Maru Gothic（Regular・Medium）
 - Lora
+- Klee One（SemiBold）
 
-糸の質感は、契約内の画像生成で作った毛糸の接写1枚を、継ぎ目のない帯に加工して使っています。
-糸を描くプログラム、図、文章は自作です。写真と外部の部品は使っていません。
+写真は、生成AIで作った架空の人物と場所です。実在の人物・店舗ではありません。
+糸の質感は、生成AIで作った毛糸の接写1枚を、継ぎ目のない帯に加工して使っています。
+糸を描くプログラムと画面は自作です。外部の部品は使っていません。

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>日脚工務店｜日当たりから考える、京都・霧野の注文住宅</title>
-<meta name="description" content="太陽の高さを計算してから間取りを描く、注文住宅の工務店です。季節、窓の向き、庇の長さで変わる床の日なたを、家の断面の模型で確かめられます。">
+<title>日脚工務店（ひあしこうむてん）｜日当たりから設計する京都・霧野の注文住宅</title>
+<meta name="description" content="京都・霧野で注文住宅を建てる日脚工務店です。間取りを決める前に、その土地の季節ごとの日当たりを図でお渡しします。候補地の同行は3か所まで無料です。">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#e2e7ea">
-<meta property="og:title" content="日脚工務店｜日当たりから考える、京都・霧野の注文住宅">
-<meta property="og:description" content="太陽の高さを計算してから間取りを描く、注文住宅の工務店です。季節、窓の向き、庇の長さで変わる床の日なたを、家の断面の模型で確かめられます。">
+<meta name="theme-color" content="#f7f8f6">
+<meta property="og:title" content="日脚工務店（ひあしこうむてん）｜日当たりから設計する京都・霧野の注文住宅">
+<meta property="og:description" content="京都・霧野で注文住宅を建てる日脚工務店です。間取りを決める前に、その土地の季節ごとの日当たりを図でお渡しします。候補地の同行は3か所まで無料です。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="thumb.jpg">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -16,123 +16,109 @@
 </head>
 <body>
 <a class="skip" href="#main">本文へ進む</a>
-<header class="post">
-  <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="nav">目次</button>
-  <div class="post__in" id="nav">
-    <a class="mark" href="index.html" data-keep><svg viewBox="0 0 30 26" aria-hidden="true"><path class="s" d="M0 24L13 24L30 13.600L30 6Z"/><path d="M13.500 1V24M0 24.500H30"/></svg>日脚工務店</a>
-    <nav aria-label="目次"><ul><li><a href="index.html" data-keep aria-current=page>断面の模型</a></li><li><a href="works/index.html" data-keep>家の例</a></li><li><a href="process/index.html" data-keep>家ができるまで</a></li><li><a href="cost/index.html" data-keep>費用の考え方</a></li><li><a href="about/index.html" data-keep>会社のこと</a></li><li class="so"><a href="contact/index.html" data-keep>相談する</a></li></ul></nav>
-    <p class="sample"><span>架空の会社の制作見本です<br>合同会社aliba</span><a href="../../" data-out>作品一覧</a></p>
+<header class="ue">
+  <a class="fudai" href="index.html" data-keep><span>日脚工務店</span><small>ひあしこうむてん</small></a>
+  <div class="ue__in">
+    <a class="yoko" href="index.html" data-keep>日脚工務店<small>（ひあしこうむてん）</small></a>
+    <nav id="nav" aria-label="ページ移動"><ul><li><a href="index.html" data-keep aria-current=page>トップ</a></li><li><a href="works/index.html" data-keep>家の実例</a></li><li><a href="cost/index.html" data-keep>費用</a></li><li><a href="process/index.html" data-keep>家づくりの流れ</a></li><li><a href="about/index.html" data-keep>作る人</a></li><li><a href="contact/index.html" data-keep>相談する</a></li></ul></nav>
+    <a class="ichiran" href="../../">見本一覧</a>
+    <button type="button" class="menu" data-menu aria-expanded="false" aria-controls="nav">メニュー</button>
   </div>
-  <i class="post__w" aria-hidden="true"></i>
 </header>
 <main id="main">
-<section class="sky" data-scene="sky" aria-label="冬至の正午の、家の断面">
-  <img class="still is-w" src="assets/still-sky-w.webp" alt="縦に切った白い家の模型。右の窓から入った冬至の正午の日が、床を3.58m奥まで照らす。日なたで猫が眠る。" fetchpriority="high"><img class="still is-e" src="assets/still-sky-e.webp" alt="" loading="lazy"><img class="still is-s" src="assets/still-sky-s.webp" alt="" loading="lazy">
-  <canvas aria-hidden="true"></canvas>
-  <img class="niwa" data-niwa src="assets/niwa.webp" alt="" aria-hidden="true">
-  <svg class="over" data-arc aria-hidden="true"><path class="arc-l"/><path class="arc-r"/><path class="arc-e"/></svg>
-  <div class="sky__t">
-    <p class="who"><b>日脚工務店</b><span>太陽の高さを計算してから間取りを描く、<br class="p">京都・霧野の注文住宅。</span></p>
-    <h1><span class="dt" data-date>冬至</span>の正午、<br class="p">窓からの距離 <span class="n"><span data-reach>3.58</span><small>m</small></span></h1>
-  </div>
-  <div class="nokishita" role="group" aria-label="季節を選ぶ"><button type="button" data-season="summer" aria-pressed="false">夏至</button><button type="button" data-season="equinox" aria-pressed="false">秋分</button><button type="button" data-season="winter" aria-pressed="true">冬至</button></div>
-  <div class="sun" data-sun role="slider" tabindex="0" aria-label="正午の太陽の高さ" aria-valuemin="31.6" aria-valuemax="78.4" aria-valuenow="31.6"></div>
-  <p class="end" data-end aria-hidden="true"><span data-reach>3.58</span>m</p>
-</section>
-<div class="below"><p>北緯35度、真南を向いた高さ2.2mの窓、庇なし。まわりに影をつくる物がない場合の計算で、実際の日当たりを保証するものではありません。<span class="only-l">空の太陽は、つまんで動かせます。</span></p><a class="go" href="contact/index.html" data-keep>家づくりの相談</a></div>
 
-<section class="ch" id="mado">
-  <p class="lv"><b>窓の上端</b>床から2.20m</p>
-  <h2><span data-win-face>真南の窓、</span><br><span data-win-time>午前10時の床</span></h2>
-  <div class="elev" data-scene="window"><img class="still" src="assets/still-window.webp" alt="部屋の中から見た、幅3.6mの窓。冬の午前の日が、床に斜めに落ちている。" loading="lazy"><canvas aria-hidden="true"></canvas></div>
-  <div class="habaki">
-    <label><span>窓の向き</span><output data-t="face">真南</output><input type="range" data-pick-face min="-45" max="45" step="5" value="0"><i><em>西へ45度</em><em>東へ45度</em></i></label>
-    <label><span>冬至の時刻</span><output data-win-time2>午前10時</output><input type="range" data-hour min="-3" max="3" step="0.5" value="-2"><i><em>9時</em><em>15時</em></i></label>
-    <dl aria-live="polite"><div><dt>床に日が届く、いちばん奥</dt><dd data-win-reach>4.07m</dd></div><div><dt>正午</dt><dd data-win-noon>3.58m</dd></div><div><dt>太陽の高さ</dt><dd data-win-alt>25.0度</dd></div></dl>
-  </div>
-  <div class="notes notes--mado">
-    <p class="cap">部屋の奥から窓を見たところ。左が東、右が西。</p>
-    <div><h3>南に家が建っている土地</h3><p>隣の家の高さと距離しだい。1階の窓に届かない時は、2階の高さの窓や、日の当たる壁で受けて部屋へ落とす方法を考えます。測る前に「入ります」とは言いません。</p></div>
-    <div><h3>大きな窓と、冬の夜</h3><p>日のない夜は、窓から熱が逃げます。木の窓に二重のガラス、床までの厚い布。大きさは、日が入る窓だけに絞ります。</p></div>
+<section class="kao">
+  <picture class="kao__p"><source media="(max-width:699px)" srcset="assets/asagohan_t-800.webp 800w, assets/asagohan_t-1500.webp 1500w" sizes="100vw"><img src="assets/asagohan-1500.webp" srcset="assets/asagohan-1500.webp 1500w, assets/asagohan-2400.webp 2400w" sizes="100vw" alt="朝の食卓と木の床を、椅子に座った目線の高さから自然光で撮った写真。窓から入った柔らかな光が食卓を通り抜け、部屋の奥まで届いている。" width="2400" height="1600" fetchpriority="high"></picture>
+  <div class="kao__t">
+    <p class="mise"><b>京都・霧野の注文住宅</b><span class="nb">日脚工務店（ひあしこうむてん）</span></p>
+    <h1><span class="nb">間取りの前に、</span><br class="sp"><span class="nb">冬の朝に</span><span class="nb">どこまで</span><span class="nb">日が入るか</span><span class="nb">描きます</span></h1>
+    <p class="kao__h"><span class="nw">隣の家</span>が近くて暗い<span class="nw">部屋</span>にならないか、夏に暑すぎないか。私たちは間取りを決める前に、その土地の季節ごとの<span class="nw">日当たり</span>を<span class="nw">「日脚図（ひあしず）」にして</span>お渡ししています。光が届く場所を見てから、家族の暮らしを組み立てます。</p>
+    <p class="osu"><a class="b" href="works/index.html" data-keep>家の実例を見る</a><a class="ln" href="contact/index.html" data-keep>候補の土地を相談する</a></p>
   </div>
 </section>
 
-<section class="ch ch--eave" id="hisashi">
-  <p class="lv"><b>庇の先</b><span data-t="from">壁から60cm</span></p>
-  <div class="cut" data-scene="eave"><img class="still" src="assets/still-eave.webp" alt="窓の上に庇を60cm出した家の断面。冬至の日が、床を2.98m奥まで照らす。" loading="lazy"><canvas aria-hidden="true"></canvas>
-    <svg class="over" data-rays aria-hidden="true"><path class="ry-s"/><path class="ry-w"/><path class="ry-st"/><path class="ry-wt"/></svg>
-    <p class="end" data-eave-w aria-hidden="true"></p><p class="end" data-eave-s aria-hidden="true"></p>
-    <div class="tip" data-tip role="slider" tabindex="0" aria-label="庇の長さ" aria-valuemin="0" aria-valuemax="90" aria-valuenow="60"></div>
-  </div>
-  <div class="soto">
-    <h2><span data-eave-cm>60cmの庇、</span><br><span data-eave-res>夏至の日かげ</span></h2>
-    <p>正午の太陽の高さは、夏至78.4度、冬至31.6度。先に庇へ当たるのは、高い方の光です。</p>
-    <label class="sl"><span>庇の長さ</span><output data-t="eave">60cm</output><input type="range" data-pick-eave min="0" max="90" step="5" value="60"></label>
-    <div class="days" role="group" aria-label="絵の中の太陽"><span>絵の中の太陽</span><button type="button" data-eave-day="summer" aria-pressed="false">夏至</button><button type="button" data-eave-day="winter" aria-pressed="true">冬至</button></div>
-    <p class="yen"><span>この庇の値段</span><b data-t="yen">146,160円</b><small>税別。幅4.2m、1㎡あたり58,000円の板金で計算。</small></p>
-  </div>
+<section class="sh tochi" data-ie>
+  <div class="tochi__h"><h2><span class="nb">隣家まで</span><span class="nb"><span class="nw">2メートル</span>の</span><span class="nb">土地でも、</span><span class="nb">高い窓から</span><span class="nb">光を取り込めます</span></h2>
+  <p>南側に<span class="nw">隣の家</span>が迫る土地では、<span class="nw">1階</span>に大きな窓を付けても冬は一日中ひかげになります。隣の屋根を越える高さに窓を設け、奥の白い壁に光を当てて<span class="nw">1階</span>へ落とす設計なら、住宅街でも明るさを保てます。</p></div>
+  <div class="erabu" role="tablist" aria-label="土地の条件で実例を選ぶ"><button type="button" role="tab" id="t-takamado" aria-controls="p-takamado" aria-selected="true" tabindex="0"><img src="assets/takamado_soto-1500.webp" srcset="assets/takamado_soto-800.webp 800w, assets/takamado_soto-1500.webp 1500w, assets/takamado_soto-2400.webp 2400w" sizes="120px" alt="" loading="lazy"  width="2400" height="1600"><span>南の隣家まで<span class="nw">2メートル</span>の土地</span></button><button type="button" role="tab" id="t-hisashi" aria-controls="p-hisashi" aria-selected="false" tabindex="-1"><img src="assets/hisashi_soto-1500.webp" srcset="assets/hisashi_soto-800.webp 800w, assets/hisashi_soto-1500.webp 1500w" sizes="120px" alt="" loading="lazy"  width="1500" height="1000"><span>南がひらけた土地</span></button><button type="button" role="tab" id="t-asa" aria-controls="p-asa" aria-selected="false" tabindex="-1"><img src="assets/asa_soto-1500.webp" srcset="assets/asa_soto-800.webp 800w, assets/asa_soto-1500.webp 1500w" sizes="120px" alt="" loading="lazy"  width="1500" height="1000"><span>東の角地</span></button></div>
+  <div class="ies"><div role="tabpanel" id="p-takamado" aria-labelledby="t-takamado" class="ie on"><div class="ie__s"><img src="assets/takamado_soto-1500.webp" srcset="assets/takamado_soto-800.webp 800w, assets/takamado_soto-1500.webp 1500w, assets/takamado_soto-2400.webp 2400w" sizes="(min-width:1000px) 50vw, 100vw" alt="隣家が2メートル先に建つ住宅地で、2階の高さに横長の高窓を設けた「高窓の家」の外観。" loading="lazy"  width="2400" height="1600"></div><div class="ie__n"><img src="assets/takamado_naka-1500.webp" srcset="assets/takamado_naka-800.webp 800w, assets/takamado_naka-1500.webp 1500w, assets/takamado_naka-2400.webp 2400w" sizes="(min-width:1000px) 32vw, 80vw" alt="1階の食卓から吹き抜けを見上げた写真。2階の高窓から冬の光が差し込み、白い壁と木の階段を照らしている。" loading="lazy"  width="2400" height="1600"></div><div class="ie__t"><h3>高窓の家</h3><p class="ie__c">南の隣家まで<span class="nw">2メートル</span>の土地・<span class="nb"><span class="nw">26坪</span> <span class="nw">2階建て</span></span></p><p>隣の屋根を越える高さ<span class="nw">4.90メートル</span>の窓から光を入れ、吹き抜けの白い壁で<span class="nw">1階</span>を明るくする家です。</p></div></div><div role="tabpanel" id="p-hisashi" aria-labelledby="t-hisashi" class="ie" inert><div class="ie__s"><img src="assets/hisashi_soto-1500.webp" srcset="assets/hisashi_soto-800.webp 800w, assets/hisashi_soto-1500.webp 1500w" sizes="(min-width:1000px) 50vw, 100vw" alt="焼杉の外壁と4枚の大きな窓に、冬の低い日が当たる平屋の外観。" loading="lazy"  width="1500" height="1000"></div><div class="ie__n"><img src="assets/hisashi_fuyu-1500.webp" srcset="assets/hisashi_fuyu-800.webp 800w, assets/hisashi_fuyu-1500.webp 1500w" sizes="(min-width:1000px) 32vw, 80vw" alt="冬の昼の居間。窓からの日が床の奥まで伸びている。" loading="lazy"  width="1500" height="1000"></div><div class="ie__t"><h3>長いひさしの家</h3><p class="ie__c">南がひらけた土地・<span class="nb"><span class="nw">28坪</span> 平屋</span></p><p>田んぼの北側に建つ平屋です。<span class="nw">60センチ</span>の庇（ひさし）で夏の高い日差しをさえぎり、冬の低い日だけを床の奥<span class="nw">2.98メートル</span>まで招きます。</p></div></div><div role="tabpanel" id="p-asa" aria-labelledby="t-asa" class="ie" inert><div class="ie__s"><img src="assets/asa_soto-1500.webp" srcset="assets/asa_soto-800.webp 800w, assets/asa_soto-1500.webp 1500w" sizes="(min-width:1000px) 50vw, 100vw" alt="角地に建つ白い外壁の2階建ての外観。" loading="lazy"  width="1500" height="1000"></div><div class="ie__n"><img src="assets/asa_daidokoro-1500.webp" srcset="assets/asa_daidokoro-800.webp 800w, assets/asa_daidokoro-1500.webp 1500w" sizes="(min-width:1000px) 32vw, 80vw" alt="流し台の上の横長の窓から朝日が入る、東側の台所。" loading="lazy"  width="1500" height="1000"></div><div class="ie__t"><h3>朝の台所の家</h3><p class="ie__c">東の角地・<span class="nb"><span class="nw">29.3坪</span> <span class="nw">2階建て</span></span></p><p>朝に一番長く過ごす台所を東の角へ置きました。流し台の上の低い窓から、春分の朝7時の光が手もとへ届きます。</p></div></div></div>
+  <p class="osu osu--ie"><a class="b" href="works/index.html" data-keep>3つの家の実例と間取りの考え方を見る</a></p>
 </section>
 
-<section class="ch" id="yuka">
-  <p class="lv"><b>床</b>±0</p>
-  <h2>窓から1.5m、<br>猫の昼寝</h2>
-  <p class="intro">選んだ窓の、正午の日なた。板の右の端が窓、左の端が5.4m奥の壁です。</p>
-  <div class="boards">
-    <div class="ruler" aria-hidden="true"><span style="--m:0">窓</span><span style="--m:1">1m</span><span style="--m:2">2m</span><span style="--m:3">3m</span><span style="--m:4">4m</span><span style="--m:5">5m</span></div>
-    <p class="bd b0" data-len="summer"><span>夏至</span><b data-t="summer">日かげ</b></p>
-    <p class="bd b1" data-len="equinox"><span>春分・秋分</span><b data-t="equinox">0.94m</b></p>
-    <p class="bd b2" data-len="winter"><span>冬至</span><b data-t="winter">2.98m</b></p>
+<section class="sh hiashi" id="hiashizu">
+  <div class="hiashi__p"><img src="assets/uchiawase-1500.webp" srcset="assets/uchiawase-800.webp 800w, assets/uchiawase-1500.webp 1500w, assets/uchiawase-2400.webp 2400w" sizes="(min-width:1000px) 56vw, 100vw" alt="明るい打ち合わせ机の上で、工務店の設計者と夫婦が同じ日脚図を指さしながらのぞき込んでいる写真。" loading="lazy"  width="2400" height="1600"></div>
+  <div class="hiashi__h"><h2><span class="nb">冬の食卓の</span><span class="nb">暖かさと</span><span class="nb">夏の涼しさを、</span><span class="nb">同じ断面図で</span><span class="nb">比べられます</span></h2>
+  <p>太陽の高さは夏至で<span class="nw">78.4度</span>、冬至で<span class="nw">31.6度</span>と季節で大きく変わります。同じ<span class="nw">60センチ</span>の庇でも、夏は窓の下が<span class="nw">日かげ</span>になり、冬は<span class="nw">部屋</span>の奥まで日が伸びます。この違いを、設計者とご家族が同じ図をのぞき込みながら確かめます。</p></div>
+  <div class="kisetsu" data-kisetsu data-now="winter">
+    <div class="futatsu" role="tablist" aria-label="季節を選ぶ"><button type="button" role="tab" aria-selected="true" data-k="winter" data-label="家の断面図。冬至の低い日差しが、庇の下をくぐって窓から床の奥へ伸びている。">冬至の正午</button><button type="button" role="tab" aria-selected="false" tabindex="-1" data-k="summer" data-label="家の断面図。夏至の急な日差しは庇で止まり、床には当たっていない。">夏至の正午</button></div>
+    <div class="kisetsu__z"><svg class="dan" data-id="d" viewBox="0 0 1000 520" role="img" aria-label="家の断面図。夏至の急な日差しは庇で止まり、冬至の低い日差しだけが窓から床の奥へ伸びている。">
+<path class="yama" d="M360 395C270 335 190 380 120 345S30 370 0 350V495H360Z"/>
+<polygon class="uchi" points="920,450 380,450 380,178 920,60"/>
+<polygon class="hi" points="678.2,450 320,230 0,33.4 0,308.7 230,450"/>
+<path class="ki" d="M85 495C90 400 82 360 88 305M86 360L50 285M86 345L125 275M88 310L72 245M88 310L105 240M65 317L30 290M108 305L138 300"/>
+<path class="ha" d="M150 300C170 255 130 215 95 210S10 230 12 280S50 335 85 330S140 330 150 300Z"/>
+<path class="jimen" d="M0 495H1000"/>
+<path class="kiso" d="M935 462V495M660 462V495M388 462V495M245 460V495"/>
+<path class="k" d="M920 408H850V450M690 380H510M675 380V450M525 380V450M600 130V278M622 294L600 275L578 294Z"/>
+<path class="k" d="M655 380v-9h-9v9M570 380v-9h-9v9M625 380c-2 -14 -26 -14 -28 0"/>
+<path class="k" d="M725 450V407H685V450M725 407L730 370"/><path class="k" d="M475 450V407H515V450M475 407L470 370"/>
+<path class="kabe" d="M985 45L338 187L338 169L985 25ZM935 450L920 450L920 58L935 55ZM392 230L380 230L380 175L392 173ZM935 462L380 462L380 450L935 450ZM374 460L230 460L230 450L374 450Z"/>
+<path class="garasu" d="M384 450V230"/>
+<rect class="hisashi" x="320" y="224" width="60" height="7"/>
+<path class="sen" d="M678.2 450L0 33.4"/>
+<g class="nobi" ><path class="yuka" d="M678.2 452H380"/><path class="sun-hakari" d="M678.2 474H380M678.2 467v14M380 467v14"/></g>
+<circle class="taiyo" cx="45" cy="61.1" r="26"/>
+</svg><span class="fuda fuda--to" aria-hidden="true">庇 <span class="nw">60センチ</span></span><span class="fuda fuda--nagasa on" data-of="winter"><span class="nw">2.98メートル</span></span></div>
+    <div class="kisetsu__p"><div data-of="winter" class="on"><img src="assets/hisashi_fuyu-1500.webp" srcset="assets/hisashi_fuyu-800.webp 800w, assets/hisashi_fuyu-1500.webp 1500w" sizes="(min-width:1000px) 38vw, 90vw" alt="冬至のころの居間。窓からの日が床の奥まで伸びている。" loading="lazy"  width="1500" height="1000"></div><div data-of="summer" aria-hidden="true"><img src="assets/hisashi_natsu-1500.webp" srcset="assets/hisashi_natsu-800.webp 800w, assets/hisashi_natsu-1500.webp 1500w, assets/hisashi_natsu-2400.webp 2400w" sizes="(min-width:1000px) 38vw, 90vw" alt="夏至のころの同じ居間。床に日は当たらず、窓の外は濃い緑。" loading="lazy"  width="2400" height="1600"></div></div>
+    <div class="kisetsu__t" aria-live="polite"><p data-of="winter" class="on">太陽の高さ<span class="nw">31.6度</span>。<span class="nw">60センチ</span>の庇の下をくぐり、床の奥<span class="nw">2.98メートル</span>まで光が届きます。</p><p data-of="summer" aria-hidden="true">太陽の高さ<span class="nw">78.4度</span>。<span class="nw">60センチ</span>の庇が日差しを止め、床には直射日光が落ちません。</p></div>
   </div>
-  <div class="things">
-    <figure class="th th--a" style="--m:.5"><img src="assets/k2.jpg" alt="窓ぎわに干した白い布を、冬の日が透けている。" loading="lazy" width="1536" height="1024"><figcaption><b>0.5m</b>雨の日も、花粉の日も干せる窓ぎわ</figcaption></figure>
-    <figure class="th th--b" style="--m:1.5"><img src="assets/k1.jpg" alt="杉の床の日なたで、丸くなって眠る猫。" loading="lazy" width="1024" height="1536"><figcaption><b>1.5m</b>いちばん暖かい板と、猫</figcaption></figure>
-    <p class="th th--c" style="--m:3"><b>3m</b>冬の午前の長椅子。夏は日かげ</p>
-    <p class="th th--d" style="--m:4.8"><b>4.8m</b>一年じゅう日の来ない棚。本の背が焼けない場所</p>
-  </div>
-  <p class="after">土地が決まると、隣の家や山の影も測って描き足します。この図が「日脚図（ひあしず）」。間取りより先にお渡しする、最初の1枚です。<a class="ln" href="process/index.html#zu" data-keep>選んだ窓の日脚図</a></p>
+  <div class="maeoki"><p><b>計算の前提</b>北緯<span class="nw">35度</span>、真南を向いた幅<span class="nw">3.6メートル</span>×高さ<span class="nw">2.2メートル</span>の窓、庇<span class="nw">60センチ</span>、周囲に遮る物がない場合の模型計算です。</p>
+  <p><b>隣家の影について</b>実際の土地が決まると、<span class="nw">隣の家</span>の屋根や山の高さも現地で測り、その影を描き足します。測る前に「必ず日が入ります」とは申し上げません。</p>
+  <a class="ln" href="process/index.html#tamesu" data-keep>方角や庇の長さを細かく変えて試す</a></div>
 </section>
 
-<section class="ch ch--ie" id="ie">
-  <p class="lv"><b>南の空</b>土地ごとの見え方</p>
-  <h2>三つの土地、<br><span class="nb">三つの</span><span class="nb">窓の高さ</span></h2>
-  <a class="lot lot--hisashi" href="works/index.html#hisashi" data-keep><span class="lot__m"><img src="assets/hisashi.webp" alt="平屋の断面の模型。冬至の正午の日が、窓から床の2.98m奥まで届いている。" loading="lazy" width="2022" height="762"><svg class="over" viewBox="0 0 1580 595" aria-hidden="true"><path class="ry" d="M762 500L1290 176"/><path class="dm" d="M1092 500V280M1082 280h20M1082 500h20"/></svg><span class="hd" style="left:69.75%;top:65.55%">2.20m</span></span><span class="lot__t"><b>長いひさしの家</b><span>南がひらけた土地</span><span>田んぼの北側の平屋。床までの窓を4枚と、60cmの庇。</span><span class="wh">冬至の正午、床の奥2.98mまで</span></span></a>
-  <a class="lot lot--takamado" href="works/index.html#takamado" data-keep><span class="lot__m"><img src="assets/takamado.webp" alt="2階建ての断面の模型。南の隣家の屋根を越えた冬至の日が、高い窓から奥の白い壁まで届いている。" loading="lazy" width="2214" height="1107"><svg class="over" viewBox="0 0 1730 865" aria-hidden="true"><path class="ry" d="M260 679L1366 0"/><path class="dm" d="M942 770V280M932 280h20M932 770h20"/></svg><span class="hd" style="left:55.03%;top:60.69%">4.90m</span></span><span class="lot__t"><b>高窓の家</b><span>南の隣家まで2mの土地</span><span>隣の屋根の上から日を入れる2階建て。1階が明るい吹き抜け。</span><span class="wh">冬至の正午、奥の白い壁まで</span></span></a>
-  <a class="lot lot--asa" href="works/index.html#asa" data-keep><span class="lot__m"><img src="assets/asa.webp" alt="2階建ての断面の模型。春分の朝7時の低い日が、右の台所の窓から部屋の奥まで届いている。" loading="lazy" width="2022" height="1107"><svg class="over" viewBox="0 0 1580 865" aria-hidden="true"><path class="ry" d="M260 736L1580 451"/><path class="dm" d="M992 770V585M982 585h20M982 770h20"/></svg><span class="hd" style="left:63.42%;top:78.32%">1.85m</span></span><span class="lot__t"><b>朝の台所の家</b><span>東の角の土地</span><span>東の角に台所を置いた2階建て。流し台の上に、低い横長の窓。</span><span class="wh">春分の朝7時、流し台の手もとへ</span></span></a>
+<section class="sh okane">
+  <div class="okane__p"><img src="assets/hisashi_soto-1500.webp" srcset="assets/hisashi_soto-800.webp 800w, assets/hisashi_soto-1500.webp 1500w" sizes="(min-width:1000px) 50vw, 100vw" alt="「長いひさしの家」の外観。田んぼの北側に建つ28坪の平屋。" loading="lazy"  width="1500" height="1000"></div>
+  <div class="okane__h"><h2><span class="nb"><span class="nw">28坪</span>の平屋で</span><span class="nb"><span class="nw">税込3,548万6,000円</span>。</span><span class="nb">契約前の</span><span class="nb">費用も明確です</span></h2>
+  <p>後から直しにくい窓と庇に予算を残し、仕上げや設備は暮らしに合わせて調整します。契約に至らなかった場合にかかるのは、ご依頼いただいたときの日脚図の制作費<span class="nw">11万円</span><span class="nw">（税込）</span>だけです。描いた図面はそのままお渡しします。</p></div>
+  <div class="okane__t"><table role="table" class="mitsumori"><caption>「長いひさしの家」<span class="nw">28坪</span>平屋の概算</caption>
+  <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">建物の工事<small><span class="nw">28坪</span> × <span class="nw">95万円</span></small></th><td role="cell"><span class="nw">2,660万円</span><small>窓、庇、台所、浴室まで含む</small></td></tr>
+  <tr role="row"><th scope="row" role="rowheader">地盤調査・給排水・足場など</th><td role="cell"><span class="nw">300万円</span><small>地盤改良が必要な場合は別途80万<span class="nw">〜150万円</span>ほど</small></td></tr>
+  <tr role="row"><th scope="row" role="rowheader">設計と建築申請<small>建物工事の<span class="nw">10%</span></small></th><td role="cell"><span class="nw">266万円</span><small>契約時は日脚図の<span class="nw">11万円</span>をここから差し引き</small></td></tr>
+  <tr role="row"><th scope="row" role="rowheader">消費税<small><span class="nw">10%</span></small></th><td role="cell"><span class="nw">322万6,000円</span></td></tr></tbody>
+  <tfoot role="rowgroup"><tr role="row"><th scope="row" role="rowheader">合計<span class="nw">（税込）</span></th><td role="cell"><span class="nw">3,548万6,000円</span></td></tr></tfoot></table>
+  <p class="chu">土地の代金、登記や住宅ローンの手数料、家具、庭の工事は含まれていません。坪単価は広さで変わり、<span class="nw">25坪</span>で<span class="nw">100万円</span>、<span class="nw">32坪</span>で<span class="nw">91万円</span>ほどが目安です。</p>
+  <p class="osu"><a class="b" href="cost/index.html" data-keep>支払いの時期と費用の考え方を詳しく見る</a></p></div>
 </section>
 
-<section class="ch" id="hiyou">
-  <p class="lv"><b>地面</b>床から−0.45m</p>
-  <h2>28坪の平屋、<br>費用の断面</h2>
-  <p class="intro">「長いひさしの家」を建てる時の概算で、合計3,548万6,000円。<span class="only-xl">帯の高さが、金額の割合です。</span></p>
-  <div class="strata" aria-label="28坪の平屋の費用の内訳">
-  <div class="st st--a" style="--p:74.96"><p class="st__n">建物の工事</p><p class="st__y">2,660<small>万円</small></p><div class="st__c"><p>28坪×95万円。窓、庇、台所、風呂まで。</p><p><b>坪の値段は、広さで変わる。</b>台所や風呂は広さと関係なくかかるため、小さい家ほど高め。25坪で100万円、32坪で91万円ほどが目安です。</p><p class="mine"><b>このうち、選んだ庇の分</b><span><i data-t="eave">60cm</i>で <strong data-t="yen">146,160円</strong></span></p></div><img class="st__h" src="assets/hisashi.webp" alt="28坪の平屋の断面の模型。下の帯の地盤の上に立っている。" loading="lazy" width="2022" height="762"></div>
-  <div class="st st--b" style="--p:8.45"><p class="st__n">地盤・給排水・足場</p><p class="st__y">300<small>万円</small></p><div class="st__c"><p>地盤が弱い土地では、改良に80万〜150万円ほどが加わります。</p></div></div>
-  <div class="st st--c" style="--p:7.50"><p class="st__n">設計と申請</p><p class="st__y">266<small>万円</small></p><div class="st__c"><p>建物の工事の10％。契約しなかった時は、日脚図の11万円（税込）まで。描いた図は差し上げます。</p></div></div>
-  <div class="st st--d" style="--p:9.09"><p class="st__n">消費税</p><p class="st__y">322.6<small>万円</small></p><div class="st__c"><p>上の三つの合計に10％。</p></div></div>
-  <div class="st st--s"><p class="st__n">合計</p><p class="st__y">3,548<small>万</small>6,000<small>円</small></p></div>
-</div>
-  <p class="after">土地の代金、登記とローンの手数料、家具、庭の工事は入っていません。<a class="ln" href="cost/index.html" data-keep>支払いの時期と、費用の考え方</a></p>
+<section class="hito">
+  <div class="hito__g"><img src="assets/rokunin-1500.webp" srcset="assets/rokunin-800.webp 800w, assets/rokunin-1500.webp 1500w, assets/rokunin-2400.webp 2400w" sizes="100vw" alt="木の作業場の前に並ぶ、設計2人、大工3人、現場監督1人の写真。" loading="lazy"  width="2400" height="1600"></div>
+  <div class="hito__h"><h2><span class="nb">設<span class="nw">計2人</span>、</span><span class="nb">大工<span class="nw">3人</span>、</span><span class="nb">現場監督<span class="nw">1人</span>の</span><span class="nb"><span class="nw">6人</span>で、</span><span class="nb">年に<span class="nw">6棟</span>まで</span><span class="nb">建てます</span></h2>
+  <p>霧野の作業場の<span class="nw">2階</span>に設計室、<span class="nw">1階</span>に木を刻む大工の場があります。設計した本人が毎週現場へ通える数として、年に<span class="nw">6棟</span>までと決めています。土地の確認から引き渡しまで、およそ<span class="nw">14か月</span>かけて丁寧に進めます。</p></div>
+  <div class="hito__3"><figure><img src="assets/sekkei-1500.webp" srcset="assets/sekkei-800.webp 800w, assets/sekkei-1500.webp 1500w, assets/sekkei-2400.webp 2400w" sizes="(min-width:1000px) 34vw, 90vw" alt="模型が並んだ棚のある2階の設計室で、白い模型を見ながら話す設計者2人。" loading="lazy"  width="2400" height="1600"><figcaption>設計 <span class="nw">2人</span></figcaption></figure><figure><img src="assets/daiku-1500.webp" srcset="assets/daiku-800.webp 800w, assets/daiku-1500.webp 1500w, assets/daiku-2400.webp 2400w" sizes="(min-width:1000px) 34vw, 90vw" alt="1階の作業場で、桧の柱を削る大工3人。" loading="lazy"  width="2400" height="1600"><figcaption>大工 <span class="nw">3人</span></figcaption></figure><figure><img src="assets/kantoku-1500.webp" srcset="assets/kantoku-800.webp 800w, assets/kantoku-1500.webp 1195w" sizes="(min-width:1000px) 34vw, 90vw" alt="施工中の現場で、図面を手に床の日差しを確かめる現場監督。" loading="lazy"  width="1195" height="896"><figcaption>現場監督 <span class="nw">1人</span></figcaption></figure></div>
+  <ol class="fushi">
+    <li><img src="assets/bou-1500.webp" srcset="assets/bou-800.webp 800w, assets/bou-1500.webp 1500w" sizes="(min-width:1000px) 22vw, 40vw" alt="更地に立てた棒から影が伸び、巻き尺で測っている。" loading="lazy"  width="1500" height="1000"><b><span class="nw">1か月目</span></b><span>土地の影を測る<br><small>候補地同行は<span class="nw">3か所まで</span>無料</small></span></li>
+    <li><img src="assets/mokei-1500.webp" srcset="assets/mokei-800.webp 800w, assets/mokei-1500.webp 1500w" sizes="(min-width:1000px) 22vw, 40vw" alt="窓辺の机に置いた白い住宅の模型に、日が差し込んでいる。" loading="lazy"  width="1500" height="1000"><b><span class="nw">2〜5か月目</span></b><span>日脚図を描き、白い模型で間取りを固める</span></li>
+    <li><img src="assets/kanna-1500.webp" srcset="assets/kanna-800.webp 800w, assets/kanna-1500.webp 1024w" sizes="(min-width:1000px) 22vw, 40vw" alt="作業台のかんなと、薄い桧のかんなくず。" loading="lazy"  width="1024" height="1536"><b><span class="nw">6〜8か月目</span></b><span>見積もり・契約、建築申請と木の刻み</span></li>
+    <li><img src="assets/honegumi-1500.webp" srcset="assets/honegumi-800.webp 800w, assets/honegumi-1500.webp 1500w" sizes="(min-width:1000px) 22vw, 40vw" alt="青空の下で組み上がった柱と梁。" loading="lazy"  width="1500" height="1000"><b><span class="nw">9〜14か月目</span></b><span>基礎から棟上げ、仕上げ、引き渡し<br><small>最初の冬至に再計測</small></span></li>
+  </ol>
+  <p class="osu"><a class="b" href="process/index.html" data-keep>家づくりの詳しい流れを見る</a><a class="ln" href="about/index.html" data-keep>作る人と作業場を見る</a></p>
 </section>
 
-<section class="ch ch--toki" id="toki">
-  <p class="lv"><b>おなじ地面</b>14か月</p>
-  <h2>1本の棒から、<br><span class="nb">床の</span><span class="nb">日なたまで</span></h2>
-  <ol class="time"><li><img src="assets/t1.webp" alt="更地の模型。棒の影が伸びている。" loading="lazy" width="1382" height="730"><p><b>1か月目</b>土地の影を測る</p></li><li><img src="assets/t2.webp" alt="基礎の模型。" loading="lazy" width="1382" height="730"><p><b>9か月目</b>工事の始まり</p></li><li><img src="assets/t3.webp" alt="柱と梁の模型。" loading="lazy" width="1382" height="730"><p><b>11か月目</b>柱と梁</p></li><li><img src="assets/t4.webp" alt="完成した家の模型。床に日が伸びる。" loading="lazy" width="1382" height="730"><p><b>14か月目</b>引き渡し</p></li></ol>
-  <p class="after"><a class="ln ln--0" href="process/index.html" data-keep>家ができるまで</a></p>
-</section>
-
-<section class="ch ch--tochi" id="tochi">
-  <p class="lv"><b>土地</b>冬至の正午</p>
-  <h2>1mの棒の、<br>1.63mの影</h2>
-  <figure class="tochi"><img src="assets/p1.jpg" alt="冬の空き地に立てた棒から、長い影が伸びている。影にそって巻き尺が置いてある。" loading="lazy" width="1536" height="1024"></figure>
-  <div class="tochi__t">
-    <p>最初の仕事は、空き地に棒を1本立てること。影の長さと向きから、その土地の冬の日当たりを読みます。</p>
-    <p>土地がまだの方とは、候補の場所へ一緒に行きます。3か所まで無料。伺えるのは、霧野の作業場から車で1時間までの所です。</p>
-  </div>
-  <div class="hand"><p><span>選んだ窓</span><b data-t="text">庇 60cm・窓の向き 真南</b></p><p><span>正午に日が届く距離</span><b>冬至 <i data-t="winter">2.98m</i>　夏至 <i data-t="summer">日かげ</i></b></p><a class="go" href="contact/index.html" data-keep>この窓を添えて相談する</a></div>
+<section class="soudan">
+  <div class="soudan__h"><h2><span class="nb">土地が決まる</span><span class="nb">前から、</span><span class="nb"><span class="nw">3か所まで</span></span><span class="nb">無料で</span><span class="nb">一緒に</span><span class="nb">見に行きます</span></h2>
+  <p>霧野市の作業場から車で<span class="nw">1時間以内</span>のエリアであれば、買おうか迷っている土地へ無料で同行します。現地の影の向きを見てお伝えする段階まで費用はかかりません。日脚図の作成（<span class="nw">税込11万円</span>）は、土地が決まってご依頼いただいた後です。</p></div>
+  <div class="soudan__p"><img src="assets/tochi-1500.webp" srcset="assets/tochi-800.webp 800w, assets/tochi-1500.webp 1500w, assets/tochi-2400.webp 2400w" sizes="100vw" alt="候補の空き地で、設計者が地面に立てた棒の影を指さし、家族3人が一緒に見ている写真。" loading="lazy"  width="2400" height="1600"></div>
+  <div class="soudan__t"><dl class="mu"><div><dt>初回相談・候補地への同行<small><span class="nw">3か所まで</span></small></dt><dd>無料</dd></div><div><dt>敷地の日脚図の作成<small>契約しない場合の上限</small></dt><dd><span class="nw">11万円</span><small>税込。ご契約時は設計料から差し引き</small></dd></div><div><dt>伺える範囲</dt><dd class="hosoi">京都府霧野市の作業場から車で<span class="nw">1時間</span>まで<small>霧野市・条里市・朝津市など</small></dd></div></dl>
+  <p class="osu"><a class="b" href="contact/index.html" data-keep>候補地や家づくりを相談する</a></p><p class="tel">電話でのご相談　<b>000-0000-0000</b><span>（月〜土 8時30分〜17時30分）</span></p></div>
 </section>
 </main>
-<footer class="kiso"><i aria-hidden="true"></i><div><p><b>日脚工務店</b>京都府霧野市千早町（架空の住所）<br>電話 000-0000-0000</p><nav aria-label="ページの終わりの目次"><ul><li><a href="index.html" data-keep aria-current=page>断面の模型</a></li><li><a href="works/index.html" data-keep>家の例</a></li><li><a href="process/index.html" data-keep>家ができるまで</a></li><li><a href="cost/index.html" data-keep>費用の考え方</a></li><li><a href="about/index.html" data-keep>会社のこと</a></li><li class="so"><a href="contact/index.html" data-keep>相談する</a></li></ul></nav><p class="sample"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../" data-out>作品一覧</a></p></div></footer>
-<script src="assets/home.js"></script>
+<footer class="shita">
+  <p class="shita__k"><b>日脚工務店</b>（ひあしこうむてん）<br>京都府霧野市千早町（架空の住所）<br>電話 000-0000-0000<span class="nb">（月〜土 8時30分〜17時30分）</span></p>
+  <nav aria-label="ページの終わりの案内"><ul><li><a href="index.html" data-keep aria-current=page>トップ</a></li><li><a href="works/index.html" data-keep>家の実例</a></li><li><a href="cost/index.html" data-keep>費用</a></li><li><a href="process/index.html" data-keep>家づくりの流れ</a></li><li><a href="about/index.html" data-keep>作る人</a></li><li><a href="contact/index.html" data-keep>相談する</a></li></ul></nav>
+  <p class="shita__h">会社、住宅の実例、金額はすべて架空です。<span class="nw">日当たり</span>の計算は北緯35度の条件によるもので、実際の日照を保証するものではありません。入力した内容は送信されません。</p>
+  <p class="shita__m">架空の会社の制作見本です　合同会社aliba　<a href="../../">見本一覧</a></p>
+</footer>
+<script src="assets/site.js"></script>
 </body>
 </html>

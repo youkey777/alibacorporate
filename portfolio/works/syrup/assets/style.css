@@ -1762,3 +1762,4 @@ dialog h2:focus {
     height: auto;
   }
 }
+.more-pour button { flex: none; white-space: nowrap; }

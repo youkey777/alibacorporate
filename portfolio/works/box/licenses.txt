@@ -1,12 +1,11 @@
 折帆紙器工業（架空の会社の制作見本）で使っている物と条件
 
 書体（SIL Open Font License 1.1。使う字だけに切り出し。全文は assets/licenses/）
-- WDXL Lubrifont JP N
-- Zen Kaku Gothic New（Regular / Medium）
-- IBM Plex Mono（Medium）
+- Zen Kaku Gothic New（Bold）
+- IBM Plex Sans JP（Regular）
 
-写真5枚（bench / die / flute / room / stack）
-画像生成でつくった架空の工場です。実在の会社や場所ではありません。
+写真（assets/ph の全部）
+画像生成でつくった架空の商品・工場・人物です。実在の会社や場所、人ではありません。
 
 魚の図案、箱の展開図、ロゴ、図、文章
 この作品のためにつくりました。合同会社aliba

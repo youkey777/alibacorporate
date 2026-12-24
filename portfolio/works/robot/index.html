@@ -4,169 +4,156 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>倉庫ロボット ユズリ｜棚を手元まで運ぶロボットと、経路を決めるソフト</title>
-<meta name="description" content="通販の倉庫で、棚ごと人の手元へ運ぶロボット「Y1」と、ぶつからない経路を決めるソフト「ミチワリ」。注文を1件入れて、棚が出荷口に着くまでを見られます。">
-<meta property="og:title" content="倉庫ロボット ユズリ｜棚を手元まで運ぶロボットと、経路を決めるソフト">
-<meta property="og:description" content="通販の倉庫で、棚ごと人の手元へ運ぶロボット「Y1」と、ぶつからない経路を決めるソフト「ミチワリ」。注文を1件入れて、棚が出荷口に着くまでを見られます。">
+<title>倉庫ロボット ユズリ｜棚ごと人の前へ運ぶロボットと運行ソフト</title>
+<meta name="description" content="通販倉庫で棚を人の前まで運ぶロボットと運行ソフトの会社です。実際の注文履歴から必要台数を試算し、ロボットが不要なら配置の見直しだけで終えます。">
+<meta property="og:title" content="倉庫ロボット ユズリ｜棚ごと人の前へ運ぶロボットと運行ソフト">
+<meta property="og:description" content="通販倉庫で棚を人の前まで運ぶロボットと運行ソフトの会社です。実際の注文履歴から必要台数を試算し、ロボットが不要なら配置の見直しだけで終えます。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="thumb.jpg">
-<meta name="theme-color" content="#0a2427">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="p-index">
 <a class="skip" href="#main">本文へ</a>
-<div class="state" role="group" aria-label="今の状態">
-<p>稼働中<b id="n-act">0</b>台</p>
-  <p class="w">手待ち<b id="n-idle">0</b>台</p>
-  <p class="w">出荷<b id="n-out">0</b>品</p>
-  <p class="now" id="now" role="status">注文の受付を準備中</p>
-  <p class="spd"><span>3倍の速さで再生</span><button type="button" id="play" aria-pressed="false">止める</button></p>
-</div>
+<header class="top">
+  <a class="logo" data-carry href="index.html"><svg viewBox="0 0 36 30" aria-hidden="true"><path class="k" d="M4 0h28v3H4zM4 0h3v26H4zM29 0h3v26h-3zM4 13h28v3H4z"/><rect class="y" x="8.5" y="19" width="19" height="8" rx="2.2"/></svg><span>倉庫ロボット ユズリ</span></a>
+  <nav id="nav" class="nav" aria-label="ページ"><a data-carry href="index.html" aria-current=page>トップ</a><a data-carry href="product/index.html">ロボットとソフト</a><a data-carry href="start/index.html">費用と導入の流れ</a><a data-carry href="company/index.html">会社</a><a data-carry href="contact/index.html">相談する</a></nav>
+  <a class="works" href="../../">見本一覧</a>
+  <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="nav">メニュー</button>
+</header>
 <main id="main">
-<div class="floor" id="floor"><img src="assets/open.jpg" alt=""><canvas id="c" role="img" aria-label="上から見た倉庫。黄色いロボットが白い棚を持ち上げて運んでいる。棚を押すと、その棚に注文が入る"></canvas></div>
-<svg class="lead" id="lead" aria-hidden="true"><path/><path class="mk"/></svg>
-
-<section class="ch c-order" id="order" data-look="all">
-  <div class="plate">
-    <h1>倉庫ロボット ユズリ</h1>
-    <p>通販の倉庫で、棚ごと人の手元へ運ぶロボットと、その経路を決めるソフトの会社</p>
-    <p class="hint">白い棚を押すと、その棚に注文が入ります</p>
-  </div>
-  <div class="tag" id="tag">
-    <p class="t-st" id="t-st">注文の受付を準備中</p>
-    <p class="t-it"><span id="t-name">コーヒー豆 200g</span></p>
-    <p class="t-ad">棚 <span id="t-pod">-</span> から 出荷口 <span id="t-gate">-</span> まで</p>
-    <dl class="t-n"><div><dt>到着まで</dt><dd><b id="t-left">-</b>秒</dd></div><div><dt>先に通す相手</dt><dd><b id="t-meet">-</b>台</dd></div></dl>
-    <div class="bt"><a class="btn" href="#route" id="go-route">この1台を追う</a><button type="button" class="btn sub" id="next">次の注文を入れる</button></div>
+<section class="hero wrap">
+  <p class="kind"><span class="w">通販倉庫向けの棚搬送ロボットと運行ソフト　</span><span class="w">株式会社ユズリ</span></p>
+  <h1><span class="w">通販倉庫の</span><span class="w">棚を、</span><span class="w">作業する人の</span><span class="w">前へ運びます</span></h1>
+  <figure class="hp"><img src="assets/hero.jpg" width="1344" height="756" alt="明るい倉庫の床で、黄色い棚搬送ロボットが商品入りの白い棚を少し持ち上げて運んでいる様子。手前には柵で区切られた作業台があり、スタッフが棚から商品を取り出している。" fetchpriority="high"></figure>
+  <div class="say">
+    <p>倉庫の中を歩く時間を減らすロボットと、ぶつからない道順を決めるソフトを作っています。導入の前にお客さまの注文履歴から必要な台数を計算し、棚の配置を直すだけで足りる場合はロボットを勧めません。</p>
+    <a class="btn" href="#fit">うちの倉庫に合うか見る</a>
+    <a class="link" data-carry href="start/index.html">費用と導入の流れを見る</a>
   </div>
 </section>
 
-<section class="ch c-route" id="route" data-look="follow" aria-labelledby="h-route">
-  <div class="win" aria-hidden="true"></div>
-  <div class="col">
-    <div class="pl log">
-      <div class="hd"><h2 id="h-route">経路</h2><p id="r-st">出荷口までの経路を表示中</p></div>
-      <p class="job"><span id="r-name">-</span><span id="r-bot">-</span></p>
-      <table><thead><tr><th scope="col">秒</th><th scope="col">場所</th><th scope="col">記録</th></tr></thead><tbody id="log"></tbody></table>
-      <ul class="key"><li><i class="on"></i>先に通る相手がいない所</li><li><i></i>先に通る相手が残っている所</li></ul>
-      <p>出発する前に、着くまでの全部のますと時刻を予約します。予約のある所へ、あとの車体は経路を引けません。相手が通り終えると、床の明かりが1ますずつともります。</p>
-      <div class="bt"><button type="button" class="btn" id="next2">次の注文を追う</button></div>
-    </div>
-    <div class="pl crs">
-      <div class="hd"><h2>十字路の予約表</h2><p>ますの数字は、通る時刻（秒）</p></div>
-      <svg id="cross" viewBox="0 109 760 651" role="img" aria-label="3台のロボットが十字路を順に通る図"></svg>
-      <div class="crs-c">
-        <button type="button" id="yz-play" class="btn sub">止める</button>
-        <input id="yz-t" type="range" min="0" max="1000" value="0" aria-label="時刻を動かす">
-        <output id="yz-o">0.0秒</output>
-      </div>
-      <p id="yz-say" class="say" role="status"></p>
-      <div class="seg" role="group" aria-label="予約のありなし">
-        <button type="button" data-yz="1" aria-pressed="true">予約あり</button>
-        <button type="button" data-yz="0" aria-pressed="false">予約なし</button>
-      </div>
-    </div>
-    <div class="pl stp">
-      <h2>止まるとき</h2>
-      <dl>
-        <div><dt>車体が故障</dt><dd>止まったますを通れない所に変え、ほかの車体が経路を引き直します。人が運び出すあいだは、その区画を止めます。</dd></div>
-        <div><dt>無線が切れた</dt><dd>2秒切れた車体は、その場で止まります。予約が残っていても進みません。</dd></div>
-        <div><dt>人が区画に入った</dt><dd>柵の扉が開いた時点で、区画の中の全台が止まります。人の持ち場は、出荷口と補充口だけです。</dd></div>
-      </dl>
-    </div>
-    <a class="pl car" data-carry="" href="product/index.html">
-      <img src="assets/y1.jpg" width="1200" height="750" alt="白い棚の下にもぐった、黄色い車体 Y1" loading="lazy">
-      <div><h2>運んでいる車体　Y1</h2><p>高さ24cm。棚と中身を合わせて600kgまで。通路は1mの幅で足ります。</p><span class="to">車体の点検表をひらく</span></div>
-    </a>
-  </div>
-</section>
-
-<section class="ch c-count" id="count" data-look="side" aria-labelledby="h-count">
-  <div class="win" aria-hidden="true"></div>
-  <div class="col">
-    <div class="pl cal">
-      <div class="hd"><h2 id="h-count">必要台数</h2><p id="c-st" role="status">この倉庫で計算します</p></div>
-      <div class="sls">
-        <div class="sl"><label for="r-robots">ロボット</label><output id="o-robots"></output><input id="r-robots" data-k="robots" type="range"></div>
-        <div class="sl"><label for="r-shelves">棚</label><output id="o-shelves"></output><input id="r-shelves" data-k="shelves" type="range"></div>
-        <div class="sl"><label for="r-stations">出荷口</label><output id="o-stations"></output><input id="r-stations" data-k="stations" type="range"></div>
-      </div>
-      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
-      <div class="res">
-        <dl>
-          <div class="hit"><dt>1時間に出せる数</dt><dd><b id="per">…</b>品</dd></div>
-          <div><dt>はじめの費用</dt><dd><b id="first">-</b></dd></div>
-          <div><dt>出荷口の手がふさがる時間</dt><dd><b id="hands">…</b>%</dd></div>
-        </dl>
-        <div class="cond">
-          <h3>計算の条件</h3>
-          <ul>
-            <li>1ますは1m。進むのに0.8秒</li>
-            <li>棚の上げ下ろしは3.2秒ずつ</li>
-            <li>出荷口で1品を取るのに9.6秒</li>
-            <li>棚を1回運んで1品</li>
-            <li>2割の棚に、注文の約4割が集まる</li>
-            <li>水色の番号の2か所は、急ぎの注文用に空けておく</li>
-            <li>準備の3分のあと12分ぶん動かし、1時間に直した数</li>
-          </ul>
-          <h3>入れていないもの</h3>
-          <ul><li>充電、補充、故障、人の休憩。実際の倉庫では、この数より下がります</li><li>床の直し、電気の工事、運送の費用。金額は税別の目安です</li></ul>
-        </div>
-      </div>
-      <p id="say" class="say" role="status"></p>
-    </div>
-    <figure class="pl gr">
-      <figcaption>棚と出荷口をこのままに、台数だけを変えたとき</figcaption>
-      <svg id="graph" role="img" aria-label="ロボットの台数と、1時間に出せる数の折れ線"></svg>
+<section class="ch wrap change">
+  <h2><span class="w">人が棚まで歩く</span><span class="w">時間をなくし、</span><span class="w">取り出す作業に</span><span class="w">集中できます</span></h2>
+  <p class="lead">今までの倉庫では、注文ごとに人が長い通路を歩いて商品を探していました。ユズリを入れると、注文の入った商品の棚だけをロボットが出荷口まで運びます。商品を取り出して梱包する仕事は、今までどおり人が行います。</p>
+  <div class="plans" role="img" aria-label="左に、人が倉庫の棚の間を何度も往復して歩く今までの平面図。右に、棚がロボットに運ばれて出荷口の作業台へ次々に集まる導入後の平面図。">
+    <figure aria-hidden="true">
+      <figcaption><b>今まで</b>人が棚まで歩く</figcaption>
+      <svg viewBox="16 20 494 344" class="plan"><rect x="62" y="40" width="37" height="30" class="s"/><rect x="102" y="40" width="37" height="30" class="s"/><rect x="142" y="40" width="37" height="30" class="s"/><rect x="182" y="40" width="37" height="30" class="s"/><rect x="222" y="40" width="37" height="30" class="s"/><rect x="262" y="40" width="37" height="30" class="s"/><rect x="302" y="40" width="37" height="30" class="pick"/><rect x="342" y="40" width="37" height="30" class="s"/><rect x="382" y="40" width="37" height="30" class="s"/><rect x="422" y="40" width="37" height="30" class="s"/><rect x="62" y="116" width="37" height="30" class="s"/><rect x="102" y="116" width="37" height="30" class="s"/><rect x="142" y="116" width="37" height="30" class="pick"/><rect x="182" y="116" width="37" height="30" class="s"/><rect x="222" y="116" width="37" height="30" class="s"/><rect x="262" y="116" width="37" height="30" class="s"/><rect x="302" y="116" width="37" height="30" class="s"/><rect x="342" y="116" width="37" height="30" class="s"/><rect x="382" y="116" width="37" height="30" class="s"/><rect x="422" y="116" width="37" height="30" class="s"/><rect x="62" y="192" width="37" height="30" class="s"/><rect x="102" y="192" width="37" height="30" class="s"/><rect x="142" y="192" width="37" height="30" class="s"/><rect x="182" y="192" width="37" height="30" class="s"/><rect x="222" y="192" width="37" height="30" class="s"/><rect x="262" y="192" width="37" height="30" class="s"/><rect x="302" y="192" width="37" height="30" class="s"/><rect x="342" y="192" width="37" height="30" class="s"/><rect x="382" y="192" width="37" height="30" class="pick"/><rect x="422" y="192" width="37" height="30" class="s"/><path d="M212 304V262H28V93H486V170H46V240H486V332H300" class="walk"/><circle cx="320" cy="93" r="6.5" class="stop"/><circle cx="160" cy="170" r="6.5" class="stop"/><circle cx="400" cy="240" r="6.5" class="stop"/><path d="M312 323l-13 9 13 9" class="arrow"/><g transform="translate(238 92)" class="m"><circle cy="-15" r="7.5"/><path d="M-11 14V3a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v11z"/></g><rect x="180" y="314" width="100" height="36" class="desk"/><rect x="214" y="320" width="32" height="24" class="carton"/></svg>
     </figure>
-    <div class="pl few">
-      <h2>少ない台数のとき</h2>
-      <p>導入は20台から。1日の注文が2,000品より少ない倉庫では、棚の並べ替えだけで足りることが多く、その場合はそうお伝えします。</p>
-    </div>
+    <figure aria-hidden="true">
+      <figcaption><b>導入後</b>棚が人の前へ来る</figcaption>
+      <svg viewBox="16 20 494 344" class="plan"><rect x="44" y="32" width="37" height="28" class="s"/><rect x="85" y="32" width="37" height="28" class="s"/><rect x="126" y="32" width="37" height="28" class="s"/><rect x="196" y="32" width="37" height="28" class="s"/><rect x="237" y="32" width="37" height="28" class="s"/><rect x="278" y="32" width="37" height="28" class="s"/><rect x="348" y="32" width="37" height="28" class="s"/><rect x="389" y="32" width="37" height="28" class="s"/><rect x="430" y="32" width="37" height="28" class="s"/><rect x="44" y="64" width="37" height="28" class="s"/><rect x="85" y="64" width="37" height="28" class="s"/><rect x="126" y="64" width="37" height="28" class="s"/><rect x="197" y="65" width="35" height="26" class="hole"/><rect x="237" y="64" width="37" height="28" class="s"/><rect x="278" y="64" width="37" height="28" class="s"/><rect x="348" y="64" width="37" height="28" class="s"/><rect x="389" y="64" width="37" height="28" class="s"/><rect x="430" y="64" width="37" height="28" class="s"/><rect x="44" y="122" width="37" height="28" class="s"/><rect x="85" y="122" width="37" height="28" class="s"/><rect x="126" y="122" width="37" height="28" class="s"/><rect x="196" y="122" width="37" height="28" class="s"/><rect x="237" y="122" width="37" height="28" class="s"/><rect x="279" y="123" width="35" height="26" class="hole"/><rect x="348" y="122" width="37" height="28" class="s"/><rect x="389" y="122" width="37" height="28" class="s"/><rect x="430" y="122" width="37" height="28" class="s"/><rect x="44" y="154" width="37" height="28" class="s"/><rect x="85" y="154" width="37" height="28" class="s"/><rect x="127" y="155" width="35" height="26" class="hole"/><rect x="196" y="154" width="37" height="28" class="s"/><rect x="237" y="154" width="37" height="28" class="s"/><rect x="278" y="154" width="37" height="28" class="s"/><rect x="348" y="154" width="37" height="28" class="s"/><rect x="390" y="155" width="35" height="26" class="hole"/><rect x="430" y="154" width="37" height="28" class="s"/><path d="M144 184V250" class="run"/><path d="M214 94V107H179V200H262V250" class="run"/><path d="M407 184V250" class="run"/><rect x="123" y="244" width="42" height="36" rx="7" class="bot"/><rect x="130" y="251" width="28" height="22" class="pick"/><rect x="241" y="244" width="42" height="36" rx="7" class="bot"/><rect x="248" y="251" width="28" height="22" class="pick"/><rect x="386" y="244" width="42" height="36" rx="7" class="bot"/><rect x="393" y="251" width="28" height="22" class="pick"/><rect x="158" y="186" width="42" height="36" rx="7" class="bot"/><rect x="165" y="193" width="28" height="22" class="pick"/><path d="M40 288H470" class="rail"/><g transform="translate(124 332)" class="m"><circle cy="-15" r="7.5"/><path d="M-11 14V3a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v11z"/></g><rect x="144" y="318" width="58" height="30" class="desk"/><rect x="160" y="323" width="26" height="20" class="carton"/><g transform="translate(242 332)" class="m"><circle cy="-15" r="7.5"/><path d="M-11 14V3a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v11z"/></g><rect x="262" y="318" width="58" height="30" class="desk"/><rect x="278" y="323" width="26" height="20" class="carton"/><g transform="translate(387 332)" class="m"><circle cy="-15" r="7.5"/><path d="M-11 14V3a9 9 0 0 1 9-9h4a9 9 0 0 1 9 9v11z"/></g><rect x="407" y="318" width="58" height="30" class="desk"/><rect x="423" y="323" width="26" height="20" class="carton"/></svg>
+    </figure>
+    <ul class="key" aria-hidden="true"><li><i class="k-pick"></i>注文の入った棚</li><li><i class="k-bot"></i>ロボット</li><li><i class="k-man"></i>人</li><li><i class="k-desk"></i>箱詰めの台</li></ul>
   </div>
-  <div class="pl wk">
-    <div class="hd"><h2>動き出すまで</h2><p>20週。出荷を止める日は、切り替えの2日だけ</p></div>
-    <ol>
-      <li style="--n:4"><b>1〜4</b><h3>数を測る</h3><p>1日の注文、よく出る品、今の歩く距離。ここまで無料</p></li>
-      <li style="--n:6"><b>5〜10</b><h3>模型で決める</h3><p>注文の記録を模型に流し、台数と棚の並びを決定</p></li>
-      <li style="--n:6"><b>11〜16</b><h3>半分で動かす</h3><p>床の半分だけで開始。残りは今のやり方のまま</p></li>
-      <li style="--n:4"><b>17〜20</b><h3>残りを広げる</h3><p>棚を移しながら台数を追加し、全部をつなぐ</p></li>
-    </ol>
-    <p>床を掘る工事はありません。1mごとに8cm角の印を貼ります。傾きが3mで1cm、段差が5mmを超える所だけ、先に直します。</p>
-    <a class="btn sub" data-carry="" href="start/index.html">配置図と費用の内訳をひらく</a>
+  <p class="first">まずは<span class="nb">3か月分</span>の注文履歴をお預かりし、ロボットが本当に必要か無料で確かめます。よく出る商品の場所を並べ替えるだけで解決できる倉庫には、その配置案だけをお渡しして終えます。</p>
+</section>
+
+<section class="ch wrap fit" id="fit" tabindex="-1">
+  <h2><span class="w">1日に</span><span class="w"><span class="nb">5,000品以上</span>の</span><span class="w">小物を扱う</span><span class="w">通販倉庫に</span><span class="w">向いています</span></h2>
+  <p class="lead">洋服や雑貨、化粧品のように種類が多く、1件の注文で少しずつ出荷する倉庫で効果が大きくなります。一方で、出荷が少ない倉庫や大きな家具を扱う倉庫には、別のやり方が向いています。間の規模は個別に試算します。</p>
+  <table class="cmp">
+    <thead><tr><td></td><th scope="col">向いている</th><th scope="col">ほかの方法も検討</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1日の出荷数</th><td data-t="向いている"><span class="nb">5,000品以上</span></td><td data-t="ほかの方法も検討"><span class="nb">2,000品未満</span>（<span class="nb">2,000〜5,000品</span>は個別相談）</td></tr>
+      <tr><th scope="row">商品の種類</th><td data-t="向いている"><span class="nb">3,000種類以上</span>を少しずつ出荷</td><td data-t="ほかの方法も検討">同じ商品を箱ごと大量に出荷</td></tr>
+      <tr><th scope="row">商品の大きさ</th><td data-t="向いている">両手で持てる小物まで</td><td data-t="ほかの方法も検討">大型家具や長い資材</td></tr>
+      <tr><th scope="row">床の条件</th><td data-t="向いている"><span class="nb">広さ1,400㎡以上</span>、<span class="nb">天井2.7m以上</span>、通路<span class="nb">幅1m以上</span></td><td data-t="ほかの方法も検討">柱が3mおきにある、傾き（3mで<span class="nb">1cm超</span>）や段差（5mm超）が多い</td></tr>
+    </tbody>
+  </table>
+  <p class="note">床の傾きや段差が大きい場所だけ、事前に床を直す工事が必要です。</p>
+  <a class="link" data-carry href="product/index.html#size">ロボットの寸法と床条件を詳しく見る</a>
+</section>
+
+<section class="ch wrap pass" id="pass">
+  <div class="pt">
+    <h2><span class="w">交差点を通る</span><span class="w">時刻を先に決め、</span><span class="w">ぶつからずに</span><span class="w">すれ違います</span></h2>
+    <p class="lead">ロボットが出発する前に、運行ソフトが通る場所と時刻を<span class="nb">1ます</span>ずつ予約します。交差点に2台が近づいても、後から予約した車体が手前で待ってから進むため、鉢合わせや渋滞を防ぎます。</p>
+  </div>
+  <div class="scene">
+    <canvas id="cross" role="img" aria-label="倉庫の十字路を上から見た図。白い棚を載せた2台の黄色いロボットが近づき、先に予約した1台が通り抜けるまで、もう1台が交差点の手前で待っている。"></canvas>
+    <div class="ctl">
+      <button type="button" class="btn" id="play"><span id="play-t">動きを見る</span></button>
+      <dl class="slot" aria-label="交差点を通る時刻の予約"><div id="s1"><dt>1号機</dt><dd><span class="nb">1.6秒</span>後に通る</dd></div><div id="s2"><dt>2号機</dt><dd><span class="nb">3.2秒</span>後に通る</dd></div></dl>
+    </div>
+    <p id="say" role="status">「動きを見る」を押すと、2台が交差点を譲り合って通る様子を6秒間再生します。</p>
+  </div>
+  <div class="stop">
+    <h3><span class="w">止まったときの</span><span class="w">対応と</span><span class="w">保守体制</span></h3>
+    <dl class="rows">
+      <div><dt>車体が故障したとき</dt><dd>止まった場所を通行止めにして、ほかのロボットが自動で別の道へ回ります。人が車体を運び出す間は、その区画を安全のため停止します。</dd></div>
+      <div><dt>無線が切れたとき</dt><dd>通信が2秒途切れると、予約が残っていてもその場で止まります。</dd></div>
+      <div><dt>人が区画へ入ったとき</dt><dd>柵の扉が開いた瞬間に、区画内の全台が止まります。人の持ち場は出荷口と補充口だけです。</dd></div>
+      <div><dt>保守窓口</dt><dd>導入後は保守担当が止まった時刻と理由の記録を共有し、修理や<span class="nb">部品交換</span>に対応します。</dd></div>
+    </dl>
+    <a class="link" data-carry href="product/index.html#heat"><span class="w"><span class="nb">200台</span>規模の</span><span class="w">混み具合の記録と</span><span class="w">車体の詳細を見る</span></a>
   </div>
 </section>
 
-<section class="ch c-ask" id="ask" data-look="gate" aria-labelledby="h-ask">
-  <div class="win" aria-hidden="true"></div>
-  <div class="col">
-    <form class="pl slip" id="mini" action="contact/index.html">
-      <div class="hd"><h2 id="h-ask">相談票</h2><p>2営業日のうちに返事</p></div>
-      <dl class="cfg">
-        <div><dt>ロボット</dt><dd><b data-c="robots">240</b>台</dd></div>
-        <div><dt>棚</dt><dd><b data-c="shelves">700</b>台</dd></div>
-        <div><dt>出荷口</dt><dd><b data-c="stations">32</b>か所</dd></div>
-        <div><dt>1時間に</dt><dd><b data-c="per">…</b>品</dd></div>
+<section class="ch wrap cost" id="cost">
+  <h2><span class="w"><span class="nb">20台から</span>導入でき、</span><span class="w"><span class="nb">約20週</span>で</span><span class="w">今の倉庫を</span><span class="w">切り替えられます</span></h2>
+  <p class="lead">現状の計測から始まり、模型での検証、床の半分だけでの試行を経て全体へ広げます。出荷を完全に止める日は、切り替えの<span class="nb">2日間</span>だけです。下の試算表で台数ごとの目安を確かめられます。</p>
+  <ol class="weeks">
+    <li style="--n:4"><b><span class="nb">1〜4週目</span></b><h3>現状を測る</h3><p><span class="nb">3か月分</span>の注文履歴と床の状態を確認します。ここまで無料です。</p></li>
+    <li style="--n:6"><b><span class="nb">5〜10週目</span></b><h3>模型で決める</h3><p>注文履歴を使って必要な台数と棚の配置を決めます。</p></li>
+    <li style="--n:6"><b><span class="nb">11〜16週目</span></b><h3>半分で試す</h3><p>倉庫の半分だけでロボットを動かし、残りは今までのやり方で出荷します。</p></li>
+    <li style="--n:4"><b><span class="nb">17〜20週目</span></b><h3>全体へ広げる</h3><p>残りの棚を移しながら台数を足し、全体をつなぎます。</p></li>
+  </ol>
+  <p class="lead tell">台数や棚、出荷口を変えると、初期費用と毎年の費用、<span class="nb">1時間</span>に出せる数の試算がその場で切り替わります。</p>
+  <div class="est" id="est">
+    <div class="sum" aria-live="polite">
+      <p class="big"><span>初期費用の目安（税別）</span><b data-o="first"><span class="nb">1億3,762万円</span></b></p>
+      <dl>
+        <div><dt>毎年の費用の目安（税別）</dt><dd data-o="year"><span class="nb">810万円</span></dd></div>
+        <div><dt><span class="nb">1時間</span>に出せる数の試算</dt><dd data-o="hour"><span class="nb">1,270品</span></dd></div>
+        <div><dt>1日に出せる数（<span class="nb">10時間</span>）</dt><dd data-o="day"><span class="nb">約8,900品</span></dd><dd class="warake" data-o="day-n"><span class="nb">1時間</span>の数×<span class="nb">10時間</span>の7割で見ています</dd></div>
       </dl>
-      <p>上で選んだ台数を、このまま相談票に付けます。床の広さと1日に出す数が分かれば、最初の模型をお見せできます。</p>
-      <div class="in2">
-        <p><label for="m-area">倉庫の広さ（㎡）</label><input id="m-area" inputmode="numeric" placeholder="例 2400"></p>
-        <p><label for="m-day">1日に出す数（品）</label><input id="m-day" inputmode="numeric" placeholder="例 12000"></p>
+    </div>
+    <div class="set">
+      <div class="sl"><label for="r-robots">ロボット台数</label><output for="r-robots" data-v="robots"><span class="nb">20台</span></output><input id="r-robots" data-k="robots" type="range" min="20" max="360" step="20" value="20" style="--p:0%"></div>
+      <div class="sl"><label for="r-shelves">専用の棚</label><output for="r-shelves" data-v="shelves"><span class="nb">448台</span></output><input id="r-shelves" data-k="shelves" type="range" min="448" max="952" step="84" value="448" style="--p:0%"></div>
+      <div class="sl"><label for="r-stations">出荷口</label><output for="r-stations" data-v="stations"><span class="nb">16か所</span></output><input id="r-stations" data-k="stations" type="range" min="16" max="40" step="4" value="16" style="--p:0%"></div>
+    </div>
+    <dl class="slip">
+      <div><dt>ロボット</dt><dd data-o="l-robot"><span class="nb">390万円</span>×<span class="nb">20台</span>＝<span class="nb">7,800万円</span></dd></div>
+      <div><dt>棚</dt><dd data-o="l-shelf"><span class="nb">4万2,000円</span>×<span class="nb">448台</span>＝<span class="nb">1,882万円</span></dd></div>
+      <div><dt>出荷口</dt><dd data-o="l-station"><span class="nb">180万円</span>×<span class="nb">16か所</span>＝<span class="nb">2,880万円</span></dd></div>
+      <div><dt>設計と試運転</dt><dd><span class="nb">1,200万円</span></dd></div>
+      <div><dt>毎年の費用の中身</dt><dd data-o="l-year">ソフト <span class="nb">月額35万円</span>×<span class="nb">12か月</span>＝<span class="nb">420万円</span>、保守 ロボット本体価格の5%＝<span class="nb">390万円</span></dd></div>
+    </dl>
+  </div>
+  <p class="note">この試算は計算上の目安であり、導入実績の数字ではありません。充電・補充・故障・人の休憩は含めていないため、実際の出荷数は試算より下がります。床の直し、電気工事、運送費、人件費、電気代は別料金です。</p>
+  <a class="link" data-carry href="start/index.html"><span class="w">詳しい内訳と</span><span class="w"><span class="nb">20週</span>の配置図を見る</span></a>
+</section>
+
+<section class="ch wrap ask" id="ask">
+  <figure><img src="assets/people.jpg" width="1248" height="832" loading="lazy" alt="試験場の床で黄色いロボットの横に立ち、図面を確認している技術者と保守担当の2人。奥には白い棚が並んでいる。"></figure>
+  <div class="at">
+    <h2><span class="w">倉庫の広さと</span><span class="w">1日の出荷数だけで、</span><span class="w">最初の相談を</span><span class="w">始められます</span></h2>
+    <p class="lead">汐ノ江の自社試験場にいる技術者と保守担当が、直接お話を伺います。図面がまだ手元になくてもかまいません。上で試した台数の条件をそのまま付けて相談でき、<span class="nb">2営業日以内</span>にお返事します。</p>
+    <form id="mini" class="mini" action="contact/index.html">
+      <div class="two">
+        <p class="f"><label for="m-area">倉庫の広さ<small>㎡・任意</small></label><input id="m-area" name="area" inputmode="numeric" autocomplete="off" placeholder="例　2400"></p>
+        <p class="f"><label for="m-day">1日の出荷数<small>品・任意</small></label><input id="m-day" name="day" inputmode="numeric" autocomplete="off" placeholder="例　12000"></p>
       </div>
-      <button class="btn" type="submit">この内容で相談票をひらく</button>
-      <p class="tel">電話でも受付　000-0000-0000　平日 9時〜17時</p>
+      <label class="chk"><input type="checkbox" id="m-att" checked><span>上で試した台数条件を相談票に付ける<small id="m-cfg"><span class="w">ロボット<span class="nb">20台</span>・</span><span class="w">棚<span class="nb">448台</span>・</span><span class="w">出荷口<span class="nb">16か所</span></span></small></span></label>
+      <button class="btn">この内容で相談票へ進む</button>
     </form>
+    <p class="tel"><span>電話でのご相談　</span><b><span class="nb">000</span>-<span class="nb">0000</span>-<span class="nb">0000</span></b><span>（平日 9時〜17時）</span></p>
   </div>
 </section>
 
 </main>
 <footer class="foot">
-  <p><span>株式会社ユズリ　</span><span>汐ノ江市 北埠頭 3丁目（架空の住所）　</span><span>電話 000-0000-0000</span></p>
-  <p><span>架空の会社の制作見本です　</span><span>合同会社aliba　</span><a href="../../">作品一覧</a></p>
-  <p>会社、製品、人、価格、募集は架空。相談票の中身は送信されません。</p>
+  <div class="wrap">
+    <p class="co"><b>株式会社ユズリ</b><span>汐ノ江市 北埠頭 3丁目（架空の住所）</span><span>電話 000-0000-0000（平日 9時〜17時）</span></p>
+    <nav class="fnav" aria-label="ページ（下）"><a data-carry href="index.html" aria-current=page>トップ</a><a data-carry href="product/index.html">ロボットとソフト</a><a data-carry href="start/index.html">費用と導入の流れ</a><a data-carry href="company/index.html">会社</a><a data-carry href="contact/index.html">相談する</a></nav>
+    <p class="mark"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../">見本一覧</a></p>
+    <p class="mark">会社、製品、人、価格、募集はすべて架空です。入力した内容は送信されません。</p>
+  </div>
 </footer>
-<nav class="keys" aria-label="区画"><a data-carry="" href="index.html" aria-current="page" aria-label="倉庫"><span class="l">倉庫</span><span class="s">倉庫</span></a><a data-carry="" href="product/index.html" aria-label="車体の点検表"><span class="l">車体の点検表</span><span class="s">車体</span></a><a data-carry="" href="start/index.html" aria-label="配置図と費用"><span class="l">配置図と費用</span><span class="s">費用</span></a><a data-carry="" href="company/index.html" aria-label="会社と募集"><span class="l">会社と募集</span><span class="s">会社</span></a><a class="ask" data-carry="" href="contact/index.html" aria-label="相談する"><span class="l">相談する</span><span class="s">相談</span></a></nav>
-<script src="assets/home.js"></script>
+<script src="assets/index.js"></script>
 </body>
 </html>

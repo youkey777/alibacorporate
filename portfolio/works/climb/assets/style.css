@@ -415,3 +415,10 @@ input[type="range"]::-moz-range-thumb { width: calc(24px * var(--k)); height: ca
 @media (min-width: 900px) { .foot { grid-template-columns: 1fr auto; align-items: end; } }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+/* 日の出の行に足した集合の時刻は、入り切らない所では次の行に */
+.peak .shu { display: block; }
+@media (max-width: 767px) { .peak-d .shu { display: block; } }
+/* 背の低い画面は、増えた行のぶん時刻を空の側へ上げて、下の説明と重ねない */
+@media (max-height: 700px) { .peak { margin-top: -60px; } }
+@media (max-height: 700px) and (min-width: 900px) { .what { margin-top: -60px; } }
+@media (max-height: 500px) { .peak { margin-top: -100px; } }

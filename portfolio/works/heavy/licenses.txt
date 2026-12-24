@@ -1,13 +1,9 @@
-千貫揚重　使った物と条件
+すずなり機械搬入（制作見本・合同会社aliba）で使った物
 
-書体（どれも SIL Open Font License 1.1。商用・再配布できる。使う字だけに切り出した）
-- Dela Gothic One　見出し、案内、表紙の字の輪郭
-- Anton　時刻、重さ、金額などの数字
-- BIZ UDPGothic（Regular / Bold）　本文
-条件の全文は assets/licenses/ の中。
+書体（SIL Open Font License 1.1。条件の全文は assets/licenses/）
+- Noto Sans JP
+- Barlow Condensed SemiBold（数字）
+どちらも使う字だけに切り出し
 
-写真（assets/set.jpg・gap.jpg・yard.jpg・tool.jpg と、その小さい版）
-- 画像生成でつくった架空の場面。実在の人、会社、場所ではない。
-
-字「重い。」、機械の絵、鉄板・溶接・ボルト・梁・石筆の質感、アイコン、動きの計算
-- このサイトのために一から作った。外部の部品は使っていない。
+写真は、すべて生成AIで作りました。写っている人・会社・場所は実在しません。
+機械の絵、配置図、暦、プログラムは自作です。外部の部品は使っていません。

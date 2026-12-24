@@ -1,34 +1,12 @@
-ユズリ（架空の会社の制作見本）で使っている物と条件
+倉庫ロボット ユズリ（架空の会社の制作見本）で使っている物と条件
 
 書体（SIL Open Font License 1.1。使う字だけに切り出し。全文は assets/licenses/）
-- M PLUS 1 Code（可変の太さ）
-- Barlow Condensed SemiBold
+- IBM Plex Sans JP Regular / SemiBold
 
-写真4枚（floor / bench / shelf / office）
-画像生成でつくった架空の場所です。実在の会社や建物ではありません。
+写真8枚（hero / under / people / bot / floor / bench / shelf / office）
+画像生成でつくった架空の場所・人・機械です。実在の会社や人物ではありません。
 
-ロボット・棚・人・倉庫の立体、立体から撮った絵（y1.jpg・open.jpg・thumb.jpg）、図、経路計算、文章
+交差点の絵（cross-floor / cross-a / cross-b）、図、ロゴ、経路計算、文章
 この作品のためにつくりました。合同会社aliba
-
-three.js 0.188
-The MIT License
-
-Copyright © 2010-2026 three.js authors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
+交差点の絵の部品づくりに three.js 0.188（The MIT License、Copyright © 2010-2026 three.js authors）を使いました。
+three.js の本体は、このページには入っていません。

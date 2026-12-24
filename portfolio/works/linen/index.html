@@ -62,10 +62,10 @@
       <h1 id="hero-h"><span>むこうが、</span><span>透ける。</span></h1>
       <p class="sample" id="sample"><a href="../../">作品一覧</a><span>架空の会社の<wbr>制作見本です</span><span>合同会社aliba</span></p>
       <div class="hero-foot" id="heroFoot">
-        <p>麻の糸を1cmに20本だけ。<br>軽くて薄い、平織りのストールです。</p>
+        <p>縦と横の糸を選んでいただいてから織る、<br>軽くて薄い麻のストールです。</p>
         <div class="hero-act">
           <a class="tag" href="#iro">糸の色を選ぶ</a>
-          <button type="button" class="line" id="wind">もう一度、風を</button>
+          <button type="button" class="line" id="wind">もう一度、風を当てる</button>
         </div>
       </div>
     </section>
@@ -74,7 +74,7 @@
       <canvas class="loom" id="loom" role="img" aria-label="織り目の拡大図。縦糸と横糸が1本ずつ交わっている"></canvas>
       <div class="sheet">
         <h2 id="iro-h">縦糸と横糸</h2>
-        <p class="sheet-lead">色が決まるのは、糸が交わった所です。<span class="ku">マスを1つ選んでください。</span></p>
+        <p class="sheet-lead">縦糸と横糸の交わるマスで布の色が決まります。<span class="ku">マスを1つ選んでください。</span></p>
         <div class="grid" id="grid" role="radiogroup" aria-label="糸の色の組み合わせ16通り"></div>
         <p class="picked"><span>選んでいる色</span><strong data-pair>縦 生成り × 横 青磁</strong></p>
         <div class="sheet-act"><a class="tag" href="#kau">この色の1枚を見る</a><a class="line" href="#chigai">届く布の色との違い</a></div>
@@ -185,7 +185,7 @@
 
 <section class="oru" id="oru" aria-labelledby="oru-h">
   <figure class="photo oru-photo" data-photo="loom" style="--hi:1700/1133"><img src="assets/loom.webp" width="1700" height="1133" loading="lazy" alt="古い力織機。張られた白い縦糸の手前に、織り上がった薄い布が巻かれている"></figure>
-  <h2 id="oru-h">注文のあとに<br>横糸を通す</h2>
+  <h2 id="oru-h">注文を受けてから<br>織りはじめます</h2>
   <div class="oru-text">
     <p>織機には、1,400本の縦糸を4色ぶん掛けてあります。注文が入ると、選ばれた色の横糸を通しはじめます。1枚で3,600回。1分に120回の速さで、30分かかります。</p>
     <p>使う糸は、縦と横をつなぐと約5.2kmになります。</p>
@@ -198,14 +198,14 @@
   </ol>
   <figure class="todoku">
     <div class="photo" data-photo="fold" style="--hi:1300/867"><img src="assets/fold.webp" width="1300" height="867" loading="lazy" alt="白木の机に置いた、四つ折りのストール。横に白い紙箱と、同じ色の麻糸の糸巻き"></div>
-    <figcaption>四つ折りにして届きます。箱と糸は、贈り物のときに付きます。</figcaption>
+    <figcaption>四つ折りにして届きます。白い箱と麻糸は、贈り物仕様のときに付きます。</figcaption>
   </figure>
 </section>
 
 <section class="kau" id="kau" aria-labelledby="kau-h">
   <div class="kau-cloth" id="hostB"><canvas class="kau-still" id="kauStill" aria-hidden="true"></canvas></div>
   <div class="kau-side">
-    <h2 id="kau-h">選んだ1枚</h2>
+    <h2 id="kau-h">この1枚の注文</h2>
     <p class="kau-pair" data-pair>縦 生成り × 横 青磁</p>
     <form class="form" id="form" novalidate>
       <div class="step" data-step="1">
@@ -245,7 +245,7 @@
         <button type="button" class="line" data-next="1">色と枚数に戻る</button>
       </div>
       <div class="step" data-step="3" hidden>
-        <h3 tabindex="-1">この内容で<wbr>よろしいですか</h3>
+        <h3 tabindex="-1">内容を確認<span class="kakko">（見本・送信なし）</span></h3>
         <dl class="conf" id="conf"></dl>
         <button type="button" class="tag wide" data-next="4">注文する</button>
         <button type="button" class="line" data-next="2">届け先を直す</button>
