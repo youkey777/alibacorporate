@@ -1,9 +1,0 @@
-倉庫ロボット ユズリ　架空の会社の制作見本です　合同会社aliba
-
-IBM Plex Sans JP Regular / SemiBold、IBM Plex Mono Medium
-使用文字のみ同梱。SIL Open Font License 1.1 の全文は assets/licenses 内の各 OFL ファイルに記載しています。
-
-Three.js 0.188.0 （MIT License） Copyright © 2010-2026 three.js authors
-全文は assets/licenses/three.txt に記載しています。
-
-写真は画像生成による架空の人物・建物・製品です。横位置の写真など8点は第3版から使用し、縦位置の作業風景1点を第4版で制作しました。立体模型とその静止画は本作品のために作成しました。

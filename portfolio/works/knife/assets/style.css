@@ -153,7 +153,7 @@ footer a { display: inline-flex; align-items: center; min-height: 44px; text-und
 
 /* 広い画面。白をさらに広く、包丁を大きく */
 @media (min-width: 600px) { :root { --mi: 40px; --suu: 112px; } }
-@media (min-width: 600px) and (max-width: 899px) { :root { --hashi: 64px; } .teire > img, .togi > img { height: 78vw; } .mihonto > div { width: 900px; margin-left: -140px; } .tsuru { left: var(--hashi); } .kotae, .ki { left: 240px; right: var(--hashi); } }
+@media (min-width: 600px) and (max-width: 899px) { :root { --hashi: 64px; } .zen img { top: 43.5%; } .moji h1 { bottom: 96px; } .moji .osu { bottom: 36px; } .teire > img, .togi > img { height: 78vw; } .mihonto > div { width: 900px; margin-left: -140px; } .tsuru { left: var(--hashi); } .kotae, .ki { left: 240px; right: var(--hashi); } }
 @media (min-width: 900px) {
   :root { --hashi: max(8.4vw, calc(50vw - 860px)); --ma: 240px; --hon: 17px; --chi: 15px; --mi: clamp(38px, 3.2vw, 52px); --suu: clamp(112px, 10vw, 160px); }
   .zen img { inset: 0; width: 100%; height: 100%; transform: none; object-fit: cover; object-position: 100% 72%; }
