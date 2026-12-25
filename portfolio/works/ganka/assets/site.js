@@ -1,4 +1,4 @@
-/* 朝窓通り眼科 v4 */
+/* 朝窓通り眼科 v5: 文字の大きさ・スマホのメニュー・きょうの受付・検査の時間・院内の道順・受付票。通信はしない */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -7,19 +7,55 @@
   function save(box, k, v) { try { window[box].setItem(k, v); } catch (e) { /* 保存できない設定でも使える */ } }
   function load(box, k) { try { return window[box].getItem(k); } catch (e) { return null; } }
 
-  /* ---- 文字の大きさ（押した所で開き、選ぶとその場で変わる） ---- */
-  var moji = $('.moji'), box = $('#moji');
+  /* ---- 文字の大きさ: 全ページで効き、次に開いた時も覚えている ---- */
+  var moji = $$('.moji button');
   function size(v) {
     root.dataset.size = v;
-    save('localStorage', 'asamado-size', v);
-    $$('button', box).forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === v)); });
+    moji.forEach(function (b) { b.setAttribute('aria-pressed', String(b.value === v)); });
   }
-  function open(on) { box.hidden = !on; moji.setAttribute('aria-expanded', String(on)); }
-  moji.addEventListener('click', function () { open(box.hidden); });
-  $$('button', box).forEach(function (b) { b.addEventListener('click', function () { size(b.value); }); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { open(false); moji.focus(); } });
-  document.addEventListener('click', function (e) { if (!e.target.closest('.size')) open(false); });
-  size(/^[123]$/.test(root.dataset.size) ? root.dataset.size : '1');
+  moji.forEach(function (b) { b.addEventListener('click', function () { size(b.value); save('localStorage', 'asamado-size', b.value); }); });
+  var kept = function () { var v = load('localStorage', 'asamado-size'); size(/^[123]$/.test(v) ? v : root.dataset.size); };
+  kept();
+
+  /* ---- スマホのメニュー（開く・閉じる・Esc・後ろは動かない） ---- */
+  var bt = $('.akeru'), men = $('.men'), ura = [$('main'), $('.shita'), $('.skip')];
+  function menu(on, back) {
+    men.hidden = !on;
+    bt.setAttribute('aria-expanded', String(on));
+    $('span', bt).textContent = on ? '閉じる' : 'メニュー';
+    root.classList.toggle('aki', on);
+    ura.forEach(function (e) { e.inert = on; });
+    if (on) men.style.top = $('.ue__2').getBoundingClientRect().bottom + 'px';
+    else if (back) bt.focus({ preventScroll: true });
+  }
+  bt.addEventListener('click', function () { menu(men.hidden, true); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !men.hidden) menu(false, true); });
+  window.matchMedia('(min-width:700px)').addEventListener('change', function (m) { if (m.matches && !men.hidden) menu(false, false); });
+  window.addEventListener('pageshow', function (e) { if (!men.hidden) menu(false, false); if (e.persisted) kept(); });
+
+  /* ---- きょうの受付（日本の日付で見る。祝日の表は2027年まで。それより先は何も出さない） ---- */
+  var YASUMI = '2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' ');
+  function today(now) {
+    var z = new Date(now.getTime() + 9 * 36e5), iso = z.toISOString().slice(0, 10), w = z.getUTCDay(), md = iso.slice(5);
+    if (iso < '2026-12-01' || iso > '2027-12-31') return null;
+    var off = w === 0 || YASUMI.indexOf(iso) >= 0 || md >= '12-30' || md <= '01-03';
+    var pm = w === 3 || w === 6 ? '' : '14:30〜' + (w === 5 ? '19:00' : '18:00');
+    return { w: w, off: off, t: off ? 'きょうは休診です' : 'きょうは ' + (w === 6 ? '9:00〜13:00' : '9:00〜12:30') + (pm ? '、' + pm : '') };
+  }
+  window.asamadoToday = today;
+  var kyo = $('.kyo'), T = kyo && today(new Date());
+  if (T) {
+    kyo.innerHTML = T.t.replace(/[\d:]+〜[\d:]+、?/g, '<span class="ib">$&</span>');
+    kyo.classList.toggle('off', T.off);
+    kyo.hidden = false;
+    $$('.hi [data-d]').forEach(function (e) { e.classList.toggle('kyou', !T.off && e.dataset.d.split(' ').indexOf(String(T.w)) >= 0); });
+  }
+
+  /* ---- 地図の道すじ: 見えた時に1回だけ引く ---- */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('draw'); io.disconnect(); } }); }, { threshold: .5 });
+    $$('.town .way').forEach(function (w) { io.observe(w); });
+  }
 
   /* ---- 検査を選ぶと、合計の時間が変わる ---- */
   var exam = $('.exam');
@@ -107,10 +143,10 @@
       slip.hidden = on;
       ticket.hidden = !on;
       var k = $('#kami');
-      window.scrollTo({ top: k.getBoundingClientRect().top + window.pageYOffset - 32, behavior: 'instant' });
+      window.scrollTo({ top: k.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'instant' });
       (on ? $('h3', ticket) : $('input[name=kind]:checked', slip)).focus({ preventScroll: true });
     };
-    if (location.hash === '#hyo') $('#d-hyo').open = true;
+    if (location.hash === '#hyo') $('.hyo details').open = true;
     slip.addEventListener('submit', function (e) {
       e.preventDefault();
       var d = got('day'), ap = got('ap'), k = KIND[got('kind')], g = DOOR[got('door')];
