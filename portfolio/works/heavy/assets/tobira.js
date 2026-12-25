@@ -4,7 +4,7 @@
 (() => {
   const butai = document.querySelector('[data-butai]');
   if (!butai) return;
-  const naka = butai.querySelector('.naka'), cv = butai.querySelector('canvas'), ji = butai.querySelector('[data-ji]'), iri = butai.querySelector('.iri'), yuka = butai.querySelector('[data-yuka]'), annai = butai.querySelector('.annai');
+  const naka = butai.querySelector('.naka'), cv = butai.querySelector('canvas'), ji = butai.querySelector('[data-ji]'), iri = butai.querySelector('.iri'), yuka = butai.querySelector('[data-yuka]');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const ATSU = .4, AKE = .82;
   /* 縦と横の写真ごとの決め事: 写真の縦横比・目の高さの行・真ん中に置く列・開口の半幅・始めの縮尺・始めと終わりの距離・始めの目線 */
@@ -31,14 +31,17 @@
   let W = 0, H = 0, k = null, bai = window.__g === undefined ? Math.min(devicePixelRatio || 1, 1.25) : devicePixelRatio || 1;
   const jotai = (p, yure) => {
     /* 写真は壁の内側の面に置く。こうすると写真の下端は必ず敷居の奥に、上端は必ず戸の裏に隠れる */
-    const s1 = Math.max(k.s1, W / H / k.hi), c = k.e / (1 - k.me), d1 = Math.min(k.d0 - .6, c / s1 - ATSU);
-    const D = k.d0 + (d1 - k.d0) * fChika(p), S = s1 * (d1 + ATSU) / (D + ATSU);
+    const c = k.e / (1 - k.me), s1 = Math.max(k.s1, W / H / k.hi, W / H / 2 * c / k.hw * 1.01),   /* 最後は戸の枠が画面の外へ抜ける所まで進む */
+       d1 = Math.min(k.d0 - .6, c / s1 - ATSU);
+    /* 正方形に近い画面（開いた折りたたみスマホ）では、先輩と機械が両方入る所で止まる。戸は最後まで上がる */
+    const pm = k.hw < 2 ? 1 : Math.min(1, Math.max(.5, .5 + (W / H - .95) / .4 * .5)), p2 = p * pm;
+    const D = k.d0 + (d1 - k.d0) * fChika(p2), S = s1 * (d1 + ATSU) / (D + ATSU);
     const yo = Math.max(k.ue, 0), v1 = k.me * s1 - yo - (s1 - k.s1) * .5;
     /* 止まっている形（0%）は、先輩の頭から足まで見える高さ k.h・目線 k.v。進み50%までに、なめらかに元の動きへ合流する */
     const g = Math.min(1, p * 2), n = 1 - g * g * (3 - 2 * g);
     const h = Math.min(k.h0 + (5 - k.h0) * fTo(p) + (k.h - k.h0) * n + yure, k.e + (k.me - k.kage) * S * (D + .215));
     const q = Math.min(1, Math.max(0, (p - .06) / .16)), z = 1 - q * q * (3 - 2 * q);   /* 文字が抜けたら元の戸に戻す。25%では0 */
-    return { D, h, z, v: k.v0 + (v1 - k.v0) * fMe(p) + (k.v - k.v0) * n, S };
+    return { D, h, z, v: k.v0 + (v1 - k.v0) * fMe(p2) + (k.v - k.v0) * n, S, s1, v1 };
   };
   const nozoki = () => {
     const f = butai.getBoundingClientRect(), y = f.height - H;
@@ -52,7 +55,6 @@
     if (nai) return;
     const r = j0.D / s.D, ty = (s.v - j0.v * r - (s.h - j0.h) / s.D) * H - ji.offsetTop * (1 - r);
     iri.style.opacity = o; yuka.style.transform = `translate3d(0,${(p * H * .5).toFixed(1)}px,0)`;
-    annai.style.transform = `translate3d(0,${Math.min(0, ty).toFixed(1)}px,0)`;
     ji.style.transform = p === 0 && s.h === j0.h ? 'none' : `translate3d(${((W / 2 - ji.offsetLeft) * (1 - r)).toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${r.toFixed(4)})`;
   };
 
@@ -209,7 +211,7 @@ void main(){
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (!cv.classList.contains('deru')) cv.classList.add('deru');
     } else if (eReady === 2 && sha) {
-      const e = jotai(1, 0), d = Math.min(1, fTo(p) * 1.02);
+      const e = { S: s.s1, v: s.v1 }, d = Math.min(1, fTo(p) * 1.02);
       sha.style.transform = `translate3d(0,${((e.v - k.me * e.S) * H).toFixed(1)}px,0) scale(${e.S.toFixed(4)})`;
       tob.style.transform = `translate3d(0,${(((j0.v + (k.e - j0.h) / j0.D) * (1 - d) - yure / j0.D - 1 - .04 * d) * H).toFixed(1)}px,0)`;
       tob.style.setProperty('--z', jotai(p, 0).z.toFixed(3)); kage.style.opacity = Math.max(0, 1 - p * 2.6).toFixed(3); kage.style.transform = `translate3d(0,${(p * 60).toFixed(1)}%,0)`;

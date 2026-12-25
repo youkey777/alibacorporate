@@ -2,19 +2,29 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+  // スマホのメニュー。戸のように下りてくる。開いている間は後ろを動かさない
+  const obi = $('.obi');
+  const oshi = $('.obi__oshi');
+  const hiraku = (on, modosu) => {
+    obi.classList.toggle('aki', on);
+    document.documentElement.classList.toggle('tome', on);
+    oshi.setAttribute('aria-expanded', on);
+    oshi.textContent = on ? '閉じる' : 'メニュー';
+    $$('main, footer, .skip').forEach((e) => (e.inert = on));
+    if (modosu) oshi.focus();
+  };
+  oshi.addEventListener('click', () => hiraku(!obi.classList.contains('aki')));
+  addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && obi.classList.contains('aki')) hiraku(false, true);
+  });
+  $$('.obi__m a').forEach((a) => a.addEventListener('click', () => hiraku(false)));
+  matchMedia('(min-width: 700px)').addEventListener('change', () => hiraku(false));
+  addEventListener('pageshow', (e) => e.persisted && hiraku(false));
+
   // 選んだ物を、次のページの住所に付けて渡す（どこにも保存しない）
   const vals = (f, n) => $$(`[name=${n}]:checked`, f).map((i) => i.value);
-  const go = (f, extra = {}) => {
-    const q = new URLSearchParams(extra);
-    ['job', 'lic', 'day'].forEach((n) => {
-      const v = vals(f, n).filter((x) => x !== 'mada');
-      if (v.length) q.set(n, v.join('.'));
-    });
-    const s = q.toString();
-    location.href = f.getAttribute('action') + (s ? '?' + s : '');
-  };
 
-  // 入社月の月給
+  // 入社する月の月給
   const pay = $('[data-pay]');
   if (pay) {
     const calc = () => {
@@ -29,61 +39,51 @@
     addEventListener('pageshow', calc);
     pay.addEventListener('submit', (e) => {
       e.preventDefault();
-      go(pay);
+      const q = new URLSearchParams();
+      ['job', 'lic'].forEach((n) => vals(pay, n).length && q.set(n, vals(pay, n).join('.')));
+      location.href = `${pay.getAttribute('action')}?${q}#form`;
     });
     calc();
   }
 
-  // 見学と応募の申し込み（確かめる所まで。送らない）
+  // 相談・見学・応募の欄（確かめる所まで。送らない）
   const form = $('[data-form]');
   if (form) {
     const text = (i) => i.nextElementSibling.textContent;
     const genba = $('[data-genba]');
-    const show = () => {
-      genba.hidden = vals(form, 'kind')[0] !== 'kengaku';
-    };
+    const show = () => genba && (genba.hidden = vals(form, 'kind')[0] !== 'kengaku');
     const q = new URLSearchParams(location.search);
     const got = [];
-    ['kind', 'job', 'lic', 'day'].forEach((n) => {
-      (q.get(n) || '').split('.').forEach((v) => {
-        const i = v && $$(`[name=${n}]`, form).find((x) => x.value === v);
-        if (!i) return;
-        i.checked = true;
-        if (n !== 'kind') got.push(text(i));
-      });
-    });
+    ['kind', 'job', 'lic'].forEach((n) => (q.get(n) || '').split('.').forEach((v) => {
+      const i = v && $$(`[name=${n}]`, form).find((x) => x.value === v);
+      if (!i) return;
+      i.checked = true;
+      if (n !== 'kind') got.push(text(i));
+    }));
     if (got.length) {
-      const p = $('[data-hiki]');
-      p.textContent = `前のページで選んだ「${got.join('、')}」をあらかじめ選択しています。`;
-      p.hidden = false;
+      $('[data-hiki]').textContent = `前のページで選んだ「${got.join('、')}」を、先に選んであります。`;
+      $('[data-hiki]').hidden = false;
     }
     form.addEventListener('change', show);
     addEventListener('pageshow', show);
     show();
     const step = (k) => {
       $$('[data-step]').forEach((s) => (s.hidden = s.dataset.step !== k));
-      const t = $(`[data-step=${k}] ${k === 'ireru' ? 'form' : 'h2'}`);
-      scrollTo({ top: k === 'ireru' ? t.getBoundingClientRect().top + scrollY - 24 : 0, behavior: 'instant' });
-      if (k === 'ireru') $('input:checked', t).focus({ preventScroll: true });
-      else t.focus({ preventScroll: true });
+      const t = $(`[data-step=${k}] ${k === 'ireru' ? 'input' : 'h3'}`);
+      $('#form').scrollIntoView({ block: 'start', behavior: 'instant' });
+      t.focus({ preventScroll: true });
     };
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const pick = (n) => $$(`[name=${n}]:checked`, form).map(text).join('、');
-      const val = (n) => $(`[name=${n}]`, form).value.trim();
-      const see = vals(form, 'kind')[0] === 'kengaku';
-      const L = [['希望する内容', pick('kind')], ['気になる職種', pick('job')]];
-      if (see) L.push(['見てみたい現場', pick('genba')]);
-      L.push(['持っている資格', pick('lic')], ['見学・面談に行ける曜日', pick('day')], ['希望する時期や日付のメモ', val('toki')], ['お名前', val('namae')], ['電話番号またはメールアドレス', val('renraku')], ['事前に聞いておきたいこと', val('kiku')], ['集合場所', '鈴鳴市 錨町（架空の住所）の車庫'], ['持ち物', '動きやすい服（靴・ヘルメット貸出、履歴書不要）']);
-      const dl = $('[data-list]');
-      dl.replaceChildren(...L.map(([a, b]) => {
+      $('[data-list]').replaceChildren(...$$('[data-ran]', form).filter((r) => !r.hidden).map((r) => {
+        const v = r.matches('fieldset') ? $$(':checked', r).map(text).join('、') : $('input, textarea', r).value.trim();
         const d = document.createElement('div');
-        const t = document.createElement('dt');
-        const v = document.createElement('dd');
-        t.textContent = a;
-        v.textContent = b || '未記入';
-        if (!b) v.className = 'nashi';
-        d.append(t, v);
+        const a = document.createElement('dt');
+        const b = document.createElement('dd');
+        a.textContent = r.dataset.ran;
+        b.textContent = v || '未記入';
+        if (!v) b.className = 'nashi';
+        d.append(a, b);
         return d;
       }));
       step('kakunin');
