@@ -4,7 +4,7 @@
   'use strict';
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var id = function (x) { return document.getElementById(x); };
-  var KAGI = 'hodokime-v4';
+  var KAGI = 'hodokime-v5';
   var YOUBI = ['火曜', '水曜', '木曜', '金曜', '土曜'];
   var JIKAN = ['10:00', '13:00', '15:00'];
 
@@ -23,7 +23,7 @@
       '公証役場と法務局に遺言書の有無を問い合わせる準備をします。',
       null]],
     ['財産', [
-      '預金・不動産・保険・車を、おおよその見当で1枚の表にします。',
+      '預金・不動産・保険・車を、だいたいの見当で1枚の表にします。',
       '中身を読む前に「銀行・保険・役所・その他」の4つの山に分けます。',
       '財産を使う前に借入先を調べ、必要に応じて弁護士・司法書士へ相談します。',
       '通帳と届いている郵便物を1か所に集めるところから始めます。',
@@ -76,6 +76,23 @@
     return ol.children.length;
   }
 
+  /* ---- 上の帯のメニュー（スマホ） */
+  var ue = id('ue'), men = ue.querySelector('.men'), hoka = [id('honbun'), document.querySelector('footer')];
+  function menyu(h) {
+    ue.classList.toggle('hiraku', h); men.setAttribute('aria-expanded', h);
+    document.documentElement.style.overflow = h ? 'hidden' : '';
+    hoka.forEach(function (x) { x.inert = h; });
+  }
+  men.addEventListener('click', function () { menyu(!ue.classList.contains('hiraku')); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && ue.classList.contains('hiraku')) { menyu(false); men.focus(); } });
+  matchMedia('(min-width: 640px)').addEventListener('change', function () { menyu(false); });
+
+  /* ---- 札は、見えたら静かに止まる */
+  document.querySelectorAll('[data-miru]').forEach(function (x) {
+    if (!('IntersectionObserver' in window)) { x.classList.add('mieta'); return; }
+    new IntersectionObserver(function (e, t) { if (e[0].isIntersecting) { t.disconnect(); x.classList.add('mieta'); } }, { rootMargin: '0px 0px -30% 0px' }).observe(x);
+  });
+
   /* ---- 折ってある下の段を開く */
   var ak = id('akeru');
   if (ak) {
@@ -94,17 +111,6 @@
     addEventListener('resize', takasa);
   }
 
-  /* ---- 来室か電話か */
-  var do_ = id('dochi');
-  if (do_) {
-    var HITO = ['糸町の商店街の中ほど。入口に段差はありません。', '同じ紙を見ながら話せるよう、相談室からおかけします。'];
-    var ka2 = function () { id('hitokoto').textContent = HITO[o.aikata]; };
-    if (o.aikata > 1) { o.aikata = 0; }
-    do_.querySelectorAll('input').forEach(function (x) { x.checked = +x.value === o.aikata; });
-    do_.addEventListener('change', function (e) { o.aikata = +e.target.value; oku(); ka2(); });
-    ka2();
-  }
-
   /* ---- 5つの質問 */
   var form = id('toi-form');
   if (form) {
@@ -112,9 +118,9 @@
     var kaku = function () {
       fs.forEach(function (f, i) {
         var k = f.querySelector('.kaki'), t = memo(i), p = k.querySelector('p');
-        k.querySelector('.ito').hidden = !t;
+        
         var s = t || (o.kotae[i] === null ? '' : 'メモに書かずに、次へ進みます。');
-        p.className = t ? 'te' : 'chu';
+        p.className = t ? 'te' : 's';
         if (p.textContent !== s) { p.textContent = s; }
       });
       var n = narabe(id('memo-ol'));
