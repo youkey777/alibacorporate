@@ -16,6 +16,7 @@
   - [おかずの居場所 〜おべんとうパズル〜](https://www.aliba.online/games/okazu/): お弁当箱のマスにおかずをすきまなく詰めるパズル。完成するたびに「おてがみ」が届く。1章60面＋2章75面の全135面。2026年9月公開。App Store 4+／Google Play 3歳以上
 - [ゲーム制作（アプリ制作）](https://www.aliba.online/services/apps/): スマートフォン向けゲームアプリの企画・制作・運営。公開中の自社アプリを紹介
 - [アプリ・広告のプライバシーについて](https://www.aliba.online/policies/apps/): 広告を表示するアプリで使う広告配信の仕組み（Unity LevelPlay）と広告配信事業者、取り扱う情報、広告IDの扱いの案内。会社のプライバシーポリシーを補足するもの
+- [作品一覧](https://www.aliba.online/portfolio/): ホームページ、LP（1ページで商品やサービスを紹介するページ）、動画、広告や印刷物の作品事例。載っているサービス名・会社名はすべて架空のもの
 - [お知らせ](https://www.aliba.online/news/): ニュース・お知らせ
 - [お問い合わせ](https://www.aliba.online/contact/): お問い合わせフォーム
 - [プライバシーポリシー](https://www.aliba.online/policies/privacy/): 個人情報保護方針
@@ -23,6 +24,7 @@
 ## aliba jewelry（アリバ ジュエリー）
 - [ジュエリーTOP](https://www.aliba.online/jewelry/): aliba（アリバ）は金属アレルギー対応のサージカルステンレス・モアサナイトジュエリーブランド。メンズ・レディースのピアス、ネックレス、財布をAmazonで展開。
 - [コラム一覧](https://www.aliba.online/jewelry/columns/index.html): 金属アレルギーとジュエリーの読みもの（素材・選び方・お手入れ）
+- [コラム: メンズピアスの選び方｜形・大きさ・片耳か両耳か・素材](https://www.aliba.online/jewelry/columns/mens-earrings-guide.html): はじめて選ぶときに服に合わせやすい形、商品ページでの大きさの見方、片耳用と両耳セットの見分け方、ピアスの穴に通す部分の素材
 - [コラム: サージカルステンレスのネックレスの選び方｜チェーン・長さ・色・金具](https://www.aliba.online/jewelry/columns/surgical-steel-necklace-guide.html): チェーンの太さと輪の形、長さの考え方、メッキや留め具の素材の見方
 - [コラム: メンズネックレスの長さの目安は50cm前後｜飾り・素材・場面別の選び方](https://www.aliba.online/jewelry/columns/mens-necklace-guide.html): 飾りを見せたい位置から決める長さの考え方、飾りの形と素材表記の見方、仕事・休日・贈りものでの選び分け
 - [コラム: ペアネックレスの選び方｜バレンタイン前に決めるデザイン・素材・長さ](https://www.aliba.online/jewelry/columns/pair-necklace-guide.html): ペアネックレスを選ぶ順番（デザイン・素材・長さ）、素材表記の見方、長さの測り方、バレンタインに贈る前に確かめたいこと（届く日・付属品・長さの調節）
@@ -43,10 +45,11 @@
 - [ネックストレッチャー](https://www.aliba.online/relaxheal/categories/neck-stretcher.html): 首ストレッチ・ケア製品
 - [ニュース](https://www.aliba.online/relaxheal/news/all.html): relax healのお知らせ
 - [コラム一覧](https://www.aliba.online/relaxheal/column/index.html): 座り心地・姿勢ケアの読みもの
+- [コラム: 椅子に敷くクッションの選び方｜座面の測り方と椅子別に確かめること](https://www.aliba.online/relaxheal/column/chair-cushion-guide.html): 座面の平らな部分の測り方と、木のダイニングチェア・オフィスチェア・ゲーミングチェアで最初に確かめること
 - [コラム: ゲルクッションの厚みの選び方｜通常の厚みと極厚、どちらが合う？](https://www.aliba.online/relaxheal/column/gel-cushion-thickness.html): 底づき・座る高さ・置いたときの安定の3つで決める厚みの選び方と、敷いたあとに確かめること
 - [コラム: 車のクッションの選び方｜厚み・ずれにくさ・蒸れにくさ・サイズの4つと運転前の確認](https://www.aliba.online/relaxheal/column/car-seat-cushion-guide.html): 厚み・ずれにくさ・蒸れにくさ・サイズの4つと、敷いたあと運転席で確かめたいこと（JAF の運転姿勢の目安つき）
 - [コラム: 円座クッションのメリット・デメリット｜ドーナツ型が向いている人と選び方](https://www.aliba.online/relaxheal/column/donut-cushion-guide.html): 円座（ドーナツ型）のメリットとデメリット、四角い座布団型との比較、サイズと厚みの選び方
-- [コラム: ゲルクッションと低反発クッションの違いと選び方](https://www.aliba.online/relaxheal/column/gel-vs-lowrebound.html): ゲルと低反発の素材特性・通気性・季節・体格別の選び方を比較表つきで解説
+- [コラム: ゲルクッションと低反発クッションの違いと選び方](https://www.aliba.online/relaxheal/column/gel-vs-lowrebound.html): ゲルクッションとは何か、低反発との違い、それぞれのデメリット、季節・体格・椅子に合わせた選び方（比較表つき）
 
 ## Sauna Crown（サウナクラウン）
 - [Sauna Crown TOP](https://www.aliba.online/saunacrown/): Sauna Crown（サウナクラウン）は日本発のサウナハット専門ブランド。目元まで沈める没入シルエットとカラーコーディネーター監修色が特徴。綿100%主体のサウナハット4モデル（¥3,280〜¥3,680）をAmazonブランドストアで販売。サウナ専門誌SAUNABROS掲載。
