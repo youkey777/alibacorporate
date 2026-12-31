@@ -15,44 +15,51 @@ function place(l){
  if(l.path.length===14&&!result)return null;   // 14回選んだ後に、選ぶ画面は無い
  return{path:l.path,result,i:Math.max(0,Math.floor(Number(l.i))||0),phase:phase==='end'&&l.path.length<14?'play':phase}
 }
-function norm(o){
- if(!o||typeof o!=='object'||Array.isArray(o))return null;
- const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),obj=x=>isO(x)?x:{};
- if(o.v>=2&&!(isO(o.seen)&&isO(o.ends)&&isO(o.paths)))return null;   // 一部だけ壊れた記録は使わず、控えから戻す
- const R={v:2,seen:{},ends:{},paths:{},last:place(o.last),prev:place(o.prev),rate:[1,1.25,1.5,1.75,2].includes(o.rate)?o.rate:1,mode:o.mode==='manual'?'manual':'auto',era:Math.max(0,Math.floor(Number(o.era))||0),run:Math.max(0,Math.floor(Number(o.run))||0)};
+function norm(o,loose){
+ const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x),obj=x=>isO(x)?x:{},now=o.v>=2;
+ if(!loose){   // 一部でも壊れていたら使わず、控えから戻す
+  if(!isO(o.paths)||!isO(o.ends)||!isO(o.seen))return null;
+  if(now&&(Object.keys(o.paths).some(p=>!isPath(p)||p.length>13)||(o.last&&!place(o.last))))return null
+ }
+ const R={v:2,seen:{},ends:{},paths:{},last:place(o.last),prev:place(o.prev),rate:[1,1.25,1.5,1.75,2].includes(o.rate)?o.rate:1,mode:o.mode==='manual'?'manual':'auto'};
  for(const k in obj(o.seen)){const f=/^\d+$/.test(k)?D.files[k]:k;if(f&&FILES.has(f))R.seen[f]=1}
  for(const p in obj(o.paths))if(isPath(p)&&p.length<14)R.paths[p]=1;
  for(const[id,p]of Object.entries(obj(o.ends)))if(isPath(p)&&p.length===14&&step(p)[1]===id)R.ends[id]=p;
- // 前の版で途中の話へ先に飛んだ人は、自分で通った所の続きへ戻す（見つけた結末と通った道はそのまま）
- if(!(o.v>=2)&&R.last&&!reach(R.last.path,R.paths)){let q='';while(q.length<R.last.path.length&&R.paths[q])q=R.last.path.slice(0,q.length+1);if(!R.paths[q]&&q)q=q.slice(0,-1);R.last=R.paths['']?{path:q,result:false,i:0,phase:'ask'}:null}
- if(!(o.v>=2))for(const p of Object.keys(R.paths).sort((a,b)=>a.length-b.length))if(!reach(p,R.paths))delete R.paths[p];   // 第1話からつながらない道は並べない
+ // 前の版で途中の話へ先に飛んだ人は、自分で通った所の続きへ戻す（見つけた結末はそのまま）
+ if(!now){
+  if(R.last&&!reach(R.last.path,R.paths)){let q='';while(q.length<R.last.path.length&&R.paths[q])q=R.last.path.slice(0,q.length+1);if(!R.paths[q]&&q)q=q.slice(0,-1);R.last=R.paths['']?{path:q,result:false,i:0,phase:'ask'}:null}
+  for(const p of Object.keys(R.paths).sort((a,b)=>a.length-b.length))if(!reach(p,R.paths))delete R.paths[p]   // 第1話からつながらない道は並べない
+ }
+ for(const k of['last','prev'])if(R[k]&&R[k].phase==='ask'&&!R.paths[R[k].path])R[k]={...R[k],phase:'play',i:0};   // 着いていない分かれ道は開かない
  return R
 }
 const FILES=new Set(D.files);
 // 第1話から順に、自分で通ってきた所か
 function reach(p,paths){for(let i=0;i<p.length;i++)if(!paths[p.slice(0,i)])return false;return true}
-// クッキーに入れる控え（短くする）: 今いる所.前にいた所.結末の道.ほかに通った道.速さ.番号
-const P1=l=>l?[l.path||'_',l.result?1:0,l.i,l.phase[0]].join('-'):'0';
-function pack(o){
- const ends=Object.values(o.ends),has=new Set();const add=p=>{for(let i=0;i<=p.length;i++)has.add(p.slice(0,i))};
- ends.forEach(add);[o.last,o.prev].filter(Boolean).forEach(l=>{if(l.phase==='ask')add(l.path);else if(l.path)add(l.path.slice(0,-1))});
- const rest=[];let n=0;for(const p of Object.keys(o.paths).sort((a,b)=>b.length-a.length))if(!has.has(p)&&n<2600){rest.push(p);n+=p.length+1;add(p)}
- return['1',P1(o.last),P1(o.prev),ends.join('-')||'0',rest.join('-')||'0',Math.round(o.rate*100),o.era].join('.')
+// クッキーに入れる控え（短くする。道は A・B を2進数と見て36進数に縮める）: 今いる所.前にいた所.結末の道.ほかに通った道.速さと読み方.番号3つ
+const z=p=>parseInt('1'+[...p].map(c=>c==='A'?0:1).join(''),2).toString(36),uz=t=>[...parseInt(t,36).toString(2).slice(1)].map(c=>c==='0'?'A':'B').join('');
+const P1=l=>l?[z(l.path),l.result?1:0,l.i,l.phase[0]].join('-'):'0';
+function pack(o,pos){
+ const ends=Object.values(o.ends),has=new Set(),add=p=>{for(let i=0;i<=p.length;i++)has.add(p.slice(0,i))},l=o.last&&pos&&pos.path===o.last.path&&!!pos.result===o.last.result?place(pos):o.last;
+ ends.forEach(add);[l,o.prev].filter(Boolean).forEach(l=>{if(l.phase==='ask')add(l.path);else if(l.path)add(l.path.slice(0,-1))});
+ const rest=[];let n=0;for(const p of Object.keys(o.paths).sort((a,b)=>b.length-a.length))if(!has.has(p)&&n<3000){const t=z(p);rest.push(t);n+=t.length+1;add(p)}
+ return['2',P1(l),P1(o.prev),ends.map(z).join('-')||'0',rest.join('-')||'0',Math.round(o.rate*100)+(o.mode==='manual'?'m':'a'),o.era,o.run,o.n].join('.')
 }
 function unpack(t){
- const[v,l,b,e,r,rate,era]=t.split('.');if(v!=='1')return null;
- const o={v:2,seen:{},ends:{},paths:{},rate:+rate/100,era:+era},PH={p:'play',h:'hold',a:'ask',e:'end'};
- const add=(p,all)=>{for(let i=0;i<p.length+(all?1:0);i++)o.paths[p.slice(0,i)]=1};
- const one=x=>{if(x==='0')return null;const[p,res,i,ph]=x.split('-'),q=p==='_'?'':p;add(q,ph==='a');return{path:q,result:res==='1',i:+i,phase:PH[ph]}};
+ const[v,l,b,e,r,rate,era,run,n]=t.split('.');if(v!=='2')return null;
+ const o={v:2,seen:{},ends:{},paths:{},rate:parseInt(rate)/100,mode:rate.endsWith('m')?'manual':'auto',era:+era,run:+run,n:+n},PH={p:'play',h:'hold',a:'ask',e:'end'};
+ const add=(p,all)=>{for(let i=0;i<p.length+(all?1:0);i++)o.paths[p.slice(0,i)]=1},see=i=>{if(i>=0)o.seen[D.files[i]]=1};
+ const one=x=>{if(x==='0')return null;const[p,res,i,ph]=x.split('-'),q=uz(p);add(q,ph==='a');if(q&&res!=='1')see(step(q)[0]);return{path:q,result:res==='1',i:+i,phase:PH[ph]}};
  o.last=one(l);o.prev=one(b);
- if(e!=='0')for(const p of e.split('-')){o.ends[step(p)[1]]=p;add(p)}
- if(r!=='0')for(const p of r.split('-'))add(p,true);
- return o
+ if(e!=='0')for(const x of e.split('-')){const p=uz(x);o.ends[step(p)[1]]=p;add(p);see(step(p)[0])}
+ if(r!=='0')for(const x of r.split('-'))add(uz(x),true);
+ for(const p in o.paths){see(step(p)[2]);if(p)see(step(p)[0])}   // 着いた分かれ道の手前は、見終えている
+ return{o,pos:null}
 }
-const ST=window.YOMU_SAVE('mou-iikai.20261213.1',norm,{g:'m',pack,unpack});
+const ST=window.YOMU_SAVE('mou-iikai.20261213.1',norm,{g:'m',pack,unpack,empty:{v:2,seen:{},ends:{},paths:{}},merge:(a,b)=>{for(const k of['seen','ends','paths'])a[k]={...b[k],...a[k]}}});
 let S=ST.read(),look=false,sig='',era=S.era;   // era＝やり直した回数（別の画面に残った古い道から、記録が混ざるのを防ぐ）
 const upd=fn=>S=ST.update(fn);
-ST.onfail=()=>toast('このブラウザでは、続きを保存できません');
+ST.onfail=()=>toast('このブラウザでは、続きを保存できません',6000);
 // 別の画面で「はじめからやり直す」が押されていたら、この画面に残った古い道を閉じる（true＝閉じた）
 function gone(){
  S=ST.read();if(S.era===era)return false;era=S.era;
@@ -61,7 +68,7 @@ function gone(){
 let turn=S.run;   // この画面が知っている「選んだ回数」。別の画面で先に選ばれたら、この画面からは続きを書かない
 ST.watch(()=>{if(gone())return;if(phase==='home'){turn=S.run;label();if(!panel.hidden)closePanel()}});
 // 今いる所。細かい位置は別の入れ物にあり、使えなければ本体の記録から
-function last(){const p=place(ST.pos()),l=S.last;return!l||!reach(l.path,S.paths)?null:p&&p.path===l.path&&p.result===l.result?p:l}   // 細かい位置は、本体と同じ道のときだけ使う
+function last(){const p=place(ST.pos()),l=S.last;return!l||!reach(l.path,S.paths)?null:p&&p.path===l.path&&p.result===l.result&&(p.phase!=='ask'||S.paths[p.path])?p:l}   // 細かい位置は、本体と同じ道のときだけ使う
 let since=0,replay=false,loadingAt=[0,false],unlock;
 let path='',result=false,cid=-1,beats=[],phase='home',epoch=0,held=0,stored=-1,mode=S.mode,prevPhase='',timer;
 
@@ -97,7 +104,7 @@ function syncMusic(){
 document.addEventListener('visibilitychange',syncMusic);
 document.addEventListener('pointerup',()=>{if(ctx&&ctx.state!=='running')syncMusic()});
 
-function toast(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2900)}
+function toast(s,ms){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,ms||2900)}
 let HS=false;
 function enter(){if(!HS)try{history.pushState({y:1},'');HS=true}catch{}}
 addEventListener('popstate',()=>{HS=false;if(!panel.hidden){const inPlay=phase!=='home';closePanel();if(inPlay)enter();return}if(phase!=='home')home()});
@@ -110,14 +117,16 @@ function store(i){
  if(g!==sig){sig=g;upd(o=>{o.last=l;if(phase==='ask')o.paths[path]=1})}
 }
 function label(){
+ rate=S.rate;speed.value=String(rate);applyRate();mode=S.mode;
  const l=last(),n=Object.keys(S.ends).length,fin=n>0&&(!l||l.phase==='end');
- $('#start').textContent=l&&l.phase!=='end'?'つづきから　　第'+(l.path.length+(l.result?0:1))+'話':fin&&n<12?'別の結末をさがす':fin?'もう一度、第1話から':'はじめる';
+ $('#start').textContent=l&&l.phase!=='end'?'つづきから　　第'+(l.path.length+(l.result?0:1))+'話':fin&&n<12&&S.paths['']?'別の結末をさがす':fin?'第1話から':'はじめる';
  $('#found').textContent=n?'見つけた結末　'+n+' ／ 12':'無料　全14話　12の結末　音が出ます'
 }
 function home(){replay=look=false;S=ST.read();era=S.era;turn=S.run;sig='';epoch++;phase='home';v.pause();screen('home');label()}
 function paint(){
  const ask=phase==='ask';choice.hidden=!ask;$('#foot').hidden=ask;$('#progress').hidden=ask;$('#auto').hidden=ask;
  $('#ep').textContent='第 '+number(path.length+(result?0:1))+' 話';
+ $('#skip').hidden=ask||!['play','hold'].includes(phase)||!S.seen[D.files[cid]];
  $('#resumeAuto').hidden=ask||mode!=='manual'||!['play','hold'].includes(phase);
  $('#auto').textContent=phase==='hold'?'▶ 聞き直す':'Ⅱ 止める';
  $('#state').textContent=phase==='hold'?'タップで次の声へ':phase==='loading'?'読み込み中':phase==='error'?'タップで読み直す':cid===0&&v.currentTime<8?'タップで声を止める':mode==='manual'?'一文ずつ進む':look?'選び直しの前の見直し中':'';
@@ -145,17 +154,17 @@ function begin(p='',res=false,i=0,stop=false,archive=false){
  v.onerror=broken;
  v.src=film(cid);v.load()
 }
-// 題は「　」の所で行を分ける（言葉の途中で折れないように）
-const phr=t=>t.split('　').map(x=>'<span class="ph">'+x+'</span>').join('　');
-const film=c=>CDN+D.files[c]+'.mp4?v=2';   // 字幕を直した 12/31 の版（前の版を覚えているブラウザに、新しい方を読ませる）
+// 題は「　」や「、」の所で行を分ける（言葉の途中で折れないように）
+const phr=t=>t.split(/　|(?<=[、。？！」])/).map(x=>'<span class="ph">'+x+'</span>').join('<wbr>');
+const film=c=>CDN+D.files[c]+'.mp4?v=3';   // 字幕と絵を直した 12/31 の版（前の版を覚えているブラウザに、新しい方を読ませる）
 function broken(){
  if(!['loading','hold','play'].includes(phase))return;
  loadingAt=[Math.max(stored,loadingAt[0]),false];epoch++;v.pause();phase='error';paint();toast('読み込めませんでした。画面を押すと、もう一度読み込みます');Y('neterr',path.length)
 }
 v.addEventListener('waiting',()=>{if(phase==='play'){since=Date.now();slow=true;$('#state').textContent='読み込み中'}});
 v.addEventListener('playing',()=>{if(slow){slow=false;paint()}});
-let slow=false,armT=0,downT=0,gapT=1e9;
-addEventListener('pointerdown',()=>{const n=Date.now();gapT=n-downT;downT=n},true);
+let slow=false,armT=0;
+addEventListener('pointerdown',window.YOMU_TAP,true);
 function ask(p){
  replay=false;clearTimeout(unlock);
  choice.classList.add('wait');armT=Date.now();unlock=setTimeout(()=>choice.classList.remove('wait'),1400);   // 続けて押している勢いで選ばせない
@@ -168,7 +177,7 @@ function ask(p){
  paint();store(beats.length-1)
 }
 function ending(){
- phase='end';v.pause();const id=step(path)[1],n=+id.slice(1);if(!replay&&gone())return;if(!replay)upd(o=>{o.ends[id]=path});store(0);screen('end');Y('ending',14,id,replay?'replay':path);links();$('#end').style.pointerEvents='none';setTimeout(()=>$('#end').style.pointerEvents='',1000);
+ phase='end';v.pause();const id=step(path)[1],n=+id.slice(1);if(!replay&&gone())return;if(!replay)upd(o=>{o.ends[id]=path});store(0);screen('end');$('#again').hidden=!(S.paths[path.slice(0,-1)]&&reach(path.slice(0,-1),S.paths));Y('ending',14,id,replay?'replay':path);links();$('#end').style.pointerEvents='none';setTimeout(()=>$('#end').style.pointerEvents='',1000);
  $('#number').textContent='結末　'+number(n)+' ／ 12';$('#end h2').textContent=titles[n-1];$('#total').textContent='見つけた結末　'+Object.keys(S.ends).length+' ／ 12';
 }
 function finish(){
@@ -202,7 +211,8 @@ $('#back').onclick=()=>{if(!['play','hold'].includes(phase))return;
  const i=phase==='hold'?held:current();if(i>0)hold(i-1,true);else if(result){hold(0,true);toast('選んだ後は、目次の「ここから戻る」で分かれ道へ戻れます')}else if(path)begin(path,true,D.beats[step(path)[0]].length-1,true);else hold(0,true)};
 for(const c of ['A','B'])$('#'+c).onclick=()=>{if(phase==='ask'&&panel.hidden)choose(c)};
 function choose(c){
- if(Date.now()-armT<1400||(Date.now()-downT<1000&&gapT<800))return;
+ if(Date.now()-armT<1400)return;
+ if(window.YOMU_MASH(armT)){if(Date.now()-armT>2400)toast('いちど指を離してから、選んでください');return}
  if(gone())return;
  if(S.run!==turn){home();toast('ほかの画面で、先へ進んでいます。「つづきから」で、その続きへ');return}
  const p=path,back=look,l=last(),to={path:p+c,result:true,i:0,phase:'play'};look=false;
@@ -213,7 +223,7 @@ function choose(c){
 // 分かれ道へ戻る（12/31 本人『ここから戻るという機能を作って』）。選ぶまでは、今の続きは変わらない
 function goBack(p){if(gone())return;replay=false;look=true;ask(p)}
 function go(l){if(gone())return;replay=look=false;turn=S.run;if(!l||l.phase==='end')begin();else if(l.phase==='ask')ask(l.path);else begin(l.path,l.result,Math.min(l.i,D.beats[step(l.path)[l.result?0:2]].length-1))}
-$('#start').onclick=()=>{Y('start',0);window.YOMU_PERSIST();S=ST.read();const l=last(),n=Object.keys(S.ends).length;if(n&&n<12&&(!l||l.phase==='end'))return chapters();go(l)};
+$('#start').onclick=()=>{Y('start',0);window.YOMU_PERSIST();S=ST.read();const l=last(),n=Object.keys(S.ends).length;if(n&&n<12&&(!l||l.phase==='end')&&S.paths[''])return chapters();go(l)};
 function showPanel(title){
  if(panel.hidden){
  prevPhase=phase;
@@ -233,18 +243,21 @@ function entry(label,txt,fn,sub=''){
 }
 function note(s){const t=document.createElement('div');t.className='note';t.textContent=s;list.append(t)}
 const did=(p,c)=>{const x=node(p)[c==='A'?1:2].h,f=D.files[step(p+c)[0]]||'';return'選んだ方　'+c+'「'+x+'」　'+(!(S.seen[f]||S.paths[p+c]||Object.values(S.ends).includes(p+c))?'続きが途中':f.includes('_ok_')?'切り抜けた':'まずいことになった')};
-function chapters(){
+// もう片方を選んだことがあるか（12個の結末を集める手がかり。中身は出さない）
+const other=(p,c)=>{const q=p+(c==='A'?'B':'A');return S.seen[D.files[step(q)[0]]]||S.paths[q]||Object.values(S.ends).includes(q)?'<br>もう片方も、見ました':'<br>もう片方は、まだ見ていません'};
+function chapters(from){
  if(gone())return;showPanel('ここから戻る');
- const l=last(),now=l?l.path:'',mine=[];
+ const l=last(),now=typeof from==='string'?from:l?l.path:'',mine=[];
  for(let i=Math.min(now.length,13);i>=0;i--)if(S.paths[now.slice(0,i)])mine.push(now.slice(0,i));
- if(!mine.length){note('分かれ道まで進むと、ここからその場面に戻れます。');return}
+ const again=()=>entry('はじめから','第1話から',()=>{replay=look=false;turn=S.run;begin()},'通った道と、見つけた結末は残ります');
+ if(!mine.length){note('分かれ道まで進むと、ここからその場面に戻れます。');again();return}
  note('分かれ道に戻って、選び直せます。選ぶまでは、今の続きは変わりません。見つけた結末と通った道は、戻っても残ります。');
- if(S.prev&&reach(S.prev.path,S.paths)&&!(l&&S.prev.path===l.path&&S.prev.result===l.result))entry('戻る前にいた所','第'+(S.prev.path.length+(S.prev.result?0:1))+'話の続きへ',()=>{const t=S.prev;upd(o=>{o.prev=l});go(t.phase==='end'?{...t,phase:'play',i:0}:t)});
- for(const p of mine)entry('第 '+number(p.length+1)+' 話',phr(node(p)[0]),()=>goBack(p),now.length>p.length?did(p,now[p.length]):'まだ選んでいません');
- const other=Object.keys(S.paths).filter(p=>!now.startsWith(p)&&reach(p,S.paths)).sort((a,b)=>b.length-a.length||a.localeCompare(b));
- if(other.length){const h=document.createElement('div');h.className='sub';h.textContent='前に通った、ほかの道';list.append(h)}
- for(const p of other)entry('第 '+number(p.length+1)+' 話',phr(node(p)[0]),()=>goBack(p),(p?'第'+p.length+'話で　'+p.at(-1)+'「'+node(p.slice(0,-1))[p.at(-1)==='A'?1:2].h+'」を選んだ道':'はじまり'))
- if(Object.keys(S.ends).length)entry('はじめから','もう一度、第1話から',()=>{replay=look=false;turn=S.run;begin()},'通った道と、見つけた結末は残ります');
+ if(S.prev&&reach(S.prev.path,S.paths)&&!(l&&S.prev.path===l.path&&S.prev.result===l.result))entry('戻る前にいた所','第'+(S.prev.path.length+(S.prev.result?0:1))+'話の続きへ',()=>{const t=S.prev.phase==='end'?{...S.prev,phase:'play',i:0}:S.prev;upd(o=>{o.prev=l;o.last=t;o.run++});ST.setPos(t);go(t)});
+ for(const p of mine)entry('第 '+number(p.length+1)+' 話',phr(node(p)[0]),()=>goBack(p),now.length>p.length?did(p,now[p.length])+other(p,now[p.length]):'まだ選んでいません');
+ const rest=Object.keys(S.paths).filter(p=>!now.startsWith(p)&&reach(p,S.paths)).sort((a,b)=>b.length-a.length||a.localeCompare(b));
+ if(rest.length){const h=document.createElement('div');h.className='sub';h.textContent='前に通った、ほかの道';list.append(h)}
+ for(const p of rest)entry('第 '+number(p.length+1)+' 話',phr(node(p)[0]),()=>goBack(p),(p?'第'+p.length+'話で　'+p.at(-1)+'「'+node(p.slice(0,-1))[p.at(-1)==='A'?1:2].h+'」を選んだ道':'はじまり'))
+ again()
 }
 function links(){
  const src=(window.YOMU||{}).src,site=SITE[src]?src:'youtube';
@@ -265,10 +278,11 @@ function help(){
  note('声に合わせて物語が進みます。画面を一度押すと声と映像が止まり、今の文をゆっくり読めます。もう一度押すと次のせりふから声が戻ります。');
  note('同じせりふを聞き直すときは右上の「聞き直す」を押します。画面下の「戻る」で前の文に戻れます。');
  note('目次で「一文ごとに止める」を選ぶと、一文ごとに待ちます。右上の「自動に戻す」で続けて再生できます。');
- note('画面上の「倍」で声と動画の速さを選べます。自分で読む間や選ぶ間も、音楽は元の速さで流れます。');
+ note('画面上の「1倍」で声と動画の速さを選べます。自分で読む間や選ぶ間も、音楽は元の速さで流れます。');
  note('二択では時間は進みません。どちらかを選ぶと、その後の出来事が変わります。');
  note('「ここから戻る」で、通った分かれ道に戻って選び直せます。戻っても、見つけた結末は残ります。');
  note('同じ端末の同じブラウザに進み具合を保存します。別のブラウザで開いたときや、ブラウザの履歴を消したときは、はじめからになります。');
+ if(!ST.ok())note('いまは、続きを保存できていません。ブラウザの設定（プライベートブラウズなど）か、端末の空きを確かめてください。');
  note('この物語はフィクションです。実在の人物・団体とは関係ありません。');
  entry('記録','はじめからやり直す',askReset);
  const t=document.createElement('div');t.className='note small';t.innerHTML='BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br>© 合同会社aliba　<a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a>';list.append(t);
@@ -284,7 +298,7 @@ function menu(){
  if(phase==='ask')entry('読み方',mode==='auto'?'一文ごとに止める':'自動で進める',()=>{mode=mode==='auto'?'manual':'auto';upd(o=>{o.mode=mode});toast(mode==='auto'?'自動で進みます':'一文ごとに止まります')});
  entry('分かれ道','ここから戻る',chapters);entry('全十二種','結末の記録',collection);entry('操作','遊び方',help);entry('もう1つの物語','「たすけてチャット」を遊ぶ',()=>{Y('follow',null,'tasukete');location.href='../tasukete/?utm_source=moii_game&utm_medium=game'});entry('続きは残ります','タイトルへ',home)
 }
-$('#menu').onclick=menu;$('#close').onclick=closePanel;$('#chapters').onclick=$('#rewind').onclick=chapters;$('#collection').onclick=collection;$('#help').onclick=help;
+$('#menu').onclick=menu;$('#close').onclick=closePanel;$('#chapters').onclick=()=>chapters();$('#rewind').onclick=()=>chapters(path);$('#skip').onclick=()=>{if(['play','hold'].includes(phase)&&S.seen[D.files[cid]])finish()};$('#collection').onclick=collection;$('#help').onclick=help;
 $('#again').onclick=()=>goBack(path.slice(0,-1));$('#other').onclick=()=>Y('follow',null,'tasukete');$('#return').onclick=home;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play'){hold();if(!replay&&!look)ST.setPos({path,result,i:held,phase:'play'})}});
 document.addEventListener('keydown',e=>{if(e.repeat||e.target===speed||e.ctrlKey||e.altKey||e.metaKey||e.isComposing)return;if(e.key==='Escape'){if(!panel.hidden)closePanel();else if(!$('#player').hidden)menu()}if(!panel.hidden)return;if(e.code==='Space'&&['hold','play'].includes(phase)){e.preventDefault();tap()}if(phase==='ask'&&['a','b'].includes(e.key.toLowerCase()))$('#'+e.key.toUpperCase()).click()});

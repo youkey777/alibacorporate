@@ -43,44 +43,50 @@ const IC = {
 // run＝戻る・やり直すたびに増える番号 / era＝やり直した回数（別の画面に残った古い道から、記録が混ざるのを防ぐ）
 const aBase = (n, k) => `ep${pad(n)}_a${k}`;
 const okKey = (n, k) => k === "A" || k === "B" || (n === 30 && k === "C");
-function norm(o) {
-  if (!o || typeof o !== "object" || Array.isArray(o)) return null;
+function norm(o, loose) {
   const isO = (x) => !!x && typeof x === "object" && !Array.isArray(x), obj = (x) => (isO(x) ? x : {}), now = o.v >= 3;
-  if (now && !(isO(o.picks) && isO(o.ends) && isO(o.seen))) return null;   // 一部だけ壊れた記録は使わず、控えから戻す
   const p = obj(o.picks), v = obj(o.prev), e = obj(o.ends), sn = obj(o.seen);
-  const R = { v: 3, picks: {}, prev: {}, ends: {}, seen: {}, mute: o.mute === true, auto: o.auto !== false, pro: !!o.pro, rate: o.rate === 1.5 ? 1.5 : 1, run: Math.max(0, Math.floor(Number(o.run)) || 0), era: Math.max(0, Math.floor(Number(o.era)) || 0) };
+  if (!loose) {   // 一部でも壊れていたら使わず、控えから戻す
+    if (!isO(o.picks) || (now && !(isO(o.ends) && isO(o.seen)))) return null;
+    for (const n in p) if (!(n >= 1 && n <= 30 && okKey(+n, p[n]))) return null;
+  }
+  const R = { v: 3, picks: {}, prev: {}, ends: {}, seen: {}, mute: o.mute === true, auto: o.auto !== false, pro: !!o.pro, rate: o.rate === 1.5 ? 1.5 : 1 };
   for (let n = 1; n <= 30; n++) { if (okKey(n, p[n])) R.picks[n] = p[n]; if (okKey(n, v[n])) R.prev[n] = v[n]; }
-  for (const k of ["A", "B", "C"]) if (e[k] === true || (typeof e[k] === "string" && /^[AB-]{29}$/.test(e[k]))) R.ends[k] = e[k];
+  // 見た結末は、そのときの29件の返信と一緒に残す。前の版の印（true）は、No.30 に返信した記録がある時だけ引き継ぐ
+  for (const k of ["A", "B", "C"]) if (/^[AB]{29}$/.test(e[k]) || e[k] === "old") R.ends[k] = e[k]; else if (e[k] === true && (R.picks[30] || R.prev[30] || (!now && k !== "C"))) R.ends[k] = "old";
   for (const b in sn) if (sn[b] && BASES[b]) R.seen[b] = true;
-  if (!now) for (const n in R.picks) R.seen[aBase(n, R.picks[n])] = true;   // 前の版で返信した分は、続きも読み終えた扱い
   let gap = false; for (let n = 1; n <= 30; n++) { if (!R.picks[n]) gap = true; else if (gap) { R.prev[n] = R.picks[n]; delete R.picks[n]; } }   // 前の版で先へ飛んだ返信は「前に選んだ返信」へ。今の道は、いつも No.01 からつながっている
   return R;
 }
-// クッキーに入れる控え（短くする）: 返信30字.前の返信30字.結末3つ.読んだ続き30字.序章と設定.番号
-function pack(o) {
+// クッキーに入れる控え（短くする）: 返信.前の返信.結末3つ.読んだ続き.設定.番号3つ.読みかけの位置
+function pack(o, pos) {
   const L = (x) => { let t = ""; for (let n = 1; n <= 30; n++) t += x[n] || "-"; return t; };
   let sn = ""; for (let n = 1; n <= 30; n++) sn += ["A", "B", "C"].reduce((b, k, i) => b + (o.seen[aBase(n, k)] ? 1 << i : 0), 0);
-  return ["1", L(o.picks), L(o.prev), ...["A", "B", "C"].map((k) => (o.ends[k] === true ? "1" : o.ends[k] || "0")), sn, (o.pro ? "p" : "") + (o.mute ? "m" : "") + (o.auto ? "" : "x") + (o.rate > 1 ? "r" : "") || "0", o.run, o.era].join(".");
+  const p = pos && pos.name ? [pos.no, pos.kind, pos.k || "", Math.round(pos.t * 100), pos.run].join("-") : "0", a = Object.entries((pos && pos.a) || {}).map(([n, x]) => [n, x[0], Math.round(x[1] * 100)].join("-")).join("_") || "0";
+  return ["2", L(o.picks), L(o.prev), ...["A", "B", "C"].map((k) => o.ends[k] || "0"), sn, (o.pro ? "p" : "") + (o.mute ? "m" : "") + (o.auto ? "" : "x") + (o.rate > 1 ? "r" : "") || "0", o.era, o.run, o.n, p, a].join(".");
 }
 function unpack(t) {
-  const [v, p, q, a, b, c, sn, f, run, era] = t.split("."); if (v !== "1") return null;
-  const o = { v: 3, picks: {}, prev: {}, ends: {}, seen: {}, pro: f.includes("p"), mute: f.includes("m"), auto: !f.includes("x"), rate: f.includes("r") ? 1.5 : 1, run: +run, era: +era };
-  for (let n = 1; n <= 30; n++) { o.picks[n] = p[n - 1]; o.prev[n] = q[n - 1]; ["A", "B", "C"].forEach((k, i) => { if (+sn[n - 1] & (1 << i)) { o.seen[aBase(n, k)] = o.seen[`ep${pad(n)}_q`] = true; if (n === 10) o.seen.ep10_q_ok1 = true; } }); }
-  [["A", a], ["B", b], ["C", c]].forEach(([k, x]) => { if (x !== "0") o.ends[k] = x === "1" ? true : x; });
+  const [v, p, q, a, b, c, sn, f, era, run, n_, po, am] = t.split("."); if (v !== "2") return null;
+  const o = { v: 3, picks: {}, prev: {}, ends: {}, seen: {}, pro: f.includes("p"), mute: f.includes("m"), auto: !f.includes("x"), rate: f.includes("r") ? 1.5 : 1, era: +era, run: +run, n: +n_ };
+  for (let n = 1; n <= 30; n++) { if (p[n - 1] !== "-") o.picks[n] = p[n - 1]; if (q[n - 1] !== "-") o.prev[n] = q[n - 1]; ["A", "B", "C"].forEach((k, i) => { if (+sn[n - 1] & (1 << i)) { o.seen[aBase(n, k)] = o.seen[`ep${pad(n)}_q`] = true; if (n === 10) o.seen.ep10_q_ok1 = true; } }); }
+  [["A", a], ["B", b], ["C", c]].forEach(([k, x]) => { if (x !== "0") o.ends[k] = x; });
   if (o.pro) o.seen.ep00_q = true;
-  return o;
+  let pos = null;
+  if (po !== "0") { const [no, kind, k, tt, r] = po.split("-"); pos = { no: +no, kind, k: k || undefined, t: tt / 100, run: +r, name: kind === "a" ? aBase(+no, k) : +no === 10 ? "" : `ep${pad(+no)}_q` }; if (!pos.name) pos.name = result(1, p[0]) === "ok" ? "ep10_q_ok1" : "ep10_q"; }
+  if (am && am !== "0") { pos = pos || {}; pos.a = {}; am.split("_").forEach((x) => { const [n, k, tt] = x.split("-"); pos.a[n] = [k, tt / 100]; }); }
+  return { o, pos };
 }
-const ST = window.YOMU_SAVE("tcg_v2", norm, { g: "t", pack, unpack });
+const ST = window.YOMU_SAVE("tcg_v2", norm, { g: "t", pack, unpack, empty: { v: 3, picks: {}, ends: {}, seen: {} }, merge: (a, b) => { for (const k of ["seen", "ends"]) a[k] = Object.assign({}, b[k], a[k]); } });
 let S = ST.read(), ERA = S.era;
 const upd = (fn) => (S = ST.update(fn));
-ST.onfail = () => toast("このブラウザでは、続きを保存できません");
+ST.onfail = () => toast("このブラウザでは、続きを保存できません", 6000);
 // 別の画面で「はじめからやり直す」が押されていたら、この画面に残った古い道は閉じる（true＝閉じた）
 function gone() {
   S = ST.read(); if (S.era === ERA) return false; ERA = S.era;
   if ($("#gate")) return true;
   closeRoll(); stopBase(); go(""); toast("ほかの画面で、はじめからになりました"); return true;
 }
-ST.watch(() => { if (gone() || $("#gate")) return; if (P.hidden && $("#roll").hidden) { closeSheet(); render(); } });
+ST.watch(() => { if (gone() || $("#gate")) return; if (P.hidden && $("#roll").hidden) { AUTO = S.auto; RATE = S.rate; paintAuto(); closeSheet(); render(); } });
 const ep = (no) => EPS.find((e) => e.no === no);
 const ttl = (e) => String(e.title).replace(/^No\.\d+\s*/, "");
 function result(no, k) {   // その返信で相談者がどうなったか（ok / ng）。動画の続きの記録（rec）と同じ
@@ -90,18 +96,23 @@ function result(no, k) {   // その返信で相談者がどうなったか（ok
 }
 function countsOf(t) { let ok = 0, ng = 0; for (let i = 1; i <= t.length; i++) { const r = t[i - 1] === "-" ? null : result(i, t[i - 1]); if (r === "ok") ok++; else if (r === "ng") ng++; } return { ok, ng }; }
 function okBefore30() { let n = 0; for (let i = 1; i <= 29; i++) if (result(i) === "ok") n++; return n; }
-const nextNo = () => { for (let n = 1; n <= 30; n++) if (!S.picks[n]) return n; return null; };
+const unread = () => { for (let n = 1; n <= 29; n++) if (S.picks[n] && !known(n)) return n; return 0; };   // 返信したのに、続きをまだ読んでいない相談
+const nextNo = () => { for (let n = 1; n <= 30; n++) if (!S.picks[n]) return n === 30 && unread() ? null : n; return null; };   // 最後の相談は、29件の続きを読み終えてから届く
 const unlocked = (no) => !!S.picks[no] || no === nextNo();   // 届いているのは、返信した相談と、次の1件だけ
-const known = (n) => !!S.picks[n] && !!S.seen[aBase(n, S.picks[n])];   // 続きまで読み終えて、結果を知っている
+const known = (n) => !!S.picks[n] && !!S.seen[aBase(n, S.picks[n])] && (n < 30 || !!S.ends[S.picks[30]]);   // 続きまで読み終えて、結果を知っている
 const viewed = (n) => ["A", "B", "C"].filter((k) => okKey(n, k) && S.seen[aBase(n, k)] && (n < 30 || S.ends[k]));
 // 「前と同じ返信」で通れるか（読んだことのある話だけ。No.30 は必ず自分で選ぶ）
 const canSame = (n) => n < 30 && !!S.prev[n] && !!S.seen[aBase(n, S.prev[n])] && !!S.seen[qBase(n)];
 const snap = (kn) => { let t = ""; for (let i = 1; i <= 29; i++) t += (!kn || known(i)) && S.picks[i] || "-"; return t; };   // kn＝続きまで読んだ分だけ
 // 途中で閉じた所。今の記録と合わないものは使わない。返信したあとの続きは、相談ごとに覚える（a: {番号: [返信, 秒]}）
 function aPos(n) { const m = (ST.pos() || {}).a, x = m && m[n]; return Array.isArray(x) && x[0] === S.picks[n] ? Math.max(0, Number(x[1]) || 0) : 0; }
-function setPos(q, n, a) {   // q＝いま読んでいる所（null で消す） / a＝その相談の続きの位置（null で消す）
+// 読みかけの所は、最後に開いた画面だけが書く（古い画面が、新しい続きを上書きしない）
+const mine = () => { const p = ST.pos(); return !p || !p.own || p.own === ST.tab; };
+function setPos(q, n, a, claim) {
+  if (!claim && !mine()) q = undefined;   // q＝いま読んでいる所（null で消す） / a＝その相談の続きの位置（null で消す）
   const m = Object.assign({}, (ST.pos() || {}).a); if (n) { if (a) m[n] = a; else delete m[n]; }
   for (const i in m) if (!S.picks[i] || !Array.isArray(m[i]) || m[i][0] !== S.picks[i] || known(i)) delete m[i];
+  if (q === undefined) q = Object.assign({}, ST.pos()); else if (q) q.own = ST.tab;
   ST.setPos(q || Object.keys(m).length ? Object.assign({}, q, { a: m }) : null);
 }
 function resume() {
@@ -113,7 +124,8 @@ function resume() {
     if (p.kind === "a" && p.no >= 1 && S.picks[p.no] === p.k && p.name === aBase(p.no, p.k)) return { no: p.no, kind: "a", k: p.k, t };
   }
   let m = 30; while (m > 0 && !S.picks[m]) m--;   // 最後に返信した相談の続きを、まだ読み終えていない
-  if (m && (!known(m) || (m === 30 && !S.ends[S.picks[30]]))) return { no: m, kind: "a", k: S.picks[m], t: aPos(m) };
+  if (m === 29 && unread()) m = unread();
+  if (m && S.pro && !known(m)) return { no: m, kind: "a", k: S.picks[m], t: aPos(m) };
   return null;
 }
 function goResume(x) {
@@ -167,7 +179,7 @@ addEventListener("scroll", () => document.body.classList.toggle("scrolled", scro
 function top(t) { return nav(t, ""); }
 app.addEventListener("click", (ev) => { const b = ev.target.closest("[data-go]"); if (b) { go(b.dataset.go); } });
 
-function toast(t) { const d = $("#toast"); d.textContent = t; d.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (d.hidden = true), 2400); }
+function toast(t, ms) { const d = $("#toast"); d.textContent = t; d.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => (d.hidden = true), ms || 2400); }
 
 // ---------- 最初のタップ ----------
 function gate() {
@@ -186,7 +198,7 @@ function title() {
   app.innerHTML = `<div id="title">
     <div class="kv" style="background-image:url(e/c/c30_genkan_cover.webp)"></div><div class="kv2"></div><div class="noise"></div><div class="flick"></div>
     <div class="ghosts"></div>
-    <div class="notif"><div class="ic">${MOON}</div><div class="nt"><div class="n1"><span>たすけてチャット</span><span>いま</span></div><div class="n2">${nx ? `新しい相談が届きました（No.${pad(nx)}）` : "あなたの返信で、朝を迎えた人がいます"}</div></div></div>
+    <div class="notif"><div class="ic">${MOON}</div><div class="nt"><div class="n1"><span>たすけてチャット</span><span>いま</span></div><div class="n2">${nx ? `新しい相談が届きました（No.${pad(nx)}）` : c.ok ? "あなたの返信で、朝を迎えた人がいます" : "30件の相談が、終わりました"}</div></div></div>
     <div class="logo"><div class="mk">${MOON}<span>相談アプリ</span></div><h1>${[..."たすけてチャット"].map((ch) => `<span class="ch">${ch}</span>`).join("")}</h1>
       <div class="sub">あなたの返信で、<b>結末</b>が変わる。</div></div>
     <div class="menu">
@@ -251,7 +263,7 @@ function list() {
     h += `<button class="feat" type="button" data-ep="${nx}"><img class="cv" src="${pic(nx)}" alt=""><div class="sh"></div>
       <div class="fi"><span class="pill red"><i></i>${mid ? "読みかけ" : "新しい相談"}</span><div class="fno">相談 No.${pad(nx)}${nx % 5 === 0 ? "　特別な回" : ""}</div><div class="ftt">${esc(ttl(e))}</div></div><span class="fgo">${TI.play}開く</span></button>`;
   }
-  h += `<div class="sech">すべての相談</div><div class="grid">`;
+  h += `<div class="sech">すべての相談</div>${done ? '<p class="hint">返信した相談を押すと、「ここから戻る」で選び直せます</p>' : ""}<div class="grid">`;
   for (const e of EPS) {
     const n = e.no, open = unlocked(n) && (S.pro || !!S.picks[n]), r = result(n), sp = n % 5 === 0, past = !S.picks[n] && viewed(n).length > 0;
     if (!open && !past) { h += `<button class="ep lock" type="button" data-ep="${n}"><div class="lk">${TI.lock}</div><div class="no">No.${pad(n)}</div><div class="tt dim">まだ届いていません</div></button>`; continue; }
@@ -270,7 +282,7 @@ function list() {
   $$(".ep, .feat", app).forEach((b) => (b.onclick = () => {
     const n = +b.dataset.ep;
     if (!S.pro && n === 1 && !S.picks[1]) { const x = resume(); return x ? goResume(x) : playPrologue(); }
-    if (!unlocked(n) && !viewed(n).length) return toast(S.pro ? "前の相談に返信すると届きます" : "序章を読むと届きます");
+    if (!unlocked(n) && !viewed(n).length) return toast(n === 30 && S.picks[29] ? `No.${pad(unread())} の続きを読み終えると届きます` : S.pro ? "前の相談に返信すると届きます" : "序章を読むと届きます");
     openEp(n);
   }));
 }
@@ -284,7 +296,7 @@ function openEp(n) {
   let h = `<div class="door"><div class="hero" style="background-image:url(${pic(n)})"></div><div class="in">
     <div class="no">相談 No.${pad(n)}${n % 5 === 0 ? "　特別な回" : ""}</div><h3>${esc(ttl(e))}</h3><div class="who">${esc(n === 30 ? "相談者　？？？" : "相談者　" + e.who)}</div>`;
   if (k) h += `<div class="res">あなたの返信　${k}　${esc(e[k] || "")}${kn && n < 30 ? `<br>結果　<b class="${r === "ok" ? "o" : "g"}">${r === "ok" ? "相談者は 無事" : "返信が 途切れた"}</b>` : ""}</div>`;
-  else if (pv) h += `<div class="res">前に選んだ返信　${pv}　${esc(e[pv] || "")}${open ? "" : `<br>No.${pad(nextNo())} から順に返信すると、もう一度選べます`}</div>`;
+  else if (pv) h += `<div class="res">前に選んだ返信　${pv}　${esc(e[pv] || "")}${open ? "" : `<br>No.${pad(nextNo() || unread())} から順に返信すると、もう一度選べます`}</div>`;
   h += `<div class="btns">`;
   if (!k && open) {
     h += mid ? `<button class="b1 red" type="button" data-a="mid">読みかけの所から</button><button class="b2" type="button" data-a="q">相談をはじめから読む</button>` : `<button class="b1 red" type="button" data-a="q">相談を開く</button>`;
@@ -371,10 +383,10 @@ function openBase(name, opt) {
   $("#phint").style.opacity = 1;
   showBar();
   bgm(BGM_EP, 900);
-  const me = CUR; CUR.wd = setTimeout(() => { if (CUR === me && !CUR.going) broken(); }, 15000);
+  const me = CUR; const wd = () => { CUR.wd = setTimeout(() => { if (CUR !== me || CUR.going) return; if (document.hidden || CUR.later) return wd(); broken(); }, 15000); }; wd();   // 画面が隠れていた間は、失敗に数えない
   AUD.src = `${CDN}${name}.m4a`; AUD.load(); FXA.pause(); FXA.src = `${CDN}${name}_fx.m4a`; FXA.load();
   PF.innerHTML = `<iframe src="e/player.html?b=${encodeURIComponent(name)}" title="相談の画面"></iframe>`;
-  fit();
+  fit(); if (CUR.keep) { const q = ST.pos(); if (q && q.own !== ST.tab) { q.own = ST.tab; ST.setPos(q); } }   // この画面が、続きを書く役になる
   cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
 }
 // 電波が悪くて読み込めない・止まったとき: 押せば同じ所から読み直せる
@@ -460,7 +472,7 @@ function startBeats() {
   makeBeats(); CUR.bi = -1; CUR.mode = "wait";
   if (CUR.from > 0) { let j = 0; CUR.beats.forEach((b, i) => { if (b.s <= CUR.from + 0.02 && !b.soft) j = i; }); CUR.bi = j - 1; CUR.tl.time(CUR.beats[j].s); }   // 前に閉じた発言の頭から
   const c = CUR;
-  const go_ = () => { if (CUR !== c) return; const w = (c.hold || 0) - Date.now(); if (w > 0) return setTimeout(go_, w); AUD.muted = FXA.muted = S.mute; nextBeat(true); };
+  const go_ = () => { if (CUR !== c || c.going) return; const w = (c.hold || 0) - Date.now(); if (w > 0) return setTimeout(go_, w); AUD.muted = FXA.muted = S.mute; nextBeat(true); };
   if (AUD.readyState >= 1) go_(); else AUD.addEventListener("loadedmetadata", go_, { once: true });
 }
 function nextBeat(first) {
@@ -542,6 +554,7 @@ function tick() {
     else if (t >= bt.e - 0.012 || AUD.ended) endBeat();
     else { CUR.tl.time(Math.max(t, bt.s)); twBeat(t); }
   }
+  if (CUR.kind === "q" && CUR.B.choice != null && !CUR.choT && CUR.tl.time() >= CUR.B.choice) CUR.choT = Date.now();   // 札が見えた時刻
   if (CUR.kind === "q" && CUR.B.choice != null && !CUR.armed && CUR.tl.time() >= armAt()) arm();
 }
 function stopBase(keepFrame) {
@@ -589,15 +602,16 @@ document.addEventListener("visibilitychange", () => {   // ほかのアプリへ
   if (!document.hidden && CUR && CUR.later) { const f = CUR.later === 2; CUR.later = 0; nextBeat(f); }
 });
 document.addEventListener("visibilitychange", () => { if (document.hidden && CUR && CUR.mode === "play") { if (CUR.auto) { CUR.held = true; paintAuto(); } endBeat(); } });
-$("#pframe").addEventListener("click", () => { if (CUR) CUR.lastTap = Date.now(); onTap(); });
+$("#pframe").addEventListener("click", () => { window.YOMU_TAP(); onTap(); });
 $("#pwait").addEventListener("click", () => onTap());
 function onFrameClick(ev) {
   if (!CUR) return;
-  const now = Date.now(), last = CUR.lastTap || 0; CUR.lastTap = now;
+  const now = Date.now(); window.YOMU_TAP();
   const card = ev.target.closest && ev.target.closest(".btn.gpick");
   if (card) {   // 文字送りの連打のつもりのタップで、取り消せない二択を選ばないように
     ev.stopPropagation();
-    if (now - (CUR.armT || 0) < 1500 || now - last < 900) return;
+    if (now - (CUR.armT || 0) < 1200) return;
+    if (window.YOMU_MASH(CUR.choT || CUR.armT)) { if (now - CUR.armT > 2200) toast("いちど指を離してから、選んでください"); return; }
     return pick(card.dataset.k);
   }
   onTap();
@@ -634,13 +648,14 @@ function pick(k) {
     if (redo && old !== k) { for (let i = n + 1; i <= 30; i++) if (o.picks[i]) { o.prev[i] = o.picks[i]; delete o.picks[i]; later++; } o.run++; }   // 返信を変えたら、ここから先は選び直し。前の返信は prev に残す
     o.picks[n] = k; delete o.prev[n]; o.seen[CUR.name] = true;
   });
-  setPos({ no: n, kind: "a", k, name: aBase(n, k), run: S.run, t: 0 }, n, [k, 0]);
+  const again = redo && old === k && !!S.seen[aBase(n, k)];   // 同じ返信を選び直しただけ＝読み返し。ほかの読みかけの所は動かさない
+  if (!again) setPos({ no: n, kind: "a", k, name: aBase(n, k), run: S.run, t: 0 }, n, [k, 0], true);
   Y("choice", n, k, redo ? "redo" : ""); if (redo) Y("rewind", n, (old || "") + k, String(later));
   const doc = CUR.win.document;
   $$("#stage > .btn", doc).forEach((b) => { b.classList.remove("glow"); b.classList.add(b.dataset.k === k ? "chosen" : "dim"); });
   AUD.pause(); FXA.pause(); bgm(0.12, 300); se("don", 0.55);
   const c = CUR;   // 選んだ直後に ‹ で抜けたら、続きは始めない
-  setTimeout(() => { if (CUR !== c) return; $("#pfade").classList.remove("off"); setTimeout(() => { if (CUR === c) playA(n, k); }, 500); }, 1100);
+  setTimeout(() => { if (CUR !== c) return; $("#pfade").classList.remove("off"); setTimeout(() => { if (CUR === c) playA(n, k, { replay: again }); }, 500); }, 1100);
 }
 function onEnd() {
   if (!CUR || gone()) return;
@@ -652,8 +667,8 @@ function onEnd() {
     return;
   }
   const same_ = S.picks[n] === c.k && S.run === c.run;
-  upd((o) => { o.seen[c.name] = true; if (n === 30 && fresh) o.ends[c.k] = c.snap; });
-  if (fresh && same_) setPos(null, n);
+  upd((o) => { o.seen[c.name] = true; if (n === 30 && fresh) o.ends[c.k] = /^[AB]{29}$/.test(c.snap) ? c.snap : "old"; });
+  if (fresh && same_) setPos(mine() ? null : undefined, n);
   if (n === 30) { Y("ending", 30, c.k, fresh ? "" : "replay"); return setTimeout(() => { if (CUR !== c) return; stopBase(); openRoll(c.k, c.snap); }, 600); }
   showResult(n, c.k, fresh);
 }
@@ -667,7 +682,7 @@ function showResult(n, k, fresh) {
     <div class="k2 ${r}">${r === "ok" ? "相談者は、<br>無事です" : "返信が、<br>途切れました"}</div>
     <div class="k3">${mine ? recHtml(c) : "今の記録には、数えていません"}</div>
     <div class="btns">
-      ${nx ? `<button class="b1 red" type="button" id="x1">${fresh ? "次の" : "届いている"}相談へ　No.${pad(nx)}</button>` : ""}
+      ${!nx && !S.picks[30] && unread() ? `<button class="b1 red" type="button" id="x5">No.${pad(unread())} の続きを読む</button>` : ""}${nx ? `<button class="b1 red" type="button" id="x1">${fresh ? "次の" : "届いている"}相談へ　No.${pad(nx)}</button>` : ""}
       ${mine ? `<button class="b2" type="button" id="x3">${TI.redo}ここから戻る</button>` : ""}
       <button class="b2" type="button" id="x2">相談の一覧へ</button>
     </div>`;
@@ -676,6 +691,7 @@ function showResult(n, k, fresh) {
   se(r === "ok" ? "chime" : "don", r === "ok" ? 0.3 : 0.5);
   bgm(0.4, 1500);
   if ($("#x1", d)) $("#x1", d).onclick = () => next(nx);
+  if ($("#x5", d)) $("#x5", d).onclick = () => { const m = unread(); playA(m, S.picks[m], { from: aPos(m) }); };
   $("#x2", d).onclick = () => { stopBase(); go("list"); };
   if ($("#x3", d)) $("#x3", d).onclick = () => { const later = Object.keys(S.picks).some((x) => +x > n); if (later) { stopBase(); go("list"); } back(n); };
 }
@@ -702,7 +718,7 @@ function dayCard(n) {
 // replay＝読み返し（記録は動かさない）。そうでなければ、返信した直後の続き
 function playA(n, k, o) {
   o = o || {}; if (gone()) return; enter(n);
-  openBase(aBase(n, k), { no: n, k, label: label(n, "a"), replay: !!o.replay, from: o.from || 0, keep: !o.replay, snap: n !== 30 ? null : o.replay && typeof S.ends[k] === "string" ? S.ends[k] : snap() });
+  openBase(aBase(n, k), { no: n, k, label: label(n, "a"), replay: !!o.replay, from: o.from || 0, keep: !o.replay, snap: n !== 30 ? null : o.replay && (S.ends[k] || "").length === 29 ? S.ends[k] : snap() });
 }
 function playPrologue(from) { enter(); Y("pro_start", 0); openBase("ep00_q", { no: 0, prologue: true, label: "序章", from: from || 0, keep: !S.pro }); }
 
@@ -720,7 +736,7 @@ function rollLines(k, sn) {
     if (x.each === "ng") { ngNos.forEach((no) => L.push(Object.assign({}, x, { text: sub(x.text).replace(/\{no\}/g, pad(no)) }))); return; }
     L.push(Object.assign({}, x, { text: sub(x.text) }));
   });
-  add((R.head || {})[k]); L.push({ credits: true }); add((R.mid || {})[k]); add((R.tail || {})[k]);
+  add((R.head || {})[k]); if (/[AB]/.test(sn)) L.push({ credits: true }); add((R.mid || {})[k]); add((R.tail || {})[k]);
   if (k === "B" && R.hint && okN < NEED_TRUE) L.push({ text: R.hint, color: "gray", hold: 4, keep: true });
   return L;
 }
@@ -731,7 +747,7 @@ function openRoll(k, sn) {
   const st = $(".stage", rl), L = rollLines(k, sn), R = { dead: false, t: 0, i: -1, cur: null, ended: false }; ROLL = R;
   BGM.currentTime = 0; bgm(0.7, 2500);
   const FIN = RM ? 0 : 900, FOUT = RM ? 0 : 600, GAP = RM ? 150 : 380;
-  const wait = (ms, fn) => { clearTimeout(R.t); R.t = setTimeout(() => { if (!R.dead) fn(); }, ms); };
+  const wait = (ms, fn) => { clearTimeout(R.t); R.t = setTimeout(() => { if (R.dead) return; if (document.hidden) return wait(600, fn); fn(); }, ms); };   // 隠れている間は進めない
   const hold = (x) => (Number(x.hold) > 0 ? Number(x.hold) : 2.6) * 1000;
   function mk(x) {
     const d = document.createElement("div"); d.className = "rl " + (["white", "gray", "red", "warm", "gray2warm"].includes(x.color) ? x.color : "white");
@@ -804,7 +820,7 @@ function askReset() {
     <div class="btns"><button class="b1 red" type="button" id="y1">はじめからやり直す</button><button class="b3" type="button" id="y0">やめる</button></div></div>`);
   $("#y0", s).onclick = closeSheet;
   $("#y1", s).onclick = () => {
-    ST.keep(); upd((o) => { o.picks = {}; o.prev = {}; o.ends = {}; o.seen = {}; o.pro = false; o.run++; o.era++; }); ERA = S.era; titled = false; ST.setPos(null); Y("reset", 0);
+    ST.keep(); upd((o) => { o.picks = {}; o.prev = {}; o.ends = {}; o.seen = {}; o.pro = false; o.run++; o.era++; }); ERA = S.era; titled = false; AUTO = S.auto; ST.setPos(null); Y("reset", 0);
     closeSheet(); go(""); toast("はじめからにしました");
   };
 }
@@ -829,11 +845,11 @@ function settings() {
     </div>
     <div class="sech">物語</div>
     <div class="group">
-      <button class="cell link" type="button" id="s2"><span class="ic">${TI.book}</span><span class="ct"><b>序章をもう一度見る</b></span><span class="chev">${TI.chev}</span></button>
+      <button class="cell link" type="button" id="s2"><span class="ic">${TI.book}</span><span class="ct"><b>${S.seen.ep00_q ? "序章をもう一度見る" : "序章を見る"}</b></span><span class="chev">${TI.chev}</span></button>
       <button class="cell link" type="button" id="s3"><span class="ic red">${TI.redo}</span><span class="ct"><b class="dang">はじめからやり直す</b><span>返信と見たエンディングが消えます</span></span></button>
     </div>
 ${LINKS()}
-    <p class="note">続きは、このスマホ（パソコン）の、このブラウザの中に残ります。別のブラウザで開いたときや、ブラウザの履歴を消したときは、はじめからになります。<br><br>この物語はフィクションです。実在の人物・団体・アプリとは関係ありません。<br>BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br>© 合同会社aliba　<a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></p>`;
+    <p class="note">${ST.ok() ? "" : "<b>いまは、続きを保存できていません。</b>ブラウザの設定（プライベートブラウズなど）か、端末の空きを確かめてください。<br>"}続きは、このスマホ（パソコン）の、このブラウザの中に残ります。別のブラウザで開いたときや、ブラウザの履歴を消したときは、はじめからになります。<br><br>この物語はフィクションです。実在の人物・団体・アプリとは関係ありません。<br>BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br>© 合同会社aliba　<a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">プライバシーポリシー</a></p>`;
   h += `</div>`;
   app.innerHTML = h;
   $("#s1", app).onclick = () => { upd((o) => { o.mute = !o.mute; }); AUD.muted = FXA.muted = S.mute; if (S.mute) bgm(0, 300); else bgm(0.4, 600); settings(); };
