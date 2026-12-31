@@ -32,6 +32,66 @@
       "permanent": true
     },
     {
+      "source": "/ty",
+      "destination": "/games/tasukete/?utm_source=youtube&utm_medium=video",
+      "permanent": false
+    },
+    {
+      "source": "/typ",
+      "destination": "/games/tasukete/?utm_source=youtube&utm_medium=profile",
+      "permanent": false
+    },
+    {
+      "source": "/tt",
+      "destination": "/games/tasukete/?utm_source=tiktok&utm_medium=video",
+      "permanent": false
+    },
+    {
+      "source": "/ttp",
+      "destination": "/games/tasukete/?utm_source=tiktok&utm_medium=profile",
+      "permanent": false
+    },
+    {
+      "source": "/ti",
+      "destination": "/games/tasukete/?utm_source=instagram&utm_medium=video",
+      "permanent": false
+    },
+    {
+      "source": "/tip",
+      "destination": "/games/tasukete/?utm_source=instagram&utm_medium=profile",
+      "permanent": false
+    },
+    {
+      "source": "/my",
+      "destination": "/games/mouiikai/?utm_source=youtube&utm_medium=video",
+      "permanent": false
+    },
+    {
+      "source": "/myp",
+      "destination": "/games/mouiikai/?utm_source=youtube&utm_medium=profile",
+      "permanent": false
+    },
+    {
+      "source": "/mt",
+      "destination": "/games/mouiikai/?utm_source=tiktok&utm_medium=video",
+      "permanent": false
+    },
+    {
+      "source": "/mtp",
+      "destination": "/games/mouiikai/?utm_source=tiktok&utm_medium=profile",
+      "permanent": false
+    },
+    {
+      "source": "/mi",
+      "destination": "/games/mouiikai/?utm_source=instagram&utm_medium=video",
+      "permanent": false
+    },
+    {
+      "source": "/mip",
+      "destination": "/games/mouiikai/?utm_source=instagram&utm_medium=profile",
+      "permanent": false
+    },
+    {
       "source": "/jewelry",
       "destination": "/jewelry/",
       "permanent": true

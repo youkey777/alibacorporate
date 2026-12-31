@@ -1,0 +1,154 @@
+@font-face { font-family: "TCSansJP"; src: url("font.woff2") format("woff2"); font-weight: 100 900; }
+html, body { margin: 0; background: #0A0D14; }
+#root { position: relative; overflow: hidden; background: #0A0D14; font-family: "TCSansJP"; color: #F4F6FA; }
+#stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.abs { position: absolute; }
+/* 後ろに敷く場所の絵 */
+#bg { position: absolute; left: -60px; top: -60px; width: 1200px; height: 2040px; background-size: cover; background-position: center; filter: blur(10px) brightness(1.25) saturate(0.8); opacity: 0; }
+#bgshade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(10,13,20,0.90) 0%, rgba(10,13,20,0.35) 22%, rgba(10,13,20,0.30) 60%, rgba(10,13,20,0.90) 100%); }
+#flick { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: radial-gradient(ellipse 70% 40% at 50% 45%, rgba(190,210,255,0.10), rgba(0,0,0,0) 70%); opacity: 0.6; }
+/* 上の帯 */
+#head { position: absolute; left: 60px; right: 60px; top: 252px; height: 218px; opacity: 0; }
+#head .brand { position: absolute; left: 0; top: 4px; display: flex; align-items: center; gap: 16px; font-size: 52px; font-weight: 800; letter-spacing: 2px; color: #F4F6FA; }
+#head .brand svg { width: 56px; height: 56px; }
+#head .no { position: absolute; right: 0; top: 10px; font-size: 48px; font-weight: 700; color: #F4F6FA; letter-spacing: 1px; }
+#head .no b { color: #FF5A4D; font-weight: 800; }
+#head .st { position: absolute; left: 0; top: 82px; font-size: 48px; font-weight: 600; color: #C9CFDA; }
+#head .st i { font-style: normal; color: #FF5A4D; margin-right: 10px; }
+#head .rec { position: absolute; left: 0; top: 148px; font-size: 48px; white-space: nowrap; font-weight: 600; color: #C9CFDA; }
+#head .rec .ok { color: #5FD38D; } #head .rec .ng { color: #8D94A1; }
+#head .rule { position: absolute; left: 0; right: 0; top: 218px; height: 2px; background: linear-gradient(to right, rgba(191,212,255,0.0), rgba(191,212,255,0.35), rgba(191,212,255,0.0)); }
+/* メッセージの列 */
+#listclip { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; -webkit-mask-image: linear-gradient(to bottom, transparent 0px, transparent 480px, #000 520px, #000 100%); mask-image: linear-gradient(to bottom, transparent 0px, transparent 480px, #000 520px, #000 100%); }
+#list { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.item { position: absolute; left: 60px; width: 840px; opacity: 0; }
+.user .ava { position: absolute; left: 0; top: 0; width: 84px; height: 84px; border-radius: 50%; background: #2A3550; border: 3px solid #4A5878; box-sizing: border-box; color: #F4F6FA; font-size: 32px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.user .bub { position: relative; margin-left: 104px; display: inline-block; max-width: 736px; box-sizing: border-box; background: #1B2333; border-radius: 10px 34px 34px 34px; padding: 22px 32px 24px; font-size: 52px; font-weight: 700; line-height: 1.45; color: #FFFFFF; word-break: auto-phrase; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+.user .nm { margin-left: 104px; font-size: 36px; font-weight: 600; color: #8D94A1; margin-bottom: 8px; }
+.typing .bub { padding: 30px 36px; }
+.typing .dot { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: #AEB7C8; margin: 0 7px; vertical-align: middle; }
+.yoru { left: 60px; width: 960px; text-align: center; }
+.yoru .band { display: inline-flex; align-items: center; gap: 18px; padding: 14px 34px; border-top: 2px solid rgba(191,212,255,0.45); border-bottom: 2px solid rgba(191,212,255,0.45); background: rgba(191,212,255,0.06); font-size: 48px; font-weight: 600; color: #BFD4FF; letter-spacing: 2px; line-height: 1.4; word-break: auto-phrase; max-width: 860px; }
+.yoru .band svg { width: 44px; height: 44px; flex: none; }
+.quote .card { position: relative; margin-left: 104px; max-width: 736px; box-sizing: border-box; background: #2A3550; border: 2px solid #56648A; border-left: 8px solid #AEB7C8; border-radius: 4px 24px 24px 4px; padding: 20px 32px 24px 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+.quote .qh { font-size: 48px; font-weight: 700; color: #AEB7C8; margin-bottom: 8px; letter-spacing: 1px; }
+.quote .qt { word-break: auto-phrase; font-size: 52px; font-weight: 700; line-height: 1.45; color: #FFFFFF; }
+.photo .pic { margin-left: 104px; width: 300px; height: 400px; border-radius: 22px; background-size: cover; background-position: center; box-shadow: 0 10px 30px rgba(0,0,0,0.55); border: 3px solid #2A3550; }
+/* 写真の拡大 */
+#zoom { position: absolute; left: 0; top: 0; border-radius: 22px; background-size: cover; background-position: center; opacity: 0; box-shadow: 0 30px 90px rgba(0,0,0,0.8); z-index: 6; }
+#zoomdim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(5,7,12,0.78); opacity: 0; z-index: 5; }
+/* 分かれ道 */
+#dim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(6,8,13,0.90); opacity: 0; z-index: 7; }
+#ask { position: absolute; left: 60px; width: 960px; text-align: center; font-size: 54px; font-weight: 800; color: #F4F6FA; z-index: 8; opacity: 0; letter-spacing: 2px; }
+.btn { position: absolute; left: 150px; width: 780px; height: 140px; box-sizing: border-box; border-radius: 30px; border: 4px solid #FF5A4D; background: linear-gradient(to bottom, #3A1C1D, #221213); box-shadow: 0 8px 0 rgba(120,30,25,0.65), 0 18px 40px rgba(0,0,0,0.55); z-index: 8; opacity: 0; display: flex; align-items: center; justify-content: center; }
+.btn .k { width: 92px; height: 92px; margin-left: 0; margin-right: 30px; border-radius: 50%; background: #FF5A4D; color: #0A0D14; font-size: 62px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex: none; }
+.btn .l { font-size: 60px; font-weight: 800; color: #FFFFFF; letter-spacing: 1px; white-space: nowrap; }
+/* 2日目以前の「続きは明日」（今は使わない。終わりの案内 .guide に置き換えた） */
+#tomorrow { position: absolute; left: 60px; width: 960px; text-align: center; font-size: 60px; font-weight: 800; color: #F4F6FA; z-index: 8; opacity: 0; letter-spacing: 6px; }
+#fic { position: absolute; left: 60px; width: 960px; text-align: center; font-size: 40px; font-weight: 600; color: #C9CFDA; z-index: 8; opacity: 0; letter-spacing: 2px; }
+#black { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #05070B; z-index: 20; }
+.endyoru .band { background: #131A28; }
+
+/* 上の帯の時刻・応答なし・記録の数字 */
+#head .st .clk { position: absolute; left: 0; top: 0; white-space: nowrap; }
+#head .st em { font-style: normal; display: inline-block; transform-origin: 0% 60%; }
+#head .st .lost { color: #8D94A1; }
+#head .st .lost i { color: #6F7580; }
+#head .rec .num { display: inline-block; height: 1.25em; line-height: 1.25em; overflow: hidden; vertical-align: bottom; }
+#head .rec .num span { display: block; height: 1.25em; line-height: 1.25em; }
+/* 回答者（見ている人）の吹き出し: 右寄せ・朱赤の枠と濃い地（相談者の青灰と見分ける） */
+.me { text-align: right; padding-top: 30px; }  /* よるの帯との間を空ける（名札が帯に重ならないように） */
+.me .nm { font-size: 44px; font-weight: 700; color: #FF8A80; margin: 0 8px 10px 0; letter-spacing: 1px; }
+.me .mbub { display: inline-block; max-width: 640px; box-sizing: border-box; text-align: left; background: linear-gradient(to bottom, #3A1C1D, #2A1415); border: 4px solid #FF5A4D; border-radius: 34px 10px 34px 34px; padding: 20px 34px 22px; font-size: 52px; font-weight: 800; line-height: 1.45; color: #FFFFFF; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+/* 1日目の終わりの案内（二択の下に1つずつ） */
+.guide { position: absolute; left: 150px; width: 780px; text-align: center; font-size: 46px; font-weight: 700; line-height: 1.32; color: #F4F6FA; z-index: 8; opacity: 0; letter-spacing: -1px; word-break: auto-phrase; text-shadow: 0 2px 10px rgba(0,0,0,0.6); }
+.guide.fic { font-size: 32px; font-weight: 500; color: #9AA2B1; letter-spacing: 2px; }
+/* 2日目の答え合わせ */
+.recap { position: absolute; left: 0; width: 1080px; z-index: 9; opacity: 0; }
+.recap .rband { position: relative; left: 60px; width: 960px; opacity: 1; margin-bottom: 26px; }
+.recap .rband .band { background: #131A28; }
+.recap .rhead { position: relative; left: 60px; width: 840px; text-align: center; font-size: 48px; font-weight: 700; color: #AEB7C8; letter-spacing: 4px; margin-bottom: 26px; }
+.recap .rhead span { padding: 0 24px; background: rgba(6,8,13,0.0); }
+.recap .rhead::before, .recap .rhead::after { content: ""; position: absolute; top: 50%; width: 220px; height: 2px; background: rgba(174,183,200,0.45); }
+.recap .rhead::before { left: 40px; } .recap .rhead::after { right: 40px; }
+.recap .ri { position: relative; left: 60px; width: 840px; margin-bottom: 26px; }
+.recap .ri .ava { position: absolute; }
+.recap .kw { padding: 0; }  /* 2026-11-22: 字間は1日目と同じ（余白を足さない）。丸は字の上に重ねて描くだけ（大きさは chat.js の handCircle の所） */
+.recap .kw.nw { white-space: nowrap; }
+.recap .marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+.recap .mk { fill: none; stroke: #FF5A4D; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 6px rgba(255,90,77,0.45)); }
+/* 2日目の終わりの画 */
+.outro { position: absolute; left: 60px; width: 840px; z-index: 9; text-align: center; }
+.outro .oline { font-size: 50px; font-weight: 800; line-height: 1.6; color: #F4F6FA; margin-bottom: 90px; word-break: auto-phrase; opacity: 0; letter-spacing: 1px; }
+.outro .oline.fic { font-size: 40px; font-weight: 600; color: #C9CFDA; margin-bottom: 0; letter-spacing: 2px; }
+/* 2日目の頭: 前回の相談（細い枠の小さなカード。声なし） 2026-11-22 直し5 */
+.prev { box-sizing: border-box; max-width: 840px; border: 2px solid rgba(191,212,255,0.40); border-radius: 18px; padding: 14px 28px 18px; background: rgba(10,13,20,0.55); }
+.prev .ph { font-size: 44px; font-weight: 700; color: #AEB7C8; letter-spacing: 2px; margin-bottom: 4px; }
+.prev .pt { font-size: 48px; font-weight: 700; line-height: 1.4; color: #E6EAF2; word-break: auto-phrase; }
+
+/* エンジン版で足したもの（2026-11-29） */
+#head .rec .lab { color: #C9CFDA; }
+#head .rec .num { text-align: left; }
+.me .nm span { display: inline-block; white-space: nowrap; }
+.tmark { left: 60px; width: 960px; text-align: center; font-size: 48px; font-weight: 700; color: #AEB7C8; letter-spacing: 4px; }
+.tmark span { padding: 6px 28px; border-top: 2px solid rgba(174,183,200,0.45); border-bottom: 2px solid rgba(174,183,200,0.45); }
+.stamp { position: absolute; right: 22px; bottom: 18px; font-size: 48px; font-weight: 600; color: #F2F2F2; letter-spacing: 2px; font-variant-numeric: tabular-nums; text-shadow: 0 0 6px rgba(0,0,0,0.9), 0 2px 2px rgba(0,0,0,0.9); opacity: 0.92; }
+/* 列の中のよるの帯は、長い文（3行）でも右はしが x 930 を超えないように幅を狭める（2026-11-29 エンジン版） */
+#list .yoru .band { max-width: 700px; }
+.prev .po { font-size: 40px; font-weight: 700; color: #FF8A80; letter-spacing: 1px; margin-top: 6px; white-space: nowrap; overflow: hidden; }
+.prev .po.wrap { white-space: normal; word-break: auto-phrase; line-height: 1.35; }
+.prev .po.wrap div { padding-left: 1.1em; text-indent: -1.1em; }
+/* 11/30 No.03: 回答者の吹き出しが長いとき、言葉の途中（「かけ|て」）で折らない */
+.me .mbub { word-break: auto-phrase; }
+
+/* 12/2 No.05 特別回で足した（印の付いた行だけに効く。印の無い話の見た目は変わらない） */
+/* gray: 古い日付の、別の誰かの吹き出し（色を抜いた灰色） */
+.user.gray .bub { background: #23262C; color: #8C929C; box-shadow: none; }
+.user.gray .ava { background: #2B2E35; border-color: #4B4F58; color: #6F7580; }
+.typing.gray .dot { background: #5E636D; }
+/* odd: 様子のおかしいよる（いつもの青白い帯が、くすんだ赤みに変わり、字の縁が少しだけ二重にずれる） */
+.yoru.odd .band { color: #D9C2C0; border-top-color: rgba(214,120,112,0.5); border-bottom-color: rgba(214,120,112,0.5); background: rgba(150,40,40,0.10); text-shadow: 2px 0 rgba(255,70,60,0.35), -2px 0 rgba(90,200,255,0.18); }
+.yoru.odd .band svg path { stroke: #D98A82; }
+/* 答え合わせの後のよる（D.after） */
+.afterbox { position: absolute; left: 0; width: 1080px; z-index: 9; }
+.afterbox .item { position: relative; margin-bottom: 34px; }
+.afterbox .yoru .band { background: #131A28; max-width: 860px; }
+.afterbox .yoru.odd .band { background: #24161A; }
+/* 12/2 No.15: 答え合わせの後の「送信を取り消しました」（D.after の del）と、相談者のアイコンが変わる知らせ（time の img） */
+.afterbox .adel { width: 960px; text-align: center; font-size: 46px; font-weight: 700; color: #AEB7C8; letter-spacing: 3px; }
+.afterbox .adel span { display: inline-block; white-space: nowrap; padding: 8px 30px; border-top: 2px solid rgba(174,183,200,0.45); border-bottom: 2px solid rgba(174,183,200,0.45); background: #131A28; }
+.tmark.ticon .tav { display: block; width: 92px; height: 92px; margin: 0 auto 14px; border-radius: 50%; background-size: cover; background-position: center; border: 3px solid #4A5878; box-shadow: 0 0 24px rgba(0,0,0,0.7); }
+.tmark.ticon span { display: inline-block; line-height: 1.5; }
+.user .ava .avi { position: absolute; left: -3px; top: -3px; width: 84px; height: 84px; border-radius: 50%; background-size: cover; background-position: center; }
+/* 12/3 冷たい頭（D.hook がある話だけ。無い話の見た目は変わらない）: 0秒目から暗い画面の真ん中に、その回で一番怖い一言を1つだけ大きく */
+#hookdim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 11; opacity: 0; background: linear-gradient(to bottom, rgba(5,7,11,0.0) 0px, rgba(5,7,11,0.0) 462px, rgba(5,7,11,0.90) 520px, rgba(5,7,11,0.90) 100%); }
+.hook { position: absolute; z-index: 12; opacity: 0; transform-origin: 50% 50%; }
+.hook.huser { left: 60px; width: 870px; }
+.hook.huser .ava { position: absolute; left: 0; top: 0; width: 96px; height: 96px; border-radius: 50%; background: #2A3550; border: 3px solid #4A5878; box-sizing: border-box; color: #F4F6FA; font-size: 36px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+.hook.huser .bub { margin-left: 116px; display: inline-block; max-width: 754px; box-sizing: border-box; background: #1B2333; border: 3px solid rgba(255,90,77,0.55); border-radius: 10px 38px 38px 38px; padding: 26px 36px 28px; font-size: 62px; font-weight: 800; line-height: 1.42; color: #FFFFFF; word-break: auto-phrase; box-shadow: 0 0 60px rgba(255,90,77,0.18), 0 14px 40px rgba(0,0,0,0.6); }
+.hook.hyoru { left: 60px; width: 870px; text-align: center; }   /* y 900 より下でも x 930 を越えない幅 */
+.hook.hyoru .band { font-size: 58px; max-width: 830px; background: #131A28; }
+/* 12/26 No.30 最終話のエンドロール（D.roll がある話だけ） */
+#roll { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #04050B; z-index: 15; opacity: 0; overflow: hidden; }
+#roll .rbg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background-size: cover; background-position: 0% 50%; transform-origin: 18% 36%; opacity: 0; }
+#roll .rshade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(to bottom, rgba(4,5,11,0.35) 0%, rgba(4,5,11,0.0) 30%, rgba(4,5,11,0.0) 42%, rgba(4,5,11,0.78) 58%, rgba(4,5,11,0.88) 100%); }
+#roll .rcard { position: absolute; left: 150px; width: 780px; text-align: center; font-size: 58px; font-weight: 700; line-height: 1.6; letter-spacing: 1px; word-break: auto-phrase; opacity: 0; text-shadow: 0 2px 18px rgba(0,0,0,0.9); }
+#roll .rcard.small { font-size: 46px; font-weight: 600; }
+#roll .white { color: #F2F3F8; } #roll .gray { color: #B4B8C9; } #roll .warm { color: #F9E6B8; }
+#roll .red { color: #F0A3A0; text-shadow: 2px 0 rgba(255,60,50,0.45), -2px 0 rgba(90,200,255,0.20), 0 2px 18px rgba(0,0,0,0.9); }
+#roll .lt { position: absolute; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 2px solid #7A8094; opacity: 0; }
+#roll .ltin { position: absolute; left: -2px; top: -2px; width: 26px; height: 26px; border-radius: 50%; background: #FFD98A; box-shadow: 0 0 22px 5px rgba(255,200,110,0.55); opacity: 0; }
+#roll .ltred { background: #E2453B; box-shadow: 0 0 22px 5px rgba(226,69,59,0.6); }
+#roll .rmoon { position: absolute; left: 480px; top: 1180px; width: 120px; height: 120px; opacity: 0; filter: drop-shadow(0 0 26px rgba(191,212,255,0.75)); }
+#roll .rred { filter: drop-shadow(0 0 30px rgba(255,90,77,0.8)); }
+#roll .rmoon svg { width: 120px; height: 120px; }
+.recap .ri.tmark { left: 60px; width: 960px; margin-bottom: 34px; }
+.recap .ri.yoru { left: 60px; width: 960px; opacity: 1; }
+#roll .rbub { text-align: left; font-size: 52px; text-shadow: none; min-height: 90px; }
+#roll .rnotif { box-sizing: border-box; text-align: left; background: rgba(38,43,58,0.96); border-radius: 40px; padding: 30px 40px 34px; box-shadow: 0 24px 70px rgba(0,0,0,0.8), 0 0 60px rgba(191,212,255,0.12); text-shadow: none; }
+#roll .rn1 { display: flex; align-items: center; gap: 16px; font-size: 38px; color: #AEB7C8; line-height: 1.3; margin-bottom: 10px; }
+#roll .rn1 svg { width: 48px; height: 48px; } #roll .rn1 b { font-weight: 700; flex: 1; } #roll .rn1 i { font-style: normal; font-weight: 500; }
+#roll .rn2 { font-size: 54px; font-weight: 700; line-height: 1.5; color: #F4F6FA; }
+#roll .rapp { position: absolute; left: 340px; width: 400px; text-align: center; opacity: 0; transform-origin: 50% 40%; }
+#roll .rapp .ric { width: 190px; height: 190px; margin: 0 auto 18px; border-radius: 44px; background: #131A28; border: 2px solid #38435E; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
+#roll .rapp svg { width: 116px; height: 116px; } #roll .rapp span { font-size: 36px; font-weight: 600; color: #C9CFDA; }
