@@ -63,14 +63,14 @@ function pack(o, pos) {
   const L = (x) => { let t = ""; for (let n = 1; n <= 30; n++) t += x[n] || "-"; return t; };
   let sn = ""; for (let n = 1; n <= 30; n++) sn += ["A", "B", "C"].reduce((b, k, i) => b + (o.seen[aBase(n, k)] ? 1 << i : 0), 0);
   const p = pos && pos.name ? [pos.no, pos.kind, pos.k || "", Math.round(pos.t * 100), pos.run].join("-") : "0", a = Object.entries((pos && pos.a) || {}).map(([n, x]) => [n, x[0], Math.round(x[1] * 100)].join("-")).join("_") || "0";
-  return ["2", L(o.picks), L(o.prev), ...["A", "B", "C"].map((k) => o.ends[k] || "0"), sn, (o.pro ? "p" : "") + (o.mute ? "m" : "") + (o.auto ? "" : "x") + (o.rate > 1 ? "r" : "") || "0", o.era, o.run, o.n, p, a].join(".");
+  return ["2", L(o.picks), L(o.prev), ...["A", "B", "C"].map((k) => o.ends[k] || "0"), sn, (o.pro ? "p" : "") + (o.mute ? "m" : "") + (o.auto ? "" : "x") + (o.rate > 1 ? "r" : "") + (o.seen.ep10_q ? "a" : "") + (o.seen.ep10_q_ok1 ? "b" : "") || "0", o.era, o.run, o.n, p, a].join(".");
 }
 function unpack(t) {
   const [v, p, q, a, b, c, sn, f, era, run, n_, po, am] = t.split("."); if (v !== "2") return null;
   const o = { v: 3, picks: {}, prev: {}, ends: {}, seen: {}, pro: f.includes("p"), mute: f.includes("m"), auto: !f.includes("x"), rate: f.includes("r") ? 1.5 : 1, era: +era, run: +run, n: +n_ };
-  for (let n = 1; n <= 30; n++) { if (p[n - 1] !== "-") o.picks[n] = p[n - 1]; if (q[n - 1] !== "-") o.prev[n] = q[n - 1]; ["A", "B", "C"].forEach((k, i) => { if (+sn[n - 1] & (1 << i)) { o.seen[aBase(n, k)] = o.seen[`ep${pad(n)}_q`] = true; if (n === 10) o.seen.ep10_q_ok1 = true; } }); }
+  for (let n = 1; n <= 30; n++) { if (p[n - 1] !== "-") o.picks[n] = p[n - 1]; if (q[n - 1] !== "-") o.prev[n] = q[n - 1]; ["A", "B", "C"].forEach((k, i) => { if (+sn[n - 1] & (1 << i)) { o.seen[aBase(n, k)] = true; if (n !== 10) o.seen[`ep${pad(n)}_q`] = true; } }); }
   [["A", a], ["B", b], ["C", c]].forEach(([k, x]) => { if (x !== "0") o.ends[k] = x; });
-  if (o.pro) o.seen.ep00_q = true;
+  if (o.pro) o.seen.ep00_q = true; if (f.includes("a")) o.seen.ep10_q = true; if (f.includes("b")) o.seen.ep10_q_ok1 = true;   // No.10 は、No.01 の結果で中身が2種類ある
   let pos = null;
   if (po !== "0") { const [no, kind, k, tt, r] = po.split("-"); pos = { no: +no, kind, k: k || undefined, t: tt / 100, run: +r, name: kind === "a" ? aBase(+no, k) : +no === 10 ? "" : `ep${pad(+no)}_q` }; if (!pos.name) pos.name = result(1, p[0]) === "ok" ? "ep10_q_ok1" : "ep10_q"; }
   if (am && am !== "0") { pos = pos || {}; pos.a = {}; am.split("_").forEach((x) => { const [n, k, tt] = x.split("-"); pos.a[n] = [k, tt / 100]; }); }
@@ -109,7 +109,7 @@ function aPos(n) { const m = (ST.pos() || {}).a, x = m && m[n]; return Array.isA
 // 読みかけの所は、最後に開いた画面だけが書く（古い画面が、新しい続きを上書きしない）
 const mine = () => { const p = ST.pos(); return !p || !p.own || p.own === ST.tab; };
 function setPos(q, n, a, claim) {
-  if (!claim && !mine()) q = undefined;   // q＝いま読んでいる所（null で消す） / a＝その相談の続きの位置（null で消す）
+  if (!claim && !mine()) return;   // 相談ごとの位置も、最後に開いた画面だけが書く   // q＝いま読んでいる所（null で消す） / a＝その相談の続きの位置（null で消す）
   const m = Object.assign({}, (ST.pos() || {}).a); if (n) { if (a) m[n] = a; else delete m[n]; }
   for (const i in m) if (!S.picks[i] || !Array.isArray(m[i]) || m[i][0] !== S.picks[i] || known(i)) delete m[i];
   if (q === undefined) q = Object.assign({}, ST.pos()); else if (q) q.own = ST.tab;
@@ -315,7 +315,7 @@ function openEp(n) {
   $$("[data-a]", s).forEach((b) => (b.onclick = () => { if (gone()) return; if (b.dataset.a === "old") { closeSheet(); return playA(n, b.dataset.k, { replay: true }); } ACT[b.dataset.a](); }));
 }
 // 次の相談へ。前に返信したことのある相談なら扉を出す（同じ返信で通るか、選び直すかを決められる）
-function next(n) { if (S.prev[n]) { stopBase(); go("list"); openEp(n); } else startEp(n); }
+function next(n) { const r = resume(); if (r && r.no === n && r.kind === "q") return goResume(r); if (S.prev[n]) { stopBase(); go("list"); openEp(n); } else startEp(n); }
 // 戻る前と同じ返信で進む（n から m まで）
 function sameTo(n) { let m = n; while (m < 29 && !S.picks[m + 1] && canSame(m + 1)) m++; return m; }
 function same(n, m) {
@@ -687,7 +687,7 @@ function showResult(n, k, fresh) {
       <button class="b2" type="button" id="x2">相談の一覧へ</button>
     </div>`;
   P.appendChild(d); P.classList.add("res"); void d.offsetWidth; d.classList.add("on");
-  d.style.pointerEvents = "none"; setTimeout(() => (d.style.pointerEvents = ""), 700);   // 連打の勢いで、次の話へ進ませない
+  window.YOMU_GUARD($(".btns", d), 1500);   // 連打の勢いで、次の話へ進ませない
   se(r === "ok" ? "chime" : "don", r === "ok" ? 0.3 : 0.5);
   bgm(0.4, 1500);
   if ($("#x1", d)) $("#x1", d).onclick = () => next(nx);
@@ -731,6 +731,7 @@ function rollLines(k, sn) {
   const allOk = !ngNos.length && okN >= 29, sub = (t) => String(t).replace(/\{ok\}/g, okN).replace(/\{ng\}/g, ngNos.length);
   const add = (arr) => (arr || []).forEach((x) => {
     x = typeof x === "string" ? { text: x } : x; if (!x || x.text == null) return;
+    if (!okN && /朝を迎えた人がいます/.test(x.text)) return;   // 無事が0人なら出さない
     if (x.when === "anyNg" && !ngNos.length) return; if (x.when === "noNg" && ngNos.length) return;
     if (x.when === "allOk" && !allOk) return; if (x.when === "notAllOk" && allOk) return;
     if (x.each === "ng") { ngNos.forEach((no) => L.push(Object.assign({}, x, { text: sub(x.text).replace(/\{no\}/g, pad(no)) }))); return; }
@@ -777,7 +778,7 @@ function openRoll(k, sn) {
     const b = document.createElement("div"); b.className = "end";
     b.innerHTML = `<div class="rl white on" style="font-size:13px;letter-spacing:.3em;color:#9aa1bb">エンディング ${k}「${esc(name)}」</div>
       <button class="b1 red" type="button" id="z1">エンディング一覧へ</button>${S.picks[30] ? `<button class="b2" type="button" id="z3">${TI.redo}ここから戻る</button>` : ""}<button class="b2" type="button" id="z2">タイトルへ</button>`;
-    st.appendChild(b); setTimeout(() => b.classList.add("on"), 400);
+    st.appendChild(b); b.style.visibility = "hidden"; setTimeout(() => { if (R.dead) return; b.style.visibility = ""; window.YOMU_GUARD(b, 1200); b.classList.add("on"); }, RM ? 100 : 1500);   // 最後の一文を読む間をとってから出す
     $("#z1", b).onclick = () => { closeRoll(); go("ends"); };
     if ($("#z3", b)) $("#z3", b).onclick = () => { closeRoll(); go("list"); startEp(30, { redo: true }); };
     $("#z2", b).onclick = () => { closeRoll(); go(""); };
@@ -804,7 +805,7 @@ function ends() {
   }
   h += `</div>`;
   if (any.length && any.length < 3) h += `<p class="note">返信が変わると、最後に届くものも変わります。</p>`;
-  if (S.picks[30] && S.ends[S.picks[30]]) h += `<button class="cell link" type="button" id="e30"><span class="ic red">${TI.redo}</span><span class="ct"><b>最後の分かれ目へ、ここから戻る</b><span>前の相談へは「相談」の一覧から戻れます</span></span><span class="chev">${TI.chev}</span></button>`;
+  if (S.picks[30] && S.ends[S.picks[30]]) h += `<button class="cell link" type="button" id="e30"><span class="ic red">${TI.redo}</span><span class="ct"><b>最後の分かれ目へ、<wbr>ここから戻る</b><span>前の相談へは「相談」の一覧から戻れます</span></span><span class="chev">${TI.chev}</span></button>`;
   h += `<div class="sech">よるについて分かったこと</div><div class="group">`;
   for (const x of EPS) { if (!x.clue) continue; h += viewed(x.no).length ? `<div class="cell clue"><span class="cn">No.${pad(x.no)}</span><span class="ct">${esc(x.clue)}</span></div>` : `<div class="cell clue lk"><span class="cn">No.${pad(x.no)}</span><span class="ct">まだ読んでいない特別な回</span></div>`; }
   h += `</div>${LINKS()}</div>`;

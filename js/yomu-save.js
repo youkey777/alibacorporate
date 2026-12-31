@@ -48,7 +48,7 @@
       if (t != null) put(key + ".broken", t);
       if (b && !(c && newer(c.o, b))) o = b; else if (c) { o = c.o; if (c.pos && !api.pos()) api.setPos(c.pos); }
       o = o || parse(t, true) || parse(raw(key + ".bak"), true);
-      if (o) put(key, JSON.stringify(o));
+      if (o && !put(key, JSON.stringify(o))) { mem = o; fail(); }
       return o;
     }
     var first = true;
@@ -61,7 +61,7 @@
       if (!o) o = mem ? copy(mem) : rescue();
       else if (first) {   // 開いた時に1回だけ: 保存が一杯で本体に書けず、クッキーの方が新しいことがある
         var c = farGet();
-        if (c && newer(c.o, o)) { if (far.merge && c.o.era === o.era) far.merge(c.o, o); o = c.o; put(key, JSON.stringify(o)); if (c.pos) api.setPos(c.pos); else api.setPos(null); }
+        if (c && newer(c.o, o)) { if (far.merge && c.o.era === o.era) far.merge(c.o, o); o = c.o; if (!put(key, JSON.stringify(o))) { mem = o; fail(); } if (c.pos) api.setPos(c.pos); else api.setPos(null); }
       }
       first = false;
       return o || fix(far.empty);
@@ -97,8 +97,11 @@
   };
   // 端末がいっぱいの時に、この記録が先に消されにくくなるよう頼む（聞いてくれないブラウザもある）
   window.YOMU_PERSIST = function () { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {}); } catch (e) {} };
-  // 連打と、選ぶつもりの押し直しを見分ける。shown＝選択肢が出た時刻。出る前から続いている連打の間は選ばせない（長くても5秒まで）
+  // 連打と、選ぶつもりの押し直しを見分ける。shown＝選択肢が出た時刻。出る前から続いている連打の間は選ばせない（1秒空けば選べる）
   var st = 0, la = 0;
   window.YOMU_TAP = function () { var n = Date.now(); if (n - la > 1000) st = n; la = n; };
-  window.YOMU_MASH = function (shown) { var n = Date.now(); return st < shown + 350 && n - la < 1000 && n - shown < 6000; };
+  addEventListener("pointerdown", window.YOMU_TAP, true);
+  // 結果・結末の画面: 出てすぐと、前から続く連打の間は押せない（読む前に次へ飛ばさない）
+  window.YOMU_GUARD = function (el, ms) { var t = Date.now(); el.addEventListener("click", function (e) { if (Date.now() - t < ms || window.YOMU_MASH(t)) { e.stopPropagation(); e.preventDefault(); } }, true); };
+  window.YOMU_MASH = function (shown) { var n = Date.now(); return st < shown + 350 && n - la < 1000; };
 })();
