@@ -46,7 +46,10 @@ document.addEventListener('pointerup',()=>{if(ctx&&ctx.state!=='running')syncMus
 function toast(s){clearTimeout(timer);$('#toast').textContent=s;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2900)}
 function save(){try{localStorage.setItem(key,JSON.stringify(S))}catch{if(persistent)toast('この環境では記録を保存できません');persistent=false}}
 const step=p=>D.steps[[...p].reduce((i,c)=>i*2+(c==='A'?1:2),0)],node=p=>D.nodes[step(p)[1]],number=n=>String(n).padStart(2,'0');
-function screen(id){for(const name of ['home','end','player'])$('#'+name).hidden=id!==name;panel.hidden=true;syncMusic()}
+let HS=false;
+function enter(){if(!HS)try{history.pushState({y:1},'');HS=true}catch{}}
+addEventListener('popstate',()=>{HS=false;if(!panel.hidden){const inPlay=phase!=='home'&&phase!=='end';closePanel();if(inPlay)enter();return}if(phase!=='home')home()});
+function screen(id){if(id!=='home')enter();for(const name of ['home','end','player'])$('#'+name).hidden=id!==name;panel.hidden=true;syncMusic()}
 function store(i){stored=i;if(replay)return;S.last={path,result,i,phase};stored=i;save()}
 function home(){replay=false;epoch++;phase='home';v.pause();screen('home');$('#start').textContent=S.last&&S.last.phase!=='end'?'つづきから　　第'+(S.last.path.length+(S.last.result?0:1))+'話':'はじめる';if(!persistent)toast('この環境では記録を保存できません')}
 function paint(){
@@ -131,7 +134,7 @@ function showPanel(title){
  if(phase==='play')hold();
  if(phase==='loading'){epoch++;v.pause()}
  }
- panel.hidden=false;$('#panel h2').textContent=title;list.replaceChildren();list.scrollTop=0
+ enter();panel.hidden=false;$('#panel h2').textContent=title;list.replaceChildren();list.scrollTop=0
 }
 function closePanel(){
  panel.hidden=true;
@@ -153,12 +156,14 @@ function chapters(){
  if(p)entry('この話を見直す','直前の選択の結果から再生',()=>begin(p,true))
  }
 }
+let pickSite='';
 function jump(){
- Y('start',0);Y('jump',0);
+ if(!pickSite){Y('start',0);Y('jump',0)}
  showPanel('動画で見た人へ');
- const src=(window.YOMU||{}).src,site=SITE[src]?src:'youtube',route=ROUTES[site];
+ const src=(window.YOMU||{}).src,site=SITE[pickSite]?pickSite:SITE[src]?src:'youtube',route=ROUTES[site];
  note('動画の第1話から第14話までの分かれ道です。動画で選ばれなかった方を選ぶと、別の話になります。先の話の題が見えます。');
- note(SITE[site]+' の動画で選ばれた道にそろえてあります。');
+ const sw=document.createElement('div');sw.className='sites';sw.innerHTML='<small>どこの動画を見ましたか</small>'+Object.keys(SITE).map(k=>'<button data-k="'+k+'"'+(k===site?' class="on"':'')+'>'+SITE[k]+'</button>').join('');
+ sw.querySelectorAll('button').forEach(b=>b.onclick=()=>{pickSite=b.dataset.k;jump()});list.append(sw);
  for(let i=14;i>=1;i--){
  const p=route.slice(0,i-1),[title,a,b]=node(p),c=route[i-1];
  entry('第 '+number(i)+' 話','<em>'+title+'</em>',()=>{Y('jump',i,c==='A'?'B':'A');ask(p)},'動画で選ばれたのは　'+c+'「'+(c==='A'?a.h:b.h)+'」');
@@ -172,7 +177,7 @@ function links(){
 }
 function collection(){
  showPanel('結末の記録');note('見つけた結末は、ここからもう一度再生できます。');
- titles.forEach((t,i)=>{const p=S.ends['Z'+number(i+1)];entry('結末 '+number(i+1),p?t:'未発見',p?()=>begin(p,true,0,false,true):null,p||'')})
+ titles.forEach((t,i)=>{const p=S.ends['Z'+number(i+1)];entry('結末 '+number(i+1),p?t:'未発見',p?()=>begin(p,true,0,false,true):null,p?'もう一度見る':'')})
 }
 function help(){
  showPanel('遊び方');
@@ -183,7 +188,7 @@ function help(){
  note('二択では時間は進みません。どちらかを選ぶと、その後の出来事が変わります。');
  note('同じ端末の同じブラウザに進み具合を保存します。「話を選ぶ」から通った分かれ道に戻れます。');
  note('この物語はフィクションです。実在の人物・団体とは関係ありません。');
- const t=document.createElement('div');t.className='note';t.innerHTML='BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br><a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">遊ばれた回数や時間を、名前なしで数えています</a><br>© 合同会社aliba';list.append(t);
+ const t=document.createElement('div');t.className='note';t.innerHTML='BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br><a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">遊ばれ方を、名前なしで記録しています</a><br>© 合同会社aliba';list.append(t);
 }
 function menu(){
  showPanel('目次');
@@ -196,7 +201,7 @@ function menu(){
  entry('選んだ道','話を選ぶ',chapters);entry('全十二種','結末の記録',collection);entry('操作','遊び方',help);entry('記録して戻る','タイトルへ',home)
 }
 $('#menu').onclick=menu;$('#close').onclick=closePanel;$('#chapters').onclick=$('#rewind').onclick=chapters;$('#collection').onclick=collection;$('#help').onclick=help;
-$('#jump').onclick=jump;$('#again').onclick=()=>{Y('redo',14);ask(path.slice(0,-1))};$('#return').onclick=home;
+$('#jump').onclick=()=>{pickSite='';jump()};$('#again').onclick=()=>{Y('redo',14);ask(path.slice(0,-1))};$('#return').onclick=home;
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&phase==='play'){const last=S.last;hold();S.last=last;save()}});
 document.addEventListener('keydown',e=>{if(e.repeat||e.target===speed)return;if(e.key==='Escape'){if(!panel.hidden)closePanel();else if(!$('#player').hidden)menu()}if(!panel.hidden)return;if(e.code==='Space'&&['hold','play'].includes(phase)){e.preventDefault();tap()}if(phase==='ask'&&['a','b'].includes(e.key.toLowerCase()))$('#'+e.key.toUpperCase()).click()});
 home();tick();

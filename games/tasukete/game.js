@@ -12,6 +12,9 @@ const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": 
 const RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 // 鍵なしで「はじめから遊び直す」をしたとき、見たエンディングを残すか（本人待ち 12/6。答えが出るまで残す＝true）
 const REPLAY_KEEPS_ENDINGS = true;
+// 動画で選ばれた返信（出た場所ごと。投稿の台帳から 2026-12-31）
+const VIDEO = { youtube: "AAAABAAAAAAABBABBBABAABABABBBA", tiktok: "ABAAABABAABBBBABABBABAAABBBBAB", instagram: "ABABBABBBBBAABBABBBAABABBABBBB" };
+const videoOf = (n) => { const y = (window.YOMU || {}).src, k = VIDEO[y] ? y : "youtube"; return [{ youtube: "YouTube", tiktok: "TikTok", instagram: "Instagram" }[k], VIDEO[k][n - 1]]; };
 const NEED_TRUE = (EPS.find((e) => e.needOk) || {}).needOk || 24;
 const MOON = '<svg viewBox="0 0 64 64"><path d="M40 6a26 26 0 1 0 18 44A22 22 0 1 1 40 6z" fill="#FF5A4D"/></svg>';
 const MOON_Y = '<svg viewBox="0 0 64 64"><path d="M40 6a26 26 0 1 0 18 44A22 22 0 1 1 40 6z" fill="none" stroke="#BFD4FF" stroke-width="4"/></svg>';
@@ -79,7 +82,7 @@ function unlockAudio() {   // iPhone では最初のタップの中で一度鳴�
 // ---------- 画面の切り替え ----------
 const app = $("#app");
 let ROUTE = "";
-function go(r) { ROUTE = r; closeSheet(); render(); }
+function go(r) { ROUTE = r; if (r) enter(); closeSheet(); render(); }
 function render() {
   window.scrollTo(0, 0); document.body.classList.remove("scrolled");
   paintTabs(); adBanner(ROUTE === "list" || ROUTE === "ends");
@@ -136,8 +139,9 @@ let titleTl = null;
 function title() {
   if (titleTl) titleTl.kill();
   const c = counts(), nx = nextNo(), started = Object.keys(S.picks).length > 0;
-  const ctaLabel = !S.pro ? "はじめる" : nx ? "つづきから" : "相談の一覧へ";
-  const ctaSub = !S.pro ? "序章から" : nx ? `相談 No.${pad(nx)} が届いています` : "30件すべてに返信しました";
+  const begun = S.pro || (S.free && S.last);
+  const ctaLabel = !begun ? "はじめる" : nx ? "つづきから" : "相談の一覧へ";
+  const ctaSub = !begun ? "序章から" : nx ? `相談 No.${pad(nx)} が届いています` : "30件すべてに返信しました";
   app.innerHTML = `<div id="title">
     <div class="kv" style="background-image:url(e/c/c30_genkan_cover.webp)"></div><div class="kv2"></div><div class="noise"></div><div class="flick"></div>
     <div class="ghosts"></div>
@@ -147,11 +151,11 @@ function title() {
     <div class="menu">
       ${started ? `<div class="chip">${recHtml(c)}</div>` : ""}
       <button class="pbtn" type="button" id="tstart"><span class="pb-ic">${TI.play}</span><span class="pb-t"><b>${ctaLabel}</b><small>${ctaSub}</small></span></button>
-      ${WEB ? `<button class="wjump" type="button" id="tjump">動画で見た相談の、別の返信を選ぶ</button><div class="wfoot">無料　全30話　音が出ます<br><a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">遊ばれた回数や時間を、名前なしで数えています</a></div>` : ""}
+      ${WEB ? `<button class="wjump" type="button" id="tjump">動画で見た相談の、別の返信を選ぶ</button><div class="wfoot">無料　全30話　音が出ます<br><a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">遊ばれ方を、名前なしで記録しています</a></div>` : ""}
     </div></div>`;
   bgm(0.55, 1200);
   if ($("#tjump")) $("#tjump").onclick = openAll;
-  $("#tstart").onclick = () => { if (!S.pro) return playPrologue(); if (nx) return openEp(nx, true); go("list"); };
+  $("#tstart").onclick = () => { if (!begun) return playPrologue(); if (nx) return openEp(nx, true); go("list"); };
   // 動き: 表紙の絵がゆっくり寄る・光がゆれる・通知が降りる・題字が1字ずつ・吹き出しの影が浮かんで消える
   const T = $("#title"), tl = gsap.timeline(); titleTl = tl;
   gsap.fromTo($(".kv", T), { scale: 1.12 }, { scale: 1.0, duration: 14, ease: "power1.out" });
@@ -179,13 +183,22 @@ function title() {
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
 
 // ---------- 動画で見た人の入口（ブラウザ版）: 30話を順番に関係なく開ける ----------
+let HS = false, LASTEP = 0;
+function enter(n) { if (n) LASTEP = n; if (WEB && !HS) { try { history.pushState({ y: 1 }, ""); HS = true; } catch (e) {} } }
+if (WEB) addEventListener("popstate", () => {
+  HS = false;
+  if (!$("#roll").hidden) { closeRoll(); $("#tabs").hidden = false; return go("ends"); }
+  if (!P.hidden) { stopBase(); enter(); return go("list"); }
+  if (!$("#sheet").hidden) { closeSheet(); if (ROUTE) enter(); return; }
+  if (ROUTE) go("");
+});
 function openAll() { if (!S.free) { S.free = true; saveS(); Y("jump", 0); } go("list"); }
 // ---------- 相談の一覧 ----------
 function list() {
   const done = Object.keys(S.picks).length, nx = nextNo(), c = counts();
   let h = nav("相談", `${done} / 30 件に返信しました`) + `<div class="wrap">
     <div class="stats"><div><b class="o">${c.ok}</b><span>無事</span></div><div><b>${c.ng}</b><span>途切れた</span></div><div><b>${30 - done}</b><span>のこり</span></div></div>`;
-  if (nx && unlocked(nx) && S.pro) {
+  if (nx && unlocked(nx) && (S.pro || (S.free && S.last))) {
     const e = ep(nx);
     h += `<button class="feat" type="button" data-ep="${nx}"><img class="cv" src="${pic(nx)}" alt=""><div class="sh"></div>
       <div class="fi"><span class="pill red"><i></i>新しい相談</span><div class="fno">相談 No.${pad(nx)}${nx % 5 === 0 ? "　特別な回" : ""}</div><div class="ftt">${esc(ttl(e))}</div></div><span class="fgo">${TI.play}開く</span></button>`;
@@ -205,7 +218,8 @@ function list() {
   app.innerHTML = h;
   bgm(0.4, 800);
   if ($("#ljump", app)) $("#ljump", app).onclick = openAll;
-  $$(".ep, .feat", app).forEach((b) => (b.onclick = () => { const n = +b.dataset.ep; if (!unlocked(n)) { toast("前の相談に返信すると届きます"); return; } if (!S.pro && n === 1 && !S.picks[1]) return playPrologue(); openEp(n); }));
+  if (WEB && LASTEP > 2) { const t = $(`.ep[data-ep="${LASTEP}"]`, app); if (t) t.scrollIntoView({ block: "center" }); LASTEP = 0; }
+  $$(".ep, .feat", app).forEach((b) => (b.onclick = () => { const n = +b.dataset.ep; if (!unlocked(n)) { toast("前の相談に返信すると届きます"); return; } if (!S.pro && n === 1 && !S.picks[1] && !S.free) return playPrologue(); openEp(n); }));
 }
 
 // ---------- 話の扉 ----------
@@ -217,8 +231,11 @@ function openEp(n, direct) {
   let h = `<div class="door"><div class="hero" style="background-image:url(${pic(n)})"></div><div class="in">
     <div class="no">相談 No.${pad(n)}${n % 5 === 0 ? "　特別な回" : ""}</div><h3>${esc(ttl(e))}</h3><div class="who">${esc(n === 30 ? "相談者　？？？" : "相談者　" + e.who)}</div>`;
   if (k) h += `<div class="res">あなたの返信　${k}　${esc(e[k] || "")}<br>結果　<b class="${r === "ok" ? "o" : "g"}">${r === "ok" ? "相談者は 無事" : "返信が 途切れた"}</b></div>`;
+  if (WEB && S.free) { const [w, v] = videoOf(n); h += `<div class="res">${w} の動画で選ばれた返信<br>${v}　${esc(e[v] || "")}</div>`; }
   h += `<div class="btns">`;
-  if (!k) h += `<button class="b1 red" type="button" id="d1">相談を開く</button>`;
+  if (!k && WEB && S.free) h += `<button class="b1 red" type="button" id="d5">分かれ道から選ぶ</button><button class="b2" type="button" id="d1">相談をはじめから読む</button>`;
+  else if (!k) h += `<button class="b1 red" type="button" id="d1">相談を開く</button>`;
+  else if (WEB) h += `<button class="b1 red" type="button" id="d3">${TI.redo}もう片方の返信を選ぶ</button><button class="b2" type="button" id="d2">あなたの返信の続きを見る</button><button class="b2" type="button" id="d1">相談から見る</button>`;
   else {
     h += `<button class="b1" type="button" id="d2">あなたの返信の続きを見る</button><button class="b2" type="button" id="d1">相談から見る</button>`;
     if (S.key) h += `<button class="b2 key" type="button" id="d3">${TI.redo}この相談を選び直す</button>`;
@@ -229,7 +246,8 @@ function openEp(n, direct) {
   $("#d0", s).onclick = closeSheet;
   if ($("#d1", s)) $("#d1", s).onclick = () => { closeSheet(); startEp(n); };
   if ($("#d2", s)) $("#d2", s).onclick = () => { closeSheet(); playA(n, k, false); };
-  if ($("#d3", s)) $("#d3", s).onclick = () => redo(n);
+  if ($("#d5", s)) $("#d5", s).onclick = () => { closeSheet(); startEp(n, false, true); };
+  if ($("#d3", s)) $("#d3", s).onclick = () => { if (WEB) { closeSheet(); return startEp(n, true); } redo(n); };
   if ($("#d4", s)) $("#d4", s).onclick = () => { closeSheet(); go("shop"); };
 }
 function redo(n) {
@@ -472,7 +490,7 @@ $("#pskip").onclick = (ev) => {
   if (j > CUR.bi) { AUD.pause(); FXA.pause(); CUR.bi = j - 1; CUR.mode = "wait"; nextBeat(); }
   $("#pskip").hidden = true;
 };
-$("#pback").onclick = (ev) => { ev.stopPropagation(); stopBase(); bgm(0.4, 800); render(); };
+$("#pback").onclick = (ev) => { ev.stopPropagation(); stopBase(); bgm(0.4, 800); if (WEB) go("list"); else render(); };
 document.addEventListener("visibilitychange", () => { if (document.hidden && CUR && CUR.mode === "play") { if (CUR.auto) { CUR.held = true; paintAuto(); } endBeat(); } });
 $("#pframe").addEventListener("click", () => { if (CUR) CUR.lastTap = Date.now(); onTap(); });
 $("#pwait").addEventListener("click", () => onTap());
@@ -545,7 +563,7 @@ function showResult(n, watchOnly) {
     <div class="k3">${recHtml(c)}</div>
     <div class="btns">
       ${nx ? `<button class="b1 red" type="button" id="x1">次の相談へ　No.${pad(nx)}</button>` : ""}
-      ${r === "ng" && !watchOnly ? (S.key ? `<button class="b2 key" type="button" id="x3">${TI.redo}この相談を選び直す</button>` : `<button class="b2 key" type="button" id="x4">${TI.key}選び直しの鍵で、選び直す</button>`) : ""}
+      ${(r === "ng" || WEB) && !watchOnly ? (S.key ? `<button class="b2 key" type="button" id="x3">${TI.redo}${WEB ? "もう片方の返信を選ぶ" : "この相談を選び直す"}</button>` : `<button class="b2 key" type="button" id="x4">${TI.key}選び直しの鍵で、選び直す</button>`) : ""}
       <button class="b2" type="button" id="x2">相談の一覧へ</button>
     </div>`;
   P.appendChild(d); P.classList.add("res"); void d.offsetWidth; d.classList.add("on");
@@ -553,21 +571,21 @@ function showResult(n, watchOnly) {
   bgm(0.4, 1500);
   if ($("#x1", d)) $("#x1", d).onclick = () => adBreak(n, () => startEp(nx));
   $("#x2", d).onclick = () => { stopBase(); go("list"); };
-  if ($("#x3", d)) $("#x3", d).onclick = () => { stopBase(); go("list"); redo(n); };
+  if ($("#x3", d)) $("#x3", d).onclick = () => { if (WEB) return startEp(n, true); stopBase(); go("list"); redo(n); };
   if ($("#x4", d)) $("#x4", d).onclick = () => { stopBase(); go("shop"); };
 }
 function label(n, kind) { return `No.${pad(n)}${kind === "a" ? " 続き" : ""}`; }
-function startEp(n, isRedo) {
+function startEp(n, isRedo, near) {
   if (!unlocked(n)) return;
   S = loadS();
   const name = qBase(n), B = BASES[name];
   const watch = !!S.picks[n] && !isRedo;
   if (!P.hidden) { $("#pfade").classList.remove("off"); }
-  Y("ep_start", n, watch ? "watch" : isRedo ? "redo" : "q");
+  Y("ep_start", n, watch ? "watch" : isRedo ? "redo" : near ? "near" : "q"); enter(n);
   const opt = { no: n, label: label(n, "q"), redo: !!isRedo, watch };
   openBase(name, opt);
-  if (isRedo) { CUR.start = Math.max(B.start || 0, B.choice - 8); }
-  if (!watch && !isRedo) { dayCard(n); CUR.hold = Date.now() + 1900; }
+  if (isRedo || near) { CUR.start = Math.max(B.start || 0, B.choice - 8); }
+  if (!watch && !isRedo && !near) { dayCard(n); CUR.hold = Date.now() + 1900; }
   if (watch) { CUR.armed = true; }   // 答えた相談を見返すときは、札は押せない（選び直しは鍵で）
 }
 function dayCard(n) {
@@ -581,7 +599,7 @@ function playA(n, k, fresh) {
   if (n === 30 && fresh) { S = loadS(); S.ends[k] = true; saveS(); }
   openBase(`ep${pad(n)}_a${k}`, { no: n, k, label: label(n, "a") });
 }
-function playPrologue() { Y("pro_start", 0); openBase("ep00_q", { no: 0, prologue: true, label: "序章", skippable: true }); if (S.pro) $("#pskip").hidden = false; }
+function playPrologue() { enter(); Y("pro_start", 0); openBase("ep00_q", { no: 0, prologue: true, label: "序章", skippable: true }); if (S.pro) $("#pskip").hidden = false; }
 
 // ---------- エンドロール（No.30 のあと）----------
 let ROLL = null;
@@ -617,7 +635,7 @@ function openRoll(k) {
   }
   function credits(done) {   // 29人の相談者が、記録どおりに流れる
     let h = `<div class="ch">相談者</div>`;
-    for (let i = 1; i <= 29; i++) { const x = ep(i), r = result(i); h += `<div class="cr"><span class="n">No.${pad(i)}</span><span class="t">${esc(x.who)}<br>${esc(x.title)}</span><span class="r ${r}">${r === "ok" ? "無事" : "途切れた"}</span></div>`; }
+    for (let i = 1; i <= 29; i++) { const x = ep(i), r = result(i); h += `<div class="cr"><span class="n">No.${pad(i)}</span><span class="t">${esc(x.who)}<br>${esc(x.title)}</span><span class="r ${r}">${r === "ok" ? "無事" : r === "ng" ? "途切れた" : "未返信"}</span></div>`; }
     h += `<div class="ch" style="margin-top:30px">案内役</div><div class="cr"><span class="n">No.00</span><span class="t">よる</span><span class="r"></span></div>`;
     const c = document.createElement("div"); c.className = "credits"; c.innerHTML = h; rl.appendChild(c);
     const dist = c.offsetHeight + innerHeight + 40, dur = RM ? 0.2 : Math.max(18, dist / 70);
@@ -741,7 +759,7 @@ ${WEB ? LINKS() : `    <div class="sech">購入</div>
       <button class="cell link" type="button" id="s4"><span class="ic gold">${TI.bag}</span><span class="ct"><b>購入を復元</b></span><span class="chev">${TI.chev}</span></button>
     </div>
 `}
-    <p class="note">この物語はフィクションです。実在の人物・団体・アプリとは関係ありません。${WEB ? `<br>BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br><a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">遊ばれた回数や時間を、名前なしで数えています</a><br>© 合同会社aliba` : ""}</p>`;
+    <p class="note">この物語はフィクションです。実在の人物・団体・アプリとは関係ありません。${WEB ? `<br>BGM: かずち（OpenTracks）　効果音: 効果音ラボ<br><a href="https://www.aliba.online/policies/privacy/" target="_blank" rel="noopener">遊ばれ方を、名前なしで記録しています</a><br>© 合同会社aliba` : ""}</p>`;
   if (window.DEVBUILD) h += `<div class="devbar">開発用: <button type="button" id="dv1">29話を全部無事に</button><button type="button" id="dv2">無事20人に</button><button type="button" id="dv3">鍵を持たせる/外す</button><button type="button" id="dv4">記録を全部消す</button><button type="button" id="dv5">No.30 の手前へ（無事24人）</button><button type="button" id="dv6">No.30 の手前へ（無事20人）</button></div>`;
   h += `</div>`;
   app.innerHTML = h;
