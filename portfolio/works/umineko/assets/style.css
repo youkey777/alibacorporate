@@ -152,11 +152,11 @@ dialog .btn:hover{background:#e3f1f8}
   :root{--m:36px;--L:940px}
   .sp{display:none}
   .wall{background-size:auto,auto,66.667vw 66.667vw}
-  .hero{height:clamp(760px,100svh - var(--bar0),900px)}
+  .hero{--hh:clamp(760px,100svh - var(--bar0),900px);height:var(--hh)}
   .shop{font-size:22px;top:20px}.shop small{font-size:15px}.what{top:18px;font-size:15px}.what b{font-size:19px}
   h1{top:104px;right:auto;width:100%}
   .lead{font-size:52px}
-  .huge i{font-size:min(184px,21.500svh)}
+  .huge i{font-size:min(184px,(var(--hh) - 216px - 104px - 58px - 14px)/2.4)} /* 題字の下の端が、日にちの表の上に必ず収まる大きさ */
   .huge i:nth-child(1){left:20px;top:-.030em}.huge i:nth-child(2){left:118px;top:.700em}.huge i:nth-child(3){left:28px;top:1.420em}
   .oyako{right:-14px;bottom:210px;height:min(calc(100% - 210px - 140px),520px)}
   .pick{grid-template-columns:1fr 1fr;height:216px}
@@ -185,16 +185,17 @@ dialog .btn:hover{background:#e3f1f8}
 @media (min-width:900px){
   :root{--m:clamp(40px,4.4vw,88px);--L:min(80vw,1500px)}
   .wall{background-size:auto,auto,33.334vw 33.334vw}
-  .hero{height:clamp(720px,100svh - var(--bar0),1060px)}
+  .hero{--hh:clamp(720px,100svh - var(--bar0),1060px);--ph:260px;--h1t:clamp(84px,var(--hh)*.135,150px);--ld:min(4.7vw,var(--hh)*.083,88px);--g:min(23.8vw,42svh,(var(--hh) - var(--ph) - var(--h1t) - var(--ld)*1.1 - 24px)/1.04);height:var(--hh)}
   .shop{font-size:26px;top:34px;gap:12px}.shop svg{width:46px}
   .what{top:30px;right:var(--m);font-size:17px;z-index:2}.what b{font-size:22px}
-  h1{top:clamp(96px,13svh,150px)}
-  .lead{font-size:clamp(48px,4.7vw,88px)}
-  .huge i{font-size:min(23.800vw,42svh)}
-  .huge i:nth-child(1){left:calc(var(--m) - 1.600vw);top:min(2vw,4svh)}
-  .huge i:nth-child(2){left:calc(var(--m) + min(18.400vw,32.500svh));top:min(.6vw,1svh)}
-  .huge i:nth-child(3){left:calc(var(--m) + min(38vw,67svh));top:max(-2.400vw,-4svh)}
-  .oyako{right:0;bottom:-2%;translate:13% 0;height:min(82%,55vw)}
+  h1{top:var(--h1t)}
+  .lead{font-size:var(--ld)}
+  .huge i{font-size:var(--g)}   /* 題字の下の端が、日にちの表の上に必ず収まる大きさ */
+  .huge i:nth-child(1){left:calc(var(--m) - var(--g)*.067);top:calc(var(--g)*.084)}
+  .huge i:nth-child(2){left:calc(var(--m) + var(--g)*.773);top:calc(var(--g)*.025)}
+  .huge i:nth-child(3){left:calc(var(--m) + var(--g)*1.597);top:calc(var(--g)*-.1)}
+  .oyako{--ow:calc(min(var(--hh)*.82,55vw)*1.197);--aki:calc(100vw - var(--m) - var(--g)*2.45 - var(--ow));   /* 題字の右に余る幅。余れば腕を全部見せて内側へ寄せる */
+    right:clamp(0px,var(--aki)*.3,8vw);bottom:-2%;translate:clamp(0px,var(--aki)*-1,var(--ow)*.13) 0;height:min(var(--hh)*.82,55vw)}
   .pick{right:auto;left:var(--m);bottom:0;width:min(45vw,860px);height:auto;grid-template-rows:auto 100px 108px;box-shadow:0 0 50px #0b3a6640}
   .when{height:50px;padding:0 24px;font-size:20px}.when .n{font-size:30px}
   .days b{font-size:56px}.days b small{font-size:28px}
@@ -212,7 +213,7 @@ dialog .btn:hover{background:#e3f1f8}
   .run .main p+p{margin-top:0}
   .run li p{font-size:17px}
   .knife{top:0;right:auto;left:calc(var(--p,0)*100%);width:4px;height:calc(var(--L)*.41 + 8px)}
-  .furai{position:absolute;z-index:0;transform:none;margin:0;width:min(46vw,880px);right:-16vw;top:1.500vw}
+  .furai{position:absolute;z-index:0;transform:none;margin:0;width:min(46vw,880px);right:max(-16vw,-306px);top:1.500vw}
 
   .first>img{height:58vw;object-position:50% 96%}
   .first::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#d6eaf3f5 0,#d6eaf3f0 27%,#d6eaf300 43%)}
@@ -241,6 +242,7 @@ dialog .btn:hover{background:#e3f1f8}
   .ad{width:auto;font-size:52px;margin:0}
   .tel{margin-left:auto}.tel .n{font-size:44px}
 }
+@media (min-width:900px) and (max-width:1199px){.oyako{translate:16% 0}}
 /* ノートPC: 説明の字を離れても読める大きさに */
 @media (min-width:1200px){
   .shop small{font-size:18px}.what{font-size:20px}.what b{font-size:26px}
@@ -253,19 +255,24 @@ dialog .btn:hover{background:#e3f1f8}
   address{font-size:21px}.tel small{font-size:18px}
 }
 
-/* 大きい画面: 字も一緒に大きくする */
-@media (min-width:1700px){
-  body{font-size:20px}
-  .shop{font-size:34px}.shop svg{width:60px}.what{font-size:21px}.what b{font-size:28px}
+/* 横は広いが縦が短い画面: 表は小さいままにして、題字の場所を残す */
+@media (min-width:1700px) and (min-height:940px){
+  .hero{--ph:320px}
   .pick{grid-template-rows:auto 124px 132px}.when{height:62px;font-size:26px;padding:0 32px}.when .n{font-size:38px}
   .days b{font-size:72px}.days b small{font-size:36px}.days em{font-size:18px}
   .price{padding-left:32px}.price b{font-size:76px}.price span{font-size:24px}.price strong{font-size:28px}.price small{font-size:17px}
   .go{margin-right:32px;min-height:80px;font-size:27px}
+  .shop{font-size:34px}.shop svg{width:60px}.shop small{font-size:22px}
+}
+/* 大きい画面: 字も一緒に大きくする */
+@media (min-width:1700px){
+  body{font-size:20px}
+  .what{font-size:21px}.what b{font-size:28px}
   .run time{font-size:38px}.run li b{font-size:48px}.run .main b{font-size:96px}.run li p{font-size:25px}.run .end b{font-size:34px}
   .run{height:calc(var(--L)*.41 + 350px)}
   .say{font-size:27px}.say dl div{grid-template-columns:165px 1fr}
   .slip h2{font-size:56px}.slip .days{height:124px}
-  .shop small{font-size:22px}.slip{font-size:22px}
+  .slip{font-size:22px}
   .kids,.al{padding-left:170px}.kids label span,.al input{height:62px}.al span{font-size:20px;top:17px}.al input{font-size:20px}.kids small,.sum small{font-size:16px}
   .kids small,.sum small{font-size:18px}.sum b{font-size:64px}.sum strong{font-size:28px}.slip .btn{min-height:84px;font-size:32px}.note{font-size:20px}
   address{font-size:25px}.ad{font-size:68px}address b{font-size:34px}.tel .n{font-size:58px}.tel small{font-size:18px}
@@ -281,5 +288,5 @@ dialog .btn:hover{background:#e3f1f8}
 .owari p+p{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
 .owari a{color:#fff;display:inline-block;padding:10px 0;text-underline-offset:4px}
 :is(.mihon,.owari) a:focus-visible{outline-offset:-3px;outline-color:currentColor}
-@media (min-width:900px){.mihon{font-size:15px;--bar0:36px}.owari{display:flex;justify-content:space-between;align-items:center;font-size:16px}.owari .sp{display:none}.owari p+p{margin:0;gap:32px}}
+@media (min-width:900px){.mihon{font-size:15px}.owari{display:flex;justify-content:space-between;align-items:center;font-size:16px}.owari .sp{display:none}.owari p+p{margin:0;gap:32px}}
 @media (min-width:900px){:root{--bar0:36px}}
