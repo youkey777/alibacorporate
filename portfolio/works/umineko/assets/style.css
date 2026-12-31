@@ -1,0 +1,285 @@
+@font-face{font-family:"Shippori Antique B1";font-weight:400;font-display:swap;src:url(b1.woff2) format("woff2")}
+@font-face{font-family:"Shippori Antique";font-weight:400;font-display:swap;src:url(hon.woff2) format("woff2")}
+@font-face{font-family:"Sofia Sans Extra Condensed";font-weight:700 800;font-display:swap;src:url(suji.woff2) format("woff2")}
+/* 色の役割: 青=店の字と主役の字 / 青緑=店主の壁 / 黄=押す所と今いる所だけ / 紺=読む字 */
+:root{
+  --ink:#10274f; --blue:#0e4490; --deep:#0b2c62; --sea:#0a6f98; --wall:#a3cfe4; --paper:#f6fbfd; --line:#b4cdd9; --sub:#466079; --yel:#ffd61f;
+  --m:20px; --bar0:30px; --tile:25vw; --L:756px;
+  --jp:"Shippori Antique B1","Shippori Antique",serif; --num:"Sofia Sans Extra Condensed",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16px/1.75 "Shippori Antique",serif;color:var(--ink);background:var(--paper);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-break:strict;word-break:keep-all}
+img{display:block;max-width:none}
+h1,h2{font-family:var(--jp);font-weight:400;color:var(--blue);line-height:1.18}
+.n{font-family:var(--num);font-weight:800;font-style:normal;letter-spacing:.005em}
+i,em{font-style:normal}
+fieldset{border:0;min-width:0}
+ol{list-style:none}
+.pc{display:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 14px;border:0;border-radius:4px;background:var(--yel);color:var(--deep);font:400 19px/1 var(--jp);letter-spacing:.02em;text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 #fff8,inset 0 -3px 0 #d9ae00}
+.btn svg{width:13px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
+.btn:hover{background:#ffe04e}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ---- 1 台所の壁 ---- */
+.hero{position:relative;height:clamp(690px,100svh - var(--bar0),880px);overflow:hidden;background:var(--wall)}
+.wall{position:absolute;inset:0;background:
+  linear-gradient(112deg,#fff0 8%,#ffffff6b 8.300%,#ffffff52 21%,#fff0 21.400%,#fff0 24%,#ffffff57 24.300%,#ffffff33 39%,#fff0 39.500%),
+  linear-gradient(180deg,#fff0 55%,#0d5f8c33),
+  url(tile.svg) 0 0/100vw 100vw}
+.shop{position:absolute;left:var(--m);top:12px;display:flex;align-items:center;gap:8px;font:400 18px/1.2 var(--jp);color:var(--deep)}
+.shop svg{width:34px;fill:var(--blue)}
+.shop small{position:absolute;left:0;top:calc(100% + 1px);font:400 13px/1.45 "Shippori Antique",serif;white-space:nowrap}
+.what{position:absolute;right:var(--m);top:11px;font-size:13px;line-height:1.45;text-align:right;color:var(--deep)}
+.what b{font-weight:400;font-size:16px}
+h1{position:absolute;left:0;right:0;top:68px}
+.lead{display:block;padding-left:var(--m);font-size:35px;line-height:1.1}
+.huge{position:relative;display:block;height:39vw}
+.huge i{position:absolute;font-size:40vw;line-height:1}
+.huge i:nth-child(1){left:-3vw;top:6.500vw}
+.huge i:nth-child(2){left:29.500vw;top:3vw}
+.huge i:nth-child(3){left:63vw;top:-4vw}
+.oyako{position:absolute;right:-12px;bottom:190px;height:min(calc(100% - 190px - 206px),446px);width:auto;translate:20.385% 0;filter:drop-shadow(12px 10px 10px #0b3a6666)}
+.pick{position:absolute;left:0;right:0;bottom:0;height:196px;background:var(--paper);display:grid;grid-template-columns:1fr 1.18fr;grid-template-rows:auto 80px 1fr;box-shadow:0 -10px 30px #0b3a6633}
+.when{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 var(--m);height:38px;font-size:16px;color:#fff;background:var(--blue)}
+.when b{font-weight:400}.when .n{font-size:23px;font-weight:700}
+.days{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr)}
+.days label{position:relative;cursor:pointer}
+.days label+label{border-left:1px solid var(--line)}
+.days input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.days span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;border-bottom:1px solid var(--line);color:var(--blue);line-height:1}
+.days b{font-size:42px}.days b small{font-size:23px;font-weight:700;margin-right:1px}
+.days em{font-size:14px;margin-top:3px;color:var(--ink)}
+.days label:hover span{background:#e3f1f8}
+.days input:checked+span{background:var(--yel);color:var(--deep)}
+.days input:focus-visible+span{outline:3px solid var(--blue);outline-offset:-3px}
+.price{align-self:center;padding-left:var(--m);line-height:1;white-space:nowrap;color:var(--blue)}
+.price span{display:block;font-size:15px;color:var(--ink);margin-bottom:4px}
+.price strong{font:400 17px/1 var(--jp)}.price b{font-size:38px;margin-right:2px}
+.price small{font-size:13px;margin-left:4px;color:var(--ink)}
+.go{align-self:center;margin-right:var(--m);font-size:17px}
+
+/* ---- 2 頭からしっぽまで ---- */
+.fish{position:relative;z-index:1;display:flow-root;overflow-x:clip;padding:46px 0 0;background:var(--paper)}
+.fish h2{position:relative;z-index:2;padding-left:var(--m);font-size:42px}
+.run{position:relative;height:var(--L);margin-top:6px}
+.aji{position:absolute;width:var(--L);height:auto;left:306px;top:50%;transform:translate(-50%,-50%) rotate(90deg);filter:drop-shadow(10px 14px 12px #0b3a6640)}
+.run ol{position:absolute;z-index:2;inset:0;background:repeating-linear-gradient(180deg,var(--blue) 0 1px,#0000 1px calc(var(--L)/15)) 0 0/9px 100% no-repeat}
+.run li{position:absolute;left:0;right:0;top:calc(var(--t)/150*var(--L));padding:9px 0 0 var(--m);border-top:1px solid var(--blue)}
+.run time{display:block;font-size:25px;line-height:1;font-weight:700;color:var(--blue)}
+.run li b{display:block;font:400 31px/1.25 var(--jp);color:var(--blue)}
+.run li p{font-size:16px;line-height:1.6}
+.run .main b{font-size:58px;line-height:1.2;margin-left:-3px}
+.run .main p+p{margin-top:10px}
+.run .end{transform:translateY(-100%);border-top:0;border-bottom:1px solid var(--blue);padding-bottom:4px;display:flex;align-items:baseline;gap:8px}
+.run .end b{font-size:22px}
+.knife{position:absolute;z-index:1;left:0;right:0;top:calc(var(--p,0)*100%);height:3px;background:var(--yel);opacity:0;transition:opacity .2s;pointer-events:none}
+.furai{position:relative;z-index:2;width:448px;height:auto;margin:4px 0 -24px -22px;transform:rotate(-9deg);filter:drop-shadow(8px 14px 12px #0b3a6655)}
+
+/* ---- 3 親もはじめて ---- */
+.first{position:relative;background:#d3e8f2}
+.first>img{width:100%;height:384px;object-fit:cover;object-position:88% 0}
+.say{position:relative;padding:18px var(--m) 32px}
+.say h2{color:var(--deep);font-size:min(40px,10.2vw);margin-bottom:8px;white-space:nowrap}
+.say dl{margin-top:10px;border-top:1px solid var(--blue)}
+.say dl div{display:grid;grid-template-columns:104px 1fr;border-bottom:1px solid #9dbfd0;padding:5px 0}
+.say dt{color:var(--blue)}
+
+/* ---- 4 店主が立つ予約台 ---- */
+.counter{position:relative;background:var(--sea);overflow:hidden}
+.scene{--w:216px;position:relative;z-index:2;height:318px;pointer-events:none}
+.scene img{position:absolute;left:-4px;top:calc(100% - var(--w)*2.023*.697);width:var(--w);height:auto;clip-path:polygon(0 0,100% 0,100% 73%,80% 73%,80% 69.700%,0 69.700%)}
+.years{position:absolute;z-index:-1;right:12px;bottom:-14px;color:#fff;font:400 24px/1 var(--jp);white-space:nowrap}
+.years span:first-child{position:absolute;right:4px;top:-22px}
+.years b{font-size:226px;line-height:.9;letter-spacing:-.02em}
+.years span:last-child{position:relative;top:-14px;margin-left:2px}
+.who{position:absolute;right:16px;top:28px;font:400 20px/1.4 var(--jp);color:#fff;text-align:right}
+.who small{font-size:14px;display:none}
+.slip{position:relative;padding:20px var(--m) 30px;background:var(--paper);border-top:10px solid #d3e3ec}
+.slip h2{font-size:30px;margin-bottom:10px}
+.slip .days{border:1px solid var(--line);border-bottom:0;height:80px}
+.err{color:#b3261e;font-size:16px;line-height:1.5}
+.err:not(:empty){padding-top:8px}
+.kids{display:grid;grid-template-columns:1fr;position:relative;padding-left:116px;margin-top:14px}
+.kids legend,.al span{position:absolute;left:0;top:2px;line-height:1.3;color:var(--blue)}
+.kids legend{float:left}
+.kids small{display:block;font-size:13px;color:var(--ink)}
+.kids div{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.kids label{position:relative;cursor:pointer}
+.kids label+label{border-left:1px solid var(--line)}
+.kids input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.kids label span{display:grid;place-items:center;height:46px}
+.kids input:checked+span{background:var(--blue);color:#fff}
+.kids input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.al{position:relative;display:block;padding-left:116px;margin-top:12px}
+.al span{top:12px;white-space:nowrap;font-size:16px;letter-spacing:-.04em}
+.al input{width:100%;height:46px;border:1px solid var(--line);border-radius:0;background:#fff;padding:0 12px;font:16px var(--jp);color:var(--ink)}
+.al input::placeholder{color:var(--sub)}
+.sum{display:grid;grid-template-columns:1fr auto;align-items:baseline;margin:18px 0 12px;line-height:1.2}
+.sum strong{justify-self:end;font:400 20px/1 var(--jp);color:var(--blue)}.sum b{font-size:46px;margin-right:3px}
+.sum small{font-size:13px;margin-top:3px;white-space:nowrap;letter-spacing:-.01em}
+.slip .btn{width:100%;min-height:64px;font-size:24px}
+.note{font-size:14px;line-height:1.65;margin-top:12px}
+
+/* ---- 5 店の前 ---- */
+.place{position:relative;background:var(--deep);color:#fff;padding-top:34px}
+.place h2{position:relative;z-index:2;padding:0 var(--m) 12px;font-size:min(32px,8.15vw);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.place h2 u{position:relative;text-decoration:none}
+.place h2 u::before{content:"";position:absolute;left:50%;top:100%;width:2px;height:92px;background:#fff}
+.place h2 u::after{content:"";position:absolute;left:calc(50% - 5px);top:calc(100% + 88px);width:12px;height:12px;border-radius:50%;background:#fff}
+.ph{position:relative;overflow:hidden}
+.ph::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(#0b2c6200,var(--deep))}
+.ph img{width:100%;height:346px;object-fit:cover;object-position:52% 0}
+address{position:relative;font-style:normal;padding:0 var(--m) 30px;margin-top:-26px;line-height:1.6}
+.ad{font:400 28px/1.3 var(--jp);margin-bottom:4px}
+address b{font-size:26px;line-height:1;margin:0 3px}
+.tel{display:flex;gap:10px;min-height:44px;align-items:center}
+.tel .n{font-size:28px}.tel small{font-size:14px}
+
+dialog{margin:auto;width:min(350px,calc(100vw - 32px));border:0;border-top:10px solid var(--yel);padding:26px 22px 22px;background:var(--paper);color:var(--ink);box-shadow:0 30px 80px #06183a80}
+dialog::backdrop{background:#0b2c62b3}
+.dday{font:400 22px/1.4 var(--jp);color:var(--blue)}
+.dmsg{margin:16px 0;padding:14px 0;border-block:1px solid var(--line);font:400 18px/1.5 var(--jp)}
+dialog .btn{width:100%;background:none;border:1px solid var(--blue);box-shadow:none;color:var(--blue)}
+dialog .btn:hover{background:#e3f1f8}
+
+@media (max-width:379px){.price span{font-size:14px}.price b{font-size:35px}.go{font-size:16px;padding:0 10px;gap:8px;margin-left:10px}}
+
+/* ---- 開いた折りたたみスマホ ---- */
+@media (min-width:600px){
+  :root{--m:36px;--L:940px}
+  .sp{display:none}
+  .wall{background-size:auto,auto,66.667vw 66.667vw}
+  .hero{height:clamp(760px,100svh - var(--bar0),900px)}
+  .shop{font-size:22px;top:20px}.shop small{font-size:15px}.what{top:18px;font-size:15px}.what b{font-size:19px}
+  h1{top:104px;right:auto;width:100%}
+  .lead{font-size:52px}
+  .huge i{font-size:min(184px,21.500svh)}
+  .huge i:nth-child(1){left:20px;top:-.030em}.huge i:nth-child(2){left:118px;top:.700em}.huge i:nth-child(3){left:28px;top:1.420em}
+  .oyako{right:-14px;bottom:210px;height:min(calc(100% - 210px - 140px),520px)}
+  .pick{grid-template-columns:1fr 1fr;height:216px}
+  .days b{font-size:48px}.price b{font-size:48px}.go{font-size:20px;min-height:60px}.price span{font-size:17px}
+  .fish h2{font-size:60px}
+  .aji{left:60%}
+  .run li p{font-size:18px}.run li b{font-size:38px}.run .main b{font-size:84px}.run time{font-size:30px}
+  .run .end b{font-size:26px}
+  .furai{width:640px;margin:24px 0 -60px 50px}
+  .first>img{height:512px;object-position:100% 0}
+  .say h2{font-size:72px}.say{padding-top:30px;padding-bottom:48px;font-size:19px}
+  .counter{display:grid;grid-template-columns:50% 50%}
+  .scene{--w:250px;--bar:76px;height:auto}
+  .scene::before{content:"";position:absolute;z-index:-1;inset:auto 0 0;height:var(--bar);background:var(--paper);border-top:10px solid #d3e3ec}
+  .scene img{top:auto;bottom:calc(var(--bar) - var(--w)*2.023*.303 - 1px)}
+  .years{z-index:-2;bottom:calc(var(--bar) - 16px)}
+  .who{top:34px}
+  .slip{border-top:0;padding:36px 32px 36px 28px}
+  .place h2{font-size:58px}
+  .place h2 u::before{height:150px}.place h2 u::after{top:calc(100% + 146px)}
+  .ph img{height:512px}
+  address{display:flex;flex-wrap:wrap;gap:0 40px;align-items:center;font-size:18px}.ad{width:100%;font-size:38px}
+}
+
+/* ---- パソコン: アジは横に泳ぐ ---- */
+@media (min-width:900px){
+  :root{--m:clamp(40px,4.4vw,88px);--L:min(80vw,1500px)}
+  .wall{background-size:auto,auto,33.334vw 33.334vw}
+  .hero{height:clamp(720px,100svh - var(--bar0),1060px)}
+  .shop{font-size:26px;top:34px;gap:12px}.shop svg{width:46px}
+  .what{top:30px;right:var(--m);font-size:17px;z-index:2}.what b{font-size:22px}
+  h1{top:clamp(96px,13svh,150px)}
+  .lead{font-size:clamp(48px,4.7vw,88px)}
+  .huge i{font-size:min(23.800vw,42svh)}
+  .huge i:nth-child(1){left:calc(var(--m) - 1.600vw);top:min(2vw,4svh)}
+  .huge i:nth-child(2){left:calc(var(--m) + min(18.400vw,32.500svh));top:min(.6vw,1svh)}
+  .huge i:nth-child(3){left:calc(var(--m) + min(38vw,67svh));top:max(-2.400vw,-4svh)}
+  .oyako{right:0;bottom:-2%;translate:13% 0;height:min(82%,55vw)}
+  .pick{right:auto;left:var(--m);bottom:0;width:min(45vw,860px);height:auto;grid-template-rows:auto 100px 108px;box-shadow:0 0 50px #0b3a6640}
+  .when{height:50px;padding:0 24px;font-size:20px}.when .n{font-size:30px}
+  .days b{font-size:56px}.days b small{font-size:28px}
+  .price{padding-left:24px}.price b{font-size:58px}.price span{font-size:16px}.price strong{font-size:22px}
+  .go{margin-right:24px;min-height:64px;font-size:21px}
+
+  .fish{padding:110px 0 100px;overflow:hidden}
+  .fish h2{font-size:clamp(50px,5vw,96px)}
+  .run{height:calc(var(--L)*.41 + 250px);margin:1vw 0 0 var(--m);width:var(--L)}
+  .aji{left:0;top:-1.800vw;transform:none;width:var(--L);z-index:1}
+  .run ol{background:repeating-linear-gradient(90deg,var(--blue) 0 1px,#0000 1px calc(var(--L)/15)) 0 calc(var(--L)*.41 + 14px)/100% 9px no-repeat;z-index:2}
+  .run li{top:0;right:auto;left:calc(var(--t)/150*var(--L));padding:calc(var(--L)*.41 + 34px) 0 0 14px;border-top:0;border-left:1px solid var(--blue);height:100%;white-space:nowrap}
+  .run .end{transform:none;border-bottom:0;display:block;padding-bottom:0}
+  .run li b{font-size:min(36px,2.7vw)}.run .main b{font-size:72px;line-height:1.1}
+  .run .main p+p{margin-top:0}
+  .run li p{font-size:17px}
+  .knife{top:0;right:auto;left:calc(var(--p,0)*100%);width:4px;height:calc(var(--L)*.41 + 8px)}
+  .furai{position:absolute;z-index:0;transform:none;margin:0;width:min(46vw,880px);right:-16vw;top:1.500vw}
+
+  .first>img{height:58vw;object-position:50% 96%}
+  .first::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#d6eaf3f5 0,#d6eaf3f0 27%,#d6eaf300 43%)}
+  .say .sp{display:inline}
+  .say{z-index:1;position:absolute;left:var(--m);top:50%;transform:translateY(-50%);margin:0;padding:0;width:min(36vw,640px);font-size:18px}
+  .say h2{font-size:clamp(60px,6.2vw,118px)}
+  .say dt{color:var(--deep)}.say dl{width:25vw}.say dl div{border-color:#8db4c8}
+
+  .pc{display:inline}
+  .counter{grid-template-columns:54% 46%}
+  .scene{--w:clamp(300px,29vw,500px);--bar:110px;min-height:calc(var(--w)*1.41 + var(--bar) + 44px)}
+  .scene img{left:1vw}
+  .scene::after{content:"";position:absolute;right:0;top:0;bottom:var(--bar);width:10px;background:#d3e3ec}
+  .years{right:5vw;bottom:calc(var(--bar) - 3.200vw);font-size:clamp(30px,2.6vw,46px)}.years b{font-size:clamp(260px,29.500vw,540px)}
+  .years span:first-child{top:-1vw;right:.6vw}.years span:last-child{top:-3vw}
+  .who{right:5.500vw;top:52px;font-size:clamp(22px,2vw,34px)}
+  .slip{padding:64px clamp(44px,6vw,130px) 60px;align-content:center}
+  .slip h2{font-size:44px}.slip .days{height:96px}
+
+  .place{padding-top:64px}
+  .place h2{padding-bottom:22px;font-size:clamp(60px,6vw,112px)}
+  .place h2 u::before{height:11vw}.place h2 u::after{top:calc(100% + 11vw - 6px)}
+  .ph img{height:62vw;object-position:50% 0}
+  .ph::after{height:36%}
+  address{position:absolute;left:0;right:0;bottom:36px;margin:0;padding:0 var(--m);flex-wrap:nowrap;gap:60px;align-items:flex-end}
+  .ad{width:auto;font-size:52px;margin:0}
+  .tel{margin-left:auto}.tel .n{font-size:44px}
+}
+/* ノートPC: 説明の字を離れても読める大きさに */
+@media (min-width:1200px){
+  .shop small{font-size:18px}.what{font-size:20px}.what b{font-size:26px}
+  .when{font-size:22px}.days em{font-size:18px}.price span{font-size:19px}.price small{font-size:17px}.go{font-size:23px}
+  .run time{font-size:32px}.run li b{font-size:min(40px,2.7vw)}.run .main b{font-size:78px}.run li p{font-size:21px}.run .end b{font-size:28px}
+  .run{height:calc(var(--L)*.41 + 300px)}
+  .say{font-size:22px}.say h2{margin-bottom:20px}.say dl{width:26vw;margin-top:20px}.say dl div{grid-template-columns:130px 1fr;padding:8px 0}
+  .slip{font-size:19px}.kids,.al{padding-left:152px}.kids label span,.al input{height:54px}.al span{font-size:19px;top:14px}.al input{font-size:19px}
+  .kids small,.sum small{font-size:16px}.sum b{font-size:54px}.slip .btn{min-height:70px;font-size:27px}.note{font-size:18px}
+  address{font-size:21px}.tel small{font-size:18px}
+}
+
+/* 大きい画面: 字も一緒に大きくする */
+@media (min-width:1700px){
+  body{font-size:20px}
+  .shop{font-size:34px}.shop svg{width:60px}.what{font-size:21px}.what b{font-size:28px}
+  .pick{grid-template-rows:auto 124px 132px}.when{height:62px;font-size:26px;padding:0 32px}.when .n{font-size:38px}
+  .days b{font-size:72px}.days b small{font-size:36px}.days em{font-size:18px}
+  .price{padding-left:32px}.price b{font-size:76px}.price span{font-size:24px}.price strong{font-size:28px}.price small{font-size:17px}
+  .go{margin-right:32px;min-height:80px;font-size:27px}
+  .run time{font-size:38px}.run li b{font-size:48px}.run .main b{font-size:96px}.run li p{font-size:25px}.run .end b{font-size:34px}
+  .run{height:calc(var(--L)*.41 + 350px)}
+  .say{font-size:27px}.say dl div{grid-template-columns:165px 1fr}
+  .slip h2{font-size:56px}.slip .days{height:124px}
+  .shop small{font-size:22px}.slip{font-size:22px}
+  .kids,.al{padding-left:170px}.kids label span,.al input{height:62px}.al span{font-size:20px;top:17px}.al input{font-size:20px}.kids small,.sum small{font-size:16px}
+  .kids small,.sum small{font-size:18px}.sum b{font-size:64px}.sum strong{font-size:28px}.slip .btn{min-height:84px;font-size:32px}.note{font-size:20px}
+  address{font-size:25px}.ad{font-size:68px}address b{font-size:34px}.tel .n{font-size:58px}.tel small{font-size:18px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.knife{display:none}}
+
+/* ---- 制作見本としての案内（上の細い帯と、いちばん下） ---- */
+/* 本人が打つ字は何が来るか分からない。切り出した書体だと一部の字だけ太さが変わるので、端末の書体でそろえる */
+.al input,#dal{font-family:"Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif}
+.mihon{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;height:var(--bar0);padding:0 var(--m);background:var(--paper);font-size:13px;line-height:1}
+.mihon a{color:var(--blue);padding:16px 0 16px 24px;margin:-16px 0;text-underline-offset:3px}
+.owari{background:var(--deep);color:#fff;padding:18px var(--m) 26px;border-top:1px solid #ffffff38;font-size:14px;line-height:1.7}
+.owari p+p{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.owari a{color:#fff;display:inline-block;padding:10px 0;text-underline-offset:4px}
+:is(.mihon,.owari) a:focus-visible{outline-offset:-3px;outline-color:currentColor}
+@media (min-width:900px){.mihon{font-size:15px;--bar0:36px}.owari{display:flex;justify-content:space-between;align-items:center;font-size:16px}.owari .sp{display:none}.owari p+p{margin:0;gap:32px}}
+@media (min-width:900px){:root{--bar0:36px}}
