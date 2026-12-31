@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ja" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>価格と納期・注文の相談｜影坂硝子</title>
+<meta name="description" content="作品と色、包みを選ぶと、合計と発送日の目安がその場で分かります。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='15' cy='30' rx='13' ry='6' fill='%23e8b888' transform='rotate(-24 15 30)'/%3E%3Cpath d='M15 6h18l-3 23a3 3 0 0 1-3 2.6h-6a3 3 0 0 1-3-2.6z' fill='%23fff' stroke='%2314282b' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="">
+<a class="skip" href="#main">本文へ進む</a>
+<header class="top">
+<a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="29" rx="13" ry="6" fill="#c96a12" opacity=".34" transform="rotate(-24 15 29)"/><path d="M15 6h18l-3 23a3 3 0 0 1-3 2.6h-6a3 3 0 0 1-3-2.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M21 9.5l1.2 18" stroke="currentColor" stroke-width="1.2"/></svg>影坂硝子</a>
+<nav aria-label="メニュー"><ul><li><a href="../works/index.html">作品</a></li><li><a href="../order/index.html" aria-current="page">価格と納期</a></li><li><a href="../studio/index.html">工房</a></li><li><a href="../visit/index.html">来店予約</a></li></ul></nav>
+<details class="menu"><summary>メニュー</summary><ul><li><a href="../works/index.html">作品</a></li><li><a href="../order/index.html" aria-current="page">価格と納期</a></li><li><a href="../studio/index.html">工房</a></li><li><a href="../visit/index.html">来店予約</a></li></ul></details>
+</header>
+<main id="main">
+<div class="head"><h1>価格と納期</h1><p>選ぶたびに、合計と発送日が変わります。内容を確かめてから、相談としてお送りください。お支払いは、工房からの返事のあとです。</p></div>
+<div class="sec" style="padding-top:0"><form class="form" id="order" novalidate>
+<div>
+<div class="q" id="own" hidden><p class="t">あなたが決めた形</p><p id="own-t" style="clear:both"></p><p style="font-size:14px">形を変える場合は、価格が元の作品の1.25倍から、納期は2週間長くなります。大きさによって、図面のあとに正式な金額をお知らせします。</p></div>
+<fieldset class="q"><legend>作品</legend><div class="opts opts--pic"><label><input type="radio" name="work" value="yunagi" checked><span><img src="../img/yunagi-over.jpg" alt="">夕凪</span></label><label><input type="radio" name="work" value="minawa"><span><img src="../img/minawa-over.jpg" alt="">水輪</span></label><label><input type="radio" name="work" value="hanakage"><span><img src="../img/hanakage-over.jpg" alt="">花影</span></label><label><input type="radio" name="work" value="komore"><span><img src="../img/komore-over.jpg" alt="">木漏れ</span></label><label><input type="radio" name="work" value="sasame"><span><img src="../img/sasame-over.jpg" alt="">細雨</span></label><label><input type="radio" name="work" value="hitotsubu"><span><img src="../img/hitotsubu-over.jpg" alt="">ひと粒</span></label></div></fieldset>
+<fieldset class="q"><legend>色</legend><div class="dots" id="colors"></div></fieldset>
+<div class="q"><label class="t" for="qty">個数</label><input id="qty" name="qty" type="number" min="1" max="20" value="1" inputmode="numeric" style="width:7em;clear:both;display:block"></div>
+<fieldset class="q"><legend>包み</legend><div class="opts"><label><input type="radio" name="box" value="kami" checked><span>紙箱<small>0円</small></span></label><label><input type="radio" name="box" value="kiri"><span>桐箱<small>1個 3,300円</small></span></label></div></fieldset>
+<fieldset class="q"><legend>お届け先</legend><div class="opts"><label><input type="radio" name="area" value="main" checked><span>本州・四国・九州<small>1,100円</small></span></label><label><input type="radio" name="area" value="far"><span>北海道・沖縄<small>1,900円</small></span></label><label><input type="radio" name="area" value="shop"><span>工房で受け取る<small>0円</small></span></label></div></fieldset>
+<div class="q"><p class="t">連絡先</p><div class="f2"><label>お名前<input type="text" name="name" autocomplete="name"></label><label>メールアドレス<input type="email" name="mail" autocomplete="email"></label></div><label style="font-size:14px;display:block;margin-top:14px">伝えたいこと（なくてもかまいません）<textarea name="memo" rows="3"></textarea></label></div>
+</div>
+<div class="sum"><figure><img id="s-img" src="../img/yunagi-main.jpg" alt=""></figure><dl><div><dt id="s-name">夕凪</dt><dd class="num" id="s-unit">63,800円 × 1</dd></div><div><dt>包み</dt><dd class="num" id="s-box">0円</dd></div><div><dt>送料</dt><dd class="num" id="s-ship">0円</dd></div><div class="tot"><dt>合計（税込）</dt><dd><b class="num" id="s-tot">63,800</b>円</dd></div></dl><p class="ship" id="s-day" aria-live="polite"></p><p class="err" id="o-err" role="alert"></p><button class="btn" type="submit">この内容で相談する</button><div class="done" id="o-done" tabindex="-1"><p id="o-t"></p><p style="font-size:14px;margin-top:.6em">架空の見本のため、実際には送信されていません。</p></div></div>
+</form><noscript><p>画面の計算を使うには、JavaScript を有効にしてください。</p></noscript></div>
+<section class="sec" style="padding-top:0"><h2 style="margin-bottom:1em">届くまで</h2><ol class="flow"><li><b><span class="d">当日か翌日</span>　返事</b>在庫と仕上がりの日を、吹き手からお返事します。</li><li><b><span class="d">5日以内</span>　お支払い</b>振り込みかカードで。作り始めるのは入金のあとです。</li><li><b><span class="d">3週間から</span>　吹く</b>冷えた日に、影の写真をお送りします。ここで直しも頼めます。</li><li><b><span class="d">お約束の日</span>　届く</b>割れて届いた場合は、写真1枚で作り直します。</li></ol></section>
+<section class="sec" style="padding-top:0"><h2 style="margin-bottom:.8em">よくある質問</h2><div class="faq"><details><summary>贈りものにできますか</summary><p>できます。桐箱には作品名と、影がいちばんきれいに出る時刻を書いた札を入れます。</p></details><details><summary>注文のあとで色や大きさを変えられますか</summary><p>吹き始める前なら変えられます。在庫の品は、発送の前日までご連絡ください。</p></details><details><summary>影が思っていた模様と違ったら</summary><p>届いてから14日以内で、使う前の物なら返品できます。返送料はご負担ください。形から作った物は返品できませんが、冷えた日の写真で確かめられます。</p></details><details><summary>熱いお茶を入れてもいいですか</summary><p>60度までにしてください。急に温めると割れることがあります。</p></details></div></section>
+</main>
+<footer class="foot">
+<div class="foot__in"><a class="brand" href="../index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="15" cy="29" rx="13" ry="6" fill="#c96a12" opacity=".34" transform="rotate(-24 15 29)"/><path d="M15 6h18l-3 23a3 3 0 0 1-3 2.6h-6a3 3 0 0 1-3-2.6z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M21 9.5l1.2 18" stroke="currentColor" stroke-width="1.2"/></svg>影坂硝子</a><ul><li><a href="../works/index.html">作品</a></li><li><a href="../order/index.html" aria-current="page">価格と納期</a></li><li><a href="../studio/index.html">工房</a></li><li><a href="../visit/index.html">来店予約</a></li></ul></div>
+<p class="foot__note"><span>この工房・作品・価格はすべて架空の見本です。注文や予約は送信されません。</span><a href="../../../">見本一覧へ戻る</a></p>
+</footer>
+<script src="../assets/works.js"></script>
+<script src="../assets/glass.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

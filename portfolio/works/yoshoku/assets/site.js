@@ -1,21 +1,6 @@
 // ひさし、スマホのメニュー、揚げ物の選び替え、電話のメモ。通信はしない
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], D = document.documentElement;
 
-// ── ひさし: いちばん上では出て、読み進めると巻き取る
-const maki = () => D.classList.toggle('susumu', scrollY > 60);
-addEventListener('scroll', maki, { passive: true }); maki();
-
-// ── スマホのメニュー（開く・閉じる・Esc・後ろは動かない）
-const bt = $('.akeru'), men = $('.men'), ura = [$('main'), $('.shita'), $('.skip')];
-const men_ = (on, back = true) => {
-  men.hidden = !on; bt.setAttribute('aria-expanded', on); $('span', bt).textContent = on ? '閉じる' : 'メニュー';
-  D.classList.toggle('aki', on); ura.forEach(e => { e.inert = on; }); if (!on && back) bt.focus({ preventScroll: true });
-};
-bt.addEventListener('click', () => men_(men.hidden));
-addEventListener('keydown', e => { if (e.key === 'Escape' && !men.hidden) men_(false); });
-matchMedia('(min-width:1000px)').addEventListener('change', m => { if (m.matches && !men.hidden) men_(false, false); });
-addEventListener('pageshow', () => { if (!men.hidden) men_(false, false); });
-
 // ── 昼の揚げ物: 選ぶと、同じ卓の上で皿が替わる
 const hiru = $('.hiru__e');
 if (hiru) {

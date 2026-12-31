@@ -16,7 +16,7 @@
 @media (min-width: 1700px) { :root { --ma: 200px; --d: 56px; --o: 38px; --c: 25px; --b: 18px; --s: 16px; --col: min(1320px, 100vw - 2 * var(--x)); } }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; background: var(--kami); scroll-behavior: smooth; scroll-padding-top: calc(var(--obi) + 24px); }
+html { -webkit-text-size-adjust: 100%; background: var(--kami); scroll-behavior:auto; scroll-padding-top: calc(var(--obi) + 24px); }
 body { background: var(--kami) url(kami.png); color: var(--sumi); font: 400 var(--b)/1.95 Hombun, "Hiragino Sans", "Yu Gothic", sans-serif; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; overflow-x: clip; -webkit-tap-highlight-color: transparent; }
 img { display: block; width: 100%; height: auto; background: #ddd3c4; }
 ul, ol { list-style: none; } address { font-style: normal; } fieldset { border: 0; min-width: 0; }

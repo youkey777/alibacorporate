@@ -2,25 +2,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-  // スマホのメニュー。戸のように下りてくる。開いている間は後ろを動かさない
-  const obi = $('.obi');
-  const oshi = $('.obi__oshi');
-  const hiraku = (on, modosu) => {
-    obi.classList.toggle('aki', on);
-    document.documentElement.classList.toggle('tome', on);
-    oshi.setAttribute('aria-expanded', on);
-    oshi.textContent = on ? '閉じる' : 'メニュー';
-    $$('main, footer, .skip').forEach((e) => (e.inert = on));
-    if (modosu) oshi.focus();
-  };
-  oshi.addEventListener('click', () => hiraku(!obi.classList.contains('aki')));
-  addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && obi.classList.contains('aki')) hiraku(false, true);
-  });
-  $$('.obi__m a').forEach((a) => a.addEventListener('click', () => hiraku(false)));
-  matchMedia('(min-width: 700px)').addEventListener('change', () => hiraku(false));
-  addEventListener('pageshow', (e) => e.persisted && hiraku(false));
-
   // 選んだ物を、次のページの住所に付けて渡す（どこにも保存しない）
   const vals = (f, n) => $$(`[name=${n}]:checked`, f).map((i) => i.value);
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja" class="home">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>プラネタリウム まるよ｜丸いガスタンクの中の星空</title>
+<meta name="description" content="丸いガスタンクを直した、直径20メートルのプラネタリウム。オリオン座を横から見る番組、赤ちゃんと入れる番組、眠ってもいい夜。（架空の施設の制作見本）">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#060a15">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-up="">
+<a class="skip" href="#main">本文へ進む</a>
+<header class="head">
+<a class="logo" href="index.html" aria-label="プラネタリウム まるよ トップへ"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16.5" r="13"/><path d="M7 16.5h26M9.5 9.5h21M9.5 23.5h21M10.5 25v12M20 29.5V37M29.5 25v12M6 37h28"/></svg><span><small>プラネタリウム</small>まるよ</span></a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>メニュー</button>
+<nav class="nav" id="nav" aria-label="主な案内"><a href="bangumi/index.html">番組</a><a href="jikan/index.html">上映の日時</a><a href="zaseki/index.html">座席</a><a href="ryokin/index.html">料金</a><a href="annai/index.html">初めての方へ</a><a href="access/index.html">行き方</a><a class="nav__go" href="yoyaku/index.html">座席を予約</a></nav>
+</header>
+<main id="main">
+<section class="sora" data-sora aria-label="動かせる星空">
+<img class="sora__still" src="assets/still.webp" srcset="assets/still-p.webp 780w, assets/still.webp 1800w" sizes="(max-aspect-ratio: 1/1) 780px, 1800px" width="1800" height="1125" alt="冬の天の川と、線で結んだオリオン座" fetchpriority="high">
+<canvas aria-hidden="true"></canvas>
+<div class="sora__labels" data-labels aria-hidden="true"></div>
+<div class="town" data-town><img src="assets/town.webp" width="3000" height="531" alt="夜の町に立つ、丸いガスタンクのプラネタリウム"></div>
+<div class="pad" data-pad aria-hidden="true"></div>
+<div class="sora__txt"><h1>オリオン座を、<br>横から見に行く。</h1><p>丸いガスタンクの中に、<br class="sp">直径20メートルの星空があります。</p>
+<a class="btn" href="jikan/index.html">上映の日時を選ぶ</a></div>
+<div class="con">
+<button class="fly" type="button" data-fly><svg viewBox="0 0 28 28" aria-hidden="true"><ellipse cx="14" cy="14" rx="12" ry="5"/><path d="M14 2v24M10.5 5.5 14 2l3.5 3.5"/></svg><span>オリオン座を横から見る</span></button>
+<div class="con__sc" role="group" aria-label="星座を選ぶ"><button type="button" data-sc="orion" aria-pressed="true"><small>冬</small>オリオン座</button><button type="button" data-sc="hokuto" aria-pressed="false"><small>春</small>北斗七星</button><button type="button" data-sc="natsu" aria-pressed="false"><small>夏</small>夏の大三角</button><button type="button" data-sc="cas" aria-pressed="false"><small>秋</small>カシオペヤ座</button></div>
+<div class="con__t"><p class="con__c"><span data-date>1月20日</span><b data-clock>21:00</b></p><div class="dial"><input type="range" min="18" max="29" step="0.125" value="21" data-dial aria-label="時刻を回す"><div class="dial__n" aria-hidden="true"><i>18時</i><i>21時</i><i>0時</i><i>3時</i><i>5時</i></div></div><button class="stop" type="button" data-stop aria-pressed="false">動きを止める</button></div>
+<p class="con__h" data-hint>左右に動かすと、時刻が進みます</p>
+</div>
+</section>
+<section class="now"><div class="now__in"><p class="now__d" data-now-date>本日の上映</p><p class="now__n" data-now>火曜をのぞく毎日、上映しています。</p><a class="lk" href="jikan/index.html">ほかの回の空席を見る</a></div></section>
+<section class="bg" id="bangumi">
+<div class="bg__h"><h2>この冬の番組</h2><p>ドームに映る空を、そのまま丸く切り取りました。上映は四つ。どれも途中で、客席の明かりを一度すべて消します。「はじめての よる」だけは消しません。</p></div>
+<article class="pg pg--a"><a class="pg__a" href="bangumi/orion.html"><span class="pg__sky"><img src="assets/dome_orion.webp" width="1000" height="1000" alt="冬の全天。天の川のそばに、線で結んだオリオン座" loading="lazy"></span><span class="pg__t"><strong>オリオン座を、横から</strong><span class="pg__c">七つの星は、同じ所にはありません。250光年から2,000光年まで、ばらばらです。ドームごと宇宙へ出て、その並びを横から見ます。</span><span class="pg__m"><b>45分</b>小学生から　解説員の生解説</span></span></a></article>
+<article class="pg pg--b"><a class="pg__a" href="bangumi/nemuri.html"><span class="pg__sky"><img src="assets/dome_nemuri.webp" width="1000" height="1000" alt="夏の全天。明るい天の川が南の地平へ落ちる" loading="lazy"></span><span class="pg__t"><strong>眠っても<wbr>いい夜</strong><span class="pg__c">ことばの無い60分。夏の天の川と、弦の音だけです。</span><span class="pg__m"><b>60分</b>中学生から　金曜と土曜の夜だけ</span></span></a></article>
+<article class="pg pg--c"><a class="pg__a" href="bangumi/hokuto.html"><span class="pg__sky"><img src="assets/dome_hokuto.webp" width="1000" height="1000" alt="春の全天。頭の真上に北斗七星" loading="lazy"></span><span class="pg__t"><strong>北斗七星の<wbr>五きょうだい</strong><span class="pg__c">ひしゃくの七つのうち、五つは同じ雲から生まれました。</span><span class="pg__m"><b>45分</b>小学生から　解説員の生解説</span></span></a></article>
+<article class="pg pg--d"><a class="pg__a" href="bangumi/hajimete.html"><span class="pg__sky"><img src="assets/dome_hajimete.webp" width="1000" height="1000" alt="夕焼けのドーム。上のほうから星が出はじめる" loading="lazy"></span><span class="pg__t"><strong>はじめての <wbr>よる</strong><span class="pg__c">泣いても、歩いても大丈夫。夕焼けから、星が百個出るまで。</span><span class="pg__m"><b>30分</b>0歳から　まっくらにしません</span></span></a></article>
+<p class="bg__all"><a class="lk" href="bangumi/index.html">四つの番組をくらべる</a></p>
+</section>
+<section class="wk7" id="jikan"><div class="wk7__in"><div class="wk7__h"><h2>今日から七日間の上映</h2><p><span class="pcw">線の長さが、上映の長さです。</span>押すと、日時を選べます。</p></div>
+<div class="week" data-week data-to="yoyaku/index.html"><noscript><p>曜日ごとの上映時刻は「上映の日時」のページにあります。</p></noscript></div>
+<div class="picked" data-picked aria-live="polite"><p>まだ選んでいません。空いている上映を押してください。</p></div>
+<p><a class="lk" href="jikan/index.html">曜日ごとの時刻と、休みの日</a></p><p><a class="lk" href="yoyaku/index.html">予約ページで日時と座席を選ぶ</a></p></div></section>
+<section class="mins"><h2>椅子を倒してから、<br class="sp">朝が来るまで。</h2>
+<ol>
+<li class="m1"><img class="" src="assets/tunnel.webp" srcset="assets/tunnel-s.webp 760w, assets/tunnel.webp 1000w" sizes="(max-width:800px) 60vw, 26vw" width="1000" height="1250" alt="円筒の廊下。奥へ進むほど、足もとの明かりが減る" loading="lazy"><div><b>10分前</b><p>廊下を40メートル歩きます。奥ほど暗くして、目を慣らします。</p></div></li>
+<li class="m2"><img class="" src="assets/dusk.webp" srcset="assets/dusk-s.webp 760w, assets/dusk.webp 1500w" sizes="(max-width:800px) 90vw, 40vw" width="1500" height="1000" alt="夕焼けのドームと、丸い投影機" loading="lazy"><div><b>0分</b><p>帆波の町の日が沈みます。地平に並ぶのは、いまの町の屋根です。</p></div></li>
+<li class="m3"><span class="m3__s"><img src="assets/dome_trail.webp" width="1000" height="1000" alt="北極星を中心に、星が弧を描く空" loading="lazy"></span><div><b>8分</b><p>明かりを全部消します。ひと晩を四分に縮めて、空を回します。</p></div></li>
+<li class="m4"><img class="" src="assets/dome.webp" srcset="assets/dome-s.webp 760w, assets/dome.webp 1800w" sizes="100vw" width="1800" height="1125" alt="満天の星。椅子の輪の真ん中に投影機が立つ" loading="lazy"><div><b>20分</b><p>オリオン座の線が光ります。ここから、地球を離れます。</p></div></li>
+</ol>
+<p class="mins__l">45分で、東の空が白みます。急に明るくしないので、ゆっくり起き上がってください。<a class="lk" href="annai/index.html">着いてから、出るまで</a></p></section>
+<section class="seat"><div class="seat__p"><img class="" src="assets/seat.webp" srcset="assets/seat-s.webp 760w, assets/seat.webp 1500w" sizes="(max-width:800px) 100vw, 62vw" width="1500" height="1000" alt="朱色の椅子が、深く倒れたところ" loading="lazy"></div>
+<div class="seat__t"><h2>オリオン座なら、<br>北側の席へ。</h2><p>椅子は、投影機をぐるりと囲みます。北側に座ると、南の空に立つオリオン座が正面です。首の傾きは、外の輪がいちばん楽です。</p>
+<div class="ringw" data-ring-mini></div>
+<a class="btn btn--l" href="zaseki/index.html">席ごとの見え方をためす</a></div></section>
+<section class="tank"><div class="tank__p"><img class="" src="assets/duskout.webp" srcset="assets/duskout-s.webp 760w, assets/duskout.webp 1700w" sizes="100vw" width="1700" height="1100" alt="夕暮れに立つ球形のガスタンク。球に沿って階段が上がり、足もとに入口の明かり" loading="lazy"></div>
+<div class="tank__t"><h2>昭和46年生まれの、<br>ガスタンクです。</h2><p>三十八年間、町のガスをためていました。役目を終えた球の中へ、ドームと椅子を組みました。外の階段は、当時のままです。</p></div>
+<div class="tank__c wide" tabindex="0" role="group" aria-label="横に動かせる図"><svg class="cut" viewBox="0 0 1060 630" role="img" aria-label="館の断面。左の入口から、球の中を上がる廊下を通って、ドームの下の客席へ入ります"><path class="gr" d="M20 560H1020"/><path class="leg" d="M330.0 288.9L330.0 560.0"/><path class="leg" d="M402.0 426.3L402.0 560.0"/><path class="leg" d="M638.0 426.3L638.0 560.0"/><path class="leg" d="M710.0 288.9L710.0 560.0"/><path class="th" d="M330.0 430.0L402.0 556.0"/><path class="th" d="M402.0 470.0L330.0 556.0"/><path class="th" d="M710.0 430.0L638.0 556.0"/><path class="th" d="M638.0 470.0L710.0 556.0"/><circle class="ball" cx="520" cy="262" r="205"/><path class="domef" d="M342 300A178 178 0 0 1 698 300Z"/><path class="dome" d="M342 300A178 178 0 0 1 698 300"/><path class="cons" d="M519.3 144.3L489.3 155.9"/><path class="cons" d="M519.3 144.3L534.3 160.8"/><path class="cons" d="M489.3 155.9L534.3 160.8"/><path class="cons" d="M489.3 155.9L510.9 198.9"/><path class="cons" d="M534.3 160.8L524.0 191.4"/><path class="cons" d="M524.0 191.4L517.6 195.5"/><path class="cons" d="M517.6 195.5L510.9 198.9"/><path class="cons" d="M510.9 198.9L500.4 234.5"/><path class="cons" d="M524.0 191.4L550.2 227.7"/><path class="cons" d="M500.4 234.5L550.2 227.7"/><circle class="st" cx="489.3" cy="155.9" r="3.2"/><circle class="st" cx="550.2" cy="227.7" r="3.2"/><circle class="st" cx="534.3" cy="160.8" r="3.2"/><circle class="st" cx="524.0" cy="191.4" r="3.2"/><circle class="st" cx="517.6" cy="195.5" r="3.2"/><circle class="st" cx="510.9" cy="198.9" r="3.2"/><circle class="st" cx="500.4" cy="234.5" r="3.2"/><circle class="st" cx="519.3" cy="144.3" r="3.2"/><path class="floor" d="M336 344H704"/><path class="seat" d="M437 342V332H424L415 316"/><path class="seat" d="M411 342V332H398L389 316"/><path class="seat" d="M385 342V332H372L363 316"/><path class="seat" d="M484 339H454"/><path class="seat" d="M603 342V332H616L625 316"/><path class="seat" d="M629 342V332H642L651 316"/><path class="seat" d="M655 342V332H668L677 316"/><path class="seat" d="M556 339H586"/><path class="pj" d="M511 344V324M529 344V324"/><circle class="pjb" cx="520" cy="315" r="12"/><path class="ray" d="M507.0 307.5L383.2 236.0"/><path class="ray" d="M513.0 301.8L445.8 150.8"/><path class="ray" d="M520.0 300.0L520.0 129.0"/><path class="ray" d="M527.0 301.8L594.2 150.8"/><path class="ray" d="M533.0 307.5L656.8 236.0"/><path class="tun" d="M250 545C330 545 400 540 470 515C560 482 560 440 520 410C480 384 440 372 402 354"/><path class="hut" d="M96 560V486H330V560"/><path class="hut" d="M84 486H342"/><path class="door" d="M128 560V506H172V560M150 506V560"/><path class="stair" d="M733 560L707 380C765 302 747 152 590 55"/><path class="ld" d="M150 470L150 452"/><circle class="ldd" cx="150" cy="470" r="3"/><text x="150" y="440" text-anchor="middle">入口とチケット</text><path class="ld" d="M402 522L402 590"/><circle class="ldd" cx="402" cy="522" r="3"/><text x="402" y="612" text-anchor="middle">暗さに慣れる廊下 40m</text><path class="ld" d="M650 332L840 392"/><circle class="ldd" cx="650" cy="332" r="3"/><text x="848" y="397" text-anchor="start">客席 174席と車いす4台分</text><path class="ld" d="M638 166L800 120"/><circle class="ldd" cx="638" cy="166" r="3"/><text x="808" y="125" text-anchor="start">ドーム 直径20m</text><path class="ld" d="M717 302L840 322"/><circle class="ldd" cx="717" cy="302" r="3"/><text x="848" y="327" text-anchor="start">タンクの鉄板 厚さ22mm</text><path class="ld" d="M508 312L250 300"/><circle class="ldd" cx="508" cy="312" r="3"/><text x="242" y="305" text-anchor="end">投影機</text></svg></div>
+<p class="tank__l"><a class="lk" href="yakata/index.html">タンクが星空になるまで</a></p></section>
+<section class="yen"><h2>料金</h2>
+<dl><div><dt>大人</dt><dd><b>1,500</b>円</dd></div><div><dt>中学生・高校生</dt><dd><b>1,000</b>円</dd></div><div><dt>4歳から小学生</dt><dd><b>700</b>円</dd></div><div><dt>3歳まで</dt><dd><b>0</b>円<small>ひざの上で</small></dd></div></dl>
+<p>「はじめての よる」は大人 1,000円、こども 500円。<br>「眠ってもいい夜」は、おひとり 2,200円です。</p><a class="lk" href="ryokin/index.html">人数を入れて、合計を見る</a></section>
+<section class="way"><div class="way__p"><img class="" src="assets/dawn.webp" srcset="assets/dawn-s.webp 760w, assets/dawn.webp 1700w" sizes="100vw" width="1700" height="1000" alt="朝焼けの町と、丸いタンク。手前に路面電車の停留所" loading="lazy"></div>
+<div class="way__t"><h2>「球形タンク前」で降りると、<br>もう見えています。</h2><p>帆波駅から路面電車で9分、280円。停留所から入口までは、歩いて1分です。</p></div>
+<div class="wide" tabindex="0" role="group" aria-label="横に動かせる地図"><svg class="map" viewBox="0 0 1100 560" role="img" aria-label="帆波駅から路面電車で四つ目の球形タンク前で降りると、目の前に丸いタンクがあります">
+<path class="sea" d="M0 470C180 440 330 500 520 482C720 462 880 520 1100 486V560H0Z"/><path class="riv" d="M640 0C610 120 690 210 662 330C650 400 690 440 700 486"/>
+<path class="rd" d="M0 330H1100M210 0V330M430 60V470M860 0V470M0 150H610M700 170H1100M980 170V470"/>
+<path class="tram" d="M96 250H380Q430 250 430 300V330Q430 372 480 372H840"/>
+<g class="stp"><circle cx="96" cy="250" r="9"/><circle cx="210" cy="250" r="6"/><circle cx="330" cy="250" r="6"/><circle cx="520" cy="372" r="6"/><circle class="goal" cx="800" cy="372" r="10"/></g>
+<g class="ball"><circle cx="800" cy="262" r="58"/><path d="M742 262h116M752 230h96M752 294h96M762 306v38M800 320v24M838 306v38"/></g>
+<rect class="pk" x="905" y="225" width="58" height="58" rx="3"/><text class="pt" x="934" y="265" text-anchor="middle">P</text>
+<rect class="stn" x="42" y="196" width="108" height="26" rx="3"/>
+<text x="96" y="184" text-anchor="middle">帆波駅</text><text class="s" x="210" y="282" text-anchor="middle">市役所前</text><text class="s" x="330" y="282" text-anchor="middle">瓦町一丁目</text><text class="s" x="520" y="404" text-anchor="middle">倉庫通り</text><text class="g" x="800" y="414" text-anchor="middle">球形タンク前</text><text class="g" x="800" y="186" text-anchor="middle">まるよ</text><text class="s" x="934" y="308" text-anchor="middle">駐車場 36台</text><text class="s" x="655" y="150" text-anchor="end" transform="rotate(0)">帆川</text><text class="s" x="190" y="516">帆波港</text>
+<path class="wk" d="M800 358V326M905 256H862"/></svg></div>
+<div class="way__b"><a class="btn btn--d" href="access/index.html">電車と車の行き方</a><a class="lk" href="annai/index.html">トイレ、車いす、赤ちゃん連れ</a></div></section>
+</main>
+<footer class="foot">
+<div class="foot__sky" aria-hidden="true"></div>
+<div class="foot__in">
+<div class="foot__a"><a class="logo" href="index.html" aria-label="プラネタリウム まるよ トップへ"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="16.5" r="13"/><path d="M7 16.5h26M9.5 9.5h21M9.5 23.5h21M10.5 25v12M20 29.5V37M29.5 25v12M6 37h28"/></svg><span><small>プラネタリウム</small>まるよ</span></a>
+<p>帆波市 瓦町 二丁目（架空の住所）<br>路面電車「球形タンク前」すぐ<br>電話 000-000-0000（10時から）<br>火曜は休みです</p></div>
+<ul><li><a href="bangumi/index.html">番組</a></li><li><a href="jikan/index.html">上映の日時</a></li><li><a href="zaseki/index.html">座席と見え方</a></li><li><a href="ryokin/index.html">料金</a></li></ul>
+<ul><li><a href="annai/index.html">初めての方へ</a></li><li><a href="yakata/index.html">館のこと</a></li><li><a href="access/index.html">行き方</a></li><li><a href="yoyaku/index.html">座席を予約</a></li></ul>
+</div>
+<p class="mihon"><span>架空の施設の制作見本です。予約や支払いは行われません。<br>星の位置と距離は、番組で使うおよその値です。</span><a href="../../">見本一覧へもどる</a><span>合同会社aliba</span></p>
+</footer>
+<script defer src="assets/hoshi.js"></script><script defer src="assets/sora.js"></script>
+<script defer src="assets/site.js"></script>
+</body>
+</html>

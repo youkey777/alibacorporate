@@ -1,79 +1,496 @@
-<!doctype html>
-<html lang="ja"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><meta name="theme-color" content="#153fb7">
-<title>商品に合わせて、紙箱を設計・製造。｜折帆紙器工業</title>
-<meta name="description" content="商品に合う紙箱を設計・製造。図面なしでも白い試作1個から試せる工場サイト。">
-<meta property="og:image" content="thumb.jpg">
-<link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/style.css">
-<script src="assets/site.js" defer></script></head>
-<body class="index"><main><section class="scene">
- <div class="board">
-  <div class="paper" role="img" aria-label="離れた胴と尾を刷った紙が折れ、箱の角で一匹の鯛に。ふたを開けると底にも一匹。">
-   <picture><source media="(min-aspect-ratio:11/10)" srcset="assets/flat-wide.webp"><img src="assets/flat.webp" alt="" class="flat" fetchpriority="high"></picture>
-   <canvas></canvas>
-  </div>
-  <div class="intro">
-   <div class="sample">架空の制作見本　<a href="../../">見本一覧</a></div>
-   <h1>商品に合わせて、<br>紙箱を設計・製造。</h1>
-   <div class="sign"><span class="brand">折帆紙器工業</span><a class="action down" href="#choose">箱の形を選ぶ</a></div>
-  </div>
- </div>
- <div class="calm"><picture><source media="(min-aspect-ratio:11/10)" srcset="assets/closed-wide.webp"><img loading="lazy" src="assets/closed.webp" alt="箱の角で尾がつながり、ふたに背びれがそろいます"></picture><picture><source media="(min-aspect-ratio:11/10)" srcset="assets/open-wide.webp"><img loading="lazy" src="assets/open.webp" alt="開けた底にも鯛が一匹"></picture></div>
+<!DOCTYPE html>
+
+<html data-size="1" lang="ja"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex" name="robots"/><title>商品に合わせて、紙箱を設計・製造。｜折帆紙器工業</title>
+<link href="assets/icon.svg" rel="icon"/>
+<link href="assets/frame.css" rel="stylesheet"/>
+<link href="assets/home.css" rel="stylesheet"/>
+<script defer="" src="assets/frame.js"></script>
+<style>
+.orihoN{--ao:#2143a2;--kon:#102858;--shu:#c8371f;--sen:#b9c4d8;--kami:#eef1f4;--hashi:calc((100vw - min(1280px,100vw - var(--offset)*2))/2);color:var(--kon);line-break:strict;word-break:auto-phrase}
+.orihoN .haba{width:var(--wrap);margin-inline:auto}
+.orihoN :is(h1,h2,p,dl,ol,dd,figure){margin:0;padding:0}
+.orihoN :is(h2,h3):after{content:none}
+.orihoN h2{font-size:clamp(28px,3.1vw,50px);line-height:1.35;letter-spacing:.01em}
+.orihoN :is(td,dd,.ko,.kei,.tan){font-variant-numeric:tabular-nums}
+.orihoN :is(a,button):focus-visible{outline:3px solid var(--shu);outline-offset:3px}
+.orihoN i,.orihoN em{font-style:normal}
+.orihoN .chui{font-size:16px}
+.nuri,.sen{display:inline-flex;align-items:center;font-family:vDisplay,sans-serif;line-height:1.5;min-height:48px}
+.orihoN .nuri{background:var(--ao);color:#fff;padding:15px 30px;min-height:60px;transition:background .2s}
+.orihoN .nuri:hover{background:var(--kon)}
+.orihoN .sen{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em}
+.orihoN .sen:hover{text-decoration-thickness:3px}
+
+/* 最初の画面: 箱を選ぶ台 */
+.orihoN .dai{background:var(--ao);color:#fff;overflow:hidden}
+.dai .haba{display:grid;grid-template-columns:minmax(0,36%) minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:4%;padding-top:clamp(28px,2.5vw,52px);position:relative}
+.orihoN h1{grid-area:1/1;color:#fff;font-size:clamp(31px,3.35vw,54px);line-height:1.35;letter-spacing:.01em;white-space:nowrap;z-index:2}
+.orihoN .maku{grid-area:2/1;margin-top:14px}
+.dai .kiri{grid-area:1/2;justify-self:end;align-self:start;z-index:3}
+.kiri,.kai{display:inline-flex;border:1px solid}
+.kiri button,.kai button{min-width:104px;min-height:50px;font-family:vDisplay,sans-serif;padding:0 18px;transition:background .2s,color .2s}
+.kiri [aria-pressed=true]{background:#fff;color:var(--ao)}
+.hako{grid-area:2/1/4/3;display:grid;grid-template-columns:subgrid;align-items:end}
+.hako .e{grid-area:1/2;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);pointer-events:none;place-items:center;height:clamp(400px,35vw,560px);margin-top:-26px}
+.hako .e img{grid-area:1/1;width:100%;height:100%;object-fit:contain;transition:opacity .35s,transform .45s}
+.hako .e .tatsu{padding:3%}
+.hako .e.hikidashi .tatsu{padding:0;max-width:660px}
+.dai[data-e=tatsu] .e .hira,.dai[data-e=hira] .e .tatsu{opacity:0;transform:scale(.93) rotate(-3deg)}
+.dai[data-e=hira] .e .hira{filter:drop-shadow(0 10px 12px #0a1c5266)}
+.shiyo{grid-area:1/1;padding:calc(3.8em + 32px) 0 26px}
+.orihoN .shiyo h2{color:#fff;font-size:clamp(24px,1.9vw,32px);margin-bottom:4px}
+.shiyo dl{margin:18px 0 22px;border-top:1px solid #ffffff59}
+.shiyo dl div{display:grid;grid-template-columns:8.5em 1fr;padding:9px 0;border-bottom:1px solid #ffffff59;line-height:1.6}
+.shiyo dt{color:#d3def8;font-size:16px}
+.shiyo dd{font-family:vDisplay,sans-serif}
+.oshi{display:flex;flex-wrap:wrap;gap:8px 26px}
+.orihoN .shiyo .nuri{background:#fff;color:var(--ao);min-height:54px;padding:12px 24px}
+.orihoN .shiyo .nuri:hover{background:#dfe8ff}
+.narabi{display:grid;grid-template-columns:repeat(6,1fr);background:#fff}
+.narabi button{color:var(--kon);font-family:vDisplay,sans-serif;padding:10px 6px 13px;border-top:6px solid transparent;border-left:1px solid var(--sen);transition:background .2s}
+.narabi button:first-child{border-left:0}
+.narabi span{display:grid;place-items:center;height:74px;margin-bottom:6px}
+.narabi img{grid-area:1/1;width:82%;height:74px;object-fit:contain}
+.dai[data-e=tatsu] .narabi .hira,.dai[data-e=hira] .narabi .tatsu{display:none}
+.dai[data-e=hira] .narabi span{filter:drop-shadow(0 1px 1px #10285880)}
+.narabi [aria-selected=true]{border-top-color:var(--shu);background:var(--kami)}
+.narabi button:hover{background:var(--kami)}
+
+/* 横に見比べる表。項目名は一番上に1回だけ */
+.orihoN .kurabe{padding-block:clamp(72px,8vw,128px) clamp(64px,7vw,110px)}
+.kubi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 6%;align-items:end;margin-bottom:38px}
+.kurabe table{width:100%;border-collapse:collapse}
+.kurabe :is(th,td){padding:0 0 0 12px;text-align:right;border-bottom:1px solid var(--sen);white-space:nowrap}
+.kurabe thead th{font:400 16px/1.5 vText,sans-serif;padding-bottom:12px;border-bottom:2px solid var(--kon)}
+.kurabe :is(thead,tbody) th:first-child{text-align:left;padding-left:0}
+.kurabe tbody td{font:400 clamp(17px,1.35vw,21px)/1.5 vDisplay,sans-serif}
+.kurabe table a{display:flex;align-items:center;gap:28px;min-height:104px}
+.kurabe table a b{font-size:1.2em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.kurabe table a:hover b{text-decoration-thickness:3px}
+.mame{display:grid;grid-template-columns:104px 104px;gap:16px}
+.mame img{width:104px;height:84px;object-fit:contain}
+.mame .hira{filter:drop-shadow(0 0 1px #10285899)}
+.kurabe td i{display:none}
+.kurabe td small{font:16px vText,sans-serif;margin-right:.6em}
+.kurabe tbody tr{transition:background .2s}
+.kurabe tbody tr:hover{background:var(--kami)}
+.ato{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 32px;margin-top:22px}
+
+/* 写真の地色がつながる1枚の帯 */
+.orihoN .nakami h2{margin-bottom:30px}
+.obi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#2043a1}
+.obi a{display:flex;flex-direction:column;color:#fff;position:relative}
+.obi img{aspect-ratio:.84;height:auto;transition:transform .5s}
+.obi a:nth-child(2) img{object-position:50% 60%}
+.obi span{padding:14px clamp(20px,3vw,56px) 46px;line-height:1.75;display:block;flex:1}
+.obi b{display:block;font-size:clamp(21px,1.75vw,28px);margin-bottom:6px}
+.obi em{display:block;width:fit-content;margin-top:14px;font-family:vDisplay,sans-serif;border-bottom:1px solid;padding-bottom:3px}
+.obi em:after{content:"を見る"}
+.obi a:hover em{border-bottom-width:3px;padding-bottom:1px}
+
+/* 試作。写真は右端まで */
+.orihoN .hitotsu{background:var(--kami);overflow:hidden}
+.hitotsu .haba{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:7%;align-items:stretch}
+.hitotsu .yomi{padding-block:clamp(64px,7vw,112px)}
+.hitotsu .haba>img{width:calc(100% + (100vw - min(1280px,100vw - var(--offset)*2))/2);max-width:none;height:100%;object-position:58% 50%}
+.hitotsu .yomi>p{margin-top:20px}
+.hitotsu dl{margin-top:30px;border-top:2px solid var(--kon)}
+.hitotsu dl div{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--sen);gap:12px}
+.hitotsu dt{font-family:vDisplay,sans-serif;font-size:1.1em}
+.hitotsu dt small{display:block;font:16px/1.6 vText,sans-serif}
+.hitotsu dd{font:400 clamp(32px,3vw,46px)/1 vDisplay,sans-serif;white-space:nowrap;letter-spacing:0}
+.orihoN :is(.hitotsu dd,.ko,.kei) i{font-size:max(.45em,15px);margin-left:.2em}
+.orihoN .hitotsu .yomi>.chui{margin:10px 0 24px;text-align:right}
+
+/* 量産。棒の長さが金額 */
+.orihoN .ryosan{padding-block:clamp(72px,8vw,128px)}
+.ryosan .kubi{grid-template-columns:auto minmax(0,1fr) auto}
+.kai{color:var(--ao);background:#fff}
+.kai [aria-pressed=true]{background:var(--ao);color:#fff}
+.gyo{display:grid;grid-template-columns:7.2em 6em minmax(0,1fr) 9.2em;align-items:center;border-top:1px solid var(--sen);padding:20px 0}
+.orihoN .ko{font-size:clamp(24px,2vw,32px);letter-spacing:0;white-space:nowrap}
+.orihoN .ko,.orihoN .kei{line-height:1.2}
+.nobi{display:flex;height:46px}
+.nobi i{display:block;width:var(--h);background:var(--ao);transition:width .4s}
+.nobi i+i{width:var(--k);background:var(--shu)}
+.niKai .nobi i+i{width:0}
+.orihoN .kei{font-size:clamp(26px,2.3vw,37px);text-align:right;white-space:nowrap;letter-spacing:0}
+.ryosan:not(.niKai) .k2,.niKai .k1,.niKai .hanrei .k{display:none}
+.hanrei{display:flex;gap:8px 28px;flex-wrap:wrap;border-top:1px solid var(--sen);padding-top:16px!important;font-size:16px}
+.hanrei span:not(.chui):before{content:"";display:inline-block;width:14px;height:14px;background:var(--ao);margin-right:.6em;vertical-align:-1px}
+.hanrei .k:before{background:var(--shu)!important}
+.hanrei .chui{margin-left:auto}
+
+/* 工程。18日の目盛りに置いた階段と写真 */
+.orihoN .juhachi{border-top:1px solid var(--sen)}
+.juhachi .haba{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:auto auto auto auto;padding-block:clamp(64px,7vw,112px);position:relative}
+.juhachi h2{grid-area:1/1/2/10;align-self:end}
+.orihoN .juhachi h2 strong{font-size:3.1em;line-height:1;letter-spacing:-.03em;color:var(--shu);margin-right:.06em}
+.juhachi .jo{grid-area:2/1/3/8;margin:12px 0 34px!important}
+.juhachi ol{grid-area:3/1/4/19;list-style:none;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,66px);background:repeating-linear-gradient(to right,#dde4ef 0 1px,transparent 1px calc(100%/18)) 0 0/100% 100%;border-bottom:2px solid var(--kon)}
+.juhachi li{grid-area:var(--r)/var(--a)/auto/var(--b);background:var(--ao);position:relative;height:50px;align-self:center}
+.juhachi li:last-child{background:var(--shu)}
+.juhachi li b,.juhachi li span{position:absolute;white-space:nowrap;line-height:50px;top:0}
+.juhachi li b{left:calc(100% + 14px)}
+.juhachi li span{left:calc(100% + 14px + 6.6em)}
+.juhachi li:nth-child(n+4) b{left:auto;right:calc(100% + 14px)}
+.juhachi li:nth-child(n+4) span{left:auto;right:calc(100% + 14px + 6.6em)}
+.juhachi li :is(b,span){background:#fff;height:26px;line-height:26px;top:12px;padding:0 4px}
+.juhachi .f1{grid-area:1/11/4/19;z-index:2;height:max-content}
+.juhachi .f1 img{aspect-ratio:1.55;height:auto}
+.juhachi .f2{grid-area:3/1/5/6;align-self:end;z-index:2}
+.juhachi .f2 img{height:auto}
+.juhachi figcaption{font-size:16px;line-height:1.6;padding-top:10px;background:#fff}
+.juhachi>.haba>.sen{grid-area:4/7/5/19;justify-self:end;margin-top:20px;align-self:start}
+
+/* 会社。写真の上に1枚の紙 */
+.orihoN .kojo{position:relative;min-height:min(58vw,860px);display:flex;align-items:flex-end}
+.kojo>img{position:absolute;inset:0;object-position:50% 60%}
+.kojo .fuda{position:relative;background:#fff;width:max(620px,calc(var(--hashi) + 500px));max-width:62%;padding:clamp(32px,4vw,60px) clamp(28px,3.6vw,56px) clamp(24px,2.6vw,40px) var(--hashi)}
+.orihoN .kojo h2{font-size:clamp(25px,2.4vw,38px)}
+.kojo .fuda>p{margin-top:16px}
+.kojo dl{display:flex;gap:clamp(20px,2.6vw,44px);margin:22px 0 14px}
+.kojo dt{font-size:16px}
+.kojo dd{font:400 1.7em/1.3 vDisplay,sans-serif}
+
+/* 相談。開いた箱の底にも鯛 */
+.orihoN .owari{background:var(--shu);color:#fff;overflow:hidden}
+.owari .haba{display:grid;grid-template-columns:52% 48%;align-items:center;min-height:clamp(440px,42vw,640px);position:relative}
+.owari .haba>div{padding-block:64px;z-index:2}
+.orihoN .owari h2{font-size:clamp(29px,3.6vw,58px)}
+.owari p{margin:20px 0 32px!important}
+.orihoN .owari .nuri{background:#fff;color:#a62a15;font-size:1.15em;padding-inline:44px;min-height:70px}
+.orihoN .owari .nuri:hover{background:#fff0ea}
+.owari img{mask-image:linear-gradient(#000 80%,transparent),linear-gradient(to right,transparent,#000 12% 80%,transparent);mask-composite:intersect;position:absolute;top:0;right:-12%;width:92%;height:auto;max-width:none}
+@media(max-width:1119px){
+.dai .haba{grid-template-columns:minmax(0,43%) minmax(0,1fr)}
+.shiyo dl div{grid-template-columns:7.6em 1fr}
+.mame{grid-template-columns:72px 72px;gap:8px}.mame img{width:72px;height:60px}
+.kurabe table a{gap:14px;min-height:84px}
+}
+@media(max-width:760px){
+.orihoN h2{font-size:28px}
+.dai .haba{display:flex;flex-direction:column;padding-top:24px}
+.orihoN .maku{order:0;margin-top:8px;line-height:1.7}
+.dai .kiri{order:1;align-self:stretch;margin-top:18px}
+.kiri button{flex:1;min-width:0}
+.dai{display:flex;flex-direction:column}
+.dai .haba{display:contents}
+.dai .haba>:is(h1,.maku,.kiri),.shiyo{margin-inline:var(--offset)}
+.dai h1{margin-top:24px!important}
+.hako{display:contents}
+.hako[hidden]{display:none!important}
+.hako .e{order:2;height:236px;margin:6px var(--offset) 10px}
+.hako .e .tatsu{padding:2%}
+.narabi{order:3;grid-template-columns:repeat(3,1fr)}
+.narabi button{padding:6px 2px 8px;font-size:15px;border-top-width:4px;border-bottom:1px solid var(--sen);line-height:1.4}
+.narabi button:nth-child(4){border-left:0}
+.narabi span,.narabi img{height:50px}.narabi span{margin-bottom:4px}
+.shiyo{order:4;padding:26px 0 34px}
+.oshi{flex-direction:column}
+.orihoN .shiyo .nuri{justify-content:center}
+.orihoN .kurabe{padding-block:64px}
+.kubi{display:block;margin-bottom:24px}.kubi p{margin-top:12px}
+.kurabe thead{display:none}
+.kurabe :is(table,tbody){display:block}
+.kurabe tr{display:grid;grid-template-columns:repeat(3,auto) 1fr;border-top:1px solid var(--sen);padding:14px 0 16px;column-gap:16px}
+.kurabe tr:last-child{border-bottom:1px solid var(--sen)}
+.kurabe :is(th,td){border:0;padding:0;text-align:left!important}
+.kurabe tbody td{font-size:17px;line-height:1.45}
+.kurabe .su small{display:none}
+.shiyo dl div{grid-template-columns:8.6em 1fr}
+.kurabe td i{display:block;font:15px/1.5 vText,sans-serif;color:#46587e}
+.kurabe th{grid-column:1/-1}
+.kurabe table a{min-height:70px;flex-direction:row-reverse;justify-content:space-between}
+.kurabe table a b{font-size:20px}
+.kurabe .atsu{grid-area:3/1/auto/3;margin-top:8px}
+.kurabe .kata{grid-area:3/3/auto/5;margin-top:8px;text-align:right!important}
+.kurabe .su:nth-of-type(3){grid-column:3/5}
+.ato{display:block}.ato .sen{margin-top:8px}
+.obi{display:block}
+.obi a{display:grid;grid-template-columns:47% 53%;align-items:center}
+.obi img{aspect-ratio:.86}
+.obi span{padding:12px 18px 12px 12px;font-size:16px;line-height:1.65}
+.obi b{font-size:20px;line-height:1.4}
+.obi em{margin-top:8px}
+.hitotsu .haba{display:flex;flex-direction:column-reverse;gap:0}
+.hitotsu .haba>img{width:100vw;margin-inline:calc(var(--offset)*-1);height:auto}
+.hitotsu .yomi{padding-block:36px 60px}
+.hitotsu .nuri,.owari .nuri{display:flex;justify-content:center;padding-inline:12px!important}
+.orihoN .ryosan{padding-block:60px}
+.kai{display:flex;margin-top:18px}.kai button{flex:1}
+.gyo{grid-template-columns:auto 1fr auto;padding:16px 0;gap:8px 12px}
+.gyo .nobi{grid-area:2/1/auto/4;height:30px}
+.orihoN .ko{font-size:22px}.orihoN .kei{font-size:27px}
+.hanrei{gap:4px 20px}.hanrei .chui{margin-left:0}
+.juhachi .haba{display:flex;flex-direction:column;padding-block:56px 48px}
+.juhachi .f1{order:-1;width:100vw;margin:-56px calc(var(--offset)*-1) 40px}
+.juhachi .f1 figcaption{padding-inline:var(--offset)}
+.juhachi h2{align-self:start}.juhachi .jo{margin-bottom:24px!important}
+.juhachi ol{display:block;background:none;border:0}
+.juhachi li{height:calc((var(--b) - var(--a))*21px + 26px);background:none;border-left:16px solid var(--ao);margin-bottom:3px;padding-left:16px;display:flex;align-items:center}
+.juhachi li:last-child{background:none;border-left-color:var(--shu)}
+.juhachi li :is(b,span){position:static;padding:0}
+.juhachi li b{width:7.2em;flex:none}
+.juhachi .f2{margin-top:28px}
+.juhachi>.haba>.sen{margin-top:14px;align-self:start}
+.orihoN .kojo{display:block;min-height:0}
+.kojo>img{position:static;height:auto;aspect-ratio:1.5}
+.kojo .fuda{width:100%;max-width:none;padding:32px var(--offset) 40px}
+.kojo dl{justify-content:space-between}
+.owari .haba{display:block;padding-top:352px;min-height:0}
+.owari .haba>div{padding-block:0 52px}
+.owari img{width:640px;right:auto;left:50%;transform:translateX(-47%)}
+.orihoN .owari h2{font-size:30px}
+}
+.orihoN .ib{display:inline-block}
+
+/* 読みやすさの調整 */
+
+.quick-order{display:none}
+@media(max-width:760px){
+ .dai .hako .e{height:clamp(152px,22vh,210px);margin-block:0 4px}
+ .dai .quick-order{display:flex;order:4;gap:1em;align-items:center;justify-content:center;margin:16px var(--offset) 0;background:white;color:var(--ao);font:400 18px/1.5 vDisplay,sans-serif;min-height:54px}
+ .dai .shiyo{order:5;padding-top:20px}
+ .dai .shiyo .nuri{display:none}
+ .dai h1{margin-top:16px!important}
+ .dai .kiri{margin-top:10px}
+}
+@media(min-width:761px){
+ .juhachi .haba{grid-template-columns:1fr 1fr;gap:0 32px;grid-template-rows:auto auto auto auto auto}
+ .juhachi .haba>h2{grid-area:1/1/2/3}
+ .juhachi .haba>.jo{grid-area:2/1/3/3}
+ .juhachi ol{--caption:clamp(274px,22vw,342px);grid-area:3/1/4/3;margin-left:var(--caption);grid-template-rows:repeat(7,56px);margin-bottom:32px}
+ .juhachi ol li{height:34px;position:static;display:contents;background:none}
+ .juhachi ol li::after{content:"";grid-area:var(--r)/var(--a)/auto/var(--b);background:var(--ao);align-self:center;height:32px}
+ .juhachi ol li:last-child::after{background:var(--shu)}
+ .juhachi ol li:nth-child(n) :is(b,span){grid-area:var(--r)/1/auto/19;position:static;align-self:center;justify-self:start;white-space:nowrap;margin-left:calc(-1 * var(--caption));font-size:clamp(15px,1.26vw,20px);padding:0}
+ .juhachi ol li:nth-child(n) span{margin-left:calc(6.9em - var(--caption))}
+ .juhachi .haba>.f1{grid-area:4/1/5/2}
+ .juhachi .haba>.f2{grid-area:4/2/5/3;align-self:start}
+ .juhachi .haba figure img{width:100%;height:auto;aspect-ratio:1.9;object-fit:cover}
+ .juhachi>.haba>.sen{grid-area:5/1/6/3;justify-self:start}
+}
+
+@media(max-width:374px){
+ .kurabe tr{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:4px}
+ .kurabe .su:nth-of-type(3){grid-column:3/4}
+ .kurabe .atsu{grid-column:1/2}
+ .kurabe .kata{grid-column:2/4}
+ .kurabe .kata small{display:block}
+ .kurabe .mame{grid-template-columns:60px 60px;gap:6px}
+ .kurabe .mame img{width:60px}
+ .shiyo dl div{grid-template-columns:6.7em minmax(0,1fr)}
+ .shiyo dd{overflow-wrap:anywhere}
+}
+.orihoN .juhachi h2 strong{display:inline-block;line-height:1.27}
+/* 各列に収まる左右余白。写真と説明を同じ列に置く */
+.blueStrip{background:#2043a1}
+.nakami .obi{max-width:1536px;margin-inline:auto}
+.nakami .obi a,.nakami .obi span{min-width:0}
+.nakami .obi img{width:100%;max-width:100%;object-fit:cover}
+.nakami .obi span{writing-mode:horizontal-tb;word-break:keep-all;line-break:strict;overflow-wrap:anywhere}
+.nakami .obi em{max-width:100%;font-style:normal}
+@media(min-width:761px){.nakami .obi img{aspect-ratio:.85}.nakami .obi span{width:100%;max-width:28em;align-self:center}}
+.orihoN .whitebox{align-self:center;color:var(--kon);padding:36px 0 44px;text-align:center;min-width:0}
+.whitebox img{width:min(100%,450px);height:auto;aspect-ratio:1;margin:auto;object-fit:contain;display:block;mask-image:linear-gradient(to top,transparent,#000 10%,#000 100%),linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.whitebox figcaption{font:400 16px/1.6 vText,sans-serif;margin:4px auto 16px}
+.whitebox div{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.whitebox button{appearance:none;border:1px solid var(--ao);background:transparent;color:var(--ao);cursor:pointer;font:400 16px/1.4 vDisplay,sans-serif;min-height:46px;padding:8px 14px;letter-spacing:0}
+.whitebox button[aria-pressed=true]{background:var(--ao);color:white}
+@media(max-width:760px){.orihoN .whitebox{padding:24px 0 0;width:100%}.whitebox button{padding:6px 8px;font-size:15px}.whitebox img{width:min(74vw,320px)}.whitebox div{gap:5px}}
+@media(max-width:379px){.nakami .obi a{grid-template-columns:38% 62%}.nakami .obi span{padding-inline:6px 10px}.whitebox button{font-size:14px;padding-inline:5px}}
+
+</style>
+</head><body class="v-home" data-art="box">
+<a class="v-skip" href="#content">本文へ</a>
+<div class="v-head" role="banner"><div class="v-bar"><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><path d="M3 12 23 2l21 10-21 11zM3 16v18l18 10V26zm41 0v18L25 44V26z"></path></svg><b>折帆紙器工業</b></a>
+<div class="v-quick"><a href="contact/index.html">ご相談</a></div><button aria-controls="v-list" aria-expanded="false" class="v-toggle"><i></i>メニュー</button>
+<nav aria-label="サイト内" id="v-list"><a class="v-index" href="index.html">ホーム</a><a href="boxes/index.html">作れる箱</a><a href="making/index.html">費用と納期</a><a href="company/index.html">会社案内</a><a href="contact/index.html">箱づくりの相談</a><div class="v-index"><a href="../../">見本一覧</a></div></nav></div></div>
+<main class="orihoN" id="content">
+
+<section class="dai" data-e="tatsu" aria-label="6種類の箱を見比べる">
+<div class="haba">
+<h1>商品に合わせた<br>紙箱の設計・製造</h1>
+<p class="maku">贈答箱から配送用の段ボールまで。<br>試作1個から承ります。</p>
+<div class="kiri" role="group" aria-label="箱の表示"><button type="button" aria-pressed="true" data-to="tatsu">完成形</button><button type="button" aria-pressed="false" data-to="hira">展開図</button></div>
+
+<div class="hako" id="hako-hikidashi" role="tabpanel" aria-labelledby="tab-hikidashi"><a class="quick-order" href="contact/index.html#t=hikidashi">この形で相談する<span aria-hidden="true"> →</span></a>
+<div class="e hikidashi"><img class="tatsu" src="assets/tome/hikidashi_2.webp" width="620" height="304" alt="引き出しの完成形"><img class="hira" src="assets/tome/hikidashi_0.webp" width="620" height="427" alt="引き出しの展開図" loading="lazy"></div>
+<div class="shiyo"><h2>引き出し</h2><p>外筒から内皿を引き出す2枚組です。</p>
+<dl><div><dt>内寸（ミリ）</dt><dd><span class="ib">横 60〜320</span> × <span class="ib">奥行き 40〜220</span> × <span class="ib">高さ 15〜90</span></dd></div><div><dt>紙と厚み</dt><dd>カード紙 <span class="ib">0.45〜0.7ミリ</span></dd></div><div><dt>初回の抜き型代</dt><dd>2つで 75,000円から</dd></div></dl>
+<div class="oshi"><a class="nuri" href="contact/index.html#t=hikidashi">この形で相談する</a><a class="sen" href="boxes/index.html#hikidashi">引き出しを詳しく見る</a></div></div>
+</div>
+<div class="hako" id="hako-futa" role="tabpanel" aria-labelledby="tab-futa" hidden><a class="quick-order" href="contact/index.html#t=futa">この形で相談する<span aria-hidden="true"> →</span></a>
+<div class="e futa"><img class="tatsu" src="assets/tome/futa_2.webp" width="620" height="372" alt="身とふたの完成形" loading="lazy"><img class="hira" src="assets/tome/futa_0.webp" width="620" height="271" alt="身とふたの展開図" loading="lazy"></div>
+<div class="shiyo"><h2>身とふた</h2><p>本体にふたをかぶせる2枚組です。</p>
+<dl><div><dt>内寸（ミリ）</dt><dd><span class="ib">横 60〜360</span> × <span class="ib">奥行き 60〜300</span> × <span class="ib">高さ 20〜120</span></dd></div><div><dt>紙と厚み</dt><dd>カード紙・色の紙 <span class="ib">0.5〜0.8ミリ</span></dd></div><div><dt>初回の抜き型代</dt><dd>2つで 90,000円から</dd></div></dl>
+<div class="oshi"><a class="nuri" href="contact/index.html#t=futa">この形で相談する</a><a class="sen" href="boxes/index.html#futa">身とふたを詳しく見る</a></div></div>
+</div>
+<div class="hako" id="hako-caramel" role="tabpanel" aria-labelledby="tab-caramel" hidden><a class="quick-order" href="contact/index.html#t=caramel">この形で相談する<span aria-hidden="true"> →</span></a>
+<div class="e caramel"><img class="tatsu" src="assets/tome/caramel_2.webp" width="394" height="620" alt="キャラメル箱の完成形" loading="lazy"><img class="hira" src="assets/tome/caramel_0.webp" width="620" height="595" alt="キャラメル箱の展開図" loading="lazy"></div>
+<div class="shiyo"><h2>キャラメル箱</h2><p>紙1枚で、上下のふたを差し込みます。</p>
+<dl><div><dt>内寸（ミリ）</dt><dd><span class="ib">横 30〜260</span> × <span class="ib">奥行き 20〜180</span> × <span class="ib">高さ 40〜300</span></dd></div><div><dt>紙と厚み</dt><dd>コートボール・カード紙 <span class="ib">0.35〜0.6ミリ</span></dd></div><div><dt>初回の抜き型代</dt><dd>40,000円から</dd></div></dl>
+<div class="oshi"><a class="nuri" href="contact/index.html#t=caramel">この形で相談する</a><a class="sen" href="boxes/index.html#caramel">キャラメル箱を詳しく見る</a></div></div>
+</div>
+<div class="hako" id="hako-yusou" role="tabpanel" aria-labelledby="tab-yusou" hidden><a class="quick-order" href="contact/index.html#t=yusou">この形で相談する<span aria-hidden="true"> →</span></a>
+<div class="e yusou"><img class="tatsu" src="assets/tome/yusou_2.webp" width="620" height="582" alt="郵送箱の完成形" loading="lazy"><img class="hira" src="assets/tome/yusou_0.webp" width="590" height="620" alt="郵送箱の展開図" loading="lazy"></div>
+<div class="shiyo"><h2>郵送箱</h2><p>テープも糊も使わずに組める薄型です。</p>
+<dl><div><dt>内寸（ミリ）</dt><dd><span class="ib">横 100〜420</span> × <span class="ib">奥行き 80〜300</span> × <span class="ib">高さ 25〜120</span></dd></div><div><dt>紙と厚み</dt><dd>段ボール <span class="ib">1.5・3ミリ</span></dd></div><div><dt>初回の抜き型代</dt><dd>65,000円から</dd></div></dl>
+<div class="oshi"><a class="nuri" href="contact/index.html#t=yusou">この形で相談する</a><a class="sen" href="boxes/index.html#yusou">郵送箱を詳しく見る</a></div></div>
+</div>
+<div class="hako" id="hako-rokkaku" role="tabpanel" aria-labelledby="tab-rokkaku" hidden><a class="quick-order" href="contact/index.html#t=rokkaku">この形で相談する<span aria-hidden="true"> →</span></a>
+<div class="e rokkaku"><img class="tatsu" src="assets/tome/rokkaku_2.webp" width="469" height="620" alt="六角箱の完成形" loading="lazy"><img class="hira" src="assets/tome/rokkaku_0.webp" width="620" height="585" alt="六角箱の展開図" loading="lazy"></div>
+<div class="shiyo"><h2>六角箱</h2><p>どの向きも正面になる六角形です。</p>
+<dl><div><dt>内寸（ミリ）</dt><dd><span class="ib">幅 70〜220</span> × <span class="ib">高さ 40〜260</span></dd></div><div><dt>紙と厚み</dt><dd>カード紙 <span class="ib">0.45〜0.6ミリ</span></dd></div><div><dt>初回の抜き型代</dt><dd>80,000円から</dd></div></dl>
+<div class="oshi"><a class="nuri" href="contact/index.html#t=rokkaku">この形で相談する</a><a class="sen" href="boxes/index.html#rokkaku">六角箱を詳しく見る</a></div></div>
+</div>
+<div class="hako" id="hako-mikan" role="tabpanel" aria-labelledby="tab-mikan" hidden><a class="quick-order" href="contact/index.html#t=mikan">この形で相談する<span aria-hidden="true"> →</span></a>
+<div class="e mikan"><img class="tatsu" src="assets/tome/mikan_2.webp" width="620" height="520" alt="みかん箱の完成形" loading="lazy"><img class="hira" src="assets/tome/mikan_0.webp" width="620" height="270" alt="みかん箱の展開図" loading="lazy"></div>
+<div class="shiyo"><h2>みかん箱</h2><p>テープ1本で閉じる段ボール箱です。</p>
+<dl><div><dt>内寸（ミリ）</dt><dd><span class="ib">横 120〜600</span> × <span class="ib">奥行き 90〜400</span> × <span class="ib">高さ 60〜450</span></dd></div><div><dt>紙と厚み</dt><dd>段ボール <span class="ib">3・5ミリ</span></dd></div><div><dt>初回の抜き型代</dt><dd>なし</dd></div></dl>
+<div class="oshi"><a class="nuri" href="contact/index.html#t=mikan">この形で相談する</a><a class="sen" href="boxes/index.html#mikan">みかん箱を詳しく見る</a></div></div>
+</div>
+</div>
+<div class="narabi" role="tablist" aria-label="箱の種類">
+<button type="button" role="tab" id="tab-hikidashi" aria-controls="hako-hikidashi" aria-selected="true"><span><img class="tatsu" src="assets/tome/hikidashi_2.webp" width="620" height="304" alt=""><img class="hira" src="assets/tome/hikidashi_0.webp" width="620" height="427" alt="" loading="lazy"></span>引き出し</button>
+<button type="button" role="tab" id="tab-futa" aria-controls="hako-futa" aria-selected="false" tabindex=-1><span><img class="tatsu" src="assets/tome/futa_2.webp" width="620" height="372" alt=""><img class="hira" src="assets/tome/futa_0.webp" width="620" height="271" alt="" loading="lazy"></span>身とふた</button>
+<button type="button" role="tab" id="tab-caramel" aria-controls="hako-caramel" aria-selected="false" tabindex=-1><span><img class="tatsu" src="assets/tome/caramel_2.webp" width="394" height="620" alt=""><img class="hira" src="assets/tome/caramel_0.webp" width="620" height="595" alt="" loading="lazy"></span>キャラメル箱</button>
+<button type="button" role="tab" id="tab-yusou" aria-controls="hako-yusou" aria-selected="false" tabindex=-1><span><img class="tatsu" src="assets/tome/yusou_2.webp" width="620" height="582" alt=""><img class="hira" src="assets/tome/yusou_0.webp" width="590" height="620" alt="" loading="lazy"></span>郵送箱</button>
+<button type="button" role="tab" id="tab-rokkaku" aria-controls="hako-rokkaku" aria-selected="false" tabindex=-1><span><img class="tatsu" src="assets/tome/rokkaku_2.webp" width="469" height="620" alt=""><img class="hira" src="assets/tome/rokkaku_0.webp" width="620" height="585" alt="" loading="lazy"></span>六角箱</button>
+<button type="button" role="tab" id="tab-mikan" aria-controls="hako-mikan" aria-selected="false" tabindex=-1><span><img class="tatsu" src="assets/tome/mikan_2.webp" width="620" height="520" alt=""><img class="hira" src="assets/tome/mikan_0.webp" width="620" height="270" alt="" loading="lazy"></span>みかん箱</button>
+</div>
 </section>
-<section id="choose" tabindex="-1" class="spread">
- <div class="words">
-  <h2>入れる物から<br>箱の形を選べます</h2>
-  <p>箱の名前が分からなくても大丈夫です。<br>用途を選ぶと、白い試作と<wbr>完成例が切り替わります。</p>
-  <div class="uses" role="group" aria-label="用途を選ぶ">
-   <button aria-pressed="true">贈答</button><button aria-pressed="false">化粧品</button><button aria-pressed="false">配送</button>
-  </div>
- </div>
- <figure class="pair">
-  <img loading="lazy" class="plain" src="assets/plain-futa.webp" alt="白い試作の身とふた">
-  <img loading="lazy" class="sample-box" src="assets/ph/gift.jpg" alt="焼き菓子を詰めた贈答箱">
- </figure>
- <div class="words after">
-  <p id="advice" aria-live="polite">贈答は身とふたや<wbr>引き出しが向きます。<br>ふたの深さで開ける手触りが<wbr>変わります。</p>
-  <a class="action" href="boxes/index.html">6つの箱の形を見る</a>
- </div>
+
+<section class="kurabe haba">
+<div class="kubi"><h2>寸法と型代で比べる</h2><p>内寸は1ミリ単位で合わせます。抜き型は紙を切る刃のことで、<span class="ib">最初の1回だけかかる費用</span>です。</p></div>
+<table><thead><tr><th scope="col">箱の種類</th><th scope="col">横</th><th scope="col">奥行き</th><th scope="col">高さ</th><th scope="col">紙の厚み</th><th scope="col">初回の抜き型代</th></tr></thead><tbody>
+<tr><th scope="row"><a href="boxes/index.html#hikidashi"><span class="mame"><img class="hira" src="assets/tome/hikidashi_0.webp" width="620" height="427" alt="" loading="lazy"><img class="tatsu" src="assets/tome/hikidashi_2.webp" width="620" height="304" alt="" loading="lazy"></span><b>引き出し</b></a></th>
+<td class="su"><i>横</i>60〜320</td><td class="su"><i>奥行き</i>40〜220</td><td class="su"><i>高さ</i>15〜90</td><td class="atsu"><i>紙の厚み</i>0.45〜0.7</td><td class="kata"><i>抜き型代</i><small>2つで</small>75,000円から</td></tr>
+<tr><th scope="row"><a href="boxes/index.html#futa"><span class="mame"><img class="hira" src="assets/tome/futa_0.webp" width="620" height="271" alt="" loading="lazy"><img class="tatsu" src="assets/tome/futa_2.webp" width="620" height="372" alt="" loading="lazy"></span><b>身とふた</b></a></th>
+<td class="su"><i>横</i>60〜360</td><td class="su"><i>奥行き</i>60〜300</td><td class="su"><i>高さ</i>20〜120</td><td class="atsu"><i>紙の厚み</i>0.5〜0.8</td><td class="kata"><i>抜き型代</i><small>2つで</small>90,000円から</td></tr>
+<tr><th scope="row"><a href="boxes/index.html#caramel"><span class="mame"><img class="hira" src="assets/tome/caramel_0.webp" width="620" height="595" alt="" loading="lazy"><img class="tatsu" src="assets/tome/caramel_2.webp" width="394" height="620" alt="" loading="lazy"></span><b>キャラメル箱</b></a></th>
+<td class="su"><i>横</i>30〜260</td><td class="su"><i>奥行き</i>20〜180</td><td class="su"><i>高さ</i>40〜300</td><td class="atsu"><i>紙の厚み</i>0.35〜0.6</td><td class="kata"><i>抜き型代</i>40,000円から</td></tr>
+<tr><th scope="row"><a href="boxes/index.html#yusou"><span class="mame"><img class="hira" src="assets/tome/yusou_0.webp" width="590" height="620" alt="" loading="lazy"><img class="tatsu" src="assets/tome/yusou_2.webp" width="620" height="582" alt="" loading="lazy"></span><b>郵送箱</b></a></th>
+<td class="su"><i>横</i>100〜420</td><td class="su"><i>奥行き</i>80〜300</td><td class="su"><i>高さ</i>25〜120</td><td class="atsu"><i>紙の厚み</i>1.5・3</td><td class="kata"><i>抜き型代</i>65,000円から</td></tr>
+<tr><th scope="row"><a href="boxes/index.html#rokkaku"><span class="mame"><img class="hira" src="assets/tome/rokkaku_0.webp" width="620" height="585" alt="" loading="lazy"><img class="tatsu" src="assets/tome/rokkaku_2.webp" width="469" height="620" alt="" loading="lazy"></span><b>六角箱</b></a></th>
+<td class="su"><i>幅</i><small>幅</small>70〜220</td><td class="su"><i>奥行き</i>—</td><td class="su"><i>高さ</i>40〜260</td><td class="atsu"><i>紙の厚み</i>0.45〜0.6</td><td class="kata"><i>抜き型代</i>80,000円から</td></tr>
+<tr><th scope="row"><a href="boxes/index.html#mikan"><span class="mame"><img class="hira" src="assets/tome/mikan_0.webp" width="620" height="270" alt="" loading="lazy"><img class="tatsu" src="assets/tome/mikan_2.webp" width="620" height="520" alt="" loading="lazy"></span><b>みかん箱</b></a></th>
+<td class="su"><i>横</i>120〜600</td><td class="su"><i>奥行き</i>90〜400</td><td class="su"><i>高さ</i>60〜450</td><td class="atsu"><i>紙の厚み</i>3・5</td><td class="kata"><i>抜き型代</i>なし</td></tr>
+</tbody></table>
+<div class="ato"><p>寸法と厚みはミリ、金額は税別です。</p><a class="sen" href="boxes/index.html">6種類の箱と展開図を大きく見る</a></div>
 </section>
-<section class="trial spread">
- <img loading="lazy" class="photo" src="assets/ph/sekkei.jpg" width="1500" height="1000" alt="作業台で白い試作箱にふたを合わせる設計担当者">
- <div class="words">
-  <h2>図面なしでも<br>試作1個から</h2>
-  <p>白い試作は1個<strong>6,000円</strong>（税別）。<br>寸法決定から3営業日で発送します。</p>
-  <p>印刷つき試作は<wbr>1個18,000円（税別）。<br>白い試作だけで<wbr>見送ってもかまいません。</p>
- </div>
+
+<section class="nakami" aria-labelledby="h-naka">
+<h2 class="haba" id="h-naka">何を入れますか</h2>
+<div class="blueStrip"><div class="obi">
+<a href="boxes/index.html#futa"><img src="assets/ph/gift.jpg" width="900" height="1125" loading="lazy" alt="焼き菓子を9つに仕切って入れた、ふたつきの箱"><span><b>お菓子・贈りもの</b>ふたを開けると、<wbr>中身が見渡せます。<em>身とふた</em></span></a>
+<a href="boxes/index.html#caramel"><img src="assets/ph/cosme.jpg" width="900" height="1125" loading="lazy" alt="細長いびんを入れた、縦長の箱が2つ"><span><b>化粧品・雑貨</b>びんの幅に合わせて<wbr>1ミリ単位で設計。<em>キャラメル箱</em></span></a>
+<a href="boxes/index.html#yusou"><img src="assets/ph/yusou.jpg" width="900" height="1125" loading="lazy" alt="たたんだシャツを入れた、内側に柄のある郵送箱"><span><b>通販の発送</b>箱の内側にも絵柄を<wbr>入れられます。<em>郵送箱</em></span></a>
+</div></div>
 </section>
-<section class="cost spread">
- <img loading="lazy" class="photo" src="assets/ph/die.jpg" width="1400" height="933" alt="一枚の紙から箱の形を切り抜くための型">
- <div class="words">
-  <h2>量産例　1,000個</h2>
-  <p>キャラメル箱・<wbr>内寸90×60×150ミリ<br>コートボール0.45ミリ・4色刷り</p>
-  <p class="quote"><strong>136,000円</strong><wbr>（初回抜き型代込・税別）</p>
-  <p>量産は絵柄データ受取から<wbr>18営業日が目安です。</p>
-  <a class="action" href="making/index.html">費用と工程を見る</a>
- </div>
+
+<section class="hitotsu">
+<div class="haba">
+<div class="yomi"><h2>まず白い箱を<br>1個つくる</h2>
+<p>図面がなくても、商品をお預かりして寸法を決めます。白い箱に入れて、収まりを確かめてから印刷に進みます。</p>
+<dl><div><dt>白い試作箱<small>寸法決定から3営業日で発送</small></dt><dd>6,000<i>円</i></dd></div><div><dt>印刷つき試作箱<small>絵柄を入れた仕上がりを確認</small></dt><dd>18,000<i>円</i></dd></div></dl>
+<p class="chui">各1個・税別</p>
+<a class="nuri" href="contact/index.html">寸法が未定のまま相談する</a></div>
+<figure class="whitebox">
+<img src="assets/plain-yusou.webp" alt="ふたを開いた印刷前の郵送箱" loading="lazy">
+<figcaption>印刷前の試作例</figcaption>
+<div role="group" aria-label="試作箱の形を選ぶ">
+<button type="button" aria-pressed="true" data-shape="yusou">郵送箱</button>
+<button type="button" aria-pressed="false" data-shape="futa">身とふた</button>
+<button type="button" aria-pressed="false" data-shape="caramel">キャラメル箱</button>
+</div></figure>
+</div>
 </section>
-<section class="factory spread">
- <img loading="lazy" class="photo" src="assets/ph/uchinuki.jpg" width="1500" height="1000" alt="工場の打ち抜き機と、束ねた白い紙">
- <div class="words">
-  <h2>設計担当が<br>直接お返事します</h2>
-  <p>商品をお預かりして図面を引き、<wbr>白い試作を確認してから<wbr>自社の打ち抜き機で仕上げます。</p>
-  <p>100個ずつ平らに束ねて<wbr>納品します。</p>
-  <a class="action" href="company/index.html">会社と約束を見る</a>
- </div>
+
+<section class="ryosan haba">
+<div class="kubi"><h2>量産の費用</h2><p>キャラメル箱、内寸90×60×150ミリ。<span class="ib">0.45ミリのコートボールに</span>4色で刷る場合です。</p>
+<div class="kai" role="group" aria-label="注文の回数"><button type="button" aria-pressed="true" data-kai="1">初回</button><button type="button" aria-pressed="false" data-kai="2">2回目以降</button></div></div>
+<div class="bou" data-kai="1">
+<div class="gyo"><b class="ko">1,000<i>個</i></b><span class="tan">1個 96円</span><span class="nobi" style="--h:25.95%;--k:10.81%"><i></i><i></i></span><b class="kei"><span class="k1">136,000</span><span class="k2">96,000</span><i>円</i></b></div>
+<div class="gyo"><b class="ko">3,000<i>個</i></b><span class="tan">1個 54円</span><span class="nobi" style="--h:43.78%;--k:10.81%"><i></i><i></i></span><b class="kei"><span class="k1">202,000</span><span class="k2">162,000</span><i>円</i></b></div>
+<div class="gyo"><b class="ko">10,000<i>個</i></b><span class="tan">1個 33円</span><span class="nobi" style="--h:89.19%;--k:10.81%"><i></i><i></i></span><b class="kei"><span class="k1">370,000</span><span class="k2">330,000</span><i>円</i></b></div>
+<p class="hanrei"><span class="h">箱の代金</span><span class="k">抜き型代 40,000円</span><span class="chui">税別</span></p>
+</div>
+<div class="ato"><p class="k1">抜き型は、最終注文から3年間お預かりします。</p><p class="k2">同じ寸法なら、2回目からは抜き型代がかかりません。</p><a class="sen" href="making/index.html#price">試作・量産の費用を詳しく見る</a></div>
 </section>
-<section class="ask">
- <div class="words">
-  <h2>寸法未定のまま相談へ</h2>
-  <p>入れる物とだいたいの個数だけで<wbr>2営業日以内に返事します。</p>
-  <div class="chosen"><img src="assets/tome/futa_2.webp" alt="" loading="lazy"><span>贈答　身とふた</span></div>
-  <a class="action" id="contact" href="contact/index.html#t=futa&use=0">相談内容を確認する</a>
-  <p class="note">実名や連絡先を入れずに試せます。<br>見本のため送信されません。</p>
-  
- </div>
-</section></main><footer><div><strong>折帆紙器工業株式会社</strong>（おりほしきこうぎょう）<br>帆ノ浦市 折町（架空の住所）<br>電話 000-0000-0000（平日 8時30分〜17時）</div>
- <nav><a href="index.html">トップ</a><a href="boxes/index.html">作れる箱</a><a href="making/index.html">作り方と費用・日数</a><a href="company/index.html">会社</a><a href="contact/index.html">相談する</a><a href="../../">見本一覧</a></nav>
- <div>架空の会社の制作見本です　合同会社aliba</div></footer></body></html>
+
+<section class="juhachi">
+<div class="haba">
+<h2>納品まで<br><strong>18</strong>営業日</h2>
+<p class="jo">キャラメル箱3,000個の目安です。土日祝は含みません。</p>
+<ol>
+<li style="--a:1;--b:2;--r:1"><b>1日目</b><span>商品をお預かり</span></li>
+<li style="--a:2;--b:5;--r:2"><b>2〜4日目</b><span>図面と見積もり</span></li>
+<li style="--a:5;--b:8;--r:3"><b>5〜7日目</b><span>白い試作を確認</span></li>
+<li style="--a:8;--b:12;--r:4"><b>8〜11日目</b><span>印刷</span></li>
+<li style="--a:12;--b:16;--r:5"><b>12〜15日目</b><span>打ち抜き・糊貼り</span></li>
+<li style="--a:16;--b:18;--r:6"><b>16〜17日目</b><span>検品して束ねる</span></li>
+<li style="--a:18;--b:19;--r:7"><b>18日目</b><span>平らな状態で納品</span></li>
+</ol>
+<figure class="f1"><img src="assets/ph/uchinuki.jpg" width="1500" height="1000" loading="lazy" alt="印刷した紙を箱の形に抜く、青い打ち抜き機"><figcaption>打ち抜き機。板紙を1時間に5,000枚抜きます。</figcaption></figure>
+<figure class="f2"><img src="assets/ph/die.jpg" width="1400" height="933" loading="lazy" alt="箱の展開図の形に刃を埋め込んだ、木の抜き型"><figcaption>箱の展開図の形に刃を埋め込んだ抜き型。</figcaption></figure>
+<a class="sen" href="making/index.html">製作の流れと日数を詳しく見る</a>
+</div>
+</section>
+
+<section class="kojo">
+<img src="assets/ph/kojo.jpg" width="1600" height="900" loading="lazy" alt="窓から海の見える、折帆紙器工業の作業場">
+<div class="fuda"><h2>干物の箱から、<br>1961年に始めました</h2>
+<p>帆ノ浦市折町の工場で、設計から打ち抜き、検品まで行っています。白い箱を先にお渡しし、新しい箱が要らないときは正直にお伝えします。</p>
+<dl><div><dt>設計</dt><dd>4人</dd></div><div><dt>印刷・加工</dt><dd>18人</dd></div><div><dt>事務・配送</dt><dd>6人</dd></div></dl>
+<a class="sen" href="company/index.html">折帆紙器工業の会社案内を見る</a></div>
+</section>
+
+<section class="owari">
+<div class="haba"><div><h2>入れる物と、<br>おおよその個数を<br>お聞かせください</h2>
+<p>形も寸法も、決まっていなくて大丈夫です。</p>
+<a class="nuri" href="contact/index.html">箱づくりを相談する</a></div>
+<img src="assets/open-wide.webp" width="1500" height="940" loading="lazy" alt="ふたを開けて上から見た箱。底にも鯛の絵が刷ってある"></div>
+</section>
+</main><script>
+(()=>{const field=document.querySelector('.whitebox'),box=field.querySelector('img');
+for(const btn of field.querySelectorAll('button'))btn.onclick=()=>{
+ field.querySelector('[aria-pressed=true]').setAttribute('aria-pressed','false');
+ btn.setAttribute('aria-pressed','true');box.src='assets/plain-'+btn.dataset.shape+'.webp';box.alt='印刷前の試作箱　'+btn.textContent;
+}})();
+</script>
+<div class="v-foot" role="contentinfo"><div><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><path d="M3 12 23 2l21 10-21 11zM3 16v18l18 10V26zm41 0v18L25 44V26z"></path></svg><b>折帆紙器工業</b></a><p>帆ノ浦市折町　平日 8:30–17:00<br/>電話 000-0000-0000（見本）</p>
+<nav aria-label="ページ一覧"><a class="v-index" href="index.html">ホーム</a><a href="boxes/index.html">作れる箱</a><a href="making/index.html">費用と納期</a><a href="company/index.html">会社案内</a><a href="contact/index.html">箱づくりの相談</a></nav>
+<div class="v-demo">架空の事業者の制作見本です　合同会社aliba　<a href="../../">見本一覧</a></div></div></div><script>
+(()=>{
+ const dai=document.querySelector('.dai')
+ const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',String(b===on)))
+ // 大きい箱と下の6つを、完成形と展開図で同時に切り替える
+ const kiri=[...dai.querySelectorAll('[data-to]')]
+ kiri.forEach(b=>b.onclick=()=>{dai.dataset.e=b.dataset.to;press(kiri,b)})
+ // 箱の種類。矢印キーでも選べる
+ const tabs=[...dai.querySelectorAll('[role=tab]')]
+ function pick(t){
+  tabs.forEach(x=>{
+   const on=x===t
+   x.setAttribute('aria-selected',String(on));x.tabIndex=on?0:-1
+   document.getElementById(x.getAttribute('aria-controls')).hidden=!on
+  })
+ }
+ tabs.forEach((t,i)=>{
+  t.onclick=()=>pick(t)
+  t.onkeydown=e=>{
+   const go={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key]
+   if(go===undefined)return
+   e.preventDefault();const n=tabs[(go+tabs.length)%tabs.length];pick(n);n.focus()
+  }
+ })
+ // 2回目以降は抜き型代を外した金額にする
+ const kai=[...document.querySelectorAll('button[data-kai]')],sec=document.querySelector('.ryosan')
+ kai.forEach(b=>b.onclick=()=>{sec.classList.toggle('niKai',b.dataset.kai==='2');press(kai,b)})
+})()
+</script>
+</body></html>

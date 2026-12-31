@@ -13,10 +13,20 @@
 <meta property="og:image" content="../thumb.jpg">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
-</head>
-<body>
+<link rel="stylesheet" href="../assets/frame.css"><script defer src="../assets/frame.js"></script><style>
+html:has(main :target){scroll-padding-top:60px!important;scroll-behavior:auto!important}
+html main :target{scroll-margin-top:0!important}
+.v-return{position:fixed;inset:0 0 auto;box-sizing:border-box;z-index:80;display:flex;align-items:center;justify-content:flex-start;padding:0 clamp(14px,5vw,92px);gap:14px;height:50px;background:white;color:#292622;border-bottom:1px solid #0002;font:600 15px/1.4 "Yu Gothic",Meiryo,sans-serif;letter-spacing:0}
+.v-return a{color:inherit;display:inline-flex;align-items:center;min-height:46px;text-underline-offset:4px;white-space:nowrap}
+.v-return a+a:before{content:"";width:6px;height:6px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg);margin:0 15px 0 0}
+.v-return[hidden],.v-open .v-return{display:none}
+@media print{.v-return{display:none}}
+</style></head>
+<body data-art="sun">
 <a class="skip" href="#main">本文へ進む</a>
-<header class="ue"><a href="../index.html" data-keep>日脚工務店</a><p class="mihon">架空の制作見本<a href="../../../">見本一覧</a></p></header>
+<div role="banner" class="v-head"><div class="v-bar"><a class="v-brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 21 23 5l22 16M8 17v23h31V17M20 40V25h9v15"/><circle cx="35" cy="8" r="4" fill="currentColor" stroke="none"/></g></svg><b>日脚工務店</b></a>
+ <button class="v-toggle" aria-controls="v-list" aria-expanded="false"><i></i>メニュー</button>
+ <nav id="v-list" aria-label="サイト内"><a class="v-index" href="../index.html">ホーム</a><a href="../works/index.html">施工事例</a><a href="../process/index.html" aria-current="page">家づくりの流れ</a><a href="../cost/index.html">費用</a><a href="../about/index.html">私たちについて</a><a href="../contact/index.html">見学・ご相談</a><div class="v-index"><a href="../../../">見本一覧</a></div></nav></div></div>
 <main id="main">
 
 <section class="atama"><h1><span class="nb">土地計測から</span><span class="nb">引き渡しまで</span><span class="nb"><span class="nw">約14か月</span></span></h1></section>
@@ -26,11 +36,12 @@
   <p class="chu">濃い所が正午、薄い所が9時と15時の<span class="nw">日なた</span>。図の下が窓です。床は<span class="nw">幅4.5m×</span><span class="nw">奥行5.4m</span>、窓は<span class="nw">幅3.6m×</span><span class="nw">高さ2.2m</span>、北緯<span class="nw">35度</span>で遮る物がない場合の計算です。</p>
   <p class="osu"><a class="b" href="../contact/index.html" data-keep>この条件で相談する</a><button type="button" class="ln" data-print>図を印刷する</button></p></section>
 </main>
-<footer class="shita">
-  <nav aria-label="ページの案内"><ul><li><a href="../index.html" data-keep>トップ</a></li><li><a href="../works/index.html" data-keep>家の実例</a></li><li><a href="../cost/index.html" data-keep>費用</a></li><li><a href="../process/index.html" data-keep aria-current=page>家づくりの流れ</a></li><li><a href="../about/index.html" data-keep>作る人</a></li><li><a href="../contact/index.html" data-keep>相談する</a></li></ul></nav>
-  <p>日脚工務店（ひあしこうむてん）<br>京都府霧野市千早町（架空の住所）<br>電話 000-0000-0000</p>
-  <p class="shita__m">架空の会社の制作見本です　<span class="nb">合同会社aliba</span><br><a href="../../../">見本一覧</a></p>
-</footer>
+<div role="contentinfo" class="v-foot"><div><div><a class="v-brand" href="../index.html"><svg aria-hidden="true" viewBox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 21 23 5l22 16M8 17v23h31V17M20 40V25h9v15"/><circle cx="35" cy="8" r="4" fill="currentColor" stroke="none"/></g></svg><b>日脚工務店</b></a><p>京都府霧野市千早町<br>月曜から土曜　8:30〜17:30</p></div><nav aria-label="家づくり"><a href="../works/index.html">施工事例</a><a href="../process/index.html" aria-current="page">家づくりの流れ</a><a href="../cost/index.html">費用</a><a href="../about/index.html">私たちについて</a><a href="../contact/index.html">見学・ご相談</a></nav><div class="v-demo">合同会社aliba　架空の事業者の制作見本です<a href="../../../">見本一覧</a></div></div></div>
 <script src="../assets/site.js"></script>
-</body>
+<nav class="v-return" hidden aria-label="今いるページ"><a href="../index.html">トップ</a><a href="index.html">家づくりの流れ</a></nav><script>
+(()=>{const nav=document.querySelector('.v-return');
+function showPath(){nav.hidden=!(location.hash && scrollY>80 && document.querySelector('main :target'))}
+for(const name of ['scroll','pageshow','load','hashchange'])addEventListener(name,showPath,{passive:true});
+showPath()})();
+</script></body>
 </html>

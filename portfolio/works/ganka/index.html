@@ -1,76 +1,432 @@
 <!DOCTYPE html>
-<html lang="ja" data-size="1">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>朝窓通り眼科｜朝窓駅から徒歩4分の眼科</title>
-<meta name="description" content="朝窓駅の南口から徒歩4分の眼科です。2012年開院。検査の写真を一緒に見ながら説明します。診療時間、電話、お知らせをご案内しています。">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="朝窓通り眼科｜朝窓駅から徒歩4分の眼科">
-<meta property="og:description" content="朝窓駅の南口から徒歩4分の眼科です。2012年開院。検査の写真を一緒に見ながら説明します。診療時間、電話、お知らせをご案内しています。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="thumb.jpg">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{var s=localStorage.getItem('asamado-size');if(/^[123]$/.test(s))document.documentElement.dataset.size=s}catch(e){}</script>
-</head>
-<body class="p-top">
-<a class="skip" href="#main">本文へ進む</a>
-<header class="ue">
-  <div class="ue__1"><div class="moji" role="group" aria-label="文字の大きさ"><span>文字を大きく</span><button type="button" value="1" aria-pressed="true">標準</button><button type="button" value="2" aria-pressed="false">大</button><button type="button" value="3" aria-pressed="false">特大</button></div></div>
-  <div class="ue__2"><a class="na" href="index.html" aria-current=page><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M42 19.500A20 20 0 1 0 42 28.500H31.500A10.500 10.500 0 1 1 31.500 19.500Z" fill="#0E4F5C"/></svg><span>朝窓通り眼科</span></a><a class="ue__tel" href="tel:00000000000"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.200 3.500 9.600 8 7.700 10.100c1.200 2.700 3.500 5 6.200 6.200L16 14.400l4.500 2.400c0 2.300-1.700 4-4 3.700C9.700 19.600 4.400 14.300 3.500 7.500c-.3-2.300 1.400-4 3.700-4Z" fill="currentColor"/></svg><span>電話</span> <b>000-0000-0000</b></a>
-  <button class="akeru" type="button" aria-expanded="false" aria-controls="men"><i aria-hidden="true"></i><span>メニュー</span></button></div>
-  <nav class="yoko" aria-label="メニュー"><ul><li><a href="about/index.html">当院について</a></li><li><a href="shinryo/index.html">診療案内</a></li><li><a href="hajimete/index.html">初めての方へ</a></li><li><a href="incho/index.html">院長紹介</a></li><li><a href="annai/index.html">時間とアクセス</a></li><li><a href="news/index.html">お知らせ</a></li></ul></nav>
-  <div class="men" id="men" hidden><nav aria-label="メニュー（スマホ）"><ul><li><a href="index.html" aria-current="page">トップ</a></li><li><a href="about/index.html">当院について</a></li><li><a href="shinryo/index.html">診療案内</a></li><li><a href="hajimete/index.html">初めての方へ</a></li><li><a href="incho/index.html">院長紹介</a></li><li><a href="annai/index.html">時間とアクセス</a></li><li><a href="news/index.html">お知らせ</a></li></ul></nav></div>
-</header>
-<main id="main">
-<section class="kan">
-  <figure><img src="assets/hero-800.webp" srcset="assets/hero-800.webp 800w, assets/hero-1248.webp 1248w" sizes="(min-width:700px) 56vw, 100vw" alt="明るい診察室で、院長と患者さんが並んで座り、画面の検査写真を一緒に見ている。" width="1248" height="832" fetchpriority="high"></figure>
-  <div class="kan__ji"><h1><span class="ib">朝窓駅から</span><span class="ib">徒歩4分の<wbr>眼科です</span></h1>
-  <p><span class="nb2">2012年に<wbr>院長の<wbr>朝倉理沙が<wbr>開きました。</span><span class="nb2">検査の<wbr>写真を、<wbr>一緒に<wbr>見て<wbr>説明します。</span></p>
-  <p class="go"><a class="bt sumaho" href="#jikan">診療時間を<wbr>見る</a></p></div>
+
+<html data-size="1" lang="ja"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex" name="robots"/><title>朝窓通り眼科｜朝窓駅から徒歩4分の眼科</title>
+<link href="assets/icon.svg" rel="icon"/>
+<link href="assets/frame.css" rel="stylesheet"/>
+<link href="assets/home.css" rel="stylesheet"/>
+<script defer="" src="assets/frame.js"></script>
+<script defer="" src="assets/site.js"></script>
+<style>
+.asa{--mi:#006965;--ko:#123f47;--ki:#ffd23f;--usu:#e6f1f2;--sen:#a9c6c9;color:#17333b;font-size:1.06rem;line-height:1.8;line-break:strict;word-break:auto-phrase}
+.asa .haba{width:var(--wrap);margin-inline:auto}
+.asa :is(h1,h2,h3,p,dl,ol,ul,dd,figure){margin:0;padding:0}
+.asa :is(ol,ul){list-style:none}
+.asa h2{color:var(--ko);font-size:clamp(1.72rem,2.15em,2.6rem);line-height:1.45;letter-spacing:0}
+.asa :is(a,button,input):focus-visible{outline:4px solid var(--ki);outline-offset:3px;box-shadow:0 0 0 2px #17333b}
+.asa :is(em,i){font-style:normal}
+.asa a:hover{text-decoration:none}
+.asa svg text{fill:#17333b}
+.asa svg text[fill]{fill:#fff}
+.asa .oku{display:inline-flex;align-items:center;gap:.8em;min-height:60px;background:var(--mi);color:#fff;font-family:vDisplay,sans-serif;padding:.7em 1.5em;border-radius:999px;line-height:1.5;transition:background .2s}
+.asa .oku:after{content:"";width:.5em;height:.5em;flex:none;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.asa .oku:hover{background:var(--ko)}
+
+/* 入口の写真と案内板 */
+.kanban{position:relative;background:var(--usu)}
+.kanban .tate{display:block;height:clamp(270px,25.5vw,460px)}
+.kanban img{object-position:50% 30%}
+.ita{width:var(--wrap);margin:-88px auto 0;background:#fff;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,31%);border-top:10px solid var(--mi)}
+.ita-h{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 32px;padding:26px 36px 20px}
+.asa h1{font-size:clamp(1.55rem,2.3em,2.7rem);line-height:1.4;color:var(--ko);letter-spacing:0}
+.jikan{padding:0 36px 30px}
+.midashi{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;margin-bottom:12px}
+.asa .jikan h2{font-size:1.4em}
+.asa .kyo{font:400 1.12em/1.5 vDisplay,sans-serif;background:var(--ki);color:#17333b;padding:.25em .8em}
+.kyo .ib{display:inline-block}
+.hyou{display:grid;grid-template-rows:auto 1fr 1fr;grid-template-columns:auto repeat(7,1fr);border-block:2px solid var(--ko)}
+.hyou>div{display:grid;grid-row:1/4;grid-template-rows:subgrid;text-align:center;border-left:1px solid var(--sen)}
+.hyou>.to{border-left:0;font-size:1rem}
+.hyou>div>*{display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:vDisplay,sans-serif;font-weight:400;font-variant-numeric:tabular-nums;line-height:1.32;padding:.55em .2em;letter-spacing:0}
+.hyou>div>*+*{border-top:1px solid var(--sen);min-height:5.2em}
+.hyou .to>*{padding-right:1em}
+.hyou b{font-size:1.15em;min-height:2.9em;white-space:nowrap}
+.hyou .to>:first-child{min-height:2.9em}
+.hyou i{font-size:.8em;line-height:.9;transform:rotate(90deg)}
+.asa .hyou .ya{background:#e9edee;color:#50636a}
+.hyou .kyou>*{background:#fff3c4}
+.hyou .kyou b{background:var(--ki)}
+.kyu{margin-top:6px!important}
+.kyu a{display:inline-flex;align-items:center;padding-block:.5em;text-decoration:underline;text-underline-offset:.35em;min-height:0;font-family:vDisplay,sans-serif}
+.annai{background:var(--mi);color:#fff;display:grid;grid-template-rows:repeat(4,1fr)}
+.annai a{color:#fff;padding:.7em 3em .7em 1.6em;display:flex;flex-direction:column;justify-content:center;position:relative;border-top:1px solid #6faeab;transition:background .2s;line-height:1.55}
+.annai a:first-child{border-top:0}
+.annai b{font-size:1.3em}
+.annai span{font-size:1rem}
+.annai a:after,.sho a:after{content:"";position:absolute;right:1.6em;top:50%;width:.6em;height:.6em;border:solid;border-width:3px 3px 0 0;transform:translateY(-50%) rotate(45deg)}
+.annai a:hover{background:var(--ko)}
+
+/* 困りごと。話す言葉のまま大きく */
+.asa .shojo{padding-block:clamp(72px,8vw,124px)}
+.sho{margin-top:28px;border-top:3px solid var(--ko)}
+.sho a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:0 4%;position:relative;padding:.95em 3.4em .95em .2em;border-bottom:1px solid var(--sen);transition:background .2s,padding .2s;line-height:1.6}
+.sho b{display:block;font-size:clamp(1.36rem,1.85em,2.1rem);color:var(--mi)}
+.sho a:after{color:var(--mi);right:.8em}
+.sho a:hover{background:var(--usu);padding-left:.9em}
+.isogi{margin-top:32px!important;border-left:10px solid var(--ki);padding-left:1.2em!important}
+.isogi b{display:block;font-size:1.12em}
+.shojo>.oku{margin-top:26px}
+
+/* 持ち物。写真の空いた所に書く */
+.mochi{position:relative;background:#e6e6e8}
+.mochi picture{position:absolute;inset:0}
+.mochi img{object-position:100% 50%}
+.mochi .haba{position:relative;min-height:clamp(560px,41.3vw,840px);display:flex;align-items:center}
+.mochi .yomi{width:43%;padding-block:56px}
+.hitsu{margin-top:22px!important;font-size:1rem}
+.hitsu span{display:block}
+.hitsu b{display:inline;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-size:1.45rem;line-height:1.5;background:linear-gradient(transparent 66%,var(--ki) 66%);width:fit-content}
+.mochi ul{margin:16px 0}
+.mochi li{font:400 1.14em/1.5 vDisplay,sans-serif;padding:.52em 0;border-top:1px solid #a3afb4}
+.mochi li:last-child{border-bottom:1px solid #a3afb4}
+.mochi li small{font:1rem vText,sans-serif;margin-left:1em}
+.mochi .oku{margin-top:22px}
+
+/* 駅から受付まで。外の地図と院内の図を1本の線で */
+.michi{background:var(--usu);padding-block:clamp(72px,8vw,124px)}
+.michi-g{display:grid;grid-template-columns:minmax(0,29%) minmax(0,22%) minmax(0,1fr);gap:0 4%;margin-top:34px;align-items:start}
+.chizu svg{display:block;width:100%;height:auto;letter-spacing:0;font-family:vDisplay,sans-serif}
+.asa .way{fill:none;stroke:var(--mi);stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.asa .way.draw{stroke-dasharray:1 1;animation:asaHiku 1.5s ease-out both}
+@keyframes asaHiku{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.aruku{position:relative;align-self:stretch}
+.aruku li{padding:0 0 1.5em 2em;position:relative;line-height:1.65}
+.aruku li:before{content:"";position:absolute;left:0;top:.42em;width:1em;height:1em;border-radius:50%;background:var(--mi);z-index:1}
+.aruku li:not(:last-child):after{content:"";position:absolute;left:calc(.5em - 4px);top:.8em;bottom:-.6em;border-left:8px solid var(--mi)}
+.aruku b{font-size:1.1em;line-height:1.5;display:block}
+.route{background:#fff;padding:26px 28px 28px}
+.asa .route h3{font-size:1.22em;color:var(--ko);line-height:1.5}
+.pick{display:grid;grid-template-columns:1fr 1.35fr 1fr;margin:14px 0;border:2px solid var(--mi)}
+.pick label{position:relative;cursor:pointer;display:grid}
+.pick label+label{border-left:2px solid var(--mi)}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-content:center;text-align:center;min-height:58px;padding:.3em;font-family:vDisplay,sans-serif;color:var(--mi);line-height:1.35}
+.pick :checked+span{background:var(--mi);color:#fff}
+.pick :focus-visible+span{outline:4px solid var(--ki);outline-offset:2px}
+.ans b{font-size:1.3em;color:var(--mi)}
+.ans p{line-height:1.7;min-height:5.1em}
+.plan{display:block;width:100%;height:auto;margin-top:12px;font-family:vDisplay,sans-serif;letter-spacing:0}
+.plan rect.on{fill:var(--ki)}
+.asa .plan text.on{fill:var(--mi)}
+.noru{display:grid;grid-template-columns:29% 1fr;gap:0 4%;margin:34px 0 26px!important}
+.noru>div{border-top:3px solid var(--ko);padding-top:12px}
+.noru dt{font:400 1.2em/1.6 vDisplay,sans-serif}
+
+/* 時間。合計を左に置いたまま検査を選べる */
+.asa .exam{display:grid;grid-template-columns:minmax(0,37%) minmax(0,1fr);gap:0 7%;padding-block:clamp(76px,8.5vw,132px)}
+.goukei{position:sticky;top:32px;align-self:start}
+.sum{font:400 1.7em/1.1 vDisplay,sans-serif;color:var(--mi);white-space:nowrap;letter-spacing:0}
+.asa .goukei .sum{margin:16px 0 14px}
+html[data-size="3"] .sum output{font-size:clamp(4.6rem,9vw,7.4rem)!important}
+.sum output{font-size:clamp(5.4rem,10.4vw,10rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:0 .06em}
+.drive{background:var(--ki);padding:.9em 1.1em!important;margin-top:18px!important}
+.drive b{display:block;font-size:1.1em}
+.nagare>li{display:grid;grid-template-columns:1fr auto;column-gap:16px;border-top:3px solid var(--ko);padding:16px 0 24px;align-items:baseline}
+.nagare>li>b{font-size:1.5em;color:var(--ko)}
+.nagare em{font:400 1.5em/1.5 vDisplay,sans-serif;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.nagare>li>:is(p,.checks,dl){grid-column:1/3}
+.checks{margin-top:14px;background:var(--usu)}
+.checks label{display:grid;grid-template-columns:auto 1fr auto;gap:0 16px;align-items:center;padding:.68em 1.1em;border-top:2px solid #fff;cursor:pointer;min-height:64px}
+.checks input{appearance:none;width:30px;height:30px;margin:0;border:2px solid var(--mi);background:#fff;display:grid;place-items:center;cursor:pointer}
+.checks input:checked{background:var(--mi)}
+.checks input:checked:after{content:"";width:9px;height:16px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(45deg) translate(-2px,-1px)}
+.checks span{font-family:vDisplay,sans-serif;line-height:1.5;font-size:1.06em}
+.checks small{display:block;font:1rem/1.5 vText,sans-serif}
+.checks em{font-size:1.2em}
+.checks label:has(:checked){background:#cde4e4}
+.kane{margin-top:14px!important}
+.kane div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 16px;border-top:1px solid var(--sen);padding:.5em 0}
+.kane dd{font:400 1.35em/1.5 vDisplay,sans-serif;font-variant-numeric:tabular-nums;color:var(--mi);margin-left:auto;white-space:nowrap}
+.chu{font-size:1rem}
+.exam>.oku{grid-column:2;justify-self:start}
+
+/* 院内。桟で区切った大きな窓 */
+.innai{background:var(--ko);color:#fff}
+.mado{display:grid;grid-template-columns:1.62fr 1fr 1fr;grid-template-rows:1.18fr 1fr;gap:10px;height:clamp(480px,52vw,820px);background:var(--ko);border-block:10px solid var(--ko)}
+.m1{grid-row:1/3}.m2{grid-column:2/4}
+.mado figure{min-height:0;position:relative}
+.mado figcaption{position:absolute;left:0;bottom:0;display:block;background:var(--ko);color:#fff;padding:.7em 1.2em .3em;line-height:1.6;max-width:calc(100% - 24px)}
+.m1 figcaption{padding-left:var(--offset)!important}
+.mado figcaption b{margin-right:1em}
+.m2 img{object-position:50% 40%}
+.m1 img{object-position:72% 50%}
+.innai .haba{display:grid;grid-template-columns:1fr auto;gap:12px 7%;align-items:center;padding-block:clamp(40px,4vw,64px) clamp(60px,6.4vw,100px)}
+.asa .innai h2{color:#fff}
+.asa .innai .oku{grid-area:1/2/3/3;background:#fff;color:var(--ko)}
+.asa .innai .oku:hover{background:var(--ki)}
+
+/* 院長 */
+.asa .incho{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:7%;align-items:center;padding-block:clamp(76px,8.5vw,132px)}
+.incho img{height:auto}
+.incho p{margin-top:1.1em!important}
+.incho .na b{font-size:1.5em}
+.incho .oku{margin-top:26px}
+
+/* お知らせ */
+.asa .shirase{border-top:3px solid var(--ko);display:grid;grid-template-columns:minmax(0,24%) minmax(0,1fr);padding-block:clamp(48px,5vw,72px) clamp(72px,8vw,120px)}
+.shirase>div>a:not(.oku){display:grid;grid-template-columns:11em 1fr;gap:0 1.5em;padding:0 0 1.2em;margin-bottom:1.2em;border-bottom:1px solid var(--sen)}
+.shirase b{font-size:1.18em;color:var(--mi);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.shirase a:hover b{text-decoration-thickness:3px}
+.shirase span{grid-column:2}
+.shirase time{font-variant-numeric:tabular-nums}
+
+/* 品物と文字が重なる幅では、写真を右半分に収める */
+@media(min-width:761px) and (max-width:1399px){
+.mochi picture{left:auto;bottom:auto;width:50%}
+.mochi img{height:auto;aspect-ratio:1.24;mask-image:linear-gradient(#000 82%,transparent),linear-gradient(to right,transparent,#000 9%);mask-composite:intersect}
+.mochi .yomi{width:47%}
+}
+@media(min-width:761px){
+html:not([data-size="1"]) .mochi picture{left:auto;bottom:auto;width:50%}
+html:not([data-size="1"]) .mochi img{height:auto;aspect-ratio:1.24;mask-image:linear-gradient(#000 82%,transparent),linear-gradient(to right,transparent,#000 9%);mask-composite:intersect}
+html:not([data-size="1"]) .mochi .yomi{width:47%}
+}
+/* 文字を大きくしたときは、横並びを早めにほどく */
+@media(max-width:1119px){
+html[data-size="3"] .sum output{font-size:clamp(3.4rem,14vw,4.6rem)!important}
+.ita{grid-template-columns:1fr}
+.ita-h{grid-column:1}
+.annai{grid-template:none;grid-template-columns:1fr 1fr}
+.annai a:nth-child(2){border-top:0}.annai a:nth-child(even){border-left:1px solid #6faeab}
+.michi-g{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+.route{grid-column:1/3;margin-top:32px}
+.ans p{min-height:0}
+}
+@media(min-width:1120px){
+html:not([data-size="1"]) .ita{grid-template-columns:1fr}
+html:not([data-size="1"]) .ita-h{grid-column:1}
+html:not([data-size="1"]) .annai{grid-template:none;grid-template-columns:1fr 1fr}
+html:not([data-size="1"]) .annai a:nth-child(2){border-top:0}
+html:not([data-size="1"]) .annai a:nth-child(even){border-left:1px solid #6faeab}
+html:not([data-size="1"]) .michi-g{grid-template-columns:minmax(0,38%) minmax(0,1fr)}
+html:not([data-size="1"]) .route{grid-column:1/3;margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:0 5%}
+html:not([data-size="1"]) .route .plan{grid-area:1/2/5/3;margin:0}
+html:not([data-size="1"]) .noru{grid-template-columns:38% 1fr}
+}
+@media(max-width:760px){
+.asa{line-height:1.75}
+.asa h2{font-size:1.72rem}
+.asa .oku{display:flex;justify-content:space-between;width:100%}
+.kanban .tate{height:150px}
+.asa .pc{display:none}
+.kanban img{object-position:50% 12%}
+.ita{width:100%;margin-top:0;border-top-width:8px}
+.ita-h{padding:16px var(--offset) 12px;display:block}
+.asa h1{font-size:1.5rem}
+.jikan{padding:0 var(--offset) 18px}
+.midashi{margin-bottom:8px}
+.asa .jikan h2{font-size:1.2rem}
+.hyou{display:block}
+.hyou>div{grid-template:none;grid-template-columns:20% 40% 40%;border-left:0;border-top:1px solid var(--sen)}
+.hyou>.to{border-top:0}
+.hyou>div>*{flex-direction:row;padding:.36em 0;font-size:1.04em}
+.hyou>div>*+*{border-top:0;min-height:0;border-left:1px solid var(--sen)}
+.hyou b,.hyou .to>:first-child{min-height:0}
+.hyou b{background:var(--usu)}
+.hyou .to>*{padding:.2em 0;font-size:1rem}
+.hyou i{transform:none;font-size:1em}
+.kyu{line-height:1.6}
+.annai a{padding:.75em 1.8em .8em 1em}
+.annai a:nth-child(odd){padding-left:var(--offset)}
+.annai b{font-size:1.12em}
+.annai span{line-height:1.45}
+.annai a:after{right:.9em}
+html:not([data-size="1"]) .annai{grid-template-columns:1fr}
+html:not([data-size="1"]) .annai a{border-left:0!important;border-top:1px solid #6faeab!important;padding-left:var(--offset)}
+html:not([data-size="1"]) .hyou>div{grid-template-columns:18% 41% 41%}
+html:not([data-size="1"]) .hyou>div>*{flex-wrap:wrap;font-size:1em;line-height:1.3}
+.asa :is(.shojo,.exam,.incho,.shirase){display:block;padding-block:60px}
+.sho{margin-top:20px}.sho a{display:block}
+.sho b{font-size:1.32rem}
+.sho a:after{right:.4em}.sho a{padding-right:2.4em}
+.mochi picture{position:static;display:block}
+.mochi img{height:auto}
+.mochi .haba{min-height:0;display:block}
+.mochi .yomi{width:100%;padding-block:18px 56px}
+.michi{padding-block:60px}
+.michi-g{display:block;margin-top:22px}
+.asa .aruku{margin:28px 0 12px}
+.aruku li{padding-bottom:1.2em}
+.route{margin:0 calc(var(--offset)*-1);padding:26px var(--offset) 28px}
+html:not([data-size="1"]) .pick span{font-size:min(1em,5vw)}
+.noru{display:block}.noru>div{margin-bottom:18px}
+.goukei{position:static;margin-bottom:34px}
+.exam>.oku{margin-top:4px}
+.checks{margin-inline:calc(var(--offset)*-1)}
+.checks label{padding-inline:var(--offset);gap:0 12px}
+.mado{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;height:auto;gap:6px;border-width:6px 0}
+.mado figure{grid-area:auto!important}
+.mado .m1,.mado .m2{grid-column:1/3!important}
+.mado figcaption{position:static;max-width:none;padding:.6em var(--offset) .9em!important}
+.mado :is(.m3,.m4) figcaption{padding-inline:12px!important}
+.mado :is(.m3,.m4) b{display:block}
+.mado .m3 figcaption{padding-left:var(--offset)!important}
+.mado img{height:auto;aspect-ratio:1.5}
+.mado :is(.m3,.m4) img{aspect-ratio:1.1}
+.innai .haba{display:block;padding-block:36px 60px}
+.innai .oku{margin-top:24px}
+.asa .incho{padding-top:0}
+.incho img{width:100vw;margin-inline:calc(var(--offset)*-1);max-width:none;aspect-ratio:1;object-position:50% 12%}
+.incho>div{padding-top:34px}
+.shirase h2{margin-bottom:20px}
+.shirase>div>a:not(.oku){display:block}
+.shirase :is(time,b,span){display:block}
+}
+
+.asa .ib{display:inline-block}
+
+/* 読みやすさの調整 */
+
+.hyou i{transform:none;font-size:1em;line-height:1}
+@media(min-width:1120px){
+ .kanban .tate{height:clamp(208px,19vw,330px)}
+ .kanban .ita{margin-top:-54px}
+ .kanban .ita-h{padding-block:18px 14px}
+ .kanban .jikan{padding-bottom:14px}
+ .kanban .hyou>div>*+*{min-height:4.6em;padding-block:.38em}
+}
+@media(max-width:1119px){
+ .kanban .ita{display:flex;flex-direction:column}
+ .kanban .ita-h{order:0}
+ .kanban .annai{order:1}
+ .kanban .jikan{order:2;padding-top:18px}
+ .kanban .tate{height:clamp(110px,29vw,198px)}
+ .kanban .ita{margin-top:0}
+ .kanban .annai a{padding-block:.55em}
+}
+
+</style>
+</head><body class="v-home" data-art="ganka">
+<a class="v-skip" href="#content">本文へ</a>
+<div class="v-head" role="banner"><div class="v-bar"><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><path d="M43 17a20 20 0 1 0 0 12H33a11 11 0 1 1 0-12z"></path><circle cx="24" cy="23" fill="#58bcb7" r="6"></circle></svg><b>朝窓通り眼科</b></a><span class="v-number">電話 000-0000-0000<wbr/>（見本）</span><div class="v-size moji">文字サイズ<button value="1">標準</button><button value="2">大</button><button value="3">特大</button></div>
+<button aria-controls="v-list" aria-expanded="false" class="v-toggle"><i></i>メニュー</button>
+<nav aria-label="サイト内" id="v-list"><a class="v-index" href="index.html">ホーム</a><a href="hajimete/index.html">初めての方へ</a><a href="shinryo/index.html">診療案内</a><a href="incho/index.html">院長紹介</a><a href="about/index.html">院内のご案内</a><a href="news/index.html">お知らせ</a><a href="annai/index.html">時間・アクセス</a><div class="v-index"><a href="../../">見本一覧</a></div></nav></div></div>
+<main class="asa" id="content">
+
+<section class="kanban">
+<picture class="tate"><source media="(min-width:761px)" srcset="assets/gai-1500.webp 1500w, assets/gai-2016.webp 2016w" sizes="100vw"><img src="assets/gait-690.webp" width="690" height="600" alt="通りから見た朝窓通り眼科。白い1階建てに看板と入口がある"></picture>
+<div class="ita">
+<div class="ita-h"><h1>朝窓駅から徒歩4分の眼科</h1><p>予約はいりません。<span class="pc">受付に来られた順にご案内します。</span></p></div>
+<div class="jikan hi">
+<div class="midashi"><h2>診療時間</h2><p class="kyo" hidden></p></div>
+<div class="hyou" role="table" aria-label="曜日ごとの診療時間">
+<div role="row" class="to"><span role="columnheader">曜日</span><span role="columnheader">午前</span><span role="columnheader">午後</span></div>
+<div role="row" data-d="1"><b role="rowheader">月</b><span role="cell">9:00<i>〜</i>12:30</span><span role="cell">14:30<i>〜</i>18:00</span></div>
+<div role="row" data-d="2"><b role="rowheader">火</b><span role="cell">9:00<i>〜</i>12:30</span><span role="cell">14:30<i>〜</i>18:00</span></div>
+<div role="row" data-d="3"><b role="rowheader">水</b><span role="cell">9:00<i>〜</i>12:30</span><span role="cell" class="ya">休診</span></div>
+<div role="row" data-d="4"><b role="rowheader">木</b><span role="cell">9:00<i>〜</i>12:30</span><span role="cell">14:30<i>〜</i>18:00</span></div>
+<div role="row" data-d="5"><b role="rowheader">金</b><span role="cell">9:00<i>〜</i>12:30</span><span role="cell">14:30<i>〜</i>19:00</span></div>
+<div role="row" data-d="6"><b role="rowheader">土</b><span role="cell">9:00<i>〜</i>13:00</span><span role="cell" class="ya">休診</span></div>
+<div role="row" data-d="0"><b role="rowheader">日・祝</b><span role="cell" class="ya">休診</span><span role="cell" class="ya">休診</span></div>
+</div>
+<p class="kyu"><a href="news/index.html#nenmatsu">12月30日〜1月3日は休診します</a></p>
+</div>
+<nav class="annai" aria-label="ご用件から探す">
+<a href="hajimete/index.html"><b>初めての方へ</b><span>持ち物・当日の流れ</span></a>
+<a href="annai/index.html"><b>駅からの地図</b><span>道順・バス・駐車場</span></a>
+<a href="shinryo/index.html"><b>診療案内</b><span>症状・検査の時間</span></a>
+<a href="about/index.html"><b>院内の様子</b><span>部屋の写真・道順</span></a>
+</nav>
+</div>
 </section>
-<section class="fuda" id="jikan">
-  <div class="fuda__hyo"><h2>診療時間</h2><p class="kyo" hidden></p><table class="hi yoko-h" aria-label="診療時間"><thead><tr><td></td><th scope="col" data-d="1">月</th><th scope="col" data-d="2">火</th><th scope="col" data-d="3">水</th><th scope="col" data-d="4">木</th><th scope="col" data-d="5">金</th><th scope="col" data-d="6">土</th><th scope="col" data-d="0">日・祝</th></tr></thead><tbody>
-<tr><th scope="row"><span>午前</span> <b>9:00〜12:30</b></th><td data-d="1"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="2"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="3"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="4"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="5"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="6"><i class="maru" role="img" aria-label="受付あり"></i><small>13:00 まで</small></td><td data-d="0"><span class="off">休診</span></td></tr>
-<tr><th scope="row"><span>午後</span> <b>14:30〜18:00</b></th><td data-d="1"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="2"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="3"><span class="off">休診</span></td><td data-d="4"><i class="maru" role="img" aria-label="受付あり"></i></td><td data-d="5"><i class="maru" role="img" aria-label="受付あり"></i><small>19:00 まで</small></td><td data-d="6"><span class="off">休診</span></td><td data-d="0"><span class="off">休診</span></td></tr></tbody></table><p class="hi-chu"><span class="nb2 do">土曜は<wbr>13:00まで。</span><span class="nb2">金曜の<wbr>午後は<wbr>19:00まで。</span></p><table class="hi tate-h" aria-label="診療時間"><thead><tr><td></td><th scope="col">午前</th><th scope="col">午後</th></tr></thead><tbody><tr data-d="1 2 4"><th scope="row">月・火・木</th><td data-l="午前">9:00〜12:30</td><td data-l="午後">14:30〜18:00</td></tr><tr data-d="3"><th scope="row">水</th><td data-l="午前">9:00〜12:30</td><td data-l="午後"><span class="off">休診</span></td></tr><tr data-d="5"><th scope="row">金</th><td data-l="午前">9:00〜12:30</td><td data-l="午後">14:30〜19:00</td></tr><tr data-d="6"><th scope="row">土</th><td data-l="午前">9:00〜13:00</td><td data-l="午後"><span class="off">休診</span></td></tr><tr data-d="0"><th scope="row">日・祝</th><td data-l="午前"><span class="off">休診</span></td><td data-l="午後"><span class="off">休診</span></td></tr></tbody></table></div>
-  <div class="fuda__tel"><a class="tel" href="tel:00000000000"><span>電話</span> <b>000-0000-0000</b></a><p>予約は<wbr>いりません。<br>来られた<wbr>順に<wbr>ご案内します。</p><p class="chu">見本の<wbr>ため、<wbr>電話は<wbr>つながりません。</p></div>
+
+<section class="shojo haba">
+<h2>どんなことでお困りですか</h2>
+<div class="sho">
+<a href="shinryo/index.html#kawaki"><b>乾く・かゆい</b><span>赤み、異物感も診ます。</span></a>
+<a href="shinryo/index.html#mienikui"><b>見えにくい</b><span>かすみ、手元のピント、夕方だけの見づらさなど。</span></a>
+<a href="shinryo/index.html#megane"><b>眼鏡やコンタクトを作りたい</b><span>度数を確認し、コンタクトレンズを処方します。</span></a>
+<a href="shinryo/index.html#kensa"><b>白内障・緑内障を調べたい</b><span>目の奥の撮影や、見える広さの検査をします。</span></a>
+<a href="shinryo/index.html#kodomo"><b>子どもの目を診てほしい</b><span>小さなお子さんは、ひざに乗せたまま検査できます。</span></a>
+</div>
+<p class="isogi"><b>急に見えなくなった、薬品が目に入ったとき</b>診療時間を待たず、救急の窓口へお越しください。薬品は、まず流水で十分に洗ってください。</p>
+<a class="oku" href="shinryo/index.html">診療案内をすべて見る</a>
 </section>
-<section class="haba osh-w"><div class="atama"><h2>お知らせ</h2><p class="go"><a class="bt " href="news/index.html">一覧を<wbr>見る</a></p></div><ul class="osh"><li><a href="news/index.html#nenmatsu"><time datetime="2026-12-15">2026年12月15日</time><span><span class="nb2">年末年始の<wbr>休診</span><span class="nb2">（12月30日〜<wbr>1月3日）</span></span></a></li><li><a href="news/index.html#chusha"><time datetime="2026-11-18">2026年11月18日</time><span><span class="nb2">駐車場が<wbr>8台に</span><span class="nb2">なりました</span></span></a></li><li><a href="news/index.html#kinyo"><time datetime="2026-11-02">2026年11月2日</time><span><span class="nb2">金曜の<wbr>受付を</span><span class="nb2">19時まで<wbr>延長しました</span></span></a></li></ul></section>
-<section class="aisatsu"><div class="haba">
-  <figure><img src="assets/incho-600.webp" srcset="assets/incho-600.webp 600w, assets/incho-864.webp 864w" sizes="(min-width:1000px) 460px, (min-width:700px) 42vw, 80vw" alt="診察室でこちらを見る、白衣の院長、朝倉理沙。" width="864" height="1080" loading="lazy"><figcaption>院長　朝倉 理沙</figcaption></figure>
-  <div><h2><span class="ib">院長からの</span><span class="ib">ごあいさつ</span></h2>
-  <p class="oo">画面を<wbr>一緒に<wbr>見ながら、<wbr>ゆっくり話せる<wbr>場所を。<wbr>そう<wbr>思って、<wbr>2012年5月に<wbr>この<wbr>眼科を<wbr>開きました。</p>
-  <p>それまでは、<wbr>大きな<wbr>病院の<wbr>眼科で<wbr>11年診てきました。<wbr>夕方だけ<wbr>見づらいと<wbr>いった<wbr>困りごとも、<wbr>そのまま<wbr>お話しください。</p>
-  <p class="go"><a class="bt " href="incho/index.html">院長紹介</a></p></div>
-</div></section>
-<section class="haba mitsu"><h2 class="naka">心がけている、<wbr>三つの<wbr>こと</h2><ul>
-  <li><figure><img src="assets/gamen-640.webp" srcset="assets/gamen-640.webp 640w, assets/gamen-808.webp 808w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 92vw" alt="画面に映した目の奥の写真を手で示しながら、院長が説明している。" width="808" height="606" loading="lazy"></figure><h3>検査の<wbr>写真を、<wbr>一緒に<wbr>見る</h3><p>いまの<wbr>状態と<wbr>通い方を、<wbr>画面を<wbr>見ながら<wbr>ご説明します。</p></li>
-  <li><figure><img src="assets/dan-680.webp" srcset="assets/dan-680.webp 680w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 92vw" alt="ゆるい坂と手すりのある、正面の入口。" width="680" height="510" loading="lazy"></figure><h3>入口から<wbr>診察室まで<wbr>段差なし</h3><p>正面の<wbr>入口は<wbr>ゆる<wbr>い坂です。<wbr>車いすも<wbr>2台あります。</p></li>
-  <li><figure><img src="assets/isu-640.webp" srcset="assets/isu-640.webp 640w, assets/isu-1024.webp 1024w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 92vw" alt="診察室の画面の前に、青い丸いすが3脚並んでいる。" width="1024" height="768" loading="lazy"></figure><h3>付き添いの<wbr>方の<wbr>席が<wbr>ある</h3><p>いすは<wbr>3脚。<wbr>ご家族も<wbr>一緒に<wbr>話を<wbr>聞けます。</p></li>
-</ul><p class="go"><a class="bt mannaka" href="about/index.html">当院に<wbr>ついて</a></p></section>
-<section class="shin"><div class="haba"><div class="shin__h"><h2>診療案内</h2><p>日ごろの<wbr>目の<wbr>不調から<wbr>検査、<wbr>眼鏡の<wbr>処方まで<wbr>診ています。</p>
-  <figure><img src="assets/kensa-640.webp" srcset="assets/kensa-640.webp 640w, assets/kensa-1152.webp 1152w" sizes="(min-width:1000px) 800px, (min-width:700px) 46vw, 92vw" alt="窓から自然光が入る検査室。白い検査機器と青い丸いす。" width="1152" height="864" loading="lazy"></figure></div>
-  <div class="shin__l"><ul><li><a href="shinryo/index.html#kawaki"><b>目の<wbr>乾き・かゆみ</b><span>赤み、<wbr>乾き、<wbr>ごろごろする<wbr>感じ</span></a></li><li><a href="shinryo/index.html#mienikui"><b>見えにくさ・<wbr>老眼</b><span>かすみ、<wbr>夕方の<wbr>見づらさ、<wbr>手元の<wbr>ピント</span></a></li><li><a href="shinryo/index.html#megane"><b>眼鏡と<wbr>コンタクト</b><span>度数の<wbr>確認と<wbr>処方</span></a></li><li><a href="shinryo/index.html#kensa"><b>白内障・緑内障の<wbr>検査</b><span>目の<wbr>奥の<wbr>撮影、<wbr>見える<wbr>広さの<wbr>検査</span></a></li><li><a href="shinryo/index.html#kodomo"><b>子どもの<wbr>目</b><span>学校の<wbr>健診の<wbr>あとの<wbr>受診も</span></a></li><li><a href="shinryo/index.html#shokai"><b>手術が<wbr>要る<wbr>ときの<wbr>紹介</b><span>対応する<wbr>病院へ<wbr>おつなぎします</span></a></li></ul><p class="go"><a class="bt " href="shinryo/index.html">診療案内と<wbr>検査の時間</a></p></div></div></section>
-<section class="haba hajime"><figure><picture><source media="(min-width:1200px)" srcset="assets/mochiw-1200.webp 1200w, assets/mochiw-2016.webp 2016w" sizes="(min-width:1000px) 1200px, 92vw" width="2016" height="833"><img src="assets/mochi-600.webp" srcset="assets/mochi-600.webp 600w, assets/mochi-1000.webp 1000w" sizes="(min-width:1000px) 1200px, 92vw" alt="白い机に並べた受診の持ち物。保険証のカード、眼鏡、お薬手帳、コンタクトレンズのケース、目薬、紹介状の封筒。" width="1000" height="800" loading="lazy"></picture></figure>
-  <div><h2><span class="ib">初めての<wbr>方は、</span><span class="ib">45分ほど<wbr>みてください</span></h2><p>マイナ保険証か<wbr>資格確認書、<wbr>ふだんの<wbr>眼鏡、<wbr>お薬手帳を<wbr>お持ちください。</p><p class="go"><a class="bt " href="hajimete/index.html">初めての<wbr>方へ</a></p></div></section>
-<section class="haba innai"><h2 class="naka">院内の<wbr>様子</h2>
-  <figure class="a"><img src="assets/machiai-800.webp" srcset="assets/machiai-800.webp 800w, assets/machiai-1248.webp 1248w" sizes="(min-width:1000px) 1000px, 92vw" alt="大きな窓から光が入る待合室。水色の長いすが、間を広くとって並んでいる。" width="1248" height="832" loading="lazy"><figcaption>待合室　通路は<wbr>一番<wbr>狭い所でも<wbr>幅1.4メートルです</figcaption></figure>
-  <figure><img src="assets/uketsuke-640.webp" srcset="assets/uketsuke-640.webp 640w, assets/uketsuke-1152.webp 1152w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 92vw" alt="受付で、大きな字の問診票を手渡している。" width="1152" height="864" loading="lazy"><figcaption>受付　<wbr>大きな<wbr>字の<wbr>問診票も<wbr>あります</figcaption></figure>
-  <figure><img src="assets/slit-640.webp" srcset="assets/slit-640.webp 640w, assets/slit-1152.webp 1152w" sizes="(min-width:1000px) 380px, (min-width:700px) 46vw, 92vw" alt="あごと額をのせて目の表面を見る、診察室の機械。" width="1152" height="864" loading="lazy"><figcaption>診察室　目の<wbr>表面を<wbr>拡大して<wbr>見る<wbr>機械です</figcaption></figure>
+
+<section class="mochi">
+<picture><source media="(min-width:761px)" srcset="assets/mochiw-1200.webp 1200w, assets/mochiw-2016.webp 2016w" sizes="100vw"><img src="assets/mochi-600.webp" srcset="assets/mochi-600.webp 600w, assets/mochi-1000.webp 1000w" sizes="100vw" width="1000" height="800" loading="lazy" alt="保険証、眼鏡、お薬手帳、コンタクトレンズのケース、目薬、紹介状の封筒"></picture>
+<div class="haba"><div class="yomi">
+<h2>初めての日に<br>お持ちください</h2>
+<p class="hitsu"><b>マイナ保険証か資格確認書</b><span>必ずお持ちください</span></p>
+<ul><li>ふだんの眼鏡</li><li>コンタクトレンズとケース</li><li>お薬手帳と、使っている目薬</li><li>紹介状<small>お持ちの方</small></li></ul>
+<p class="ko">お子さんは、小児医療費受給者証と母子手帳もお持ちください。</p>
+<a class="oku" href="hajimete/index.html">持ち物と問診票の内容を見る</a>
+</div></div>
 </section>
-<section class="michi"><figure class="gai"><picture><source media="(min-width:700px)" srcset="assets/gai-900.webp 900w, assets/gai-1500.webp 1500w, assets/gai-2016.webp 2016w" sizes="100vw" width="2016" height="890"><img src="assets/gait-690.webp" srcset="assets/gait-690.webp 690w" sizes="100vw" alt="通りから見た朝窓通り眼科。白く低い1階建てで、入口が3つ並ぶ。" width="690" height="600" loading="lazy"></picture></figure>
-  <div class="haba"><div class="michi__z"><svg class="town" viewBox="0 0 400 450" role="img" aria-label="朝窓駅の南口からまっすぐ進み、郵便局の先で朝窓通りを左へ曲がると、右手に朝窓通り眼科がある地図。その先に駐車場が8台ある。"><rect width="400" height="450" fill="#DDEAEE"/><path d="M70 40V450M0 306H400" stroke="#fff" stroke-width="40"/><path d="M0 118H400" stroke="#fff" stroke-width="16"/><rect width="400" height="44" fill="#B9D2D9"/><text x="200" y="29" font-size="19" fill="#17333B" text-anchor="middle">市営線 朝窓駅</text><rect x="102" y="146" width="104" height="62" rx="4" fill="#fff"/><text x="154" y="184" font-size="19" fill="#17333B" text-anchor="middle">郵便局</text><rect x="174" y="338" width="144" height="70" rx="4" fill="#0E4F5C"/><text x="246" y="380" font-size="19" fill="#fff" text-anchor="middle">朝窓通り眼科</text><rect x="324" y="338" width="68" height="70" rx="4" fill="#fff"/><text x="358" y="367" font-size="19" fill="#17333B" text-anchor="middle">駐車</text><text x="358" y="392" font-size="19" fill="#17333B" text-anchor="middle">8台</text><circle cx="132" cy="338" r="6" fill="#17333B"/><text x="132" y="368" font-size="19" fill="#17333B" text-anchor="middle">バス停</text><text x="390" y="276" font-size="19" fill="#17333B" text-anchor="end">朝窓通り</text><path class="way" pathLength="1" d="M70 80V306H212V326"/><circle cx="70" cy="76" r="10" fill="#0E4F5C"/><path d="M201 323h22l-11 13z" fill="#0E4F5C"/><text x="98" y="83" font-size="19" fill="#17333B" text-anchor="start">南口</text></svg></div><div><h2><span class="ib">朝窓駅の<wbr>南口から</span><span class="ib">徒歩4分</span></h2>
-  <dl class="moto"><div><dt>場所</dt><dd>朝窓市<wbr>朝窓通り2丁目<br>（架空の住所）</dd></div><div><dt>バス</dt><dd>「朝窓通り」停留所から<wbr>40メートル</dd></div><div><dt>駐車場</dt><dd>8台。<wbr>診療中は<wbr>無料です</dd></div></dl>
-  <p class="go"><a class="bt " href="annai/index.html">時間と<wbr>アクセス</a></p></div></div></section>
+
+<section class="michi">
+<div class="haba">
+<h2>駅から受付まで</h2>
+<div class="michi-g">
+<div class="chizu"><svg class="town" viewBox="0 0 400 450" role="img" aria-label="朝窓駅の南口からまっすぐ進み、郵便局の先で朝窓通りを左へ曲がると、右手に朝窓通り眼科がある地図。その先に駐車場が8台ある。"><rect width="400" height="450" fill="#d9e8ea"/><path d="M70 40V450M0 306H400" stroke="#fff" stroke-width="40"/><path d="M0 118H400" stroke="#fff" stroke-width="16"/><rect width="400" height="44" fill="#aecbd1"/><text x="200" y="30" font-size="21" text-anchor="middle">市営線 朝窓駅</text><rect x="102" y="146" width="104" height="62" fill="#fff"/><text x="154" y="185" font-size="21" text-anchor="middle">郵便局</text><rect x="168" y="338" width="150" height="74" fill="#006965"/><text x="243" y="382" font-size="21" fill="#fff" text-anchor="middle">朝窓通り眼科</text><rect x="324" y="338" width="68" height="74" fill="#fff"/><text x="358" y="370" font-size="21" text-anchor="middle">駐車</text><text x="358" y="397" font-size="21" text-anchor="middle">8台</text><circle cx="126" cy="338" r="6" fill="#17333B"/><text x="126" y="370" font-size="21" text-anchor="middle">バス停</text><text x="390" y="276" font-size="21" text-anchor="end">朝窓通り</text><path class="way" pathLength="1" d="M70 80V306H212V326"/><circle cx="70" cy="76" r="11" fill="#006965"/><path d="M200 322h24l-12 15z" fill="#006965"/><text x="98" y="84" font-size="21">南口</text></svg></div>
+<ol class="aruku">
+<li><b>南口を出ます</b><p>エレベーターは改札の右側です。</p></li>
+<li><b>20メートル先の横断歩道を渡ります</b><p>郵便局を左手に見て、まっすぐ進みます。</p></li>
+<li><b>160メートルで朝窓通りを左へ</b></li>
+<li><b>300メートルで着きます</b><p>右手の白い1階建てです。</p></li>
+</ol>
+<div class="route" data-set="door"><h3>どの入口からも段差はありません</h3>
+<div class="pick"><label><input type="radio" name="door" value="eki" checked><span>駅側</span></label><label><input type="radio" name="door" value="isu"><span>車いす・<wbr>ベビーカー</span></label><label><input type="radio" name="door" value="kuruma"><span>駐車場側</span></label></div>
+<div class="ans" aria-live="polite"></div>
+<svg class="plan" viewBox="0 0 602 456" data-m="27" role="img" aria-label="院内の見取り図。上に3つの入口、中央に受付、左奥に検査室、右奥に診察室、右の壁ぎわに車いす対応トイレ。"><rect x="4" y="46" width="594" height="405" fill="#fff"/><rect x="4" y="305" width="189" height="146" fill="#e4eff0" data-room="kensa"/><rect x="409" y="305" width="189" height="146" fill="#e4eff0" data-room="shin"/><rect x="517" y="105" width="81" height="73" fill="#e4eff0" data-room="toi"/><rect x="220" y="254" width="162" height="43" fill="#c9dfe1" data-room="uke"/><g transform="translate(4 46) scale(27)"><path d="M0 0H2.5M4.3 0H9.950M12.05 0H16.3M18.1 0H22V15H0V0M0 9.600H2.6M5.4 9.600H16.6M19.4 9.600H22M7 9.600V15M15 9.600V15M19 4.900V2.2H22M20.9 4.900H22" fill="none" stroke="#6f9296" stroke-width=".2" stroke-linecap="square"/></g><text x="96" y="31" font-size="28" text-anchor="middle" data-door="eki">駅側</text><text x="301" y="31" font-size="28" text-anchor="middle" data-door="isu">車いす</text><text x="479" y="31" font-size="28" text-anchor="middle" data-door="kuruma">駐車場側</text><text x="301" y="286" font-size="28" text-anchor="middle">受付</text><text x="98" y="390" font-size="28" text-anchor="middle">検査室</text><text x="504" y="390" font-size="28" text-anchor="middle">診察室</text><text x="463" y="151" font-size="28" text-anchor="middle">トイレ</text><path class="way" pathLength="1"/><circle class="from" r="10" fill="#006965"/><path class="tip" d="M-14 -7L0 11L14 -7z" fill="#006965"/></svg></div>
+</div>
+<dl class="noru"><div><dt>バスで</dt><dd>「朝窓通り」停留所から40メートル</dd></div><div><dt>お車で</dt><dd>建物の先に8台。診療中は無料です。入口に近い2台は、車いす用の広い場所です。</dd></div></dl>
+<a class="oku" href="annai/index.html">道順・駐車場・電話を詳しく見る</a>
+</div>
+</section>
+
+<section class="exam haba" aria-labelledby="h-jikan">
+<div class="goukei"><h2 id="h-jikan">受付から会計まで</h2>
+<p class="sum" aria-live="polite">約<output>45</output>分</p>
+<p>混み合う日は、待ち時間が加わります。</p>
+<p class="drive" hidden><b>この日は運転をお控えください</b>検査のあと<span class="ib">4〜5時間ほど、</span>まぶしく、ぼやけて見えます。</p></div>
+<ol class="nagare">
+<li><b>受付</b><em>5分</em><p>機械の操作は、横でご案内します。</p></li>
+<li><b>問診票</b><em>10分</em><p>大きな字の用紙や、スタッフの聞き取り記入も選べます。</p></li>
+<li class="ken"><b>検査</b><p>その日の検査は、症状をうかがって医師が決めます。選ぶと、合計の時間が変わります。</p>
+<div class="checks">
+<label><input type="checkbox" data-min="8" checked><span>見え方<small>輪の切れ目の向きを答えます</small></span><em>8分</em></label>
+<label><input type="checkbox" data-min="2" checked><span>目のかたさ<small>一瞬だけ風が当たります</small></span><em>2分</em></label>
+<label><input type="checkbox" data-min="15"><span>眼鏡の度数<small>仮の眼鏡で5分ほど歩きます</small></span><em>15分</em></label>
+<label><input type="checkbox" data-min="25"><span>見える広さ<small>光が見えたらボタンを押します</small></span><em>25分</em></label>
+<label><input type="checkbox" data-min="5"><span>目の奥の断面の撮影<small>目に触れません</small></span><em>5分</em></label>
+<label><input type="checkbox" data-min="35" data-drive><span>瞳を広げて目の奥を見る<small>目薬のあと30分待ちます</small></span><em>35分</em></label>
+</div></li>
+<li><b>診察</b><em>10分</em><p>画面を一緒に見ながら、結果と通い方をご説明します。</p></li>
+<li><b>会計</b><em>10分</em><p>座ったままお支払いできます。現金、クレジットカード、交通系ICカードが使えます。</p>
+<dl class="kane"><div><dt>初めての方</dt><dd>2,000〜4,000円</dd></div><div><dt>2回目からの方</dt><dd>1,000〜3,000円</dd></div></dl><p class="chu">健康保険が3割負担の場合の目安です。検査の数によって変わります。</p></li>
+</ol>
+<a class="oku" href="shinryo/index.html#jikan">検査ごとの内容を見る</a>
+</section>
+
+<section class="innai" aria-labelledby="h-in">
+<div class="mado">
+<figure class="m1"><img src="assets/machiai-1248.webp" width="1248" height="832" loading="lazy" alt="窓に沿って長いすが並ぶ、木の床の待合室"><figcaption><b>待合室</b>通路は、一番狭い所でも幅1.4メートルです。</figcaption></figure>
+<figure class="m2"><img src="assets/uketsuke-1152.webp" width="1152" height="864" loading="lazy" alt="受付で、職員から問診票を受け取る来院者"><figcaption><b>受付</b>座ったまま手続きできる、低めの台です。</figcaption></figure>
+<figure class="m3"><img src="assets/kensa-1152.webp" width="1152" height="864" loading="lazy" alt="窓際に検査の機械と丸いすを置いた検査室"><figcaption><b>検査室</b>見え方や目のかたさを調べます。</figcaption></figure>
+<figure class="m4"><img src="assets/isu-1024.webp" width="1024" height="768" loading="lazy" alt="同じ画面の前に3脚の丸いすを並べた診察室"><figcaption><b>診察室</b>ご家族も同じ画面を見られます。</figcaption></figure>
+</div>
+<div class="haba"><h2 id="h-in">付き添いの方も、<span class="ib">ご一緒にどうぞ</span></h2><p>院内に段差はありません。車いすも2台あります。</p>
+<a class="oku" href="about/index.html">院内の写真と道順を見る</a></div>
+</section>
+
+<section class="incho haba">
+<img src="assets/incho-864.webp" width="864" height="1080" loading="lazy" alt="院長の朝倉理沙。診察室で白衣を着て座っている">
+<div><h2>検査の写真を<br>一緒に見ながら、<br>ゆっくり話せる場所に</h2>
+<p>大きな病院の眼科で11年診療し、2012年5月に朝窓通りでこの眼科を開きました。</p>
+<p>夕方だけ見づらい、本を読むと乾く。そんな暮らしの中の困りごとを、そのままお話しください。分からない言葉は、その場で聞き返してください。</p>
+<p class="na">院長　<b>朝倉理沙</b></p>
+<a class="oku" href="incho/index.html">院長の歩みを見る</a></div>
+</section>
+
+<section class="shirase haba">
+<h2>お知らせ</h2>
+<div><a href="news/index.html#nenmatsu"><time datetime="2026-12-15">2026年12月15日</time><b>年末年始の休診について</b><span>年明けは1月4日（月）の9時から受付します。</span></a>
+<a href="news/index.html#chusha"><time datetime="2026-11-18">2026年11月18日</time><b>駐車場が8台になりました</b><span>入口に近い2台分は、車いすの乗り降りがしやすい広い場所です。</span></a>
+<a href="news/index.html#kinyo"><time datetime="2026-11-02">2026年11月2日</time><b>金曜の受付を19時まで延長しました</b><span>お仕事や学校の帰りにもお寄りください。</span></a>
+<a class="oku" href="news/index.html">お知らせをすべて見る</a></div>
+</section>
 </main>
-<footer class="shita"><div class="haba">
-  <div class="shita__na"><a class="na" href="index.html" aria-current=page><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M42 19.500A20 20 0 1 0 42 28.500H31.500A10.500 10.500 0 1 1 31.500 19.500Z" fill="#0E4F5C"/></svg><span>朝窓通り眼科</span></a><p>朝窓市朝窓通り2丁目<br>（架空の住所）</p><p style="white-space:nowrap">電話 000-0000-0000</p></div>
-  <dl class="shita__ji"><div><dt>月・火・木</dt><dd><span>9:00〜12:30</span> <span>14:30〜18:00</span></dd></div><div><dt>金</dt><dd><span>9:00〜12:30</span> <span>14:30〜19:00</span></dd></div><div><dt>水</dt><dd><span>9:00〜12:30</span></dd></div><div><dt>土</dt><dd><span>9:00〜13:00</span></dd></div><div><dt>日・祝</dt><dd>休診</dd></div></dl>
-  <nav aria-label="全部のページ"><ul><li><a href="index.html" aria-current="page">トップ</a></li><li><a href="about/index.html">当院について</a></li><li><a href="shinryo/index.html">診療案内</a></li><li><a href="hajimete/index.html">初めての方へ</a></li><li><a href="incho/index.html">院長紹介</a></li><li><a href="annai/index.html">時間とアクセス</a></li><li><a href="news/index.html">お知らせ</a></li></ul></nav>
-  <p class="shita__chu"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../">見本一覧</a></p>
-</div></footer>
-<script src="assets/site.js" defer></script>
-</body>
-</html>
+<div class="v-foot" role="contentinfo"><div><div><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><path d="M43 17a20 20 0 1 0 0 12H33a11 11 0 1 1 0-12z"></path><circle cx="24" cy="23" fill="#58bcb7" r="6"></circle></svg><b>朝窓通り眼科</b></a><p>朝窓駅 南口から徒歩４分<br/>駐車場８台　段差のない入口あり</p><a href="annai/index.html">周辺地図を見る</a></div>
+<div><b>診療時間</b><p>午前　9:00〜12:30（土曜は13:00まで）<br/>午後　14:30〜18:00（金曜は19:00まで）<br/>休診　水曜午後・土曜午後・日曜・祝日</p></div><div class="v-demo">合同会社aliba　架空の事業者の制作見本です<a href="../../">見本一覧</a></div></div></div></body></html>

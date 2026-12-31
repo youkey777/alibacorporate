@@ -13,20 +13,20 @@
 <meta property="og:image" content="../thumb.jpg">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/style.css">
-</head>
-<body class="p-menu">
+<link rel="stylesheet" href="../assets/frame.css"><script defer src="../assets/frame.js"></script><style>
+html:has(main :target){scroll-padding-top:60px!important;scroll-behavior:auto!important}
+html main :target{scroll-margin-top:0!important}
+.v-return{position:fixed;inset:0 0 auto;box-sizing:border-box;z-index:80;display:flex;align-items:center;justify-content:flex-start;padding:0 clamp(14px,5vw,92px);gap:14px;height:50px;background:white;color:#873127;border-bottom:1px solid #0002;font:600 15px/1.4 "Yu Gothic",Meiryo,sans-serif;letter-spacing:0}
+.v-return a{color:inherit;display:inline-flex;align-items:center;min-height:46px;text-underline-offset:4px;white-space:nowrap}
+.v-return a+a:before{content:"";width:6px;height:6px;border-top:1px solid;border-right:1px solid;transform:rotate(45deg);margin:0 15px 0 0}
+.v-return[hidden],.v-open .v-return{display:none}
+@media print{.v-return{display:none}}
+</style></head>
+<body data-art="yoshoku" class="p-menu">
 <a class="skip" href="#main">本文へ進む</a>
-<header class="ue">
-  <div class="hisashi" aria-hidden="true"></div>
-  <div class="ue__obi"><div class="ue__naka">
-    <a class="na" href="../index.html"><span>洋食キッチン</span> <b>こまち</b></a>
-    <nav class="yoko" aria-label="メニュー"><ul><li><a href="../about/index.html">こまちについて</a></li><li><a href="../kodawari/index.html">こだわり</a></li><li><a href="../menu/index.html" aria-current="page">お品書き</a></li><li><a href="../mise/index.html">店内とアクセス</a></li><li><a href="../news/index.html">お知らせ</a></li></ul></nav>
-    <a class="kippu" href="../yoyaku/index.html">夜のご予約</a>
-    <button class="akeru" type="button" aria-expanded="false" aria-controls="men"><i aria-hidden="true"></i><span>メニュー</span></button>
-  </div></div>
-  <div class="men" id="men" hidden><nav aria-label="メニュー（スマホ）"><ul><li><a href="../index.html">トップ</a></li><li><a href="../about/index.html">こまちについて</a></li><li><a href="../kodawari/index.html">こだわり</a></li><li><a href="../menu/index.html" aria-current="page">お品書き</a></li><li><a href="../mise/index.html">店内とアクセス</a></li><li><a href="../news/index.html">お知らせ</a></li><li><a href="../yoyaku/index.html">夜のご予約</a></li></ul></nav>
-  <p>昼 11:00〜15:00<br>夜 17:00〜21:00<br>火曜はお休みです</p></div>
-</header>
+<div role="banner" class="v-head"><div class="v-bar"><a class="v-brand" href="../index.html"><b><span>洋食キッチン</span>こまち</b></a>
+ <div class="v-quick"><a href="../menu/index.html">お品書き</a></div><button class="v-toggle" aria-controls="v-list" aria-expanded="false"><i></i>メニュー</button>
+ <nav id="v-list" aria-label="サイト内"><a class="v-index" href="../index.html">ホーム</a><a href="../about/index.html">こまちについて</a><a href="../kodawari/index.html">こだわり</a><a href="../menu/index.html" aria-current="page">お品書き</a><a href="../mise/index.html">店内・アクセス</a><a href="../news/index.html">お知らせ</a><a href="../yoyaku/index.html">夜のご予約</a><div class="v-index"><a href="../../../">見本一覧</a></div></nav></div></div>
 <main id="main"><section class="haba atama "><h1>お品書き</h1><p>昼は<wbr>選べる<wbr>ランチ、<wbr>夜は<wbr>洋食セットと<wbr>単品です。<wbr>値段は<wbr>すべて<wbr>税込です。</p></section>
 <section class="haba hiru" id="hiru">
   <div class="hiru__e"><img src="../assets/ebi-800.webp" srcset="../assets/ebi-800.webp 800w, ../assets/ebi-1600.webp 1600w" sizes="(min-width:1240px) 720px, (min-width:700px) 58vw, 100vw" alt="半分サイズのハンバーグとエビフライ1本のひと皿。ライスとスープ付き。" width="1600" height="1067" class="on"><img src="../assets/kani-800.webp" srcset="../assets/kani-800.webp 800w, ../assets/kani-1600.webp 1600w" sizes="(min-width:1240px) 720px, (min-width:700px) 58vw, 100vw" alt="半分サイズのハンバーグとカニクリームコロッケ1個のひと皿。ライスとスープ付き。" width="1600" height="1067" class=""><img src="../assets/sakana-800.webp" srcset="../assets/sakana-800.webp 800w, ../assets/sakana-1600.webp 1600w" sizes="(min-width:1240px) 720px, (min-width:700px) 58vw, 100vw" alt="半分サイズのハンバーグと白身魚フライ1枚のひと皿。ライスとスープ付き。" width="1600" height="1067" class=""></div>
@@ -45,13 +45,12 @@
 <li><figure><img src="../assets/kids-800.webp" srcset="../assets/kids-800.webp 800w, ../assets/kids-1600.webp 1600w" sizes="(min-width:1240px) 400px, (min-width:700px) 46vw, 92vw" alt="ミニハンバーグ、エビフライ、ケチャップライスと、ゼリー。" width="1600" height="1066" loading="lazy"></figure><div class="shina__ji"><h3>お子さまプレート</h3><p class="ne">750円</p><p class="naka">ミニハンバーグ、<wbr>エビフライ、<wbr>ケチャップライス、<wbr>ゼリー</p></div></li>
 <li class="hoka"><dl class="nedan"><div><dt>ライス・スープセット</dt><dd>380円</dd></div><div><dt>ソフトドリンク各種</dt><dd>各350円</dd></div></dl><p class="naka">りんごジュース・ウーロン茶・アイスコーヒーなど</p></li></ul></div></section>
 <section class="haba alle"><h2><span class="nb">アレルギーと</span><span class="nb">食材の<wbr>確認</span></h2><div><p>卵・乳製品・小麦・えび・かに<wbr>などの<wbr>確認は、<wbr>電話<wbr>（000-0000-0000）か、<wbr>注文の<wbr>前に<wbr>お声がけください。</p><p>同じ<wbr>厨房と<wbr>調理器具を<wbr>使う<wbr>ため、<wbr>重い<wbr>アレルギーには<wbr>対応できない<wbr>場合が<wbr>あります。</p></div></section><section class="denwa"><div class="haba denwa__naka"><h2><span class="nb">昼は<wbr>並んだ順、</span><span class="nb">夜は<wbr>お電話で</span></h2><div><p class="denwa__b">000-0000-0000</p><p class="chu">制作見本の<wbr>ため、<wbr>電話は<wbr>つながりません。</p><a class="kippu kippu--o" href="../yoyaku/index.html">夜の<wbr>ご予約に<wbr>ついて</a></div></div></section></main>
-<footer class="shita"><div class="haba">
-  <div class="shita__mise"><p class="na"><span>洋食キッチン</span> <b>こまち</b></p>
-  <p>青葉区 青葉町1丁目<br>（架空の住所）</p><p>電話 000-0000-0000</p></div>
-  <p class="shita__ji">昼 11:00〜15:00<br>夜 17:00〜21:00<br>火曜休</p>
-  <nav aria-label="全部のページ"><ul><li><a href="../index.html">トップ</a></li><li><a href="../about/index.html">こまちについて</a></li><li><a href="../kodawari/index.html">こだわり</a></li><li><a href="../menu/index.html" aria-current="page">お品書き</a></li><li><a href="../mise/index.html">店内とアクセス</a></li><li><a href="../news/index.html">お知らせ</a></li><li><a href="../yoyaku/index.html">夜のご予約</a></li></ul></nav>
-  <p class="shita__chu"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../../">見本一覧</a></p>
-</div></footer>
+<div role="contentinfo" class="v-foot"><div><a class="v-brand" href="../index.html"><b><span>洋食キッチン</span>こまち</b></a><p>青葉駅西口から徒歩３分　火曜定休<br>昼 11:00〜15:00　夜 17:00〜21:00</p><nav aria-label="店舗のご案内"><a href="../menu/index.html" aria-current="page">お品書き</a><a href="../mise/index.html">店内・アクセス</a><a href="../yoyaku/index.html">夜のご予約</a></nav><div class="v-demo">合同会社aliba　架空の事業者の制作見本です<a href="../../../">見本一覧</a></div></div></div>
 <script src="../assets/site.js" defer></script>
-</body>
+<nav class="v-return" hidden aria-label="今いるページ"><a href="../index.html">トップ</a><a href="index.html">お品書き</a></nav><script>
+(()=>{const nav=document.querySelector('.v-return');
+function showPath(){nav.hidden=!(location.hash && scrollY>80 && document.querySelector('main :target'))}
+for(const name of ['scroll','pageshow','load','hashchange'])addEventListener(name,showPath,{passive:true});
+showPath()})();
+</script></body>
 </html>

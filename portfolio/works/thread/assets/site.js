@@ -76,17 +76,6 @@
     return ol.children.length;
   }
 
-  /* ---- 上の帯のメニュー（スマホ） */
-  var ue = id('ue'), men = ue.querySelector('.men'), hoka = [id('honbun'), document.querySelector('footer')];
-  function menyu(h) {
-    ue.classList.toggle('hiraku', h); men.setAttribute('aria-expanded', h);
-    document.documentElement.style.overflow = h ? 'hidden' : '';
-    hoka.forEach(function (x) { x.inert = h; });
-  }
-  men.addEventListener('click', function () { menyu(!ue.classList.contains('hiraku')); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && ue.classList.contains('hiraku')) { menyu(false); men.focus(); } });
-  matchMedia('(min-width: 640px)').addEventListener('change', function () { menyu(false); });
-
   /* ---- 札は、見えたら静かに止まる */
   document.querySelectorAll('[data-miru]').forEach(function (x) {
     if (!('IntersectionObserver' in window)) { x.classList.add('mieta'); return; }

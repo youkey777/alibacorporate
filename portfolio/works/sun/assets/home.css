@@ -1,0 +1,427 @@
+/* 本文の読みやすさと写真の共通動作 */
+*{
+box-sizing:border-box
+}
+
+body,figure,h1,h2,h3,p,dl,dd{
+margin:0
+}
+
+body{
+font:400 clamp(16px,1.23vw,19px)/1.9 vText,sans-serif;
+color:var(--ink6);
+background:var(--paper);
+letter-spacing:.04em;
+line-break:strict;
+overflow-wrap:anywhere;
+-webkit-text-size-adjust:100%
+}
+
+main :is(h1,h2,h3,strong,b,summary){
+font:400 1em/1.5 vDisplay,sans-serif;
+text-wrap:balance
+}
+
+main h1{
+font-size:clamp(31px,4vw,70px)
+}
+
+main h2{
+font-size:clamp(26px,2.5vw,42px)
+}
+
+main h3{
+font-size:1.25em
+}
+
+main p{
+margin-block:1em;
+text-wrap:pretty
+}
+
+main img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+main a{
+color:inherit;
+text-decoration:none;
+min-height:44px
+}
+
+a,button,summary{
+touch-action:manipulation;
+cursor:pointer
+}
+
+button{
+font:inherit;
+color:inherit;
+border:0;
+background:transparent
+}
+
+.w{
+width:var(--wrap);
+margin:auto
+}
+
+.more{
+display:inline-flex;
+align-items:center;
+justify-content:space-between;
+gap:1.8em;
+min-height:50px;
+border-bottom:1px solid;
+font-family:vDisplay;
+color:var(--accent)
+}
+
+.more:after{
+content:"→";
+transition:transform .2s
+}
+
+.more:hover:after{
+transform:translateX(5px)
+}
+
+.v-photo{
+display:block;
+overflow:hidden
+}
+
+.v-photo img{
+transition:transform .65s
+}
+
+a:hover .v-photo img,a.v-photo:hover img{
+transform:scale(1.035)
+}
+
+.turn{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.turn button{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+border:1px solid;
+border-radius:50%
+}
+
+.turn button:before{
+content:"";
+width:10px;
+height:10px;
+border-width:1.5px 1.5px 0 0;
+border-style:solid;
+transform:rotate(45deg);
+margin-left:-4px
+}
+
+.turn button:first-child:before{
+transform:rotate(-135deg);
+margin-left:4px
+}
+
+.turn output{
+font:16px vText;
+letter-spacing:.12em
+}
+
+[hidden]{
+display:none!important
+}
+
+[data-gallery] figure{
+animation:appear .45s ease-out
+}
+
+@keyframes appear{
+from{
+opacity:.5
+}
+to{
+opacity:1
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+transition:none!important;
+animation:none!important
+}
+
+}
+
+
+/* 建物を見ながら次の実例を選べる写真帳 */
+.scene6{
+position:relative;
+height:clamp(540px,78svh,1060px);
+color:white;
+background:#514434
+}
+
+.scene6 figure,.scene6 figure a{
+display:block;
+height:100%
+}
+
+.scene6:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(#1d150db3,transparent 28%,transparent 50%,#130f0cb8);
+pointer-events:none
+}
+
+.scene6 img{
+object-position:50% 55%
+}
+
+.scene6 h1,.scene6 figcaption,.scene6 .turn{
+position:absolute;
+z-index:1;
+text-shadow:0 1px 12px #21170e80
+}
+
+.scene6 h1{
+bottom:10%;
+left:7%;
+line-height:1.64;
+font-size:clamp(32px,3.35vw,68px);
+letter-spacing:.11em;
+pointer-events:none
+}
+
+.scene6 figcaption{
+bottom:calc(10% + 77px);
+right:7%
+}
+
+.turn{
+right:7%;
+bottom:10%
+}
+
+.lead6{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:24px;
+padding:35px 0 64px
+}
+
+.lead6 p{
+font:1.23em/2 vDisplay;
+letter-spacing:.09em
+}
+
+.story{
+display:grid;
+grid-template-columns:53% 1fr;
+align-items:center;
+background:#f5f3ee;
+max-width:2000px;
+margin:auto
+}
+
+.story img{
+aspect-ratio:1.13
+}
+
+.story div{
+padding:12%
+}
+
+.story p{
+max-width:25em
+}
+
+.houses{
+padding-block:9vw
+}
+
+.houses>div,.end6 .w{
+display:grid;
+grid-template-columns:1.25fr 1fr;
+gap:6%;
+align-items:center
+}
+
+.houses>div{
+align-items:start;
+margin-top:36px
+}
+
+.houses a{
+font:1.24em/1.8 vDisplay
+}
+
+.houses small{
+display:block;
+font:16px vText;
+margin-top:4px
+}
+
+.houses a:last-child{
+margin-top:17%
+}
+
+.houses span{
+aspect-ratio:1.52;
+margin-bottom:20px
+}
+
+.end6{
+padding:7vw 0;
+background:#faf9f5
+}
+
+.end6 a{
+display:flex;
+justify-content:space-between;
+padding:12px 0;
+border-bottom:1px solid #b4aea5
+}
+
+.end6 a:after{
+content:"→"
+}
+
+@media(max-width:1119px){
+.scene6{
+height:62svh;
+min-height:480px
+}
+.story div{
+padding:9%
+}
+.story img{
+min-height:460px
+}
+.lead6 p{
+font-size:1em
+}
+
+}
+
+@media(max-width:680px){
+.scene6{
+height:64svh;
+min-height:410px
+}
+.scene6 img{
+object-position:56% center
+}
+.scene6 h1{
+font-size:clamp(24px,6.5vw,32px);
+bottom:105px;
+left:5%
+}
+.scene6 figcaption{
+bottom:35px;
+left:5%;
+right:auto;
+font-size:13px
+}
+.turn{
+bottom:24px;
+right:5%;
+gap:6px
+}
+.turn output{
+display:none
+}
+.lead6,.story,.houses>div,.end6 .w{
+display:block
+}
+.lead6{
+padding:18px 0 55px
+}
+.lead6 p{
+letter-spacing:0
+}
+.lead6 br{
+display:block
+}
+.story img{
+min-height:0;
+height:auto;
+aspect-ratio:1.25
+}
+.story div{
+padding:40px 6%
+}
+.houses,.end6{
+padding-block:68px
+}
+.houses a{
+display:block
+}
+.end6 img{
+margin-bottom:32px;
+height:auto
+}
+
+}
+
+
+
+.scene6:after{
+background:linear-gradient(#150f08cf,transparent 34%,transparent 46%,#130f0cbd)
+}
+
+.scene6 .turn{
+gap:0;
+background:#21180c66;
+border:1px solid #fff9
+}
+
+.scene6 .turn button{
+width:58px;
+height:52px;
+border:none;
+border-radius:0
+}
+
+.scene6 .turn button:before{
+width:19px;
+height:8px;
+border:0;
+border-bottom:1px solid;
+border-right:1px solid;
+transform:skewX(42deg);
+margin:0 0 5px
+}
+
+.scene6 .turn button:first-child:before{
+transform:scaleX(-1) skewX(42deg)
+}
+
+.scene6 .turn button:hover{
+background:#fff2
+}
+
+@media(max-width:680px){
+.turn button+output+button{
+border-left:1px solid #fff9
+}
+.scene6 .turn button{
+width:46px;
+height:44px
+}
+
+}
+
+

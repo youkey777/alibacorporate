@@ -17,22 +17,6 @@
   var kept = function () { var v = load('localStorage', 'asamado-size'); size(/^[123]$/.test(v) ? v : root.dataset.size); };
   kept();
 
-  /* ---- スマホのメニュー（開く・閉じる・Esc・後ろは動かない） ---- */
-  var bt = $('.akeru'), men = $('.men'), ura = [$('main'), $('.shita'), $('.skip')];
-  function menu(on, back) {
-    men.hidden = !on;
-    bt.setAttribute('aria-expanded', String(on));
-    $('span', bt).textContent = on ? '閉じる' : 'メニュー';
-    root.classList.toggle('aki', on);
-    ura.forEach(function (e) { e.inert = on; });
-    if (on) men.style.top = $('.ue__2').getBoundingClientRect().bottom + 'px';
-    else if (back) bt.focus({ preventScroll: true });
-  }
-  bt.addEventListener('click', function () { menu(men.hidden, true); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !men.hidden) menu(false, true); });
-  window.matchMedia('(min-width:700px)').addEventListener('change', function (m) { if (m.matches && !men.hidden) menu(false, false); });
-  window.addEventListener('pageshow', function (e) { if (!men.hidden) menu(false, false); if (e.persisted) kept(); });
-
   /* ---- きょうの受付（日本の日付で見る。祝日の表は2027年まで。それより先は何も出さない） ---- */
   var YASUMI = '2027-01-01 2027-01-11 2027-02-11 2027-02-23 2027-03-21 2027-03-22 2027-04-29 2027-05-03 2027-05-04 2027-05-05 2027-07-19 2027-08-11 2027-09-20 2027-09-23 2027-10-11 2027-11-03 2027-11-23'.split(' ');
   function today(now) {

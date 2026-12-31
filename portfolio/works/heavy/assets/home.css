@@ -1,0 +1,496 @@
+/* 本文の読みやすさと写真の共通動作 */
+*{
+box-sizing:border-box
+}
+
+body,figure,h1,h2,h3,p,dl,dd{
+margin:0
+}
+
+body{
+font:400 clamp(16px,1.23vw,19px)/1.9 vText,sans-serif;
+color:var(--ink6);
+background:var(--paper);
+letter-spacing:.04em;
+line-break:strict;
+overflow-wrap:anywhere;
+-webkit-text-size-adjust:100%
+}
+
+main :is(h1,h2,h3,strong,b,summary){
+font:400 1em/1.5 vDisplay,sans-serif;
+text-wrap:balance
+}
+
+main h1{
+font-size:clamp(31px,4vw,70px)
+}
+
+main h2{
+font-size:clamp(26px,2.5vw,42px)
+}
+
+main h3{
+font-size:1.25em
+}
+
+main p{
+margin-block:1em;
+text-wrap:pretty
+}
+
+main img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+main a{
+color:inherit;
+text-decoration:none;
+min-height:44px
+}
+
+a,button,summary{
+touch-action:manipulation;
+cursor:pointer
+}
+
+button{
+font:inherit;
+color:inherit;
+border:0;
+background:transparent
+}
+
+.w{
+width:var(--wrap);
+margin:auto
+}
+
+.more{
+display:inline-flex;
+align-items:center;
+justify-content:space-between;
+gap:1.8em;
+min-height:50px;
+border-bottom:1px solid;
+font-family:vDisplay;
+color:var(--accent)
+}
+
+.more:after{
+content:"→";
+transition:transform .2s
+}
+
+.more:hover:after{
+transform:translateX(5px)
+}
+
+.v-photo{
+display:block;
+overflow:hidden
+}
+
+.v-photo img{
+transition:transform .65s
+}
+
+a:hover .v-photo img,a.v-photo:hover img{
+transform:scale(1.035)
+}
+
+.turn{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.turn button{
+width:48px;
+height:48px;
+display:grid;
+place-items:center;
+border:1px solid;
+border-radius:50%
+}
+
+.turn button:before{
+content:"";
+width:10px;
+height:10px;
+border-width:1.5px 1.5px 0 0;
+border-style:solid;
+transform:rotate(45deg);
+margin-left:-4px
+}
+
+.turn button:first-child:before{
+transform:rotate(-135deg);
+margin-left:4px
+}
+
+.turn output{
+font:16px vText;
+letter-spacing:.12em
+}
+
+[hidden]{
+display:none!important
+}
+
+[data-gallery] figure{
+animation:appear .45s ease-out
+}
+
+@keyframes appear{
+from{
+opacity:.5
+}
+to{
+opacity:1
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{
+transition:none!important;
+animation:none!important
+}
+
+}
+
+
+/* 事例の索引を入口の一部に */
+.yard{
+display:grid;
+grid-template-columns:34% 66%;
+background:var(--ink6);
+color:#fff;
+max-width:2200px;
+margin:auto;
+position:relative
+}
+
+picture{
+grid-area:1/2;
+display:block
+}
+
+picture img{
+object-position:65% center
+}
+
+.mission{
+grid-area:1/1;
+align-self:center;
+padding:12% 0 12% 14%;
+position:relative;
+width:124%;
+z-index:1
+}
+
+.mission h1{
+font-size:clamp(36px,4.25vw,88px);
+line-height:1.4;
+letter-spacing:.025em;
+background:var(--ink6);
+padding:.22em .45em .28em 0;
+width:fit-content;
+box-shadow:-1px 0 var(--ink6)
+}
+
+.mission h1:before{
+content:"";
+display:block;
+width:1em;
+height:6px;
+background:var(--accent);
+margin-bottom:.44em
+}
+
+.mission p{
+width:74%;
+font-size:clamp(16px,1.12vw,21px);
+line-height:1.85;
+margin:1.1em 0
+}
+
+.mission a{
+display:inline-flex;
+align-items:center;
+padding:0 24px;
+background:var(--accent);
+color:var(--ink6);
+font:17px vDisplay;
+min-height:56px
+}
+
+.work6{
+border-bottom:1px solid #bac4ca
+}
+
+.work6 .w{
+display:grid;
+grid-template-columns:1fr 5fr;
+align-items:center;
+padding-block:36px
+}
+
+.work6 .w>div{
+display:grid;
+grid-template-columns:repeat(4,1fr)
+}
+
+.work6 a{
+position:relative;
+padding:0 12%;
+border-left:1px solid #bac4ca;
+display:block;
+line-height:1.45
+}
+
+.work6 a:after{
+position:absolute;
+right:10%;
+bottom:0;
+content:"↗";
+font-size:20px
+}
+
+.work6 a:hover,.note6 a:hover{
+color:#08619b
+}
+
+.work6 b{
+display:block;
+font:clamp(32px,3vw,55px)/1.2 vDisplay;
+letter-spacing:0;
+margin-top:9px
+}
+
+.work6 small{
+font:16px vText;
+margin-left:8px
+}
+
+.site6{
+display:grid;
+grid-template-columns:54% 1fr;
+align-items:center;
+gap:7%;
+padding-block:clamp(60px,7.5vw,120px)
+}
+
+.site6 img{
+aspect-ratio:1.55
+}
+
+.site6 .more{
+color:var(--ink6);
+border-bottom:4px solid var(--accent)
+}
+
+.people{
+display:grid;
+grid-template-columns:1fr 1fr;
+background:var(--ink6)
+}
+
+.people a{
+display:block;
+position:relative;
+overflow:hidden
+}
+
+.people img{
+aspect-ratio:2.2;
+opacity:.82;
+transition:opacity .3s
+}
+
+.people a:hover img{
+opacity:1
+}
+
+.people h2{
+position:absolute;
+left:0;
+bottom:0;
+background:var(--ink6);
+color:white;
+font-size:1.3em;
+padding:.7em 1em
+}
+
+.people h2:after{
+content:"　↗";
+color:var(--accent)
+}
+
+.note6{
+padding-block:6vw;
+display:grid;
+grid-template-columns:30% 1fr
+}
+
+.note6 a{
+padding:1em 0;
+display:flex;
+gap:2em;
+border-bottom:1px solid #aab4b9
+}
+
+.estimate{
+display:block;
+text-align:center;
+font:1.24em vDisplay;
+padding:32px 15px;
+background:var(--accent)
+}
+
+@media(max-width:1050px){
+.yard{
+grid-template-columns:41% 59%
+}
+.mission{
+padding-left:10%
+}
+.mission p br{
+display:none
+}
+.work6 .w{
+display:block
+}
+.work6 .w>div{
+margin-top:22px
+}
+.work6 a{
+padding:0 8%
+}
+
+}
+
+@media(max-width:680px){
+.yard{
+display:flex;
+flex-direction:column
+}
+.yard picture{
+height:72vw
+}
+.yard img{
+object-position:center 38%
+}
+.mission{
+padding:22px 6% 30px;
+width:100%
+}
+.mission h1{
+padding:0;
+font-size:clamp(27px,7.7vw,36px)
+}
+.mission h1 br{
+display:none
+}
+.mission h1:before{
+height:4px
+}
+.mission p{
+width:auto;
+margin:12px 0 18px
+}
+.mission a{
+font-size:16px;
+min-height:46px
+}
+.work6 .w>div{
+grid-template-columns:1fr 1fr;
+gap:22px 0
+}
+.site6,.people,.note6{
+display:block
+}
+.site6 img{
+height:auto;
+margin-bottom:22px
+}
+.people h2{
+font-size:18px
+}
+.note6{
+padding-block:48px
+}
+.note6 a{
+display:block
+}
+.note6 time{
+display:block;
+font-size:14px
+}
+.estimate{
+font-size:16px
+}
+
+}
+
+@media(min-width:2201px){
+.yard{
+margin-top:2vw
+}
+
+}
+
+@media(max-width:680px){
+.mission h1 br{
+display:block
+}
+.mission h1{
+font-size:clamp(30px,8.4vw,40px)
+}
+
+}
+
+
+@media(max-width:680px){
+.mission p br{
+display:block
+}
+.mission p{
+letter-spacing:0
+}
+
+}
+@media(max-width:364px){
+.mission p br{
+display:none
+}
+
+}
+
+
+.note6 time{
+min-width:8em;
+font-variant-numeric:tabular-nums
+}
+.site6 .more{
+font-size:1em
+}
+.site6 h2{
+letter-spacing:.03em
+}
+@media(min-width:681px) and (max-width:920px){
+.site6 .more{
+display:flex;
+gap:6px;
+font-size:15px
+}
+.site6 h2{
+font-size:24px
+}
+
+}
+

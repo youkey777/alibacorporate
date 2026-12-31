@@ -1,0 +1,7 @@
+プラネタリウム まるよ（架空の施設の制作見本）
+書体（SIL Open Font License 1.1。使う字だけに切り出し。条文は assets/licenses/）
+・Shippori Antique B1 … 見出し
+・IBM Plex Sans JP Regular / SemiBold … 本文・数字
+絵: 館内と外観は、この見本のために Blender で作った3Dの絵です。実在の施設ではありません。
+星空: 目立つ星の方向・明るさ・距離は概数。暗い星と天の川の濃淡は、雰囲気を再現した絵です。
+動き: WebGL2 と JavaScript の自作。外部の部品と外部通信はありません。

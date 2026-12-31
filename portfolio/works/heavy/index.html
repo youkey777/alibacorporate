@@ -1,70 +1,594 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>株式会社すずなり機械搬入｜工場・病院の重い機械の搬入と据え付け（鈴鳴市）</title>
-<meta name="description" content="1974年創業、27人の会社です。鈴鳴市錨町から、工場と病院の重い機械を運び入れ、図面の線の上に据え付け、移設します。">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#1A2530">
-<meta property="og:title" content="株式会社すずなり機械搬入｜工場・病院の重い機械の搬入と据え付け（鈴鳴市）">
-<meta property="og:description" content="1974年創業、27人の会社です。鈴鳴市錨町から、工場と病院の重い機械を運び入れ、図面の線の上に据え付け、移設します。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="thumb.jpg">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="assets/hajime-tate.webp" media="(max-aspect-ratio:9/10) and (prefers-reduced-motion:no-preference)"><link rel="preload" as="image" href="assets/hajime-yoko.webp" media="(min-aspect-ratio:9/10) and (prefers-reduced-motion:no-preference)"><link rel="stylesheet" href="assets/style.css">
-</head>
-<body class="p-index">
-<a class="skip" href="#main">本文へ進む</a>
-<header class="obi"><div class="w obi__w">
-  <a class="logo" href="index.html" aria-current="page"><small>株式会社</small>すずなり機械搬入</a>
-  <button type="button" class="obi__oshi" aria-expanded="false" aria-controls="menu">メニュー</button>
-  <div class="obi__m" id="menu"><nav aria-label="おもなページ"><ul><li><a href="company/index.html">会社を知る</a></li><li><a href="service/index.html">事業内容</a></li><li><a href="works/index.html">施工事例</a></li><li><a href="machine/index.html">保有機材</a></li><li><a href="recruit/index.html">採用情報</a></li><li><a href="news/index.html">お知らせ</a></li></ul></nav><a class="obi__b" href="contact/index.html">見積もりの相談</a><p class="obi__mi">架空の制作見本　<a href="../../">見本一覧</a></p></div>
-</div></header>
-<main id="main">
-<section class="butai" data-butai aria-label="入口">
-  <div class="naka">
-    <picture class="hajime"><source media="(prefers-reduced-motion:reduce) and (max-aspect-ratio:9/10), (scripting:none) and (max-aspect-ratio:9/10)" srcset="assets/tomari-tate.webp"><source media="(prefers-reduced-motion:reduce), (scripting:none)" srcset="assets/tomari-yoko.webp"><source media="(max-aspect-ratio:9/10)" srcset="assets/hajime-tate.webp"><img src="assets/hajime-yoko.webp" alt="工場の大きな戸が上がり、明るい床に立つ白いヘルメットの先輩が手のひらを上げて合図を出し、奥で大きな機械がクレーンに吊られている。" fetchpriority="high"></picture>
-    <canvas aria-hidden="true" data-tate="assets/koujo-tate.webp" data-yoko="assets/koujo-yoko.webp" data-to="assets/to.webp"></canvas>
-    <div class="iri">
-      <div class="iri__m" data-ji>
-        <h1><span>重い<wbr>機械を<wbr>運び、</span><span>図面の<wbr>線に<wbr>据える<wbr>会社</span></h1>
-        <p><span>1974年から、<wbr>工場と<wbr>病院の<wbr>機械を</span><span>据えてきた<wbr>27人の<wbr>会社です。</span></p>
-      </div>
-      <p class="iri__b" data-yuka><a class="btn kon" href="service/index.html">事業内容を<wbr>見る</a></p>
-    </div>
-  </div>
+
+<html data-size="1" lang="ja"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex" name="robots"/><title>株式会社すずなり機械搬入｜工場・病院の重い機械の搬入と据え付け（鈴鳴市）</title>
+<link href="assets/icon.svg" rel="icon"/>
+<link href="assets/frame.css" rel="stylesheet"/>
+<script defer="" src="assets/frame.js"></script>
+<style>
+.v-toggle{font-family:vText,sans-serif}
+/* 読みやすさの土台 */
+*{box-sizing:border-box}
+body,figure,h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+body{font:400 clamp(16px,1.18vw,19px)/1.85 vText,sans-serif;color:var(--ink6);background:#fff;letter-spacing:.03em;line-break:strict;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+/* 色の役割: 紺=文字と物 黄=押す所 赤=測る線・据える線 灰=床 */
+main{--red:#d3302a;--floor:#b9b5b0;--pale:#efedea;--rule:#c4c8cc;--side:clamp(20px,4.4vw,88px);display:block;overflow:clip}
+main :is(h1,h2,h3,strong){font-weight:400;font-family:vDisplay,sans-serif;line-height:1.4;letter-spacing:.01em;word-break:auto-phrase;text-wrap:balance}
+main h2{font-size:clamp(27px,3.05vw,52px)}
+main h3{font-size:clamp(21px,1.75vw,30px)}
+main p{word-break:auto-phrase}
+main h2 span:not(.kind){display:inline-block}
+main img{display:block;width:100%;height:auto;object-fit:cover}
+main a{color:inherit;text-decoration:none}
+main :is(a,button):focus-visible{outline:3px solid #0b63c5;outline-offset:3px}
+.in{width:min(1440px,100% - var(--side)*2);margin-inline:auto}
+.kind{font:400 clamp(16px,1.18vw,19px)/1.5 vDisplay,sans-serif;display:block;margin-bottom:.5em}
+.n{font-family:vDisplay,sans-serif;letter-spacing:0;white-space:nowrap}
+.n b{font-weight:400}
+/* 押す所は2種類だけ */
+.btn,.to{display:inline-flex;align-items:center;justify-content:space-between;gap:1.2em;font-family:vDisplay,sans-serif;letter-spacing:0;line-height:1.5;min-height:56px;transition:background .2s,color .2s}
+.btn{background:var(--accent);padding:12px 22px}
+.btn:hover{background:var(--ink6);color:#fff}
+.btn.sub{background:none;box-shadow:inset 0 0 0 2px var(--ink6)}
+.btn.sub:hover{background:var(--ink6)}
+.to{border-bottom:4px solid var(--accent);min-height:52px}
+.to:hover{background:var(--accent);color:var(--ink6)}
+.btn:after,.to:after,.go:after{content:"→";flex:none;font-family:vDisplay}
+
+/* 最初の画面: 吊った機械と、床の赤い線 */
+.fv{background:var(--floor);position:relative}
+.fv .lift{position:relative;overflow:hidden}
+.lift picture{display:block;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+.lift img{aspect-ratio:1672/880;object-position:50% 100%}
+.size{position:absolute;color:var(--red);left:56.6%;top:44.8%;height:28.6%;width:14px;border:solid;border-width:2px 0}
+.size:before{content:"";position:absolute;left:6px;top:0;bottom:0;border-left:2px solid}
+.size span{position:absolute;right:20px;top:50%;translate:0 -50%;white-space:nowrap;font:400 clamp(16px,1.25vw,22px)/1.3 vDisplay;letter-spacing:0;background:#fff;padding:3px 8px}
+.load{position:absolute;left:83%;top:30%;background:#fff;padding:9px 14px;font:400 clamp(15px,1.05vw,18px)/1.4 vText;letter-spacing:0}
+.load b{display:block;font:400 1.75em/1.2 vDisplay}
+.fv .say{position:relative;display:grid;grid-template-columns:49.25% 1fr;margin-top:-7vw;padding-bottom:clamp(26px,2.6vw,48px)}
+.say:before{content:"";position:absolute;left:calc(49.25% - 1px);top:0;bottom:0;width:2px;background:linear-gradient(#0000,var(--red) 7vw)}
+.say h1{font-size:clamp(27px,3.35vw,70px);line-height:1.34;text-wrap:nowrap}
+.say h1 span{display:block;font-size:max(16px,.44em);margin-bottom:.45em}
+.say .big{grid-area:1/2;padding-left:1.7vw}
+.say .lead{grid-area:1/1;padding:5.4vw 2vw 0 var(--side);align-self:end}
+.say .lead div{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.heavy4{display:none}
+@media(min-width:1120px){
+.fv{display:grid;grid-template-columns:20% 80%;max-width:2100px;margin:auto}
+.fv .lift{grid-area:1/2}
+.fv .say{grid-area:2/2;margin-top:max(-5.6vw,-116px)}
+.say .lead{padding:min(4.2vw,88px) 1.4vw 0 2vw}
+.heavy4{grid-area:1/1/3/2;display:grid;grid-template-rows:repeat(4,1fr);background:#fff}
+.heavy4 button{display:flex;flex-direction:column;justify-content:center;padding:0 1.6vw 0 3vw;border-bottom:1px solid var(--rule);transition:background .2s;position:relative}
+.heavy4 button:last-child{border:0}
+.heavy4 button:hover{background:var(--accent)}
+.heavy4 .n{font-size:clamp(19px,1.5vw,30px);line-height:1}
+.heavy4 .n b{font-size:2.75em;margin-right:.08em}
+.heavy4 small{font:400 clamp(16px,1.12vw,20px)/1.4 vText;display:flex;justify-content:space-between;margin-top:.5em}
+.heavy4 i{height:7px;background:var(--ink6);margin-top:.6em;width:calc(var(--t)/58*100%)}
+}
+@media(max-width:680px){
+.lift picture{-webkit-mask:linear-gradient(#000 93%,#0000);mask:linear-gradient(#000 93%,#0000)}
+.lift img{aspect-ratio:1024/1215;object-position:50% 30.5%}
+.size{left:38.6%;top:47.9%;height:27.2%;width:10px}
+.size:before{left:4px}
+.size span{right:auto;left:-2px;top:-19px;font-size:15px;padding:1px 6px}
+.load{left:auto;right:4%;top:28%;padding:6px 10px;font-size:14px}
+.fv .say{display:block;margin-top:6px;padding:0 20px 30px}
+.say:before{display:none}
+.say .big,.say .lead{padding:0}
+.say h1{font-size:clamp(23px,calc(8.85vw - 4px),46px)}
+.say h1 span{font-size:max(16px,.5em);margin-bottom:.3em}
+.say .lead{margin-top:8px;line-height:1.7}
+.say .lead div{display:grid;grid-template-columns:1.2fr 1fr;gap:8px}
+.say .btn{padding:10px 13px;gap:6px;font-size:16px;white-space:nowrap}
+}
+
+/* 大きさくらべ: 4つとも人と同じ縮尺 */
+.hikaku{padding:clamp(56px,6.4vw,112px) 0 clamp(56px,5vw,90px)}
+.hikaku .top p span{display:inline-block}
+.hikaku .top{display:flex;justify-content:space-between;align-items:end;gap:20px 5%;flex-wrap:wrap}
+.yard10{--u:min(.0535vw,.86px);position:relative;display:flex;align-items:end;justify-content:space-between;height:calc(630*var(--u));margin-top:clamp(28px,3vw,54px);border-bottom:3px solid var(--red);padding:0 1% 0 5.5%;background:repeating-linear-gradient(to top,transparent 0 calc(200*var(--u) - 1px),var(--rule) calc(200*var(--u) - 1px) calc(200*var(--u)))}
+.yard10>em{position:absolute;left:0;font:400 16px/1 vText;letter-spacing:0;padding-bottom:4px;bottom:calc(var(--m)*100*var(--u))}
+.yard10>*{flex:none}
+.yard10 svg{display:block;height:auto;fill:var(--ink6);overflow:visible}
+.yard10 .hs{fill:none;stroke:#fff}.yard10 .hole{fill:#fff}
+.man svg{fill:#7a8691}
+.man,.yard10 button{position:relative}
+.yard10 button{min-height:44px;display:flex;align-items:flex-end}
+.yard10 button:hover svg{fill:#24599a}
+.yard10 button:hover .go{background:var(--accent)}
+.tag{position:absolute;top:calc(100% + 16px);left:50%;translate:-50%;text-align:center;white-space:nowrap;line-height:1.5;letter-spacing:0}
+.tag .n{font-size:clamp(19px,1.6vw,28px);line-height:1.1;display:block}
+.tag .n b{font-size:1.9em;margin-right:.05em}
+.tag .go{font-family:vDisplay;border-bottom:3px solid var(--accent);display:inline-flex;gap:.5em;margin-top:4px}
+.under{height:clamp(120px,10.6vw,190px)}
+@media(max-width:680px){
+.yard10{margin-inline:-6px;--u:.0563vw;padding:0 0 0 6px;height:calc(660*var(--u))}
+.yard10>em{font-size:13px;padding-bottom:2px}
+.tag{top:calc(100% + 10px)}
+.tag .n{font-size:13px}.tag .n b{font-size:22px}
+.tag .go{font-size:14px;border:0;margin-top:2px;line-height:1.45;min-height:44px;align-items:start;text-decoration:underline 2px var(--accent);text-underline-offset:5px}
+.tag .go:after,.tag .dim{display:none}
+.man .tag{font-size:14px}
+.under{height:78px}
+}
+
+/* 施工事例: 難しかった所を題にする */
+.genba{background:var(--pale);padding:clamp(56px,6.4vw,112px) 0}
+.genba ul{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(44px,4.6vw,84px) clamp(20px,2.4vw,44px);margin:clamp(28px,3vw,54px) 0 clamp(36px,4vw,64px)}
+.genba li{grid-column:span 7}
+.genba li:nth-child(2),.genba li:nth-child(3){grid-column:span 5}
+.genba li>a{display:flex;flex-direction:column;height:100%}
+.genba figure{position:relative;overflow:hidden}
+.genba img{height:clamp(300px,31vw,560px);transition:transform .6s}
+.genba a:hover img{transform:scale(1.03)}
+.genba figure .n{position:absolute;left:0;bottom:0;background:var(--ink6);color:#fff;padding:8px 18px 9px;font-size:clamp(18px,1.4vw,24px);line-height:1}
+.genba figure b{font-size:2em}
+.genba .what{margin:18px 0 4px;line-height:1.5}
+.genba li p{margin:.6em 0 1em}
+.genba dl{display:flex;flex-wrap:wrap;gap:0 1.8em;border-top:1px solid #aeb4b9;padding-top:10px;margin-top:auto;letter-spacing:0}
+.genba dl div{display:flex;gap:.7em;align-items:baseline}
+.genba dd{font-family:vDisplay;white-space:nowrap}
+.genba .go{font-family:vDisplay;margin-top:12px;border-bottom:4px solid var(--accent);align-self:start;display:flex;gap:1em;letter-spacing:0;min-height:44px;align-items:center}
+.genba a:hover .go{background:var(--accent)}
+@media(max-width:820px){
+.genba ul{display:block}
+.genba li{margin-bottom:46px}
+.genba figure{margin-inline:calc(var(--side)*-1)}
+.genba img{height:auto;aspect-ratio:1.36}
+.genba li:nth-child(even) img{aspect-ratio:1.55}
+.genba figure .n{left:var(--side);padding:7px 14px 8px}
+.genba .what{margin-top:14px}
+.genba dl .wide{flex-basis:100%}
+}
+
+/* 事業内容: 機械の動く向きで3つに分ける */
+.sigoto{padding:clamp(56px,6.4vw,112px) 0}
+.sigoto ol{margin:clamp(24px,2.4vw,44px) 0 32px;border-top:3px solid var(--ink6)}
+.sigoto li a{display:grid;grid-template-columns:19% 27% 1fr auto;gap:3%;align-items:center;padding:clamp(18px,1.8vw,32px) 0;border-bottom:1px solid var(--rule);transition:background .2s}
+.sigoto li a:hover{background:var(--pale)}
+.sigoto li a:hover .go{background:var(--accent)}
+.verb{font:400 clamp(34px,4vw,72px)/1.2 vDisplay;letter-spacing:0;white-space:nowrap}
+.sigoto svg{width:100%;height:auto;display:block}
+.sigoto p{margin-top:.3em}
+.sigoto .go{font-family:vDisplay;border-bottom:4px solid var(--accent);display:flex;gap:1em;white-space:nowrap;letter-spacing:0;min-height:44px;align-items:center}
+.ie{fill:none;stroke:var(--ink6);stroke-width:4;stroke-linejoin:round}
+.dot{stroke-dasharray:7 6;stroke-width:3}
+.box10{fill:var(--ink6)}
+.ya{fill:none;stroke:var(--red);stroke-width:5}
+@media(max-width:900px){
+.sigoto li a{grid-template-columns:auto 1fr;gap:12px 7%;padding:20px 0 14px}
+.sigoto svg{max-width:210px;justify-self:end}
+.sigoto li a>div,.sigoto .go{grid-column:1/-1}
+.sigoto .go{justify-self:start}
+}
+
+/* 下見の図 */
+.hakaru{background:var(--pale);padding:clamp(56px,6.4vw,112px) 0}
+.hakaru .two{display:grid;grid-template-columns:61% 1fr;gap:4%;align-items:center;margin-top:clamp(24px,2.6vw,44px)}
+.zu{background:#fff;padding:clamp(10px,1.6vw,28px)}
+.zu svg{display:block;width:100%;height:auto}
+.zu text{font-family:vDisplay;letter-spacing:0}
+.zu .k{fill:none;stroke:var(--ink6);stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.zu .f{fill:var(--ink6)}.zu .g{fill:#d5d9dc}
+.zu .r{fill:none;stroke:var(--red);stroke-width:3.5}
+.zu .c{fill:var(--red)}.zu .c+text{fill:#fff;font-size:27px;text-anchor:middle}
+.hakaru li{display:grid;grid-template-columns:38px 1fr;gap:0 14px;padding:13px 0;border-bottom:1px solid #bcc0c3}
+.hakaru li>i{font:400 19px/34px vDisplay;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;text-align:center;letter-spacing:0;margin-top:1px}
+.hakaru li strong{font-size:1.14em}
+.hakaru li p{grid-column:2;line-height:1.7}
+@media(max-width:900px){.hakaru .two{display:block}.zu{margin-inline:calc(var(--side)*-1)}.hakaru ol{margin-top:14px}}
+
+/* 工程表: 1ます1日 */
+.koutei h2+p{margin-top:12px}
+.koutei{padding:clamp(56px,6.4vw,112px) 0}
+.masu{display:grid;grid-template-columns:repeat(31,1fr);gap:clamp(1px,.25vw,4px);margin-top:clamp(26px,3vw,50px)}
+.masu i{aspect-ratio:1/1.5;background:#e1e4e6;position:relative}
+.masu i.on{background:var(--ink6)}
+.masu i.hi{background:var(--red)}
+.koutei ol{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.2vw,40px);margin-top:26px}
+.koutei .day{font:400 clamp(26px,2.4vw,42px)/1.2 vDisplay;letter-spacing:0;display:flex;align-items:center;gap:12px}
+.koutei .day:before{content:"";width:.5em;height:.75em;background:var(--ink6);flex:none}
+.koutei li:last-child .day:before{background:var(--red)}
+.koutei h3{margin:.35em 0 .3em}
+.koutei img{margin-top:18px;aspect-ratio:1.45}
+.koutei .to{margin-top:34px}
+@media(max-width:900px){.koutei ol{grid-template-columns:1fr 1fr;gap:38px 20px}}
+@media(max-width:560px){.koutei ol{display:block}.koutei li{padding:18px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 38%;gap:0 14px;align-content:center}.koutei li>*{grid-column:1}.koutei li p{line-height:1.7}.koutei img{grid-area:1/2/4/3;margin:0;height:100%;min-height:150px;aspect-ratio:auto}}
+
+/* 保有機材: 1台を1本の帯で、長さはトン数 */
+.kuruma{background:var(--ink6);color:#fff}
+.kuruma>figure img{height:clamp(300px,42vw,840px);object-position:60% 70%}
+.kuruma .in{padding-block:clamp(40px,4.6vw,80px) clamp(56px,6vw,104px)}
+.kuruma .head{display:grid;grid-template-columns:1fr 1fr;gap:16px 5%;align-items:end}
+.obi{margin:clamp(24px,2.8vw,48px) 0;border-top:1px solid #ffffff55}
+.obi>div{display:grid;grid-template-columns:27% 1fr 5em;gap:0 2%;align-items:center;padding:14px 0;border-bottom:1px solid #ffffff33}
+.obi dt{line-height:1.5}
+.obi dd{letter-spacing:0}
+.obi .bar{display:flex;gap:5px}
+.obi .bar span{width:calc(var(--t)/84*100%);background:#fff;color:var(--ink6);font:400 clamp(20px,1.9vw,34px)/1 vDisplay;padding:.42em 0 .42em .35em;white-space:nowrap;overflow:hidden}
+.obi .bar small{font-size:.66em}
+.obi .soto{display:none;font-weight:400}
+.obi .cnt{font-family:vDisplay;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kuruma .memo{display:grid;grid-template-columns:1fr 1fr;gap:28px 5%;margin-bottom:32px}
+.kuruma .memo p{margin-top:.5em}
+@media(max-width:760px){
+.kuruma .head,.kuruma .memo{display:block}
+.kuruma .head p{margin-top:12px}
+.kuruma .memo>div+div{margin-top:28px}
+.obi>div{grid-template-columns:1fr auto;gap:8px}
+.obi .bar{grid-area:2/1/3/3;gap:3px}
+.obi .bar span{font-size:20px;padding-left:6px}
+.obi .hoso span{font-size:0;height:36px;padding:0}
+.obi .bar .soto{display:block;font:400 20px/36px vDisplay;margin-left:8px}
+}
+
+/* 安全の線引き */
+.sen10{position:relative}
+.sen10>img{height:clamp(320px,49vw,980px);object-position:50% 58%}
+.sen10 .in{display:grid;grid-template-columns:1fr 1fr;margin-top:0;position:relative;background:#fff}
+.sen10 .in>div{padding:clamp(28px,3.4vw,60px) clamp(0px,3.4vw,60px) clamp(48px,5vw,90px)}
+.sen10 .in>div+div{border-left:1px solid var(--rule)}
+.sen10 h2{font-size:clamp(24px,2.3vw,40px)}
+.sen10 li{padding:13px 0 13px 1.9em;border-bottom:1px solid var(--rule);position:relative;word-break:auto-phrase}
+.sen10 li:before{content:"";position:absolute;left:.2em;top:1.55em;width:.8em;border-top:4px solid var(--ink6)}
+.sen10 .stop li:before{border:0;width:.85em;height:.85em;top:1.25em;background:linear-gradient(45deg,#0000 42%,var(--red) 42% 58%,#0000 58%),linear-gradient(-45deg,#0000 42%,var(--red) 42% 58%,#0000 58%)}
+.sen10 ul{margin-top:14px}
+@media(max-width:760px){.sen10 .in{display:block;margin-top:0}.sen10 .in>div{padding:34px 0 8px}.sen10 .in>div+div{border:0;padding-bottom:52px}.sen10>img{height:74vw}}
+
+/* 会社: 27人を1人ずつ */
+.kaisha{background:var(--pale);display:grid;grid-template-columns:34% 1fr;max-width:2100px;margin:auto}
+.kaisha>img{height:100%;min-height:480px;object-position:50% 20%}
+.kaisha>div{padding:clamp(48px,5.6vw,100px) var(--side) clamp(48px,5.6vw,100px) clamp(28px,5vw,90px)}
+.kaisha h2+p{margin-top:12px}
+.kaisha dl{margin:28px 0 24px;display:grid;grid-template-columns:auto auto 1fr;gap:12px 20px;align-items:end;letter-spacing:0}
+.kaisha dl>div{display:contents}
+.kaisha dd{white-space:nowrap;font-family:vDisplay;text-align:right;font-variant-numeric:tabular-nums}
+.kaisha .hito10{display:flex;flex-wrap:wrap;gap:4px clamp(2px,.5vw,9px)}
+.kaisha .hito10 svg{height:clamp(38px,3.9vw,66px);width:auto;fill:var(--ink6)}
+.kaisha .to{margin-top:22px}
+@media(max-width:760px){.kaisha{display:block}.kaisha>img{min-height:0;height:auto;aspect-ratio:1.15}.kaisha>div{padding:36px 20px 52px}
+.kaisha dl{grid-template-columns:1fr auto;gap:4px 12px}.kaisha .hito10{grid-column:1/-1;margin-bottom:12px;gap:4px 3px}.kaisha .hito10 svg{height:36px}}
+
+/* 採用とお知らせ */
+.hoka{display:grid;grid-template-columns:57% 1fr;gap:6%;padding-block:clamp(56px,6vw,104px)}
+.hoka h2{font-size:clamp(24px,2.3vw,40px)}
+.hoka .saiyo{display:grid;grid-template-columns:44% 1fr;gap:6%;align-items:start}
+.hoka .saiyo img{aspect-ratio:.86;object-position:72% 50%}
+.hoka li{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:9px 0;letter-spacing:0}
+.hoka li .n{font-variant-numeric:tabular-nums}
+.hoka p{margin:.6em 0}
+.hoka .to{margin-top:20px}
+.shirase>a:not(.to){display:block;padding:14px 0;border-bottom:1px solid var(--rule);line-height:1.6}
+.shirase>a:first-of-type{margin-top:12px}
+.shirase>a:not(.to):hover{color:#24599a;text-decoration:underline;text-underline-offset:5px}
+.shirase time{display:block;font-size:16px;font-variant-numeric:tabular-nums;letter-spacing:0;color:#4b5b69}
+@media(max-width:900px){.hoka{display:block}.shirase{margin-top:54px}}
+@media(max-width:560px){.hoka .saiyo{display:block}.hoka .saiyo img{aspect-ratio:1.5;margin-bottom:22px}}
+
+/* 相談 */
+.soudan{background:var(--accent);padding:clamp(52px,5.6vw,100px) 0}
+.soudan .in{display:grid;grid-template-columns:1fr 1fr;gap:36px 7%}
+.soudan dl{background:#fff;margin-top:24px}
+.soudan dl div{display:grid;grid-template-columns:9.4em 1fr;padding:15px 20px;border-bottom:1px solid var(--rule);line-height:1.6}
+.soudan dt{font-family:vDisplay;letter-spacing:0}
+.soudan dl small{font-size:16px;color:#4b5b69}
+.soudan .nagare li{display:grid;grid-template-columns:2.4em 1fr;padding:16px 0;border-top:2px solid var(--ink6)}
+.soudan .nagare b{font:400 1.7em/1.25 vDisplay}
+.soudan .nagare p{line-height:1.7}
+.soudan .last{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px 40px}
+.soudan .btn{background:var(--ink6);color:#fff;font-size:clamp(18px,1.6vw,26px);min-height:76px;padding:16px 32px;gap:2em}
+.soudan .btn:hover{background:#fff;color:var(--ink6)}
+.soudan .tel b{font:400 clamp(24px,2vw,34px)/1.3 vDisplay;letter-spacing:0;display:block;white-space:nowrap}
+@media(max-width:760px){.soudan .in{display:block}.soudan .nagare{margin:34px 0 26px}.soudan .btn{width:100%;padding:14px 18px;min-height:66px;gap:10px}.soudan dl div{grid-template-columns:8.4em 1fr;padding:14px}}
+/* 操作でその場に機械の情報を開く */
+button[data-machine]{background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:left;min-width:0}
+.heavy4 button[data-machine]{padding:0 clamp(18px,2vw,42px);border-bottom:1px solid var(--rule)}
+.heavy4 button[data-machine]:hover{background:var(--accent)}
+button[data-machine] .go:after{content:"＋";font:700 1em/1.5 sans-serif}
+button[data-machine]:focus-visible{outline-offset:-2px}
+#machineCard{border:none;padding:0;max-height:88dvh;width:min(92vw,600px);max-width:none;overscroll-behavior:contain;color:var(--ink6);background:white}
+#machineCard::backdrop{background:#0b203bc4}
+html:has(#machineCard[open]){overflow:hidden}
+#machineCard header{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 5%;position:sticky;top:0;background:#fff;z-index:2}
+#machineCard h2{font-size:clamp(19px,4.8vw,28px);text-align:left}
+#machineCard button{font:inherit;white-space:nowrap;cursor:pointer;padding:6px 12px;min-height:44px;background:white;border:1px solid currentColor;color:inherit}
+#machineCard img{width:100%;height:clamp(125px,27vh,300px);object-fit:cover}
+#machineInfo{padding:18px 5% 24px;line-height:1.7}
+#machineInfo dl{display:flex;gap:6px 24px;flex-wrap:wrap;margin:0 0 12px}
+#machineInfo dl div{display:flex;gap:8px}
+#machineInfo dd{font-family:vDisplay}#machineInfo .btn{margin-top:16px;gap:12px;min-height:48px;padding:10px 16px}
+@media(min-width:1120px){.say h1{font-size:min(3.27vw,68px)}.say .big{padding-left:min(1.7vw,35px)}}
+@media(max-width:680px){.yard10 button[data-machine] .go:after{display:none}}
+
+</style><style id="edition8">
+/* heavy 本文の配置と画面幅に合わせた切り替え */
+/* 本文内の案内と写真。章の幅と余白は各店の設定を使う */
+.page8{
+--gap:clamp(56px,7.6vw,122px);
+--wide:min(88%,1160px)}
+.page8 .frame8{
+width:var(--wide);
+margin-inline:auto}
+.page8 .photo8 img,.page8 img[width]{
+height:auto;
+object-fit:cover}
+.page8 .next8,.page8 .action8{
+display:inline-flex;
+align-items:center;
+justify-content:space-between;
+gap:1.3em;
+max-width:100%;
+min-height:50px;
+padding-block:8px;
+line-height:1.6;
+font-family:vDisplay,sans-serif;
+color:var(--tone);
+border-bottom:1px solid;
+transition:background .2s,color .2s}
+.page8 .next8:after,.page8 .action8:after{
+content:"";
+width:.48em;
+height:.48em;
+flex:none;
+border:solid currentColor;
+border-width:1.6px 1.6px 0 0;
+transform:rotate(45deg);
+margin-right:4px}
+.page8 .action8{
+background:var(--tone);
+color:white;
+border:0;
+padding:14px 1.5em;
+min-height:58px}
+.page8 .next8:hover{
+background:var(--wash)}
+.page8 .action8:hover{
+filter:brightness(1.14)}
+.page8 :is(a,button,summary):focus-visible{
+outline:3px solid currentColor;
+outline-offset:4px}
+.page8 :is(h2,h3){
+word-break:normal;
+line-break:strict;
+text-wrap:balance}
+.page8 .pad8{
+padding-block:var(--gap)}
+.page8 .shade8{
+background:var(--wash)}
+.page8 .center8{
+text-align:center}
+.page8 .center8 p{
+margin-inline:auto}
+.page8 img[width]{
+display:block;
+width:100%}
+.page8 .caption8{
+font-size:16px;
+line-height:1.8}
+@media(max-width:740px){
+.page8 .action8{
+padding:14px 19px;
+gap:1em}
+.page8 .next8{
+gap:1em}
+}
+.page8{
+--tone:#102739;
+--wash:#eff3f6;
+--signal:#ffca28;
+--wide:min(89%,1280px)}
+.scope8>div{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:4%;
+margin:36px 0}
+.job8{
+display:flex;
+flex-direction:column;
+border-top:5px solid var(--tone);
+padding:22px 0}
+.job8 h3,.field8 h3,.fleet8 h3{
+font-size:clamp(22px,1.8vw,32px)}
+.job8 span{
+margin-top:auto;
+font-family:vDisplay;
+align-self:start;
+border-bottom:3px solid var(--signal)}
+.report8,.hiring8,.quote8{
+background:var(--tone);
+color:white}
+.report8 .frame8,.field8 article,.team8,.hiring8,.quote8 .frame8{
+display:grid;
+grid-template-columns:41% 53%;
+gap:6%;
+align-items:center}
+.report8 .frame8,.fleet8,.quote8{
+padding-block:clamp(50px,6.2vw,100px)}
+.report8 span,.field8 span{
+display:inline-block;
+background:var(--signal);
+color:var(--tone);
+padding:5px 15px;
+font-family:vDisplay;
+margin-bottom:24px}
+.page8 :is(.report8,.hiring8,.quote8) h2{
+color:white;
+font-size:clamp(23px,2.5vw,42px)}
+.page8 :is(.report8,.hiring8) .next8{
+color:white;
+border-color:var(--signal);
+margin-top:18px}
+.page8 :is(.report8,.hiring8) .next8:hover{
+background:#29455e}
+.report8 img[width]{
+aspect-ratio:1.26}
+.field8 article,.team8,.hiring8{
+grid-template-columns:54% 40%}
+.field8 article{
+border-top:1px solid #b8c4ce;
+margin-top:38px;
+padding-top:38px}
+.field8 img[width]{
+aspect-ratio:1.9}
+.field8 .next8{
+margin-top:32px}
+.fleet8 img[width]{
+aspect-ratio:2.5;
+margin:40px 0}
+.fleet8 .frame8>div{
+display:grid;
+grid-template-columns:49% 42%;
+gap:9%}
+.fleet8 dl{
+display:grid;
+grid-template-columns:1fr auto;
+margin-top:22px}
+.fleet8 :is(dt,dd){
+padding:16px 0;
+border-top:1px solid #b8c4ce}
+.fleet8 dd{font-variant-numeric:tabular-nums;
+text-align:right;
+font-family:vDisplay;
+white-space:nowrap}
+.hiring8>div{
+padding:9% 14% 9% 0}
+.hiring8 img[width]{
+aspect-ratio:1.72}
+.page8 .quote8 .action8{
+background:var(--signal);
+color:var(--tone);
+letter-spacing:0}
+.quote8 img[width]{
+aspect-ratio:1.85}
+@media(max-width:900px){
+.scope8>div,.report8 .frame8,.field8 article,.team8,.hiring8,.quote8 .frame8,.fleet8 .frame8>div{
+grid-template-columns:100%;
+gap:28px}
+.job8{
+padding:16px 0 0}
+.job8 p{
+margin:.6em 0}
+.report8 img,.quote8 img{
+grid-row:1}
+.hiring8>div{
+padding:0 6% 42px}
+.fleet8 img[width],.field8 img[width]{
+aspect-ratio:1.48}
+.fleet8 dl{
+font-size:16px;
+letter-spacing:0;
+column-gap:14px}
+.field8 span{
+margin:0 0 14px}
+.page8 .quote8 .action8{
+padding:15px;
+font-size:16px;
+gap:8px}
+}
+
+
+@media(min-width:761px) and (max-width:1024px){
+ .obi .hoso span{font-size:0;height:36px;padding:0}
+ .obi .bar .soto{display:block;font:400 18px/36px vDisplay;margin-left:8px}
+}
+</style></head><body class="v-home" data-art="heavy">
+<a class="v-skip" href="#content">本文へ</a>
+<div class="v-head" role="banner"><div class="v-bar"><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><path d="M11 3h35l-6 10H17l-2 4h22l-5 9H0zm0 18h32L32 41H0l5-10h21l2-4H7z" fill-rule="evenodd"></path></svg><b><span>株式会社</span>すずなり機械搬入</b></a>
+<div class="v-quick"><a href="contact/index.html">見積相談</a></div><button aria-controls="v-list" aria-expanded="false" class="v-toggle"><i></i>メニュー</button>
+<nav aria-label="サイト内" id="v-list"><a class="v-index" href="index.html">ホーム</a><a href="service/index.html">事業内容</a><a href="works/index.html">施工事例</a><a href="machine/index.html">保有機材</a><a href="company/index.html">会社案内</a><a href="recruit/index.html">採用情報</a><a href="news/index.html">お知らせ</a><a href="contact/index.html">見積もりのご相談</a><div class="v-index"><a href="../../">見本一覧</a></div></nav></div></div>
+<main id="content">
+<section class="fv">
+<div class="lift"><picture><source media="(max-width:680px)" srcset="assets/koujo-tate.webp"/><img alt="工場の天井クレーンで吊り上げた印刷機の胴と、手を上げて合図する作業員" fetchpriority="high" height="941" src="assets/koujo-yoko.webp" width="1672"/></picture>
+<div class="size"><span>高さ2.3m</span></div><div class="load">印刷機の胴<b>11トン</b></div></div>
+<div class="say"><div class="big"><h1><span>工場・病院の機械搬入と据え付け</span>7トンのMRIから、<br/>58トンのプレス機まで。</h1></div>
+<div class="lead"><p>下見から輸送、据え付けまで。<br/>鈴鳴市錨町の社員27人で承ります。</p><div><a class="btn" href="contact/index.html">見積もりを相談</a><a class="btn sub" href="works/index.html">施工事例</a></div></div></div>
+<nav aria-label="重さを選んで機械の情報を開く" class="heavy4"><button type="button" data-machine="mri" aria-haspopup="dialog" style="--t:7"><span class="n"><b>7</b>トン</span><i></i><small class="go">病院のMRI</small></button><button type="button" data-machine="insatsu" aria-haspopup="dialog" style="--t:11"><span class="n"><b>11</b>トン</span><i></i><small class="go">印刷機の胴</small></button><button type="button" data-machine="henatsu" aria-haspopup="dialog" style="--t:32"><span class="n"><b>32</b>トン</span><i></i><small class="go">変圧器</small></button><button type="button" data-machine="press" aria-haspopup="dialog" style="--t:58"><span class="n"><b>58</b>トン</span><i></i><small class="go">プレス機</small></button></nav>
 </section>
-<section class="sho hajimari" id="about"><div class="w san"><div class="hi"><h2><span>1974年に、</span><span>クレーン1台から</span><span>始めました</span></h2><p>鈴鳴市<wbr>錨町に<wbr>ある、<wbr>27人の<wbr>会社です。<wbr>工場や<wbr>病院の<wbr>重い<wbr>機械を<wbr>運び入れ、<wbr>図面の<wbr>線の<wbr>上に<wbr>据え付けます。</p><p class="lnp"><a class="ln" href="company/index.html">会社を<wbr>知る</a></p></div><div class="mi"><i class="sen" aria-hidden="true"></i><figure class="e" style="--x:16% 50%"><img src="assets/shako-800.webp" srcset="assets/shako-800.webp 800w, assets/shako-1600.webp 1600w" sizes="(min-width:1264px) 787px, (min-width:1000px) 62vw, (min-width:700px) 88vw, 100vw" alt="晴れた朝の車庫の前。クレーン車、トレーラー、クレーン付きトラックが並び、社員が輪になって話している。" width="1600" height="1067" loading="lazy" decoding="async"></figure></div></div></section>
-<section class="sho shiro"><div class="w">
-  <h2><span>事業内容</span></h2>
-  <ul class="mittsu">
-    <li><a href="service/index.html#hannyu"><figure class="e e3" style="--x:62% 50%"><img src="assets/sukima-800.webp" srcset="assets/sukima-800.webp 800w, assets/sukima-1600.webp 1600w" sizes="(min-width:1264px) 373px, (min-width:700px) 31vw, 100vw" alt="吊られた機械の足元と床の線のすき間を、しゃがんで確かめる4人の作業員。" width="1600" height="1067" loading="lazy" decoding="async"></figure><h3>搬入・<wbr>据え付け</h3></a><p>工場や<wbr>病院へ<wbr>機械を<wbr>運び入れ、<wbr>床の<wbr>線どおりに、<wbr>水平に<wbr>据えます。</p></li>
-    <li><a href="service/index.html#isetsu"><figure class="e e3" style="--x:70% 50%"><img src="assets/sen-800.webp" srcset="assets/sen-800.webp 800w, assets/sen-1600.webp 1600w" sizes="(min-width:1264px) 373px, (min-width:700px) 31vw, 100vw" alt="工場の床にしゃがみ、機械を置く位置の線を引いている作業員。" width="1600" height="1067" loading="lazy" decoding="async"></figure><h3>工場の<wbr>移設・<wbr>引っ越し</h3></a><p>取り外しから<wbr>移った<wbr>先の<wbr>据え付けまで、<wbr>生産の<wbr>予定に<wbr>合わせて<wbr>進めます。</p></li>
-    <li><a href="service/index.html#hanshutsu"><figure class="e e3" style="--x:45% 50%"><img src="assets/yusou-800.webp" srcset="assets/yusou-800.webp 800w, assets/yusou-1248.webp 1248w" sizes="(min-width:1264px) 373px, (min-width:700px) 31vw, 100vw" alt="低床トレーラーに載せた機械の荷締めベルトを、作業員が締めている。" width="1248" height="832" loading="lazy" decoding="async"></figure><h3>搬出と<wbr>輸送の<wbr>手配</h3></a><p>古い<wbr>機械を<wbr>運び出し、<wbr>トレーラーや<wbr>道路の<wbr>許可まで<wbr>手配します。</p></li>
-  </ul>
-  <p class="lnp"><a class="ln" href="service/index.html">事業内容を<wbr>詳しく<wbr>見る</a></p>
-</div></section>
-<section class="sho haru"><div class="w san"><div class="hi"><h2><span>仕事の<wbr>しかた</span></h2><p class="lnp"><a class="ln" href="machine/index.html">保有機材を<wbr>見る</a></p></div><div class="mi"><ol class="shikata">
-    <li><figure class="e" style="--x:88% 50%"><img src="assets/mae-800.webp" srcset="assets/mae-800.webp 800w, assets/mae-1600.webp 1600w" sizes="(min-width:1264px) 787px, (min-width:1000px) 62vw, (min-width:700px) 88vw, 100vw" alt="何もない工場で、2人の作業員が柱の幅を測っている下見の日。" width="1600" height="1067" loading="lazy" decoding="async"></figure><div><h3>下見は、<wbr>必ず<wbr>2人で<wbr>行く</h3><p>扉の<wbr>高さや<wbr>床の<wbr>強さを<wbr>2人で<wbr>実際に<wbr>測り、<wbr>見落としを<wbr>防ぎます。</p></div></li>
-    <li><figure class="e" style="--x:50% 50%"><img src="assets/chourei-800.webp" srcset="assets/chourei-800.webp 800w, assets/chourei-1248.webp 1248w" sizes="(min-width:1264px) 787px, (min-width:1000px) 62vw, (min-width:700px) 88vw, 100vw" alt="朝の車庫で、5人の作業員が作業台の図面を囲み、1か所を指さして手順を確かめている。" width="1248" height="832" loading="lazy" decoding="async"></figure><div><h3>前の<wbr>日に、<wbr>全員で<wbr>手順を<wbr>読む</h3><p>現場へ<wbr>行く<wbr>全員で<wbr>段取りを<wbr>読み合わせ、<wbr>分からない<wbr>所を<wbr>その<wbr>日の<wbr>うちに<wbr>なく<wbr>します。</p></div></li>
-    <li><figure class="e" style="--x:40% 50%"><img src="assets/dandori-800.webp" srcset="assets/dandori-800.webp 800w, assets/dandori-1600.webp 1600w" sizes="(min-width:1264px) 787px, (min-width:1000px) 62vw, (min-width:700px) 88vw, 100vw" alt="工場の出入口で、通り道の幅を測る段取り担当。" width="1600" height="1067" loading="lazy" decoding="async"></figure><div><h3>クレーンが<wbr>入らない<wbr>建物も<wbr>受ける</h3><p>天井の<wbr>低い<wbr>建物では、<wbr>60トンまで<wbr>持ち上がる<wbr>門形の<wbr>リフターを<wbr>使います。</p></div></li>
-  </ol></div></div></section>
-<section class="sho kon"><div class="w">
-  <div class="san narabu"><div class="hi"><h2><span>施工事例</span></h2></div><p class="mi">架空の<wbr>事例です。<wbr>人の<wbr>身長は<wbr>170センチで、<wbr>機械も<wbr>同じ<wbr>縮尺です。</p></div>
-  <ul class="kikai"><li><svg viewBox="0 -640 640 642" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="hito" transform="translate(30 0)"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></g><g transform="translate(205.0 0)"><g class="oriru"><path class="tsuri" d="M-78 -225L0 -335L78 -225M0 -335V-1400"/><path d="M-125 0V-120L-98 -152V-206H-60V-225H72V-206H104V-152L125 -120V0H70V-26H-70V0z"/><circle cx="-34" cy="-66" r="31" class="hs" stroke-width="3"/><circle cx="36" cy="-76" r="31" class="hs" stroke-width="3"/><circle cx="0" cy="-128" r="31" class="hs" stroke-width="3"/><circle cx="-34" cy="-66" r="5" class="hole"/><circle cx="36" cy="-76" r="5" class="hole"/><circle cx="0" cy="-128" r="5" class="hole"/><circle cx="-46" cy="-184" r="9.5" class="hs" stroke-width="2.5"/><circle cx="-23" cy="-171" r="9.5" class="hs" stroke-width="2.5"/><circle cx="0" cy="-184" r="9.5" class="hs" stroke-width="2.5"/><circle cx="23" cy="-171" r="9.5" class="hs" stroke-width="2.5"/><circle cx="46" cy="-184" r="9.5" class="hs" stroke-width="2.5"/><path d="M88 -112h26M88 -96h26M88 -80h26M-114 -108v66" class="hs" stroke-width="3"/></g></g></svg>
-<h3>印刷機の<wbr>胴<span>（11トン）</span></h3><p>1つを<wbr>1日で<wbr>据えます。</p></li><li><svg viewBox="0 -640 640 642" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="hito" transform="translate(30 0)"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></g><g transform="translate(195.0 0)"><g class="oriru"><path class="tsuri" d="M-70 -236L0 -346L70 -236M0 -346V-1400"/><path d="M-115 -58C-115 -196 -84 -236 0 -236S115 -196 115 -58V-22C115 -8 108 0 96 0H-96C-108 0 -115 -8 -115 -22z"/><circle cx="0" cy="-128" r="55" class="hole"/><circle cx="0" cy="-128" r="66" class="hs" stroke-width="2.5"/><path d="M-37 -98H37V-88H-37z"/><path d="M-27 -88H27V0H-27z"/><path d="M-37 -87H37M-28 -80V-4M28 -80V-4" class="hs" stroke-width="2.5"/><path d="M-98 -120v26M98 -120v26" class="hs" stroke-width="5"/></g></g></svg>
-<h3>病院の<wbr>MRI<span>（7トン）</span></h3><p>5人で<wbr>1日。<wbr>外の<wbr>壁を<wbr>開けて<wbr>入れます。</p></li><li><svg viewBox="0 -640 640 642" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="hito" transform="translate(30 0)"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></g><g transform="translate(340.0 0)"><g class="oriru"><path class="tsuri" d="M-126 -400L0 -510L126 -400M0 -510V-1400"/><path d="M-132 -20H132V-232H-132z"/><path d="M-142 -232H142V-246H-142z"/><path d="M-160 0H160V-22H-160z"/><path d="M-258 -34h11V-226h-11zM139 -34h11V-226h-11z"/><path d="M-241 -34h11V-226h-11zM156 -34h11V-226h-11z"/><path d="M-224 -34h11V-226h-11zM173 -34h11V-226h-11z"/><path d="M-207 -34h11V-226h-11zM190 -34h11V-226h-11z"/><path d="M-190 -34h11V-226h-11zM207 -34h11V-226h-11z"/><path d="M-173 -34h11V-226h-11zM224 -34h11V-226h-11z"/><path d="M-156 -34h11V-226h-11zM241 -34h11V-226h-11z"/><path d="M-260 -206H-132V-192H-260zM132 -206H258V-192H132zM-260 -66H-132V-52H-260zM132 -66H258V-52H132z"/><path d="M86 -352H222C236 -352 242 -340 242 -324S236 -296 222 -296H86C72 -296 66 -308 66 -324S72 -352 86 -352z"/><path d="M92 -298h12v56h-12zM196 -298h12v94h-12z"/><path d="M-108 -244h8V-368h-8z"/><path d="M-119 -256h30l-5 -7h-20z"/><path d="M-118 -272.3333333333333h28l-5 -7h-18z"/><path d="M-117 -288.6666666666667h26l-5 -7h-16z"/><path d="M-116 -305h24l-5 -7h-14z"/><path d="M-115 -321.3333333333333h22l-5 -7h-12z"/><path d="M-114 -337.66666666666663h20l-5 -7h-10z"/><path d="M-106.5 -368h5v-14h-5z"/><path d="M-48 -244h8V-368h-8z"/><path d="M-59 -256h30l-5 -7h-20z"/><path d="M-58 -272.3333333333333h28l-5 -7h-18z"/><path d="M-57 -288.6666666666667h26l-5 -7h-16z"/><path d="M-56 -305h24l-5 -7h-14z"/><path d="M-55 -321.3333333333333h22l-5 -7h-12z"/><path d="M-54 -337.66666666666663h20l-5 -7h-10z"/><path d="M-46.5 -368h5v-14h-5z"/><path d="M12 -244h8V-368h-8z"/><path d="M1 -256h30l-5 -7h-20z"/><path d="M2 -272.3333333333333h28l-5 -7h-18z"/><path d="M3 -288.6666666666667h26l-5 -7h-16z"/><path d="M4 -305h24l-5 -7h-14z"/><path d="M5 -321.3333333333333h22l-5 -7h-12z"/><path d="M6 -337.66666666666663h20l-5 -7h-10z"/><path d="M13.5 -368h5v-14h-5z"/><path d="M-88 -224V-28M-44 -224V-28M0 -224V-28M44 -224V-28M88 -224V-28" class="hs" stroke-width="2.5"/><path d="M84 -324h140" class="hs" stroke-width="2.5"/></g></g></svg>
-<h3>変圧器<span>（32トン）</span></h3><p>8人で<wbr>2日。<wbr>夜の<wbr>道路を<wbr>運びます。</p></li><li><svg viewBox="0 -640 640 642" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g class="hito" transform="translate(30 0)"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></g><g transform="translate(265.0 0)"><g class="oriru"><path class="tsuri" d="M-120 -560L0 -670L120 -560M0 -670V-1400"/><path fill-rule="evenodd" d="M-185 0V-64H-168V-404H-185V-536H-150V-560H150V-536H185V-404H168V-64H185V0zM-104 -92V-404H104V-92z"/><path d="M-96 -404H96V-262H-96z"/><path d="M-108 -262H108V-240H-108z"/><path d="M-80 -92H80V-122H-80z"/><circle cx="62" cy="-474" r="46" class="hs" stroke-width="4"/><circle cx="62" cy="-474" r="9" class="hole"/><path d="M62 -520V-428M16 -474H108" class="hs" stroke-width="3"/><path d="M-160 -508H-24M-160 -486H-24M-160 -464H-24M-160 -442H-24" class="hs" stroke-width="3"/><path d="M-56 -396V-270M56 -396V-270M-136 -380V-96M136 -380V-96M-164 -36H164" class="hs" stroke-width="3"/></g></g></svg>
-<h3>プレス機<span>（58トン）</span></h3><p>10人で<wbr>3日。<wbr>床下の<wbr>基礎から<wbr>測ります。</p></li></ul>
-  <p class="lnp"><a class="ln" href="works/index.html">施工事例を<wbr>見る</a></p>
-</div></section>
-<section class="sho "><div class="w san"><div class="hi"><h2><span>代表の<wbr>ことば</span></h2><p>現場で<wbr>15年働き、<wbr>2代目として<wbr>会社を<wbr>継ぎました。<wbr>図面の<wbr>線どおりに<wbr>据えて、<wbr>全員が<wbr>無事に<wbr>車庫へ<wbr>帰る。<wbr>先代の<wbr>頃から<wbr>変わらない<wbr>約束です。</p><p class="mei">代表取締役 <b>鈴木&nbsp;達也</b></p></div><div class="mi"><figure class="e jin" style="--x:82% 50%"><picture><source media="(max-width:999px)" srcset="assets/daihyo_t-666.webp"><img src="assets/daihyo-800.webp" srcset="assets/daihyo-800.webp 800w, assets/daihyo-1248.webp 1248w" sizes="(min-width:1264px) 787px, (min-width:1000px) 62vw, (min-width:700px) 88vw, 100vw" alt="車庫の前に立つ、作業服姿の代表取締役 鈴木 達也。後ろに白いトラックとクレーン車。" width="1248" height="832" loading="lazy" decoding="async"></picture></figure></div></div></section><section class="sho shiro hyo2"><div class="w san"><div class="hi"><h2><span>お知らせ</span></h2><p class="lnp"><a class="ln" href="news/index.html">お知らせの<wbr>一覧</a></p></div><div class="mi"><ul class="news"><li><a href="news/20261218/index.html"><time datetime="2026-12-18">2026年<wbr>12月18日</time><span>年末年始の<wbr>休業<wbr><wbr>（12/29〜&#8288;1/4）</span></a></li><li><a href="news/20261204/index.html"><time datetime="2026-12-04">2026年<wbr>12月4日</time><span>60トンクレーンを<wbr>入れ替えました</span></a></li><li><a href="news/20261120/index.html"><time datetime="2026-11-20">2026年<wbr>11月20日</time><span>冬の<wbr>現場見学会を<wbr>1月24日に<wbr>開きます</span></a></li></ul></div></div></section><section class="sho "><div class="w san"><div class="hi"><h2><span>採用情報</span></h2><p>重量工、<wbr>クレーン運転士、<wbr>段取り担当の<wbr>正社員を<wbr>募集しています。<wbr>履歴書なしで、<wbr>現場の<wbr>見学も<wbr>できます。</p><p class="lnp"><a class="ln" href="recruit/index.html">採用情報を<wbr>見る</a></p></div><div class="mi"><figure class="e jin" style="--x:84% 40%"><picture><source media="(max-width:999px)" srcset="assets/hero_t-900.webp"><img src="assets/hero-800.webp" srcset="assets/hero-800.webp 800w, assets/hero-1600.webp 1600w" sizes="(min-width:1264px) 787px, (min-width:1000px) 62vw, (min-width:700px) 88vw, 100vw" alt="据え付けた印刷機の横で、先輩と新人が一枚の図面を広げ、先輩が指でさして教えている。" width="1600" height="1067" loading="lazy" decoding="async"></picture></figure></div></div></section><section class="sho shiro hyo2"><div class="w san"><div class="hi"><h2><span>会社概要</span></h2><p class="lnp"><a class="ln" href="company/index.html#gaiyo">会社概要を<wbr>詳しく<wbr>見る</a></p></div><div class="mi"><dl class="hyo "><div><dt>会社名</dt><dd>株式会社<wbr>すずなり機械搬入</dd></div><div><dt>創業</dt><dd>1974年<wbr>4月</dd></div><div><dt>代表</dt><dd>代表取締役 鈴木&nbsp;達也</dd></div><div><dt>所在地</dt><dd>鈴鳴市 錨町<wbr><wbr>（架空の住所）</dd></div><div><dt>社員数</dt><dd>27人</dd></div><div><dt>電話</dt><dd><a class="tel" href="tel:00000000000">000-0000-0000</a>（平日&nbsp;8時〜&#8288;17時）</dd></div></dl></div></div></section><figure class="hiro"><picture><source media="(max-width:699px)" srcset="assets/yugata_t-900.webp"><img src="assets/yugata_w-2400.webp" width="2400" height="1192" alt="雨上がりの夕方、車庫の前に戻って停まっているトレーラーとクレーン車。" loading="lazy" decoding="async"></picture></figure><section class="sho kon soudan"><div class="w san"><div class="hi"><h2><span>見積もりの<wbr>相談</span></h2></div><div class="mi"><p>図面が<wbr>固まる<wbr>前でも、<wbr>ご相談いただけます。<wbr>まず<wbr>2人で、<wbr>下見に<wbr>伺います。</p><p class="oshi"><a class="btn " href="contact/index.html">見積もりを<wbr>相談する</a><span>電話 <a class="tel" href="tel:00000000000">000-0000-0000</a><br><small class="kk">（平日&nbsp;8時〜&#8288;17時）</small></span></p></div></div></section></main>
-<footer class="sita"><div class="w san">
-  <div class="hi"><p class="mei"><b>株式会社すずなり機械搬入</b></p><p>鈴鳴市 錨町（架空の住所）<br>電話 <a class="tel" href="tel:00000000000">000-0000-0000</a><br><span class="kk">（平日&nbsp;8時〜17時）</span></p></div>
-  <div class="mi"><nav aria-label="全部のページ"><ul><li><a href="index.html" aria-current="page">トップ</a></li><li><a href="company/index.html">会社を知る</a></li><li><a href="service/index.html">事業内容</a></li><li><a href="works/index.html">施工事例</a></li><li><a href="machine/index.html">保有機材</a></li><li><a href="recruit/index.html">採用情報</a></li><li><a href="news/index.html">お知らせ</a></li><li><a href="contact/index.html">見積もりの相談</a></li></ul></nav>
-  <p class="mihon"><span>架空の会社の制作見本です　合同会社aliba</span><a href="../../">見本一覧</a></p></div>
-</div></footer>
-<script src="assets/tobira.js" defer></script><script src="assets/site.js" defer></script>
-</body>
-</html>
+
+<section class="hikaku"><div class="in"><div class="top"><div><span class="kind">大きさくらべ</span><h2>人の横に並べると、この大きさです</h2></div><p><span>人の身長は170cm。</span><span>4つの機械も同じ縮尺です。</span><br><span>機械を押すと、写真と日数が開きます。</span></p></div>
+<div class="yard10"><em style="--m:2">2m</em><em style="--m:4">4m</em><em style="--m:6">6m</em>
+<div class="man"><svg aria-hidden="true" viewBox="-28 -173 56 173" style="width:calc(56*var(--u))"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><span class="tag">人</span></div>
+<button type="button" data-machine="mri" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="-115 -236 230 236" style="width:calc(230*var(--u))"><path d="M-115 -58C-115 -196 -84 -236 0 -236S115 -196 115 -58V-22C115 -8 108 0 96 0H-96C-108 0 -115 -8 -115 -22z"/><circle cx="0" cy="-128" r="55" class="hole"/><circle cx="0" cy="-128" r="66" class="hs" stroke-width="2.5"/><path d="M-37 -98H37V-88H-37z"/><path d="M-27 -88H27V0H-27z"/><path d="M-37 -87H37M-28 -80V-4M28 -80V-4" class="hs" stroke-width="2.5"/><path d="M-98 -120v26M98 -120v26" class="hs" stroke-width="5"/></svg><span class="tag"><span class="n"><b>7</b>トン</span><span class="go">MRI</span></span></button>
+<button type="button" data-machine="insatsu" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="-125 -225 250 225" style="width:calc(250*var(--u))"><path d="M-125 0V-120L-98 -152V-206H-60V-225H72V-206H104V-152L125 -120V0H70V-26H-70V0z"/><circle cx="-34" cy="-66" r="31" class="hs" stroke-width="3"/><circle cx="36" cy="-76" r="31" class="hs" stroke-width="3"/><circle cx="0" cy="-128" r="31" class="hs" stroke-width="3"/><circle cx="-34" cy="-66" r="5" class="hole"/><circle cx="36" cy="-76" r="5" class="hole"/><circle cx="0" cy="-128" r="5" class="hole"/><circle cx="-46" cy="-184" r="9.5" class="hs" stroke-width="2.5"/><circle cx="-23" cy="-171" r="9.5" class="hs" stroke-width="2.5"/><circle cx="0" cy="-184" r="9.5" class="hs" stroke-width="2.5"/><circle cx="23" cy="-171" r="9.5" class="hs" stroke-width="2.5"/><circle cx="46" cy="-184" r="9.5" class="hs" stroke-width="2.5"/><path d="M88 -112h26M88 -96h26M88 -80h26M-114 -108v66" class="hs" stroke-width="3"/></svg><span class="tag"><span class="n"><b>11</b>トン</span><span class="go">印刷機の胴</span><br class="dim"/><span class="dim">幅2.5m×高さ2.3m</span></span></button>
+<button type="button" data-machine="henatsu" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="-260 -382 520 382" style="width:calc(520*var(--u))"><path d="M-132 -20H132V-232H-132z"/><path d="M-142 -232H142V-246H-142z"/><path d="M-160 0H160V-22H-160z"/><path d="M-258 -34h11V-226h-11zM139 -34h11V-226h-11z"/><path d="M-241 -34h11V-226h-11zM156 -34h11V-226h-11z"/><path d="M-224 -34h11V-226h-11zM173 -34h11V-226h-11z"/><path d="M-207 -34h11V-226h-11zM190 -34h11V-226h-11z"/><path d="M-190 -34h11V-226h-11zM207 -34h11V-226h-11z"/><path d="M-173 -34h11V-226h-11zM224 -34h11V-226h-11z"/><path d="M-156 -34h11V-226h-11zM241 -34h11V-226h-11z"/><path d="M-260 -206H-132V-192H-260zM132 -206H258V-192H132zM-260 -66H-132V-52H-260zM132 -66H258V-52H132z"/><path d="M86 -352H222C236 -352 242 -340 242 -324S236 -296 222 -296H86C72 -296 66 -308 66 -324S72 -352 86 -352z"/><path d="M92 -298h12v56h-12zM196 -298h12v94h-12z"/><path d="M-108 -244h8V-368h-8z"/><path d="M-119 -256h30l-5 -7h-20z"/><path d="M-118 -272.3333333333333h28l-5 -7h-18z"/><path d="M-117 -288.6666666666667h26l-5 -7h-16z"/><path d="M-116 -305h24l-5 -7h-14z"/><path d="M-115 -321.3333333333333h22l-5 -7h-12z"/><path d="M-114 -337.66666666666663h20l-5 -7h-10z"/><path d="M-106.5 -368h5v-14h-5z"/><path d="M-48 -244h8V-368h-8z"/><path d="M-59 -256h30l-5 -7h-20z"/><path d="M-58 -272.3333333333333h28l-5 -7h-18z"/><path d="M-57 -288.6666666666667h26l-5 -7h-16z"/><path d="M-56 -305h24l-5 -7h-14z"/><path d="M-55 -321.3333333333333h22l-5 -7h-12z"/><path d="M-54 -337.66666666666663h20l-5 -7h-10z"/><path d="M-46.5 -368h5v-14h-5z"/><path d="M12 -244h8V-368h-8z"/><path d="M1 -256h30l-5 -7h-20z"/><path d="M2 -272.3333333333333h28l-5 -7h-18z"/><path d="M3 -288.6666666666667h26l-5 -7h-16z"/><path d="M4 -305h24l-5 -7h-14z"/><path d="M5 -321.3333333333333h22l-5 -7h-12z"/><path d="M6 -337.66666666666663h20l-5 -7h-10z"/><path d="M13.5 -368h5v-14h-5z"/><path d="M-88 -224V-28M-44 -224V-28M0 -224V-28M44 -224V-28M88 -224V-28" class="hs" stroke-width="2.5"/><path d="M84 -324h140" class="hs" stroke-width="2.5"/></svg><span class="tag"><span class="n"><b>32</b>トン</span><span class="go">変圧器</span><br class="dim"/><span class="dim">幅5.2m×高さ4.0m</span></span></button>
+<button type="button" data-machine="press" aria-haspopup="dialog"><svg aria-hidden="true" viewBox="-185 -560 370 560" style="width:calc(370*var(--u))"><path fill-rule="evenodd" d="M-185 0V-64H-168V-404H-185V-536H-150V-560H150V-536H185V-404H168V-64H185V0zM-104 -92V-404H104V-92z"/><path d="M-96 -404H96V-262H-96z"/><path d="M-108 -262H108V-240H-108z"/><path d="M-80 -92H80V-122H-80z"/><circle cx="62" cy="-474" r="46" class="hs" stroke-width="4"/><circle cx="62" cy="-474" r="9" class="hole"/><path d="M62 -520V-428M16 -474H108" class="hs" stroke-width="3"/><path d="M-160 -508H-24M-160 -486H-24M-160 -464H-24M-160 -442H-24" class="hs" stroke-width="3"/><path d="M-56 -396V-270M56 -396V-270M-136 -380V-96M136 -380V-96M-164 -36H164" class="hs" stroke-width="3"/></svg><span class="tag"><span class="n"><b>58</b>トン</span><span class="go">プレス機</span><br class="dim"/><span class="dim">幅3.7m×高さ5.6m</span></span></button></div>
+<div class="under"></div></div></section>
+
+<section class="genba"><div class="in"><span class="kind">施工事例</span><h2><span>壁を開ける。</span><span>夜に運ぶ。</span><span>床下から測る。</span></h2>
+<ul>
+<li><a href="works/index.html#mri"><figure><img alt="病院の外の壁を開けた所で、台車に載せたMRIを支える作業員と、手を上げて合図する作業員" height="832" loading="lazy" src="assets/mri-1248.webp" width="1248"/><span class="n"><b>7</b>トン</span></figure><span class="what">病院のMRI</span><h3>外の壁を外して、病院の中へ</h3><p>診療のじゃまにならない日を選び、外の壁を一度外して運び入れます。強い磁石なので、据え付ける部屋の中では鉄の工具を使いません。</p><dl><div><dt>人数</dt><dd>5人</dd></div><div><dt>日数</dt><dd>1日</dd></div></dl><span class="go">詳しく見る</span></a></li>
+<li><a href="works/index.html#insatsu"><figure><img alt="印刷機の足元で、水平を調整する2人の作業員" height="1067" loading="lazy" src="assets/suihei-1600.webp" width="1600"/><span class="n"><b>11</b>トン</span></figure><span class="what">印刷機の胴</span><h3>隣とのずれを、1ミリ単位で合わせる</h3><p>4色刷りの印刷機では、同じ大きさの胴を4つ並べます。紙の通り道が狂わないように位置を合わせます。</p><dl><div class="wide"><dt>大きさ</dt><dd>幅2.5m×高さ2.3m</dd></div><div><dt>日数</dt><dd>1つあたり1日</dd></div></dl><span class="go">詳しく見る</span></a></li>
+<li><a href="works/index.html#press"><figure><img alt="プレス機を入れる前の工場で、柱の幅を測る2人の作業員" height="1067" loading="lazy" src="assets/mae-1600.webp" style="object-position:88% 50%" width="1600"/><span class="n"><b>58</b>トン</span></figure><span class="what">プレス機（入れる1か月前の下見）</span><h3>床下の基礎の強さから測る</h3><p>機械は分けて運び入れます。建物の中では門形のリフターも使い、3日かけて据えます。</p><dl><div class="wide"><dt>大きさ</dt><dd>幅3.7m×高さ5.6m</dd></div><div><dt>人数</dt><dd>10人</dd></div><div><dt>日数</dt><dd>3日</dd></div></dl><span class="go">詳しく見る</span></a></li>
+<li><a href="works/index.html#henatsu"><figure><img alt="朝の変電所で、クレーンに吊られて基礎のすぐ上にある変圧器" height="832" loading="lazy" src="assets/henatsu-1248.webp" width="1248"/><span class="n"><b>32</b>トン</span></figure><span class="what">変圧器</span><h3>車の少ない夜に、時速30キロで運ぶ</h3><p>道路の許可を取って夜に運びます。翌朝、60トンのクレーンで吊り、基礎に引いた線の上へ据えます。</p><dl><div class="wide"><dt>大きさ</dt><dd>幅5.2m×高さ4.0m</dd></div><div><dt>人数</dt><dd>8人</dd></div><div><dt>日数</dt><dd>2日</dd></div></dl><span class="go">詳しく見る</span></a></li>
+</ul><a class="to" href="works/index.html">施工事例をすべて見る</a></div></section>
+
+<section class="sigoto"><div class="in"><span class="kind">事業内容</span><h2>1台の搬入から、工場の引っ越しまで</h2>
+<ol>
+<li><a href="service/index.html#hannyu"><span class="verb">入れる</span><svg aria-hidden="true" viewBox="0 0 320 110"><path class="ie" d="M170 104V44l32-24v24l32-24v24l32-24v84zM4 104h312"/><path class="box10" d="M20 62h52v40H20z"/><path class="ya" d="M86 82h108m-16-14 16 14-16 14"/><path class="ie dot" d="M206 62h48v40h-48z"/></svg><div><h3>搬入・据え付け</h3><p>新しい機械を運び込み、図面で指定された位置に据え付けます。最後は1メートルあたり0.02ミリまで水平を整えます。</p></div><span class="go">詳しく見る</span></a></li>
+<li><a href="service/index.html#isetsu"><span class="verb">移す</span><svg aria-hidden="true" viewBox="0 0 320 110"><path class="ie" d="M12 104V44l32-24v24l32-24v24l32-24v84zM212 104V44l32-24v24l32-24v24l32-24v84zM4 104h312"/><path class="ie dot" d="M36 62h48v40H36z"/><path class="ya" d="M92 82h134m-16-14 16 14-16 14"/><path class="box10" d="M236 62h52v40h-52z"/></svg><div><h3>工場の移設</h3><p>1台の入れ替えから工場全体の引っ越しまで、取り外しと再設置を含めて承ります。生産の止まる日が短く済むように、順番を組みます。</p></div><span class="go">詳しく見る</span></a></li>
+<li><a href="service/index.html#hanshutsu"><span class="verb">運び出す</span><svg aria-hidden="true" viewBox="0 0 320 110"><path class="ie" d="M12 104V44l32-24v24l32-24v24l32-24v84zM4 104h312"/><path class="ie dot" d="M36 62h48v40H36z"/><path class="ya" d="M92 82h104m-16-14 16 14-16 14"/><path class="box10" d="M212 46h46v36h-46z"/><path class="ie" d="M204 86h76V60h16l12 16v14h-10"/><circle class="box10" cx="222" cy="95" r="9"/><circle class="box10" cx="286" cy="95" r="9"/></svg><div><h3>搬出・輸送</h3><p>使わなくなった機械を運び出し、次の場所まで届けます。夜間の道路の使用許可も手配します。</p></div><span class="go">詳しく見る</span></a></li>
+</ol><a class="to" href="service/index.html">事業内容の一覧へ</a></div></section>
+
+<section class="hakaru"><div class="in"><span class="kind">下見</span><h2>まず2人で伺い、5か所を測ります</h2>
+<div class="two"><div class="zu"><svg aria-label="車を停める位置、搬入口、通路、天井、床の5か所を測る図" role="img" viewBox="0 48 760 422">
+<path class="g" d="M268 392h484v66H268z"/><path class="k" d="M4 392h752M268 392v66h484v-66"/>
+<path class="k" d="M268 210V96h484v296M268 96l-16 0"/><path class="k" d="M268 210h14V96M460 96v148M474 96v148M460 244h14"/>
+<path class="k" d="M610 392V268h112v124z" stroke-dasharray="10 9"/><path class="k" d="M632 300h68M632 324h68" stroke-dasharray="10 9"/>
+<path class="f" d="M36 330h150v32H36zM150 288h38l14 26v48h-52z"/><path fill="#fff" d="M160 298h22l9 18h-31z"/><circle class="f" cx="66" cy="372" r="20"/><circle class="f" cx="112" cy="372" r="20"/><circle class="f" cx="174" cy="372" r="20"/><circle fill="#fff" cx="66" cy="372" r="7"/><circle fill="#fff" cx="112" cy="372" r="7"/><circle fill="#fff" cx="174" cy="372" r="7"/>
+<path class="f" d="M52 330l14-24h34l4 24zM70 300 196 70l12 7L88 312z"/><path class="k" d="M203 76v74" style="stroke-width:3"/><path class="k" d="M203 150c0 16-14 14-13 4" style="stroke-width:4"/>
+<path class="r" d="M66 426h190m-190-12v24m190-24v24"/><circle class="c" cx="160" cy="426" r="21"/><text x="160" y="436">1</text>
+<path class="r" d="M292 216v170m-11-170h22m-22 170h22"/><circle class="c" cx="292" cy="300" r="21"/><text x="292" y="310">2</text>
+<path class="r" d="M336 356h258m-258-12v24m258-24v24"/><circle class="c" cx="466" cy="356" r="21"/><text x="466" y="366">3</text>
+<path class="r" d="M666 104v156m-11-156h22m-22 156h22"/><circle class="c" cx="666" cy="180" r="21"/><text x="666" y="190">4</text>
+<path class="r" d="M612 400v50m54-50v50m54-50v50"/><circle class="c" cx="666" cy="426" r="21"/><text x="666" y="436">5</text>
+</svg></div>
+<ol><li><i>1</i><strong>車を停める位置</strong><p>腕を伸ばすほど、吊れる重さは小さくなります。</p></li><li><i>2</i><strong>搬入口の幅と高さ</strong><p>病院のMRIは、外の壁を外して入れました。</p></li><li><i>3</i><strong>据える所までの道</strong><p>通路の幅と、柱の幅を測ります。</p></li><li><i>4</i><strong>天井の高さ</strong><p>クレーンの腕を伸ばせない高さなら、門形のリフターを使います。</p></li><li><i>5</i><strong>床の強さ</strong><p>重い機械では、床下の基礎まで測ります。</p></li></ol></div></div></section>
+
+<section class="koutei"><div class="in"><span class="kind">当日までの段取り</span><h2>準備は、30日前から始めます</h2><p>お急ぎの移設も、まず現場を見に伺います。</p>
+<div aria-hidden="true" class="masu"><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=on></i><i class=hi></i></div>
+<ol><li><div class="day">30日前</div><h3>下見</h3><p>段取り担当を含む2人で、搬入の道を歩いて測ります。</p><img alt="搬入口の幅を測る段取り担当" height="533" loading="lazy" src="assets/dandori-800.webp" width="800"/></li><li><div class="day">21日前</div><h3>経路の設計</h3><p>図面の上で機械を動かし、一番狭い角を先に見つけます。</p><img alt="印刷機の前で図面を確認する2人の作業員" height="533" loading="lazy" src="assets/hero-800.webp" style="object-position:80% 50%" width="800"/></li><li><div class="day">前日</div><h3>読み合わせ</h3><p>現場へ行く全員で手順を読み、使う順に道具を積みます。</p><img alt="車庫で図面を囲み、手順を確かめる5人の作業員" height="533" loading="lazy" src="assets/chourei-800.webp" width="800"/></li><li><div class="day">当日</div><h3>据え付け</h3><p>図面の位置を床に写し、線に合わせて置いて水平を整えます。</p><img alt="工場の床に、機械を置く位置の線を引く作業員" height="533" loading="lazy" src="assets/sen-800.webp" width="800"/></li></ol>
+<a class="to" href="service/index.html">作業の進め方を詳しく見る</a></div></section>
+
+<section class="kuruma"><figure><img alt="夕方の車庫の前に並ぶ、低床トレーラーとクレーン車" height="1192" loading="lazy" src="assets/yugata_w-2400.webp" width="2400"/></figure><div class="in">
+<div class="head"><div><span class="kind">保有機材</span><h2>クレーンもトレーラーも、自社で持っています</h2></div><p>1本が1台、長さがトン数です。クレーンのトン数は、いちばん近くで吊れる重さです。</p></div>
+<dl class="obi"><div><dt>ラフテレーンクレーン</dt><dd class="bar"><span style="--t:60">60<small>トン</small></span></dd><dd class="cnt">1台</dd></div><div><dt>ラフテレーンクレーン</dt><dd class="bar"><span style="--t:25">25<small>トン</small></span><span style="--t:25">25<small>トン</small></span></dd><dd class="cnt">2台</dd></div><div><dt>低床トレーラー</dt><dd class="bar"><span style="--t:40">40<small>トン</small></span><span style="--t:40">40<small>トン</small></span></dd><dd class="cnt">2台</dd></div><div><dt>クレーン付きトラック</dt><dd class="bar hoso"><span style="--t:8">8<small>トン</small></span><span style="--t:8">8<small>トン</small></span><span style="--t:8">8<small>トン</small></span><b aria-hidden="true" class="soto">1台あたり8トン</b></dd><dd class="cnt">3台</dd></div><div><dt>門形の油圧リフター（建物の中で使用）</dt><dd class="bar"><span style="--t:60">60<small>トン</small></span></dd><dd class="cnt">1組</dd></div></dl>
+<div class="memo"><div><h3>車を停める所から測ります</h3><p>同じクレーンでも、停める位置で吊れる重さが変わります。下見で車の位置まで測り、それから機種を選びます。</p></div><div><h3>クレーンが入らない建物では</h3><p>天井が低い工場や柱の多い建物では、60トンまで持ち上がる門形の油圧リフターを中で組み立て、少しずつ上げて据えます。</p></div></div>
+<a class="to" href="machine/index.html">保有機材の一覧を見る</a></div></section>
+
+<section class="sen10"><img alt="吊った機械から離れてしゃがみ、床の線とのすき間を確かめる4人の作業員" height="1067" loading="lazy" src="assets/sukima-1600.webp" width="1600"/><div class="in"><div class="stop"><h2>安全のため、お受けしない仕事</h2><ul><li>事前に下見をさせてもらえない仕事</li><li>強風や大雨でも日を変えられない仕事</li><li>人を減らせば間に合うと求められる仕事</li></ul></div><div><h2>どの現場でも守ること</h2><ul><li>動かす合図を出すのは1人だけです。</li><li>吊った荷の下には、体のどの部分も入れません。</li><li>風速が毎秒10メートルを超えたら、屋外の吊り上げを中止します。</li></ul></div></div></section>
+
+<section class="kaisha"><img alt="車庫の前に立つ代表取締役の鈴木達也" height="832" loading="lazy" src="assets/daihyo_t-666.webp" width="666"/><div><span class="kind">会社案内</span><h2>クレーン1台から、27人の会社へ</h2><p>1974年4月に鈴鳴市錨町で創業しました。下見から据え付け、移設までを自社で行います。</p>
+<dl><div><dt>重量工</dt><dd>16人</dd><dd aria-hidden="true" class="hito10"><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg></dd></div><div><dt>クレーン運転士</dt><dd>5人</dd><dd aria-hidden="true" class="hito10"><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg></dd></div><div><dt>段取り担当</dt><dd>4人</dd><dd aria-hidden="true" class="hito10"><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg></dd></div><div><dt>事務</dt><dd>2人</dd><dd aria-hidden="true" class="hito10"><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg><svg aria-hidden="true" viewBox="-28 -175 56 175"><path d="M-15 -152C-15 -166 -8 -173 2 -173S18 -166 18 -154L25 -151V-147H-15z"/><path d="M-10 -145H15C16 -136 12 -129 4 -128S-9 -134 -10 -145z"/><path d="M-22 -112C-22 -122 -14 -126 0 -126S22 -121 23 -110L25 -66H15L13 -96V0H2L0 -58L-3 0H-14V-96L-17 -66H-27z"/></svg></dd></div></dl>
+<a class="to" href="company/index.html">会社案内と代表のことば</a></div></section>
+
+<div class="in hoka"><section class="saiyo"><img alt="工場で新人に作業を教える先輩社員" height="1067" loading="lazy" src="assets/oshie-1600.webp" width="1600"/><div><h2>採用情報</h2><p>正社員を募集しています。応募の前に、履歴書なしで現場を見学できます。</p><ul><li>重量工<span class="n">3名</span></li><li>クレーン運転士<span class="n">1名</span></li><li>段取り担当<span class="n">1名</span></li></ul><a class="to" href="recruit/index.html">仕事内容と応募条件</a></div></section>
+<section class="shirase"><h2>お知らせ</h2><a href="news/20261218/index.html"><time datetime="2026-12-18">2026.12.18</time>年末年始の休業について</a><a href="news/20261204/index.html"><time datetime="2026-12-04">2026.12.04</time>60トンクレーンを入れ替えました</a><a href="news/20261120/index.html"><time datetime="2026-11-20">2026.11.20</time>1月24日　冬の現場見学会</a><a class="to" href="news/index.html">お知らせ一覧へ</a></section></div>
+
+<section class="soudan"><div class="in"><div><span class="kind">見積もりのご相談</span><h2><span>分かる範囲で、</span><span>この3つをお知らせください</span></h2><dl><div><dt>機械の種類</dt><dd><small>例</small>　プレス機</dd></div><div><dt>おおよその重さ</dt><dd><small>例</small>　約20トン</dd></div><div><dt>現場の場所</dt><dd><small>例</small>　鈴鳴市内</dd></div></dl></div>
+<ol class="nagare"><li><b>1</b><div><h3>電話かフォームでご連絡</h3><p>図面がそろう前でもご相談いただけます。</p></div></li><li><b>2</b><div><h3>2人で下見</h3><p>搬入の道と床の強さを測ります。</p></div></li><li><b>3</b><div><h3>手順書と見積書をお渡し</h3><p>作業の順番と日数を書いてお渡しします。</p></div></li></ol>
+<div class="last"><a class="btn" href="contact/index.html">搬入・移設の見積もりを相談する</a><p class="tel"><b>000-0000-0000</b>平日 8時〜17時（見本の番号です）</p></div></div></section>
+<dialog id="machineCard" aria-labelledby="machineTitle">
+<header><h2 id="machineTitle"></h2><button type="button" autofocus>閉じる</button></header>
+<div id="machinePhoto"></div><div id="machineInfo"></div>
+</dialog></main>
+<script>
+(()=>{
+ const card=document.querySelector('#machineCard'),info=card.querySelector('#machineInfo');
+ card.querySelector('button').onclick=()=>card.close();
+ card.onclick=e=>{if(e.target===card&&(e.clientX<card.getBoundingClientRect().left||e.clientX>card.getBoundingClientRect().left+card.offsetWidth||e.clientY<card.getBoundingClientRect().top||e.clientY>card.getBoundingClientRect().top+card.offsetHeight))card.close()};
+ for(const btn of document.querySelectorAll('[data-machine]'))btn.onclick=()=>{
+  const item=document.querySelector('.genba a[href$="#'+btn.dataset.machine+'"]');
+  const copy=s=>item.querySelector(s).cloneNode(true);
+  card.querySelector('h2').textContent=copy('.n').textContent+'　'+copy('.what').textContent.split('（')[0];
+  const photo=copy('img');photo.loading='eager';card.querySelector('#machinePhoto').replaceChildren(photo);
+  const link=document.createElement('a');link.className='btn';link.href=item.getAttribute('href');link.textContent='施工事例のページへ';
+  info.replaceChildren(copy('dl'),copy('p'),link);
+  card.showModal();card.scrollTop=0;
+ };
+})();
+</script>
+<div class="v-foot" role="contentinfo"><div><div><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><path d="M11 3h35l-6 10H17l-2 4h22l-5 9H0zm0 18h32L32 41H0l5-10h21l2-4H7z" fill-rule="evenodd"></path></svg><b><span>株式会社</span>すずなり機械搬入</b></a><dl><dt>本社</dt><dd>鈴鳴市錨町</dd><dt>電話</dt><dd>000-0000-0000（見本）</dd><dt>受付</dt><dd>平日 8:00〜17:00</dd></dl></div><nav aria-label="事業と会社"><a href="service/index.html">事業内容</a><a href="works/index.html">施工事例</a><a href="machine/index.html">保有機材</a><a href="company/index.html">会社案内</a><a href="recruit/index.html">採用情報</a><a href="news/index.html">お知らせ</a><a href="contact/index.html">見積もりのご相談</a></nav><div class="v-demo">合同会社aliba　架空の事業者の制作見本です<a href="../../">見本一覧</a></div></div></div></body></html>

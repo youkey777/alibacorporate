@@ -11,7 +11,7 @@
 }
 html[data-size="2"]{--k:1.18;--kh:1.08}html[data-size="3"]{--k:1.38;--kh:1.18}
 *{box-sizing:border-box;margin:0;padding:0}
-html{font-size:calc(var(--moto)*var(--k));-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+html{font-size:calc(var(--moto)*var(--k));-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-top:84px}
 body{background:#fff;color:var(--ji);font:400 1rem/1.85 Biz,"BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;overflow-x:clip}
 h1,h2{font-size:var(--o);font-weight:700;line-height:1.5;letter-spacing:.01em}h1{font-size:var(--d)}h3{font-size:var(--n);font-weight:700;line-height:1.55}
 p,li,dd{text-wrap:pretty}h2,h3{text-wrap:balance}

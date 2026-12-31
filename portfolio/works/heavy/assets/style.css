@@ -9,7 +9,7 @@
   --t2: 31px; --t2s: 27px; --t3: 21px; --t: 16px; --tc: 15px;   /* 見出し・下の階層の章・小見出し・本文・注記 */
 }
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--obi) + 24px); -webkit-text-size-adjust: 100%; background: var(--yuka); }
+html { scroll-behavior:auto; scroll-padding-top: calc(var(--obi) + 24px); -webkit-text-size-adjust: 100%; background: var(--yuka); }
 html.tome { overflow: hidden; }
 body { color: var(--kon); font: 400 var(--t)/1.85 Hon, "Hiragino Sans", "Noto Sans JP", sans-serif; word-break: keep-all; overflow-wrap: anywhere; line-break: strict; -webkit-tap-highlight-color: transparent; }
 img, svg, picture, canvas { display: block; }
@@ -384,7 +384,7 @@ legend small, .ran small { font-weight: 400; margin-left: 12px; color: var(--usu
 
 /* 静かな動き */
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition { navigation: auto; }
+  
   @keyframes hiku { from { transform: scaleY(0); } }
   @keyframes oriru { from { transform: translateY(-120px); } }
   @keyframes tsuri { from, 80% { opacity: 1; } to { opacity: 0; } }

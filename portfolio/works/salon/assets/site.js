@@ -5,42 +5,6 @@
   var $ = function (s, e) { return (e || document).querySelector(s); };
   var $$ = function (s, e) { return Array.prototype.slice.call((e || document).querySelectorAll(s)); };
 
-  // ---- スマホのメニュー。開いている間は、後ろを動かさず、後ろを触れなくする
-  var ue = $('.ue'), hi = $('.hiraku'), men = $('.men'), ura = $$('main, footer'), sp = matchMedia('(max-width: 639px)');
-  function akeru(on, back) {
-    if (ue.classList.contains('ake') === on) return;
-    ue.classList.toggle('ake', on); hi.setAttribute('aria-expanded', on); hi.textContent = on ? '閉じる' : 'メニュー';
-    document.documentElement.style.overflow = on ? 'hidden' : ''; ura.forEach(function (e) { e.inert = on; });
-    if (!on && back) hi.focus();
-  }
-  hi.addEventListener('click', function () { akeru(hi.getAttribute('aria-expanded') !== 'true'); });
-  men.addEventListener('click', function (e) { if (e.target.closest('a')) akeru(false); });
-  sp.addEventListener('change', function () { akeru(false); });
-  addEventListener('keydown', function (e) {
-    if (!ue.classList.contains('ake')) return;
-    if (e.key === 'Escape') return akeru(false, true);
-    if (e.key !== 'Tab') return;
-    var f = $$('a, button', ue).filter(function (x) { return x.getClientRects().length; }), a = document.activeElement;
-    if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
-  });
-
-  // ---- 写真の下の縁。送った勢いで揺れ、ばねのように元の形へ戻る
-  var yu = $$('.yure path');
-  if (yu.length) {
-    var p = 0, v = 0, last = scrollY, on = false, tm = 0;
-    var kaku = function () { yu.forEach(function (e) { e.setAttribute('d', 'M0 ' + (26 + p * .5).toFixed(2) + 'C400 ' + (150 + p).toFixed(2) + ' 960 ' + (-34 - p).toFixed(2) + ' 1440 ' + (74 - p * .4).toFixed(2) + 'V122H0Z'); }); };
-    var susumu = function (t) {
-      var d = Math.min(32, t - tm || 16) / 1000; tm = t;
-      for (var i = 0; i < 4; i++) { v += (-26 * p - 2.6 * v) * d / 4; p += v * d / 4; }
-      p = Math.max(-46, Math.min(46, p));
-      if (Math.abs(p) < .12 && Math.abs(v) < .4) { p = v = 0; on = false; kaku(); return; }
-      kaku(); requestAnimationFrame(susumu);
-    };
-    var okosu = function () { if (!on && !calm.matches) { on = true; tm = performance.now(); requestAnimationFrame(susumu); } };
-    addEventListener('scroll', function () { var y = scrollY, d = y - last; last = y; if (calm.matches) return; v += Math.max(-60, Math.min(60, d)) * .9; okosu(); }, { passive: true });
-    if (!calm.matches) { p = 40; okosu(); }
-  }
-
   // ---- 髪型の向き。前の写真は、新しい写真が出きるまで下に残す
   $$('[data-kata]').forEach(function (e) {
     var im = $$('.mir img', e), bt = $$('.muki button', e);

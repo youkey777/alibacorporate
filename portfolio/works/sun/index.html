@@ -1,72 +1,393 @@
 <!DOCTYPE html>
-<html lang="ja" class="home">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>日脚工務店（ひあしこうむてん）｜京都・霧野の注文住宅</title>
-<meta name="description" content="京都・霧野の注文住宅の工務店です。間取りを決める前に、その土地の季節ごとの日当たりを図でお渡しします。候補地の同行は3か所まで無料です。">
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#f7f8f6">
-<meta property="og:title" content="日脚工務店（ひあしこうむてん）｜京都・霧野の注文住宅">
-<meta property="og:description" content="京都・霧野の注文住宅の工務店です。間取りを決める前に、その土地の季節ごとの日当たりを図でお渡しします。候補地の同行は3か所まで無料です。">
-<meta property="og:type" content="website">
-<meta property="og:image" content="thumb.jpg">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("ugoku")}catch(e){}</script>
-</head>
-<body>
-<a class="skip" href="#main">本文へ進む</a>
-<main id="main">
 
-<section class="michi" aria-label="冬は日が床の奥まで届き、夏は庇が日をさえぎる居間">
-  <div class="michi__in">
-    <picture class="tome"><source media="(max-aspect-ratio:1/1)" srcset="assets/tome-t.webp"><img src="assets/tome-y.webp" alt="冬の昼の居間。大きな窓から入った日が、木の床の奥まで届いている。" fetchpriority="high"></picture>
-    <canvas aria-hidden="true"></canvas>
-    <div class="shiro">
-      <p class="mihon">架空の制作見本<a href="../../">見本一覧</a></p>
-      <p class="mise"><b>日脚工務店</b>京都・霧野の注文住宅</p>
-      <h1><span>冬は<span class="nw">日なた</span>。</span><span>夏は日陰。</span></h1>
-    </div>
-    <p class="kao__osu"><a class="b" href="#jitsurei">家の実例を見る</a></p>
-    <p class="kisetsu kisetsu--f">冬</p><p class="kisetsu kisetsu--n">夏</p>
-  </div>
+<html data-size="1" lang="ja"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="noindex" name="robots"/><title>日脚工務店（ひあしこうむてん）｜京都・霧野の注文住宅</title>
+<link href="assets/icon.svg" rel="icon"/>
+<link href="assets/frame.css" rel="stylesheet"/>
+<link href="assets/home.css" rel="stylesheet"/>
+<script defer="" src="assets/frame.js"></script>
+<style>
+/* 図面の線と冬の日なた。色は焼杉の黒、日の黄、漆喰の白 */
+body[data-art=sun]{--ink:#29241f;--ink6:#29241f;--accent:#29241f;--sun:#f8d774;--pale:#fdf3d3;--rule:#bdb5aa;--side:clamp(20px,4.6vw,92px);--gap:clamp(80px,10.5vw,190px);color:var(--ink);letter-spacing:.03em}
+main img{height:auto}
+main h2{font-size:clamp(27px,3.3vw,58px);line-height:1.5;letter-spacing:.05em;text-wrap:initial}
+main h3{font-size:clamp(22px,2vw,34px);line-height:1.5}
+main a:focus-visible,main button:focus-visible{outline:3px solid #a96d00;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:60px;padding:10px 26px;background:var(--ink);color:#fff;border:1px solid var(--ink);font-family:vDisplay,serif;line-height:1.5;letter-spacing:.06em;transition:background .25s,color .25s}
+.btn:after{content:"";width:30px;height:7px;flex:none;border-bottom:1px solid;border-right:1px solid;transform:skewX(45deg);margin-bottom:6px;transition:width .25s}
+.btn:hover:after{width:42px}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover,.ask .btn:hover{background:var(--sun);color:var(--ink)}
+.txt{display:inline-flex;align-items:center;min-height:48px;font-family:vDisplay,serif;background:linear-gradient(var(--sun),var(--sun)) 0 82%/100% 7px no-repeat;transition:background-size .3s}
+.txt:hover{background-size:100% 26px}
+.ttl{display:grid;grid-template-columns:1fr minmax(280px,36%);gap:20px 6%;align-items:end;padding:0 var(--side);margin-bottom:clamp(34px,4.6vw,84px)}
+.ttl p{margin:0}
+main dl{display:grid;grid-template-columns:5em 1fr;margin:20px 0 14px;line-height:1.6}
+main :is(dt,dd){border:0;border-top:1px solid var(--rule);padding:11px 0;text-align:left}
+.yen{font:400 1.35em/1.35 vDisplay,serif}
+
+.top{display:grid;grid-template-columns:36.5% 1fr;position:relative;overflow:hidden}
+.top:before{content:"";position:absolute;z-index:-1;right:63.5%;top:12%;width:45%;height:42%;background:linear-gradient(90deg,#fff,var(--pale) 75%);transform:skewY(-31.56deg);transform-origin:100% 0}
+.say{display:flex;flex-direction:column;justify-content:center;padding:24px clamp(18px,2vw,40px) 40px var(--side)}
+.say h1{font-size:clamp(34px,3.75vw,72px);line-height:1.52;letter-spacing:.04em}
+.say h1 span{display:block;white-space:nowrap}
+.say p{margin:clamp(18px,2vw,34px) 0 clamp(24px,2.6vw,46px)}
+.go{display:grid;gap:12px;width:min(330px,100%)}
+.view{position:relative}
+.view figure a{display:block;height:clamp(480px,calc(100svh - 206px),1040px)}
+.view img{height:100%}
+.view figcaption{display:flex;align-items:center;gap:6px 30px;min-height:96px;padding:12px 210px 12px 28px;line-height:1.5}
+.view figcaption b{font-size:1.4em;white-space:nowrap}
+.view figcaption span{white-space:nowrap}
+.view .turn{position:absolute;right:var(--side);bottom:22px;gap:8px}
+.view .turn button{width:52px;height:52px;border-radius:0;border-color:var(--rule)}
+.view .turn button:hover{background:var(--sun)}
+.view output{white-space:nowrap;letter-spacing:.04em}
+
+.land{position:relative;margin-top:clamp(50px,6vw,110px)}
+.field{width:100%;aspect-ratio:2.05;object-fit:cover;object-position:50% 78%}
+.note{position:relative;width:min(700px,50%);margin:clamp(-190px,-11vw,-80px) 0 0;background:#fff;padding:clamp(30px,3.8vw,72px) clamp(28px,4vw,76px) 0 var(--side)}
+.free b{font-size:1.15em;background:linear-gradient(transparent 62%,var(--sun) 62%)}
+.stick{position:absolute;right:var(--side);bottom:0;width:min(36%,640px)}
+
+.homes{padding-top:var(--gap)}
+.homes article{display:grid;margin-bottom:var(--gap);align-items:start}
+.homes .in{display:block;overflow:hidden}
+.homes .in img{width:100%;transition:transform .8s}
+.homes .in:hover img{transform:scale(1.025)}
+.spec p{margin:.8em 0}
+.why{font:400 1.18em/1.6 vDisplay,serif}
+.h1st{grid-template-columns:44% 1fr 15%;grid-template-rows:auto 1fr;gap:clamp(30px,3.4vw,64px) 5%}
+.h1st .in{grid-row:1/3;height:100%}
+.h1st .in img{height:100%;object-fit:cover}
+.h1st .spec{grid-column:2/4;padding-right:var(--side)}
+.h1st .out{grid-column:2/4;aspect-ratio:2.1;object-fit:cover;align-self:end;object-position:50% 40%}
+.h1st .spec svg{width:min(560px,100%);display:block;margin:18px 0}
+.h2nd{grid-template-columns:1fr 1fr;position:relative}
+.h2nd .in{grid-column:1/-1}
+.h2nd .in img{aspect-ratio:2.2;object-fit:cover;object-position:50% 55%}
+.h2nd .out{width:92%;margin-top:clamp(-150px,-9vw,-70px);position:relative;grid-column:1;grid-row:2;border:solid #fff;border-width:12px 12px 0 0}
+.h2nd .spec{padding:clamp(28px,3.4vw,60px) var(--side) 0 0}
+.homes .h3rd{margin-bottom:clamp(44px,5vw,84px)}
+.h3rd{grid-template-columns:5fr 6fr 6fr;gap:0;background:var(--pale);align-items:stretch}
+.h3rd :is(.out,.in img){height:100%;min-height:clamp(460px,44vw,800px);object-fit:cover}
+.h3rd .out{object-position:52% 50%}
+.h3rd .spec{padding:clamp(28px,3.6vw,68px) var(--side) 28px clamp(24px,3vw,56px);align-self:center}
+.all{text-align:center;margin:0 0 var(--gap)}
+main svg text{font:16px vText,sans-serif;fill:var(--ink);letter-spacing:0}
+.sun{fill:var(--sun)}
+.ln,.dm,.wl,.gl,.ray{fill:none;stroke:var(--ink);stroke-width:1.6}
+.dm{stroke-width:1}
+.wl{stroke-width:5}
+.nb{fill:#d9d3ca}
+.thin{stroke-width:1}
+
+.light{background:var(--ink);color:#fff;padding:clamp(70px,8vw,140px) 0 0}
+.light .ttl{align-items:end;grid-template-columns:1fr auto}
+.season{display:flex;border:1px solid #fff8}
+.season button{min-height:56px;padding:0 clamp(14px,1.7vw,30px);font-family:vDisplay,serif;white-space:nowrap}
+.season button+button{border-left:1px solid #fff8}
+.season button[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.cut{padding:0 var(--side)}
+.cut svg{display:block;width:100%;max-height:82svh;overflow:hidden}
+.cut svg text{fill:#fff;font-size:14px}
+.cut :is(.ln,.dm){stroke:#fff}
+.cut .gr{fill:#4b433a}
+.cut .rf{fill:#fff}
+.cut .gl{stroke:#bfe0e8;stroke-width:3}
+.cut .ray{stroke:var(--sun);stroke-width:1}
+.cut figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 30px;padding:22px 0 0}
+.cut figcaption b{font-size:clamp(20px,2vw,34px);color:var(--sun)}
+.cut figcaption span{font-size:16px}
+.model{display:grid;grid-template-columns:58% 1fr;margin-top:clamp(54px,6.4vw,110px);align-items:end;background:linear-gradient(var(--ink) 50%,#fff 50%)}
+.model img{aspect-ratio:1.6;object-fit:cover}
+.model>div{background:#fff;color:var(--ink);padding:clamp(30px,4vw,76px) var(--side) 20px clamp(28px,4vw,76px);align-self:end}
+
+.months{padding-top:var(--gap)}
+.months .ttl .txt{justify-self:end}
+.months ol{list-style:none;margin:0;padding:0 var(--side);display:grid;grid-template-columns:5fr 3.6fr 6fr}
+.months li{padding-right:clamp(14px,1.6vw,32px);display:flex;flex-direction:column}
+.months li:last-child{padding-right:0}
+.months img{height:clamp(240px,25vw,460px);object-fit:cover}
+.months li:nth-child(2) img{object-position:48% 50%}
+.bar{display:flex;align-items:center;min-height:50px;margin:0 calc(clamp(14px,1.6vw,32px)*-1) 0 0;padding-left:16px;background:var(--sun)}
+.months li:nth-child(2) .bar{background:#efb95a}
+.months li:last-child .bar{background:#d99a4c;margin-right:0}
+.months h3{margin:20px 0 0;font-size:clamp(20px,1.7vw,29px)}
+.months p{margin:.5em 0}
+
+.cost{padding:var(--gap) var(--side)}
+.sum{display:grid;grid-template-columns:1fr auto;align-items:end;gap:0 40px}
+.sum h2{grid-row:1/3}
+.sum p{margin:0}
+.big{font:400 clamp(44px,7vw,124px)/1.15 vDisplay,serif;letter-spacing:-.01em;white-space:nowrap}
+.big small{font-size:.42em;margin:0 .1em}
+.sum p+p{text-align:right}
+.split{display:flex;gap:3px;height:clamp(64px,7vw,120px);margin-top:clamp(28px,3vw,52px)}
+.split i{background:var(--ink)}
+.split i+i{background:#8b6a43}
+.split i+i+i{background:#c69658}
+.split i+i+i+i{background:#ddd5c9}
+.cost dl{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:0 30px;margin:26px 0 34px}
+.cost :is(dt,dd){border:0;padding:0}
+.cost dl div{padding-left:16px;border-left:5px solid var(--ink)}
+.cost dl div:nth-child(2){border-color:#8b6a43}
+.cost dl div:nth-child(3){border-color:#c69658}
+.cost dl div:nth-child(4){border-color:#ddd5c9}
+.cost dd{font:400 clamp(21px,1.9vw,32px)/1.5 vDisplay,serif}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;border-top:1px solid var(--rule);padding-top:26px}
+.foot p{margin:0}
+
+.team{display:grid;grid-template-columns:27% 1fr 30%;grid-template-rows:auto auto;position:relative}
+.team>img:first-child{grid-column:1/-1;aspect-ratio:2;object-fit:cover;object-position:50% 70%}
+.kanna{grid-column:1;grid-row:2;aspect-ratio:.9;object-fit:cover;object-position:50% 72%}
+.who{grid-column:2/4;grid-row:2;display:grid;grid-template-columns:1.1fr 1fr;gap:0 6%;padding:clamp(36px,4.6vw,88px) var(--side) 20px clamp(28px,5vw,96px);align-content:center}
+.who h2{grid-row:1/4}
+.who ul{list-style:none;display:flex;gap:26px;padding:0;margin:0;white-space:nowrap}
+.who li b{font-size:clamp(36px,3.6vw,64px);line-height:1.2;margin:0 3px}
+.who .txt{justify-self:start}
+
+.ask{display:grid;grid-template-columns:1fr 54%;background:var(--sun);margin-top:var(--gap);align-items:stretch}
+.ask>div{padding:clamp(46px,5.6vw,110px) clamp(24px,3vw,60px) clamp(40px,5vw,90px) var(--side)}
+.ask img{height:100%;object-fit:cover;min-height:460px}
+.ask .btn{min-height:72px;font-size:1.12em;margin-top:10px}
+.ask .btn:hover{background:#fff}
+.at{margin-bottom:0;border-top:1px solid #29241f66;padding-top:18px;margin-top:34px}
+
+@media(min-width:1120px){
+[data-art=sun].v-home .v-head{position:relative;color:var(--ink);background:none}
+[data-art=sun].v-home .v-bar{width:auto;padding:0 var(--side)}
+}
+@media(max-width:1119px){
+.say h1{font-size:clamp(28px,3.75vw,42px)}
+.say{padding-right:14px}
+.say .btn{padding-inline:16px;gap:8px;letter-spacing:0}
+.view figcaption{flex-wrap:wrap;padding-right:200px;gap:0 20px}
+.view figure a{height:clamp(420px,56svh,700px)}
+.h3rd{grid-template-columns:1fr 1.3fr}
+.h3rd .spec{grid-column:1/-1}
+.who{grid-template-columns:1fr}
+.who h2{grid-row:auto}
+.cost dl{grid-template-columns:1fr 1fr;gap:22px 30px}
+}
+@media(max-width:760px){
+main h2{letter-spacing:.02em}
+.ttl,.light .ttl{display:block}
+.ttl p{margin-top:14px}
+.top{display:flex;flex-direction:column}
+.top:before{right:0;top:4px;width:100%;height:176px;background:var(--pale)}
+.say{display:contents}
+.say h1{order:1;padding:8px var(--side) 16px;font-size:clamp(27px,7.9vw,44px);line-height:1.42}
+.say h1 span{display:inline}
+.say h1 span:nth-child(2):after{content:"\A";white-space:pre}
+.view{order:2}
+.say p{order:3;margin:0;padding:16px var(--side) 0}
+.go{order:4;width:auto;padding:18px var(--side) 0;grid-template-columns:1fr 1fr;gap:8px}
+.go .btn{padding:8px 12px;gap:6px;letter-spacing:0;font-size:15px}
+.go .btn:after{width:14px}
+.view figure a{height:clamp(230px,38svh,380px)}
+.view figcaption{display:grid;grid-template-columns:1fr;min-height:92px;padding:12px 142px 10px var(--side);font-size:15px}
+.view figcaption b{font-size:20px}
+.view .turn{bottom:22px;gap:4px}
+.view .turn button{width:46px;height:46px}
+.view output{font-size:14px;letter-spacing:0}
+.field{aspect-ratio:1.12;object-position:62% 70%}
+.note{width:92%;margin-top:-44px;padding:28px 20px 0 var(--side)}
+.stick{position:static;width:72%;margin:26px 0 0 auto}
+.homes article{display:block}
+.h1st .in{height:auto}
+.h1st .in img{height:auto;aspect-ratio:.86;object-position:50% 40%;width:93%}
+.spec,.h1st .spec,.h2nd .spec,.h3rd .spec{padding:24px var(--side)}
+.h1st .out{width:86%;margin-left:auto;aspect-ratio:1.5}
+.h2nd .in img{aspect-ratio:1.3}
+.h2nd .out{width:78%;margin:4px 0 0 auto;border:0}
+.h3rd{padding-bottom:10px}
+.h3rd :is(.out,.in img){height:auto;min-height:0;aspect-ratio:1.4}
+.h3rd .in{width:88%;margin:-30px 0 0 auto;position:relative}
+.season{margin-top:22px}
+.season button{flex:1 1 auto;padding:0 8px}
+.cut{padding:0}
+.cut svg{width:100%}
+.cut svg text{font-size:19px}
+.cut figcaption{display:block;padding:18px var(--side) 0}
+.cut figcaption span{display:block;margin-top:6px;line-height:1.7}
+.model{display:block;background:#fff}
+.model img{aspect-ratio:1.35}
+.model>div{padding:26px var(--side) 0}
+.months ol{display:block;padding:0 0 0 var(--side)}
+.months li{display:grid;grid-template-columns:64px 1fr;gap:0 18px;padding:0}
+.months img{grid-column:2;height:54vw}
+.bar,.months li:last-child .bar{grid-column:1;grid-row:1/4;margin:0;padding:14px 0;flex-direction:column;letter-spacing:0;font-size:17px;line-height:1.5}
+.months h3{grid-column:2;margin-top:14px}
+.months p{grid-column:2;padding:0 var(--side) 34px 0}
+.sum{display:block}
+.big{font-size:clamp(39px,12.2vw,70px);margin:16px 0 6px!important}
+.sum p+p{text-align:left}
+.split{height:62px}
+.cost dl{grid-template-columns:1fr;gap:0}
+.cost dl div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 12px 14px;margin-bottom:4px}
+.cost dt{line-height:1.5}
+.cost dd{white-space:nowrap;text-align:right;font-size:20px}
+.foot{display:block}
+.foot .btn{width:100%;margin-top:18px;padding-inline:18px;gap:10px;letter-spacing:0}
+.team{display:block}
+.team>img:first-child{aspect-ratio:1.3}
+.who{display:block;padding:32px var(--side)}
+.who ul{margin:16px 0;gap:18px}
+.kanna{width:62%;aspect-ratio:1.1}
+.ask{display:flex;flex-direction:column-reverse}
+.ask img{min-height:0;height:auto;aspect-ratio:1.35}
+.ask .btn{width:100%}
+}
+@media(min-width:761px){.foot .btn{white-space:nowrap;flex-shrink:0}}
+.view figure{animation:none}
+
+@media(min-width:1600px){.cost .sum{row-gap:16px}}
+</style>
+</head><body class="v-home" data-art="sun">
+<a class="v-skip" href="#content">本文へ</a>
+<div class="v-head" role="banner"><div class="v-bar"><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 21 23 5l22 16M8 17v23h31V17M20 40V25h9v15"></path><circle cx="35" cy="8" fill="currentColor" r="4" stroke="none"></circle></g></svg><b>日脚工務店</b></a>
+<button aria-controls="v-list" aria-expanded="false" class="v-toggle"><i></i>メニュー</button>
+<nav aria-label="サイト内" id="v-list"><a class="v-index" href="index.html">ホーム</a><a href="works/index.html">施工事例</a><a href="process/index.html">家づくりの流れ</a><a href="cost/index.html">費用</a><a href="about/index.html">私たちについて</a><a href="contact/index.html">見学・ご相談</a><div class="v-index"><a href="../../">見本一覧</a></div></nav></div></div>
+<main id="content">
+
+<section class="top">
+<div class="say">
+<h1><span>京都・霧野で</span><span>建てる、</span><span>木の注文住宅。</span></h1>
+<p>土地の影を測ってから、窓の場所を決めます。<br/>霧野から車で1時間以内、年に6棟まで。</p>
+<div class="go"><a class="btn" href="works/index.html">施工事例を見る</a><a class="btn line" href="contact/index.html">見学・土地の相談</a></div>
+</div>
+<div class="view" data-gallery="">
+<figure><a href="works/index.html#takamado"><img src="assets/takamado_naka-2400.webp" srcset="assets/takamado_naka-1500.webp 1500w, assets/takamado_naka-2400.webp 2400w" sizes="(max-width:760px) 100vw, 66vw" alt="高窓から光が差し込む吹き抜けと木の階段" width="2400" height="1600"/></a><figcaption><b>高窓の家</b><span>条里市　2階建て・26坪</span><span>概算　3,390万円</span></figcaption></figure>
+<figure hidden=""><a href="works/index.html#hisashi"><img src="assets/hisashi_fuyu-1500.webp" alt="光が奥まで入る平屋の居間" width="1500" height="1000"/></a><figcaption><b>長いひさしの家</b><span>霧野市　平屋・28坪</span><span>概算　3,548万6,000円</span></figcaption></figure>
+<figure hidden=""><a href="works/index.html#asa"><img src="assets/asa_daidokoro-1500.webp" alt="東の窓に面した台所" width="1500" height="1000"/></a><figcaption><b>朝の台所の家</b><span>朝津市　2階建て・29.3坪</span><span>概算　3,680万円</span></figcaption></figure>
+<div class="turn"><button type="button" aria-label="前の写真" data-left=""></button><output aria-live="polite">1 / 3</output><button type="button" aria-label="次の写真" data-right=""></button></div>
+</div>
 </section>
-<figure class="nikisetsu"><picture><source media="(max-aspect-ratio:1/1)" srcset="assets/niki-t.webp"><img src="assets/niki-y.webp" loading="lazy" alt="同じ家を横から見た断面。上の冬は日が床の奥まで届き、下の夏は庇が日をさえぎって床は日陰になっている。"></picture></figure>
 
-<section class="jitsurei" id="jitsurei" tabindex="-1">
-  <div class="jitsurei__s"><img src="assets/takamado_soto-1500.webp" srcset="assets/takamado_soto-800.webp 800w, assets/takamado_soto-1500.webp 1500w, assets/takamado_soto-2400.webp 2400w" sizes="100vw" alt="隣家のかわら屋根が迫る住宅地で、2階の高い所に横長の窓がある家の外観。" loading="lazy"  width="2400" height="1600"></div>
-  <div class="jitsurei__t"><h2><span class="nb"><span class="nw">隣家</span>まで<span class="nw">2m</span>でも</span><span class="nb">明るい高窓</span></h2><p><span class="nw">床から4.9mの窓</span>で光を招き、<span class="nw">白い壁</span>に当てて<span class="nw">1階</span>へ落とします。</p></div>
-  <div class="jitsurei__n"><img src="assets/takamado_ima-1500.webp" srcset="assets/takamado_ima-800.webp 800w, assets/takamado_ima-1500.webp 1500w" sizes="(min-width:1000px) 44vw, 100vw" alt="高い窓から入った光が、吹き抜けの白い壁を照らしている居間。" loading="lazy"  width="1500" height="2250"></div>
-  <div class="jitsurei__o"><p class="chu">高窓の家　<span class="nw">26坪</span><span class="nw">2階建て</span></p><p><a class="b" href="works/index.html" data-keep>3つの実例を見る</a></p></div>
+<section class="land">
+<img class="field" src="assets/tochi-2400.webp" srcset="assets/tochi-1500.webp 1500w, assets/tochi-2400.webp 2400w" sizes="100vw" alt="候補地に棒を立て、影を見る家族と設計担当者" width="2400" height="1600" loading="lazy"/>
+<div class="note"><h2>まず、土地に<br/>棒を1本立てます。</h2>
+<p>同じ南向きでも、隣の屋根や遠くの山で、部屋に届く光は変わります。影の長さを測るのが、設計の始まりです。</p>
+<p class="free"><b>購入前の候補地も、3か所まで無料</b>で一緒に見に行きます。</p>
+<a class="txt" href="contact/index.html">土地探しについて相談する</a></div>
+<img class="stick" src="assets/bou-800.webp" alt="地面に立てた棒と、影の長さを測る巻き尺" width="800" height="533" loading="lazy"/>
 </section>
 
-<section class="hiashi">
-  <div class="hiashi__t"><h2><span class="nb"><span class="nw">日当たり</span>の図から</span><span class="nb">間取りを決める</span></h2><p>まず現地で<span class="nw">隣家</span>や山の影を測り、季節ごとの<span class="nw">日脚図</span>を<span class="nw">お渡しします。</span><br>測る前に「必ず日が入る」とは<span class="nw">申し上げません。</span></p></div>
-  <div class="hiashi__p"><img src="assets/uchiawase-1500.webp" srcset="assets/uchiawase-800.webp 800w, assets/uchiawase-1500.webp 1500w, assets/uchiawase-2400.webp 2400w" sizes="(min-width:1000px) 60vw, 100vw" alt="設計者と夫婦が、机の上の同じ日脚図を指さしながら見ている。" loading="lazy"  width="2400" height="1600"></div>
-  <div class="hiashi__j"><ol><li>土地計測</li><li><span class="nw">日脚図</span></li><li>白い模型</li><li>工事</li></ol><p class="chu">引き渡しまで<span class="nw">約14か月</span></p>
-  <p><a class="b" href="process/index.html" data-keep>家づくりの流れ</a></p>
-  <details><summary><span class="nw">日当たり</span>の計算の前提</summary><p>北緯<span class="nw">35度</span>、真南の<span class="nw">幅3.6m×</span><span class="nw">高さ2.2mの窓</span>、庇<span class="nw">60cm</span>、周囲に遮る物がない場合の模型計算です。正午の太陽の高さは夏至<span class="nw">78.4度</span>で床は日陰、冬至<span class="nw">31.6度</span>で<span class="nw">床の奥2.98mまで</span>。実際の土地では<span class="nw">隣家</span>や山の高さを測って影を描き足します。日照を保証するものではありません。</p></details></div>
+<section class="homes">
+<div class="ttl"><h2>土地が違えば、<br/>窓も違う。</h2><p>三つの土地に建てた、三つの家です。概算は設計料・税込み。土地代、登記、庭の工事は含みません。</p></div>
+
+<article class="h1st">
+<a class="in" href="works/index.html#takamado"><img src="assets/takamado_ima-1500.webp" alt="高窓の光が白い壁に映る居間" width="1500" height="2250" loading="lazy"/></a>
+<div class="spec"><h3>高窓の家</h3><p class="why">南の隣家まで、わずか2メートル。</p>
+<svg viewBox="0 0 420 210" role="img" aria-label="略図。隣の屋根を越えた光が、高窓から白い壁へ届く"><path class="sun" d="M62 0H104L336 142V168Z"/><path class="ln" d="M0 190H420M176 190V70M176 44V28M176 28 352 44M336 42V190M176 118H250"/><path class="wl" d="M336 42V190"/><path class="nb" d="M6 190V94H-4L62 56 128 94H122V190Z"/><path class="dm" d="M122 176H176M122 170V182M176 170V182"/><text x="149" y="166" text-anchor="middle">2m</text><text x="62" y="152" text-anchor="middle">隣家</text><text x="204" y="53">高窓</text><text x="346" y="112">白い壁</text></svg>
+<p>屋根を越える高さに窓を取りました。吹き抜けの白い壁を伝って、1階の居間に光が届きます。</p>
+<dl><dt>敷地</dt><dd>条里市　78㎡</dd><dt>建物</dt><dd>2階建て・26坪</dd><dt>概算</dt><dd class="yen">3,390万円</dd></dl>
+<a class="txt" href="works/index.html#takamado">高窓の家の敷地と窓</a></div>
+<img class="out" src="assets/takamado_soto-1500.webp" alt="隣家の屋根越しに見える高窓" width="1500" height="1000" loading="lazy"/>
+</article>
+
+<article class="h2nd">
+<a class="in" href="works/index.html#hisashi"><img src="assets/hisashi_soto-1500.webp" alt="南へ低く伸びる屋根の平屋" width="1500" height="1000" loading="lazy"/></a>
+<div class="spec"><h3>長いひさしの家</h3><p class="why">田んぼに向かって開けた、南の窓。</p>
+<p>60センチのひさしで夏の高い日を遮ります。冬には、窓から約3メートル奥まで日が差します。</p>
+<dl><dt>敷地</dt><dd>霧野市　312㎡</dd><dt>建物</dt><dd>平屋・28坪</dd><dt>概算</dt><dd class="yen">3,548万6,000円</dd></dl>
+<a class="txt" href="works/index.html#hisashi">長いひさしの家の敷地と窓</a></div>
+<img class="out" src="assets/hisashi_fuyu-1500.webp" alt="冬の光が差し込む平屋の居間" width="1500" height="1000" loading="lazy"/>
+</article>
+
+<article class="h3rd">
+<img class="out" src="assets/asa_soto-1500.webp" alt="東の角地に建つ住宅" width="1500" height="1000" loading="lazy"/>
+<a class="in" href="works/index.html#asa"><img src="assets/asa_daidokoro-1500.webp" alt="流し台の上の横長の窓" width="1500" height="1000" loading="lazy"/></a>
+<div class="spec"><h3>朝の台所の家</h3><p class="why">朝食を作る時間に、手もとを明るく。</p>
+<p>東と南が道路に面した角地です。流し台の上に東向きの窓を設け、朝7時の光を取り込みました。</p>
+<dl><dt>敷地</dt><dd>朝津市　124㎡</dd><dt>建物</dt><dd>2階建て・29.3坪</dd><dt>概算</dt><dd class="yen">3,680万円</dd></dl>
+<a class="txt" href="works/index.html#asa">朝の台所の家の敷地と窓</a></div>
+</article>
+<p class="all"><a class="btn" href="works/index.html">施工事例を一覧で見る</a></p>
 </section>
 
-<section class="okane">
-  <div class="okane__k"><h2><span class="nw">28坪</span>の平屋の総額例</h2><p class="kazu">3,548<small>万</small>6,000<small>円</small></p><p>建物工事・給排水・設計申請・消費税込み。土地代や登記、庭の工事は含まれません。</p></div>
-  <div class="okane__p"><img src="assets/hisashi_soto-1500.webp" srcset="assets/hisashi_soto-800.webp 800w, assets/hisashi_soto-1500.webp 1500w" sizes="100vw" alt="28坪の平屋「長いひさしの家」。焼杉の壁と大きな窓に、冬の低い日が当たっている。" loading="lazy"  width="1500" height="1000"></div>
-  <div class="okane__o"><p>契約前の<span class="nw">日脚図</span>作成は<span class="nw">税込11万円まで</span></p><p><a class="b" href="cost/index.html" data-keep>費用の内訳と支払い</a></p>
-  <details><summary>契約しなかった時の費用</summary><p>初回相談と<span class="nw">候補地</span>同行（<span class="nw">3か所まで</span>）は無料です。契約に至らなかった場合にかかるのは、ご依頼いただいた<span class="nw">日脚図</span>の制作費<span class="nw">11万円</span>（税込）だけ。図面はそのまま<span class="nw">お渡しします。</span>ご契約時は設計料から差し引きます。</p></details></div>
+<section class="light">
+<div class="ttl"><h2>ひさし60センチで、<br/>夏は日陰、冬は日なた。</h2>
+<div class="season" role="group" aria-label="季節を選ぶ"><button type="button" data-alt="78.44" data-say="床に日は当たりません" aria-pressed="false">夏至</button><button type="button" data-alt="55" data-say="窓から約0.9メートルまで届きます" aria-pressed="false">春分・秋分</button><button type="button" data-alt="31.56" data-say="窓から約3メートルまで届きます" aria-pressed="true">冬至</button></div></div>
+<figure class="cut">
+<svg viewBox="-190 -90 720 350" role="img" aria-label="平屋の断面図。冬至の正午、日の光は窓から約3メートル奥まで床に届く">
+<g class="rays"><path id="beam" class="sun" d="M-60 0 298 220H0V36.9Z"/><path id="ray" class="ray" d="M-190 -79.9 298 220"/></g>
+<path class="gr" d="M-190 232H530V260H-190Z"/>
+<path class="ln" d="M0 220H470V232M0 220V232M470 220V-52"/>
+<path class="rf" d="M-60 0V-10L486 -78V-64L0 -4V0Z"/>
+<path class="gl" d="M0 0V220"/>
+<path class="ln thin" d="M392 220V150H452V220M392 170H452"/>
+<g id="mark"><path class="dm" d="M0 244H298M0 238V250M298 238V250"/><text id="far" x="149" y="240" text-anchor="middle"></text></g>
+<path class="dm" d="M-60 -26H0M-60 -32V-20M0 -32V-20"/><text x="-30" y="-36" text-anchor="middle">60cm</text>
+<path class="dm" d="M-122 0V220M-128 0H-116M-128 220H-116"/><text x="-130" y="150" text-anchor="end">2.2m</text>
+</svg>
+<figcaption><b id="say" aria-live="polite">窓から約3メートルまで届きます</b><span>正午の計算。真南の窓、北緯35度、周りに遮る物がない場合</span></figcaption>
+</figure>
+<div class="model"><img src="assets/mokei-1500.webp" alt="窓辺の机に置いた木の家の模型" width="1500" height="1000" loading="lazy"/><div><h3>図の次は、模型で確かめます</h3><p>季節ごとに、床のどこまで日が届くかを描いた一枚の「日脚図」。その図をもとに、30分の1の模型を窓辺に置いて、一緒に中をのぞきます。</p><a class="txt" href="process/index.html#tamesu">ひさしの長さと窓の向きを試す</a></div></div>
 </section>
 
-<section class="hito">
-  <div class="hito__p"><img src="assets/rokunin-1500.webp" srcset="assets/rokunin-800.webp 800w, assets/rokunin-1500.webp 1500w, assets/rokunin-2400.webp 2400w" sizes="100vw" alt="木の作業場の前に並ぶ、設計2人、大工3人、現場監督1人。" loading="lazy"  width="2400" height="1600"></div>
-  <div class="hito__t"><h2><span class="nb"><span class="nw">6人</span>で年<span class="nw">6棟</span>、</span><span class="nb"><span class="nw">候補地</span>同行から</span></h2><p>霧野から<span class="nw">車1時間以内</span>なら、<span class="nw">候補地</span><span class="nw">3か所まで</span>無料で<span class="nw">一緒に</span>見に行きます。</p>
-  <p class="osu"><a class="b" href="contact/index.html" data-keep><span class="nw">候補地</span>を相談する</a><a class="ln" href="about/index.html" data-keep>作る人と作業場</a></p></div>
+<section class="months">
+<div class="ttl"><h2>家ができるまで、約14か月</h2><a class="txt" href="process/index.html">家づくりの流れを詳しく見る</a></div>
+<ol>
+<li><img src="assets/sekkei-1500.webp" alt="設計室で模型を見る設計担当者" width="1500" height="1000" loading="lazy"/><b class="bar"><span>1〜5</span><span>か月目</span></b><h3>測る・描く</h3><p>土地を測り、日脚図と模型で間取りを決めます。日脚図の作成は税込11万円です。</p></li>
+<li><img src="assets/daiku-1500.webp" alt="作業場で木材を刻む大工" width="1500" height="1000" loading="lazy"/><b class="bar"><span>6〜8</span><span>か月目</span></b><h3>契約・刻む</h3><p>見積もりと契約を終えたら、建築申請の間に大工が柱と梁を刻みます。</p></li>
+<li><img src="assets/genba-1500.webp" alt="木造住宅の現場で図面を確かめる様子" width="1500" height="1000" loading="lazy"/><b class="bar"><span>9〜14</span><span>か月目</span></b><h3>建てる・引き渡す</h3><p>工事中は毎週、写真をお届けします。お引き渡し後、最初の冬至に日当たりを測りに伺います。</p></li>
+</ol>
+</section>
+
+<section class="cost">
+<div class="sum"><h2>28坪の平屋に<br/>かかった費用</h2><p class="big">3,548<small>万</small>6,000<small>円</small></p><p>霧野市「長いひさしの家」の例。消費税を含みます。</p></div>
+<div class="split" aria-hidden="true"><i style="flex:2660"></i><i style="flex:300"></i><i style="flex:266"></i><i style="flex:322.6"></i></div>
+<dl><div><dt>建物工事</dt><dd>2,660万円</dd></div><div><dt>地盤調査・給排水・足場</dt><dd>300万円</dd></div><div><dt>設計・建築申請</dt><dd>266万円</dd></div><div><dt>消費税</dt><dd>322万6,000円</dd></div></dl>
+<div class="foot"><p>土地代、登記やローンの手数料、家具、庭・外構は別です。</p><a class="btn" href="cost/index.html">費用の内訳と4回の支払い時期</a></div>
+</section>
+
+<section class="team">
+<img src="assets/rokunin-2400.webp" srcset="assets/rokunin-1500.webp 1500w, assets/rokunin-2400.webp 2400w" sizes="100vw" alt="作業場の前に立つ日脚工務店の6人" width="2400" height="1600" loading="lazy"/>
+<div class="who"><h2>設計室の下は、<br/>大工の刻み場です。</h2>
+<ul><li>設計<b>2</b>人</li><li>大工<b>3</b>人</li><li>現場監督<b>1</b>人</li></ul>
+<p>設計した本人が毎週現場を見られるよう、年6棟に限っています。</p><a class="txt" href="about/index.html">日脚工務店について</a></div>
+<img class="kanna" src="assets/kanna-1500.webp" alt="作業場のかんなと削りくず" width="1024" height="1536" loading="lazy"/>
+</section>
+
+<section class="ask">
+<div><h2>作業場の見学と、<br/>土地のご相談</h2><p>土地が決まる前でも大丈夫です。<br/>2営業日以内に、設計担当者からメールでお返事します。</p><a class="btn" href="contact/index.html">見学・相談を申し込む</a>
+<p class="at">京都府霧野市千早町<br/>月〜土　8:30〜17:30　見学は予約制です。</p></div>
+<img src="assets/uchiawase-1500.webp" alt="模型と図面を囲む設計担当者との打ち合わせ" width="1500" height="1000" loading="lazy"/>
 </section>
 </main>
-<footer class="shita">
-  <nav aria-label="ページの案内"><ul><li><a href="works/index.html" data-keep>家の実例</a></li><li><a href="cost/index.html" data-keep>費用</a></li><li><a href="process/index.html" data-keep>家づくりの流れ</a></li><li><a href="about/index.html" data-keep>作る人</a></li><li><a href="contact/index.html" data-keep>相談する</a></li></ul></nav>
-  <p>日脚工務店（ひあしこうむてん）<br>京都府霧野市千早町（架空の住所）<br>電話 000-0000-0000</p>
-  <p class="shita__m">架空の会社の制作見本です　<span class="nb">合同会社aliba</span><br><a href="../../">見本一覧</a></p>
-</footer>
-<script src="assets/site.js"></script>
-</body>
-</html>
+<div class="v-foot" role="contentinfo"><div><div><a class="v-brand" href="index.html"><svg aria-hidden="true" viewbox="0 0 46 46"><g fill="none" stroke="currentColor" stroke-width="2.1"><path d="M2 21 23 5l22 16M8 17v23h31V17M20 40V25h9v15"></path><circle cx="35" cy="8" fill="currentColor" r="4" stroke="none"></circle></g></svg><b>日脚工務店</b></a><p>京都府霧野市千早町<br/>月曜から土曜　8:30〜17:30</p></div><nav aria-label="家づくり"><a href="works/index.html">施工事例</a><a href="process/index.html">家づくりの流れ</a><a href="cost/index.html">費用</a><a href="about/index.html">私たちについて</a><a href="contact/index.html">見学・ご相談</a></nav><div class="v-demo">合同会社aliba　架空の事業者の制作見本です<a href="../../">見本一覧</a></div></div></div><script>
+// ひさし60cm・窓の高さ2.2mの断面に、正午の光が届く範囲を描く（1m=100）
+(()=>{
+ const $=id=>document.getElementById(id)
+ const beam=$('beam'),ray=$('ray'),far=$('far'),mark=$('mark'),say=$('say')
+ const keys=[...document.querySelectorAll('[data-alt]')]
+ const calm=matchMedia('(prefers-reduced-motion:reduce)')
+ let at=31.56,frame
+ function draw(deg){
+  const slope=Math.tan(deg*Math.PI/180)
+  const reach=220/slope-60
+  if(reach>0)beam.setAttribute('d',`M0 ${60*slope} ${reach} 220H0Z`)
+  else beam.setAttribute('d','M0 220Z')
+  const x=reach>0?reach:220/slope-60
+  ray.setAttribute('d',`M${-60-90/slope} -90 ${x} 220`)
+  mark.style.display=reach>4?'':'none'
+  mark.firstElementChild.setAttribute('d',`M0 244H${reach}M0 238V250M${reach} 238V250`)
+  far.setAttribute('x',reach+12);far.setAttribute('y',251);far.setAttribute('text-anchor','start')
+  far.textContent=(reach/100).toFixed(1)+'m'
+ }
+ keys.forEach(k=>k.onclick=()=>{
+  keys.forEach(x=>x.setAttribute('aria-pressed',String(x===k)))
+  say.textContent=k.dataset.say
+  document.querySelector('.cut svg').setAttribute('aria-label','平屋の断面図。'+k.textContent+'の正午は、'+k.dataset.say)
+  cancelAnimationFrame(frame)
+  const from=at,to=+k.dataset.alt,start=performance.now()
+  if(calm.matches){draw(at=to);return}
+  const step=t=>{const p=Math.min(1,(t-start)/700),e=1-(1-p)**3;draw(at=from+(to-from)*e);if(p<1)frame=requestAnimationFrame(step)}
+  frame=requestAnimationFrame(step)
+ })
+ draw(at)
+})()
+</script></body></html>
