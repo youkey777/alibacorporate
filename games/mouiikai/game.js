@@ -164,7 +164,7 @@ function begin(p='',res=false,i=0,stop=false,archive=false){
 }
 // 題は「　」や「、」の所で行を分ける（言葉の途中で折れないように）
 const phr=t=>t.split(/　|(?<=[、。？！」])/).map(x=>'<span class="ph">'+x+'</span>').join('<wbr>');
-const film=c=>CDN+D.files[c]+'.mp4?v=4';   // 字幕と絵を直した 12/31 の版（前の版を覚えているブラウザに、新しい方を読ませる）
+const film=c=>CDN+D.files[c]+'.mp4?v=5';   // 字幕と絵を直した 12/31 の版（前の版を覚えているブラウザに、新しい方を読ませる）
 function broken(){
  if(!['loading','hold','play'].includes(phase))return;
  loadingAt=[Math.max(stored,loadingAt[0]),false];epoch++;v.pause();phase='error';paint();toast('読み込めませんでした。画面を押すと、もう一度読み込みます');Y('neterr',path.length)

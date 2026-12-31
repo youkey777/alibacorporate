@@ -112,9 +112,12 @@ function setPos(q, n, a, claim) {
   if (!claim && !mine()) return;   // 相談ごとの位置も、最後に開いた画面だけが書く   // q＝いま読んでいる所（null で消す） / a＝その相談の続きの位置（null で消す）
   const m = Object.assign({}, (ST.pos() || {}).a); if (n) { if (a) m[n] = a; else delete m[n]; }
   for (const i in m) if (!S.picks[i] || !Array.isArray(m[i]) || m[i][0] !== S.picks[i] || known(i)) delete m[i];
-  if (q === undefined) q = Object.assign({}, ST.pos()); else if (q) q.own = ST.tab;
-  ST.setPos(q || Object.keys(m).length ? Object.assign({}, q, { a: m }) : null);
+  const o = ST.pos() || {}, qq = q && q.kind === "q" && q.no ? { no: q.no, name: q.name, t: q.t, run: q.run } : o.q && !S.picks[o.q.no] ? o.q : null;   // 返信前の読みかけは、ほかの相談の続きを読んでも残す
+  if (q === undefined) q = Object.assign({}, o); else if (q) q.own = ST.tab;
+  ST.setPos(q || qq || Object.keys(m).length ? Object.assign({}, q, { a: m, q: qq }) : null);
 }
+// まだ返信していない相談の読みかけ
+function midQ(n) { const x = (ST.pos() || {}).q; return x && x.no === n && x.run === S.run && !S.picks[n] && n === nextNo() && x.name === qBase(n) && x.t > 0 ? { no: n, kind: "q", t: Number(x.t) || 0 } : null; }
 function resume() {
   const p = ST.pos();
   if (p && p.run === S.run && BASES[p.name]) {
@@ -126,6 +129,7 @@ function resume() {
   let m = 30; while (m > 0 && !S.picks[m]) m--;   // 最後に返信した相談の続きを、まだ読み終えていない
   if (m === 29 && unread()) m = unread();
   if (m && S.pro && !known(m)) return { no: m, kind: "a", k: S.picks[m], t: aPos(m) };
+  if (S.pro && nextNo()) return midQ(nextNo());
   return null;
 }
 function goResume(x) {
@@ -259,7 +263,7 @@ function list() {
     <div class="stats"><div><b class="o">${c.ok}</b><span>無事</span></div><div><b>${c.ng}</b><span>途切れた</span></div><div><b>${30 - done}</b><span>のこり</span></div></div>`;
   if (rs && rs.no && rs.kind === "a") h += `<div class="group"><button class="cell link" type="button" id="lres"><span class="ic red">${TI.play}</span><span class="ct"><b>No.${pad(rs.no)} の続きを読む</b><span>返信したあとの話が、まだ途中です</span></span><span class="chev">${TI.chev}</span></button></div>`;
   if (nx && S.pro) {
-    const e = ep(nx), mid = rs && rs.kind === "q" && rs.no === nx;
+    const e = ep(nx), mid = !!midQ(nx) || (rs && rs.kind === "q" && rs.no === nx);
     h += `<button class="feat" type="button" data-ep="${nx}"><img class="cv" src="${pic(nx)}" alt=""><div class="sh"></div>
       <div class="fi"><span class="pill red"><i></i>${mid ? "読みかけ" : "新しい相談"}</span><div class="fno">相談 No.${pad(nx)}${nx % 5 === 0 ? "　特別な回" : ""}</div><div class="ftt">${esc(ttl(e))}</div></div><span class="fgo">${TI.play}開く</span></button>`;
   }
@@ -292,7 +296,7 @@ function sheet(html) { const s = $("#sheet"); s.innerHTML = `<div class="box"><d
 function closeSheet() { const s = $("#sheet"); s.hidden = true; s.innerHTML = ""; }
 function openEp(n) {
   if (gone()) return;
-  const e = ep(n), k = S.picks[n], r = result(n), kn = known(n), rs = resume(), mid = rs && rs.no === n ? rs : null, open = unlocked(n), pv = !k && S.prev[n];
+  const e = ep(n), k = S.picks[n], r = result(n), kn = known(n), rs = resume(), mid = rs && rs.no === n ? rs : midQ(n), open = unlocked(n), pv = !k && S.prev[n];
   let h = `<div class="door"><div class="hero" style="background-image:url(${pic(n)})"></div><div class="in">
     <div class="no">相談 No.${pad(n)}${n % 5 === 0 ? "　特別な回" : ""}</div><h3>${esc(ttl(e))}</h3><div class="who">${esc(n === 30 ? "相談者　？？？" : "相談者　" + e.who)}</div>`;
   if (k) h += `<div class="res">あなたの返信　${k}　${esc(e[k] || "")}${kn && n < 30 ? `<br>結果　<b class="${r === "ok" ? "o" : "g"}">${r === "ok" ? "相談者は 無事" : "返信が 途切れた"}</b>` : ""}</div>`;
@@ -315,7 +319,7 @@ function openEp(n) {
   $$("[data-a]", s).forEach((b) => (b.onclick = () => { if (gone()) return; if (b.dataset.a === "old") { closeSheet(); return playA(n, b.dataset.k, { replay: true }); } ACT[b.dataset.a](); }));
 }
 // 次の相談へ。前に返信したことのある相談なら扉を出す（同じ返信で通るか、選び直すかを決められる）
-function next(n) { const r = resume(); if (r && r.no === n && r.kind === "q") return goResume(r); if (S.prev[n]) { stopBase(); go("list"); openEp(n); } else startEp(n); }
+function next(n) { const r = midQ(n); if (r) return goResume(r); if (S.prev[n]) { stopBase(); go("list"); openEp(n); } else startEp(n); }
 // 戻る前と同じ返信で進む（n から m まで）
 function sameTo(n) { let m = n; while (m < 29 && !S.picks[m + 1] && canSame(m + 1)) m++; return m; }
 function same(n, m) {
