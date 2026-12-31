@@ -1,0 +1,8 @@
+Noto Sans JP
+© 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+
+IBM Plex Sans
+Copyright 2019 IBM Corp. All rights reserved.
+
+These two fonts are distributed under the SIL Open Font License, Version 1.1.
+See OFL-ZenKakuGothicNew.txt in this folder for the full license.

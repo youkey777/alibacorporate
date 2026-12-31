@@ -1,0 +1,29 @@
+/* 見た目の設定はここだけ。白と、澄んだ濃いグレー。余白と書体は会社サイトの「Web・LP制作」に合わせた値。ここを替えると、制作見本の5ページ全部が変わる */
+body.pf{
+  /* 色 */
+  --c-bg:#fff; --c-tint:#f3f4f6;                                    /* 白・絵のうしろのうすい地 */
+  --c-ink:#14181f; --c-text:#4c535e; --c-line:#e2e5e9;              /* 見出し・本文・細い線 */
+  --c-key:#14181f; --c-key-on:#3b4451; --c-key-ink:#fff;            /* 押せる所・いまいる所 */
+  --c-dot:#8d95a1; --c-edge:#14181f17; --c-shade:#14181f47;         /* 切り替えの点・絵のふち・紙の影 */
+  --c-ad:#ffc794; --c-ad-soft:#fff2e6; --c-ad-mark:#e8772e;          /* 動画のタブ: 商品・イベント（選択中・未選択・印） */
+  --c-med:#a3dcf8; --c-med-soft:#eaf6fd; --c-med-mark:#1c8fcc;      /* 動画のタブ: 医療 */
+  --c-view:#0d1015; --c-view-ink:#fff;                              /* 動画と絵を大きく見る画面 */
+  /* 書体と字の大きさ */
+  --f:Zen,'Noto Sans JP',system-ui,sans-serif; --w:500; --ls:.03em; --lh:1.9;
+  --s-page:clamp(26px,calc(22px + .75vw),34px);                     /* ページの題。5ページとも同じ大きさ */
+  --s-pick:clamp(20px,calc(17px + .6vw),26px);                      /* 入口で、いま見えている作品の名前 */
+  --s-item:clamp(15px,calc(14px + .25vw),18px);                     /* 会社名・商品名・動画の題 */
+  --s-text:clamp(15px,calc(14.5px + .1vw),16px); --s-lead:15px; --s-menu:15px; --s-small:14px;
+  /* 余白と幅 */
+  --max:1200px; --side:clamp(20px,5vw,80px); --gap:clamp(12px,2.8vw,40px); --row:clamp(32px,4.4vw,64px);
+  --top:clamp(32px,4.2vw,64px); --sec:clamp(72px,8.4vw,128px);
+  /* 形 */
+  --r-pic:clamp(8px,.85vw,12px); --r-paper:2px; --r-btn:8px; --btn-h:54px; --nav-pic:40px;
+  --line:1px solid var(--c-line); --ease:cubic-bezier(.22,.8,.24,1);
+}
+/* 大きい画面では、幅を広げ、字は少しだけ大きくする */
+@media (min-width:1800px){ body.pf{ --max:1360px; } }
+@media (min-width:2000px){ body.pf{ --max:1760px; --gap:48px; --row:76px; --top:76px; --sec:144px;
+  --s-page:38px; --s-pick:30px; --s-item:20px; --s-text:18px; --s-lead:18px; --s-menu:18px; --s-small:18px; --btn-h:60px; --nav-pic:46px; } }
+@media (min-width:3000px){ body.pf{ --gap:56px; --row:88px; --top:88px; --sec:168px;
+  --s-page:44px; --s-pick:34px; --s-item:23px; --s-text:20px; --s-lead:20px; --s-menu:20px; --s-small:18px; --btn-h:66px; --nav-pic:52px; } }
