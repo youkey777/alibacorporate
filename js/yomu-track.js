@@ -1,7 +1,7 @@
 // 遊ばれ方の計測（2026-12-31）。名前・メール・返信の文などは送らない。送るのは番号だけの印と、どこから来て・どの話まで進み・何分遊んだか
 (function () {
   "use strict";
-  var API = "https://aliba-yomu.h-free-sence-y.workers.dev/e", GAME = window.YOMU_GAME, VER = "1231";
+  var API = "https://aliba-yomu.h-free-sence-y.workers.dev/e", GAME = window.YOMU_GAME, VER = "1231h";
   var q = new URLSearchParams(location.search), ua = navigator.userAgent, ls = null; try { ls = localStorage; ls.getItem("x"); } catch (e) { ls = null; }
   var get = function (k) { try { return ls && ls.getItem(k); } catch (e) { return null; } }, put = function (k, v) { try { ls && ls.setItem(k, v); } catch (e) {} };
   var rnd = function () { try { return crypto.randomUUID(); } catch (e) { return Date.now().toString(36) + Math.random().toString(36).slice(2, 12); } };

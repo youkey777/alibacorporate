@@ -379,7 +379,7 @@ body.scrolled .nav .nv-s{opacity:1}
 .ep.lock .no{background:rgba(255,255,255,.06)}
 
 /* ---------- ブラウザ公開版（2026-12-31）---------- */
-.wjump{display:block;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:600;line-height:1.4;font-family:inherit;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.wjump{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:14px;font-weight:600;line-height:1.4;font-family:inherit;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .wfoot{margin-top:12px;text-align:center;font-size:11px;line-height:1.8;color:#b7bed4}
 .wfoot a,.note a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 a.cell{color:inherit;text-decoration:none}
@@ -392,3 +392,24 @@ body.web .wjump{width:min(100%,340px);margin:0}body.web .wfoot{margin:0}
 body.web #roll .skip{background:#0b0e19;z-index:3}
 body.web #tabs{grid-template-columns:repeat(4,1fr)}
 body.web .stats+.group,body.web .feat+.group{margin-top:14px}
+.wjump span{display:grid;opacity:.7}.wjump svg{width:16px;height:16px;display:block}.wjump:active{transform:scale(.98)}
+/* 12/31 ここから戻る・読みかけ・通信の知らせ */
+.bnote{margin:-4px 0 2px;text-align:center;font-size:12px;color:var(--t2)}
+.bl{list-style:none;margin:0 0 20px;padding:4px 14px;border-radius:12px;background:#1c2029;text-align:left}
+.bl li{display:flex;gap:12px;padding:10px 0;font-size:13px;line-height:1.6}.bl li+li{border-top:.5px solid var(--sep)}
+.bl b{flex:none;width:92px;font-weight:700}.bl span{color:#b9bfd0}
+#ptap button{height:auto;min-height:56px;padding:12px 26px;line-height:1.6}#ptap small{font-size:12px;letter-spacing:.04em;color:#c6cbe0}
+.ep.past .cv{filter:grayscale(.6) brightness(.55)}
+#sheet .box{max-height:88vh;max-height:88dvh;overscroll-behavior:contain}
+.door .hero{height:min(220px,26vh)}
+.b1{display:flex;align-items:center;justify-content:center;gap:8px}.b1 svg{width:18px;height:18px}
+#sheet .in p,#sheet .in h3,.door h3,.note,.rl{text-wrap:pretty}.cell .ct b{text-wrap:balance}
+/* 12/31 3社の点検（1回目）で出た直し */
+#title .menu{pointer-events:none}
+#title .notif{pointer-events:none}
+#pbar button{white-space:nowrap;flex:none}#pname{min-width:0}
+@media(max-width:374px){#pbar{gap:4px;padding-left:6px;padding-right:6px}#pbar button{padding:0 9px;font-size:11px}#pprev span,#ppause svg{display:none}#pname{font-size:11px;letter-spacing:0}}
+body.web #title .ghosts{top:9%;height:30%}
+@media(max-height:760px){body.web #title .ghosts{height:18%}}
+@media(max-height:600px){#sheet .in{padding-top:8px}.sh-ic{width:40px;height:40px;margin-top:2px}.sh-ic svg{width:20px;height:20px}#sheet .in h3{margin:8px 0 4px;font-size:17px}#sheet .in p{margin-bottom:10px;font-size:13px;line-height:1.6}.bl{margin-bottom:12px}.bl li{padding:7px 0;font-size:12px}.bl b{width:84px}}
+@media(max-height:450px){#title .notif,#title .logo .mk,body.web #title .ghosts{display:none}#title .logo h1{font-size:34px;margin:0}body.web #title .logo .sub{margin-top:20px}body.web #title .logo{margin-bottom:10px}#title .chip,.wfoot{display:none}body.web #title .menu{flex-direction:row;justify-content:center;padding-bottom:10px}.pbtn{width:260px;height:52px}body.web .wjump{width:220px}#result .rph{display:none}#result{gap:8px}#result .btns{flex-direction:row;width:auto;margin-top:4px}#result .btns button{padding:0 16px}}

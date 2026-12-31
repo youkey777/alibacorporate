@@ -108,6 +108,7 @@
     }
   ],
   "rewrites": [
+    { "source": "/games/keep", "destination": "https://aliba-yomu.h-free-sence-y.workers.dev/keep" },
     {
       "source": "/go/:path*",
       "destination": "/go/index.html"
