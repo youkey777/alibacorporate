@@ -63,17 +63,20 @@ function pack(o, pos) {
   const L = (x) => { let t = ""; for (let n = 1; n <= 30; n++) t += x[n] || "-"; return t; };
   let sn = ""; for (let n = 1; n <= 30; n++) sn += ["A", "B", "C"].reduce((b, k, i) => b + (o.seen[aBase(n, k)] ? 1 << i : 0), 0);
   const p = pos && pos.name ? [pos.no, pos.kind, pos.k || "", Math.round(pos.t * 100), pos.run].join("-") : "0", a = Object.entries((pos && pos.a) || {}).map(([n, x]) => [n, x[0], Math.round(x[1] * 100)].join("-")).join("_") || "0";
-  return ["2", L(o.picks), L(o.prev), ...["A", "B", "C"].map((k) => o.ends[k] || "0"), sn, (o.pro ? "p" : "") + (o.mute ? "m" : "") + (o.auto ? "" : "x") + (o.rate > 1 ? "r" : "") + (o.seen.ep10_q ? "a" : "") + (o.seen.ep10_q_ok1 ? "b" : "") || "0", o.era, o.run, o.n, p, a].join(".");
+  const q = pos && pos.q && pos.q.no ? [pos.q.no, Math.round((Number(pos.q.t) || 0) * 100), pos.q.run].join("-") : "0";   // 返信前の読みかけ
+  return ["2", L(o.picks), L(o.prev), ...["A", "B", "C"].map((k) => o.ends[k] || "0"), sn, (o.pro ? "p" : "") + (o.mute ? "m" : "") + (o.auto ? "" : "x") + (o.rate > 1 ? "r" : "") + (o.seen.ep10_q ? "a" : "") + (o.seen.ep10_q_ok1 ? "b" : "") || "0", o.era, o.run, o.n, p, a, q].join(".");
 }
 function unpack(t) {
-  const [v, p, q, a, b, c, sn, f, era, run, n_, po, am] = t.split("."); if (v !== "2") return null;
+  const [v, p, q, a, b, c, sn, f, era, run, n_, po, am, pq] = t.split("."); if (v !== "2") return null;
   const o = { v: 3, picks: {}, prev: {}, ends: {}, seen: {}, pro: f.includes("p"), mute: f.includes("m"), auto: !f.includes("x"), rate: f.includes("r") ? 1.5 : 1, era: +era, run: +run, n: +n_ };
   for (let n = 1; n <= 30; n++) { if (p[n - 1] !== "-") o.picks[n] = p[n - 1]; if (q[n - 1] !== "-") o.prev[n] = q[n - 1]; ["A", "B", "C"].forEach((k, i) => { if (+sn[n - 1] & (1 << i)) { o.seen[aBase(n, k)] = true; if (n !== 10) o.seen[`ep${pad(n)}_q`] = true; } }); }
   [["A", a], ["B", b], ["C", c]].forEach(([k, x]) => { if (x !== "0") o.ends[k] = x; });
   if (o.pro) o.seen.ep00_q = true; if (f.includes("a")) o.seen.ep10_q = true; if (f.includes("b")) o.seen.ep10_q_ok1 = true;   // No.10 は、No.01 の結果で中身が2種類ある
+  const qn = (n) => (n === 10 ? (result(1, p[0]) === "ok" ? "ep10_q_ok1" : "ep10_q") : `ep${pad(n)}_q`);
   let pos = null;
-  if (po !== "0") { const [no, kind, k, tt, r] = po.split("-"); pos = { no: +no, kind, k: k || undefined, t: tt / 100, run: +r, name: kind === "a" ? aBase(+no, k) : +no === 10 ? "" : `ep${pad(+no)}_q` }; if (!pos.name) pos.name = result(1, p[0]) === "ok" ? "ep10_q_ok1" : "ep10_q"; }
+  if (po !== "0") { const [no, kind, k, tt, r] = po.split("-"); pos = { no: +no, kind, k: k || undefined, t: tt / 100, run: +r, name: kind === "a" ? aBase(+no, k) : qn(+no) }; }
   if (am && am !== "0") { pos = pos || {}; pos.a = {}; am.split("_").forEach((x) => { const [n, k, tt] = x.split("-"); pos.a[n] = [k, tt / 100]; }); }
+  if (pq && pq !== "0") { const [no, tt, r] = pq.split("-"); pos = pos || {}; pos.q = { no: +no, name: qn(+no), t: tt / 100, run: +r }; }
   return { o, pos };
 }
 const ST = window.YOMU_SAVE("tcg_v2", norm, { g: "t", pack, unpack, empty: { v: 3, picks: {}, ends: {}, seen: {} }, merge: (a, b) => { for (const k of ["seen", "ends"]) a[k] = Object.assign({}, b[k], a[k]); } });
@@ -110,7 +113,8 @@ function aPos(n) { const m = (ST.pos() || {}).a, x = m && m[n]; return Array.isA
 const mine = () => { const p = ST.pos(); return !p || !p.own || p.own === ST.tab; };
 function setPos(q, n, a, claim) {
   if (!claim && !mine()) return;   // 相談ごとの位置も、最後に開いた画面だけが書く   // q＝いま読んでいる所（null で消す） / a＝その相談の続きの位置（null で消す）
-  const m = Object.assign({}, (ST.pos() || {}).a); if (n) { if (a) m[n] = a; else delete m[n]; }
+  const w = ST.pos() || {}, m = Object.assign({}, w.a || (w.kind === "a" && w.no && w.k ? { [w.no]: [w.k, w.t] } : null));   // 相談ごとの欄が無い、前の版の読みかけも引き継ぐ
+  if (n) { if (a) m[n] = a; else delete m[n]; }
   for (const i in m) if (!S.picks[i] || !Array.isArray(m[i]) || m[i][0] !== S.picks[i] || known(i)) delete m[i];
   const o = ST.pos() || {}, qq = q && q.kind === "q" && q.no ? { no: q.no, name: q.name, t: q.t, run: q.run } : o.q && !S.picks[o.q.no] ? o.q : null;   // 返信前の読みかけは、ほかの相談の続きを読んでも残す
   if (q === undefined) q = Object.assign({}, o); else if (q) q.own = ST.tab;
